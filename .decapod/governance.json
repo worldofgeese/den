@@ -97,32 +97,43 @@
     }
   },
   "change": {
-    "id": "change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
+    "id": "change_01M8K0V9NPQWWMQBYN46K19RD2",
     "base_commit": "3dd4d1a17fae42575b83fecb4467129039045ba0",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "k8ed-doom-org-indent",
-      "summary": "Doom: org-startup-indented nil (neomacs#893) and org-crypt-disable-auto-save t",
-      "input_digest": "sha256:2079e0629d904707855d58e6c2ab2261c26805fba8b949d797ae6839c6920b3f"
+      "id": "vq51-tlp-max-freq",
+      "summary": "TLP: cap AC CPU max frequency at 3.8 GHz (cpu-scaling-max-freq-on-ac 3800000); document measurements",
+      "input_digest": "sha256:7680bf43b4a82cba8ea2e1930bf3a1978cab23c8f393a711c5252afd183fe4f5"
     },
     {
-      "id": "k8ed-doom-org-indent-2",
-      "summary": "plan approved; same material",
-      "input_digest": "sha256:98f23c0b738b63dfad68a37df17e1524ec14c503b4591b417cf0c32871a0af9c"
+      "id": "vq51-plan-approve",
+      "summary": "Approve governance plan for home-manager-vq51",
+      "input_digest": "sha256:dbe2c2cfadd45248866b958135bbe1ea9a23fc9065a0bcf9dc992edd0551513b"
     },
     {
-      "id": "k8ed-doom-org-indent-on-c18de01a",
-      "summary": "Doom: org-startup-indented nil and org-crypt-disable-auto-save t (neomacs#893), reapplied on main c18de01a",
-      "input_digest": "sha256:3094677628c60d3272ce34a99527550eecc6c57217df62d7c0e1cbb2f771863a",
+      "id": "vq51-battery-epp-pl1",
+      "summary": "TLP battery EPP 80 and 3.8 GHz battery cap; AC-aware sustained PL1 (20 W AC, 15 W battery); document battery measurements",
+      "input_digest": "sha256:2d4ad3633444588d02aee8aa2710549f8a075e607b0e3fea9bd660e33bad4f59",
       "proof_refs": [
+        "guix system build --dry-run guix/system.scm",
         "just check"
+      ]
+    },
+    {
+      "id": "vq51-tlp-power-on-9d9bc994",
+      "summary": "TLP 3.8 GHz cap on AC and battery, battery EPP 80, AC-aware sustained PL1 (20 W AC, 15 W battery); reapplied on main 9d9bc994",
+      "input_digest": "sha256:136c95a6c78c153bc455d12b616318af73f0c2cd990a75d26878ba29df4f8c2a",
+      "proof_refs": [
+        "guix system build --dry-run guix/system.scm",
+        "just check",
+        "just deploy-mahakala-system"
       ]
     }
   ],
   "intents": {
-    "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S": {
+    "intent:change_01M8K0V9NPQWWMQBYN46K19RD2": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -132,14 +143,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
+      "id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Doom: disable org-indent (neomacs#893) and org-crypt auto-save prompt (bead home-manager-k8ed)",
-      "refined_intent": "Doom: disable org-indent (neomacs#893) and org-crypt auto-save prompt (bead home-manager-k8ed)",
+      "raw_intent": "TLP cap CPU max freq 3.8GHz on AC (home-manager-vq51)",
+      "refined_intent": "TLP cap CPU max freq 3.8GHz on AC (home-manager-vq51)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -152,7 +163,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Doom: disable org-indent (neomacs#893) and org-crypt auto-save prompt (bead home-manager-k8ed)",
+      "intent": "TLP cap CPU max freq 3.8GHz on AC (home-manager-vq51)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -160,26 +171,26 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Doom: disable org-indent (neomacs#893) and org-crypt auto-save prompt (bead home-manager-k8ed)",
+      "title": "TLP cap CPU max freq 3.8GHz on AC (home-manager-vq51)",
       "todo_ids": [
-        "code_01m8jz0429sv40jg"
+        "code_01m8k0prc51fstv6"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1795934011Z"
+      "updated_at": "1795935096Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:6a56ed23cdee99ab08630624e3e90078f708cd9bdeb8b4fefcf45a85574aa1d8",
+      "artifact_hash": "sha256:af2041ea031ecad7a756b2324e82813c1a309f38888cd6a29658eeec01644935",
       "checks": [
         {
-          "name": "elisp-read-all-forms",
+          "name": "guix system build --dry-run",
           "status": "passed"
         },
         {
-          "name": "grep-no-other-org-indent-enable",
+          "name": "just check",
           "status": "passed"
         }
       ],
@@ -188,99 +199,67 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
+            "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
+            "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M8JZ2TWGVPTKSSS1CBVF78G0",
+            "detail": "trajectory:branch_01M8K0V9PCN00J4CCCJVV7CXMW",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
+            "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
             "kind": "trajectory_step_recorded",
             "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01M8JZ2TWGVPTKSSS1CBVF78G0",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M8JZ2TWGVPTKSSS1CBVF78G0": {
+          "branch_01M8K0V9PCN00J4CCCJVV7CXMW": {
             "evidence_only": true,
-            "id": "branch_01M8JZ2TWGVPTKSSS1CBVF78G0",
-            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
+            "id": "branch_01M8K0V9PCN00J4CCCJVV7CXMW",
+            "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "modules/doom.d/config.el",
-                  "modules/doom.d/init.el",
-                  ".decapod/managed/specs/ARCHITECTURE.md"
+                  "guix/system.scm",
+                  "<external-path>",
+                  "guix/system.scm",
+                  ".decapod/managed/specs/OPERATIONS.md"
                 ],
                 "proof_refs": [
-                  "elisp-read-all-forms",
-                  "grep-no-other-org-indent-enable"
+                  "just check",
+                  "guix system build --dry-run"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
                 "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "command": "emacsclient -e (read all forms of config.el)",
-                "custody_event_id": "event:5",
-                "observations": [
-                  "modules/doom.d/config.el",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/.manifest.json",
-                  "emacsclient read-all-forms returned \"ok\"",
-                  "grep org-indent/org-startup-indented: only the new nil setting"
-                ],
-                "proof_refs": [],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
-                "validation_findings": []
               }
             ]
           }
         }
       },
-      "declared_commands": [
-        "decapod rpc --op specs.refresh",
-        "emacsclient -e (read all forms of config.el)"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "emacsclient read-all-forms returned \"ok\"",
-        "grep org-indent/org-startup-indented: only the new nil setting"
-      ],
+      "evidence": [],
       "inspected_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "modules/doom.d/config.el",
-        "modules/doom.d/init.el"
+        "<external-path>",
+        "guix/system.scm"
       ],
-      "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
+      "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
       "modified_files": [
-        ".decapod/managed/specs/.manifest.json",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "modules/doom.d/config.el"
+        ".decapod/managed/specs/OPERATIONS.md",
+        "guix/system.scm"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -288,10 +267,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8JZ2TWGVPTKSSS1CBVF78G0",
+      "run_id": "branch_01M8K0V9PCN00J4CCCJVV7CXMW",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m8jz0429sv40jg",
+      "task_id": "code_01m8k0prc51fstv6",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

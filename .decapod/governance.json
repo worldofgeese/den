@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "3dd4d1a17fae42575b83fecb4467129039045ba0",
+    "accepted_commit": "18220e51d22cd360e794637e8539c1acb9e29362",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,43 +97,22 @@
     }
   },
   "change": {
-    "id": "change_01M8K0V9NPQWWMQBYN46K19RD2",
-    "base_commit": "3dd4d1a17fae42575b83fecb4467129039045ba0",
+    "id": "change_01M8MFR59EC95S3H8JG00QN3T3",
+    "base_commit": "18220e51d22cd360e794637e8539c1acb9e29362",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "vq51-tlp-max-freq",
-      "summary": "TLP: cap AC CPU max frequency at 3.8 GHz (cpu-scaling-max-freq-on-ac 3800000); document measurements",
-      "input_digest": "sha256:7680bf43b4a82cba8ea2e1930bf3a1978cab23c8f393a711c5252afd183fe4f5"
-    },
-    {
-      "id": "vq51-plan-approve",
-      "summary": "Approve governance plan for home-manager-vq51",
-      "input_digest": "sha256:dbe2c2cfadd45248866b958135bbe1ea9a23fc9065a0bcf9dc992edd0551513b"
-    },
-    {
-      "id": "vq51-battery-epp-pl1",
-      "summary": "TLP battery EPP 80 and 3.8 GHz battery cap; AC-aware sustained PL1 (20 W AC, 15 W battery); document battery measurements",
-      "input_digest": "sha256:2d4ad3633444588d02aee8aa2710549f8a075e607b0e3fea9bd660e33bad4f59",
+      "id": "r7g2-plan-approved",
+      "summary": "Approve plan to re-verify done work units after main advanced",
+      "input_digest": "sha256:3e586ef00af09f6e4716333a15a4c61351f03b7489c5681d792ae62a369d30d3",
       "proof_refs": [
-        "guix system build --dry-run guix/system.scm",
-        "just check"
-      ]
-    },
-    {
-      "id": "vq51-tlp-power-on-9d9bc994",
-      "summary": "TLP 3.8 GHz cap on AC and battery, battery EPP 80, AC-aware sustained PL1 (20 W AC, 15 W battery); reapplied on main 9d9bc994",
-      "input_digest": "sha256:136c95a6c78c153bc455d12b616318af73f0c2cd990a75d26878ba29df4f8c2a",
-      "proof_refs": [
-        "guix system build --dry-run guix/system.scm",
-        "just check",
-        "just deploy-mahakala-system"
+        "decapod govern plan approve"
       ]
     }
   ],
   "intents": {
-    "intent:change_01M8K0V9NPQWWMQBYN46K19RD2": {
+    "intent:change_01M8MFR59EC95S3H8JG00QN3T3": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -143,14 +122,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
+      "id": "intent:change_01M8MFR59EC95S3H8JG00QN3T3",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "TLP cap CPU max freq 3.8GHz on AC (home-manager-vq51)",
-      "refined_intent": "TLP cap CPU max freq 3.8GHz on AC (home-manager-vq51)",
+      "raw_intent": "Re-verify 6 done work units after main advanced (bd re-verify)",
+      "refined_intent": "Re-verify 6 done work units after main advanced (bd re-verify)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -163,7 +142,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "TLP cap CPU max freq 3.8GHz on AC (home-manager-vq51)",
+      "intent": "Re-verify 6 done work units after main advanced (bd re-verify)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -171,106 +150,57 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "TLP cap CPU max freq 3.8GHz on AC (home-manager-vq51)",
+      "title": "Re-verify 6 done work units after main advanced (bd re-verify)",
       "todo_ids": [
-        "code_01m8k0prc51fstv6"
+        "test_01m8mfqbqwrfhrs1"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1795935096Z"
+      "updated_at": "1795984058Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:af2041ea031ecad7a756b2324e82813c1a309f38888cd6a29658eeec01644935",
-      "checks": [
-        {
-          "name": "guix system build --dry-run",
-          "status": "passed"
-        },
-        {
-          "name": "just check",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:45c5d976f2586057d53b4e85aab06966b495b34d9a1d61919a07b27f34b28fd1",
+      "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
+            "intent_id": "intent:change_01M8MFR59EC95S3H8JG00QN3T3",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
+            "intent_id": "intent:change_01M8MFR59EC95S3H8JG00QN3T3",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01M8K0V9PCN00J4CCCJVV7CXMW",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01M8K0V9PCN00J4CCCJVV7CXMW": {
-            "evidence_only": true,
-            "id": "branch_01M8K0V9PCN00J4CCCJVV7CXMW",
-            "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "guix/system.scm",
-                  "<external-path>",
-                  "guix/system.scm",
-                  ".decapod/managed/specs/OPERATIONS.md"
-                ],
-                "proof_refs": [
-                  "just check",
-                  "guix system build --dry-run"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [
-        "<external-path>",
-        "guix/system.scm"
-      ],
-      "intent_id": "intent:change_01M8K0V9NPQWWMQBYN46K19RD2",
-      "modified_files": [
-        ".decapod/managed/specs/OPERATIONS.md",
-        "guix/system.scm"
-      ],
+      "inspected_files": [],
+      "intent_id": "intent:change_01M8MFR59EC95S3H8JG00QN3T3",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8K0V9PCN00J4CCCJVV7CXMW",
+      "run_id": "branch_01M8MFR5A2H53ZFZQGY90FFQY3",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m8k0prc51fstv6",
+      "task_id": "test_01m8mfqbqwrfhrs1",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

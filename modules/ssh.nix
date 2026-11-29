@@ -17,10 +17,25 @@
       settings = {
         "*" = {
           ControlMaster = "auto";
-          ControlPersist = "yes";
+          # Without a ControlPath nothing is actually multiplexed: every
+          # connection re-authenticates and bursts of them trip the agent.
+          ControlPath = "~/.ssh/cm/%r@%h:%p";
+          ControlPersist = "24h";
           # The second file holds the pinned keys. ssh adds a newly seen key
           # to the first file only.
           UserKnownHostsFile = "~/.ssh/known_hosts ~/.ssh/known_hosts.den";
+          # The passphrase-less transfer key is the only identity ssh may offer,
+          # and the agent is never consulted. Before this, ssh offered the
+          # gpg-agent RSA key; when gpg-agent refused to sign (it does, under
+          # load) ssh fell back to asking for that key's passphrase, so a
+          # pinentry dialog appeared in the middle of unattended work.
+          IdentityFile = "~/.ssh/id_bulk_ed25519";
+          IdentitiesOnly = true;
+          IdentityAgent = "none";
+          AddKeysToAgent = "no";
+          BatchMode = "yes";
+          NumberOfPasswordPrompts = 0;
+          PreferredAuthentications = "publickey";
         };
         "github.com" = {
           HostName = "github.com";

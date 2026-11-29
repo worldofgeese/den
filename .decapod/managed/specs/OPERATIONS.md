@@ -1485,7 +1485,7 @@ exit with an error. The hook takes effect after
 `just deploy-mahakala-system`; an actual suspend/resume with the hook has not
 yet been verified.
 
-### Sustained power limit and AC EPP (mahakala)
+### Sustained power limit, EPP and frequency cap (mahakala)
 
 Dell firmware caps sustained package power through
 `/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw`
@@ -1494,9 +1494,13 @@ Dell firmware caps sustained package power through
 2400 MHz, 73C, 3042 ops/s; 20 W at 2800 MHz, 87C, 3987 ops/s (+31%); 25 W at
 3000 MHz, 90C, 3964 ops/s, which is thermal-bound and no faster than 20 W.
 
-`guix/system.scm` defines the limit once (`%sustained-power-limit-uw`,
-20000000) together with the undervolt arguments (`%undervolt-arguments`). Three
-paths write it, because firmware may restore 15 W:
+`guix/system.scm` defines the limit once per power source, together with the
+undervolt arguments (`%undervolt-arguments`). `%sustained-power-limit-ac-uw`
+is 20000000 (20 W). `%sustained-power-limit-bat-uw` is 15000000 (15 W), which
+is the Dell battery default. `set-sustained-power-limit` reads
+`/sys/class/power_supply/AC/online`. If the file contains `1`, the script
+writes the AC value. In all other cases, the script writes the battery value.
+Three paths run the script, because firmware may restore 15 W on AC:
 
 - at boot, the `cpu-undervolt` one-shot service applies the undervolt, waits
   up to 10 s for the powercap file and runs `set-sustained-power-limit`;
@@ -1505,26 +1509,72 @@ paths write it, because firmware may restore 15 W:
   `post`;
 - on AC plug and unplug, `90-cpu-power-limit-ac.rules` matches
   `ACTION=="change", SUBSYSTEM=="power_supply", KERNEL=="AC"` and runs the
-  same script by absolute store path.
+  same script by absolute store path. The script then writes the value for
+  the new AC state.
 
 `set-sustained-power-limit` fails softly: a missing or unwritable file is
 logged to stderr and the script exits 0. Check the value with
 `cat /sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw`
-(expect `20000000`) after boot, resume and an AC change. Resume and AC-change
+after boot, resume and an AC change. Expect `20000000` on AC and `15000000`
+on battery. Resume and AC-change
 behaviour has not been verified on the deployed system yet.
 
 TLP sets the HWP energy performance preference on AC to 64 instead of
-`balance_performance` (128); battery keeps `balance_performance`. For a bursty
+`balance_performance` (128). For a bursty
 50 ms single-thread task after 300 ms idle, the median fell from about
 44-57 ms to about 22 ms, and idle package power on AC rose from about 4 W to
 about 7 W. `performance` (0) reached about 19 ms but idles at 12-17 W and runs
 hotter, so it was rejected. `hwp_dynamic_boost` made no difference. Check with
 `cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference`
-(expect `64` on AC).
+(expect `64` on AC and `80` on battery).
 
-To revert, set `%sustained-power-limit-uw` to 15000000 or remove its three
-users, set the two `*-energy-perf-policy-on-ac` fields back to
-`balance_performance`, and run `just deploy-mahakala-system`.
+On battery, TLP sets the preference to 80 (`energy-perf-policy-on-bat` and
+`cpu-energy-perf-policy-on-bat`). Measured on 2026-11-29 (bead
+`home-manager-vq51`) unplugged, at 80% charge and 60% brightness, with the
+same 300k-iteration Python burst every 150 ms:
+
+- `balance_performance`: burst p50 54.8 ms, p99 63.0 ms, idle package
+  about 3.6 W;
+- EPP 64: burst p50 24.1 ms, but idle package 8.8 W instead of about 4 W,
+  so it was rejected for battery;
+- EPP 96 and EPP 112: burst p50 45.9 ms and 50.7 ms;
+- EPP 80 (chosen): burst p50 24.2 ms, p99 47.5 ms.
+
+Back-to-back idle A/B runs showed that EPP 80 costs about 0.1-0.5 W (about
+3%) more battery draw than `balance_performance`. EPP 80 halves the burst
+latency for that cost.
+
+TLP also caps the scaling maximum at 3.8 GHz on AC and on battery
+(`cpu-scaling-max-freq-on-ac 3800000` and `cpu-scaling-max-freq-on-bat
+3800000`, which TLP writes as `CPU_SCALING_MAX_FREQ_ON_AC` and
+`CPU_SCALING_MAX_FREQ_ON_BAT`).
+On AC, 4.6 GHz single-core turbo spikes reached 100C and tripped PROCHOT:
+about 250-600 throttle events per 20 s of interactive bursts, even with the
+fans at 7300 rpm. Measured on 2026-11-29 (bead `home-manager-vq51`) with a
+300k-iteration Python loop every 150 ms (burst), the same plus two stress-ng
+CPU workers at 40% (busy), and stress-ng matrix with 8 workers for 60 s
+(sustained):
+
+- uncapped 4.6 GHz (PL1 20 W, EPP 64): cool p50/p95/p99 19.6/54.3/73.9 ms,
+  247 burst throttle events, 618 busy, hot p99 61.9 ms;
+- PL1 15 W with EPP `balance_performance`: cool p50 31.9 ms, busy p99 121 ms,
+  hot p99 145.7 ms, sustained throughput -12%;
+- 3.6 GHz: 0 burst throttles but cool p50 about 26 ms;
+- 4.0 GHz: cool p50 19.7 ms, hot p99 33.6 ms, 8 busy throttle events;
+- 3.8 GHz (chosen): cool 21.3/28.3/29.0 ms, busy p99 42.5 ms, hot p99
+  39.4 ms, 0 burst throttles, 13262 ops/s sustained, the best of all runs;
+- thermald `--adaptive` (DPTF tables): dropped PL1 to 11 W, busy p99 1782 ms
+  and halved sustained throughput, so it was rejected.
+
+PL1 20 W and EPP 64 stay as they are on AC. Battery uses the same cap. Check
+with `cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq` (expect
+`3800000`) and `cat /sys/devices/system/cpu/cpu0/thermal_throttle/core_throttle_count`
+before and after a burst workload.
+
+To revert, set `%sustained-power-limit-ac-uw` to 15000000 or remove the three
+users of `set-sustained-power-limit`. Set the four `*-energy-perf-policy-*`
+fields back to `balance_performance`. Remove `cpu-scaling-max-freq-on-ac` and
+`cpu-scaling-max-freq-on-bat`. Then run `just deploy-mahakala-system`.
 
 ### Herdr phone app connects to herdr-core (mahakala)
 

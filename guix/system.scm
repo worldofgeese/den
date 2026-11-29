@@ -136,20 +136,36 @@
 ;; 25 W = 3000 MHz, 90C, 3964 ops/s (thermal-bound, no gain over 20 W).
 ;; Firmware may reassert 15 W after S3 resume and on AC plug/unplug, so the
 ;; value is written at boot, on resume and on every AC change.
-;; Revert: set this to 15000000 (the firmware default) or drop the three users
-;; (cpu-undervolt, cpu-power-resume-reapply, 90-cpu-power-limit-ac.rules).
+;; The value depends on the AC state: 20 W on AC, 15 W (the Dell battery
+;; default) on battery. 20 W on battery drains it faster for little gain in
+;; interactive use (bd home-manager-vq51).
+;; Revert: set the AC value to 15000000 (the firmware default) or drop the
+;; three users (cpu-undervolt, cpu-power-resume-reapply,
+;; 90-cpu-power-limit-ac.rules).
 (define %sustained-power-limit-file
   "/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw")
-(define %sustained-power-limit-uw 20000000)
+(define %ac-online-file "/sys/class/power_supply/AC/online")
+(define %sustained-power-limit-ac-uw 20000000)
+(define %sustained-power-limit-bat-uw 15000000)
 
-;; Writes %sustained-power-limit-uw. Fails softly: a missing or unwritable
-;; sysfs file only logs to stderr and exits 0, so neither boot, resume nor
-;; udev treats it as an error.
+;; Writes %sustained-power-limit-ac-uw when %ac-online-file reads "1", else
+;; %sustained-power-limit-bat-uw (also when the AC file is missing or
+;; unreadable). Fails softly: a missing or unwritable sysfs file only logs to
+;; stderr and exits 0, so neither boot, resume nor udev treats it as an error.
 (define set-sustained-power-limit
   (program-file
    "set-sustained-power-limit"
-   #~(let ((file #$%sustained-power-limit-file)
-           (value #$(number->string %sustained-power-limit-uw)))
+   #~(let* ((file #$%sustained-power-limit-file)
+            (ac-file #$%ac-online-file)
+            (on-ac? (catch #t
+                      (lambda ()
+                        ;; The file holds "1\n" or "0\n"; read parses it.
+                        (and (file-exists? ac-file)
+                             (eqv? 1 (call-with-input-file ac-file read))))
+                      (lambda _ #f)))
+            (value (if on-ac?
+                       #$(number->string %sustained-power-limit-ac-uw)
+                       #$(number->string %sustained-power-limit-bat-uw))))
        (if (file-exists? file)
            (catch #t
              (lambda ()
@@ -660,8 +676,8 @@ root ALL=(ALL) ALL
                             "DRIVERS==\"ath10k_pci\", "
                             "ATTR{power/control}=\"on\"\n"))))
     ;; Firmware may reassert the 15 W sustained limit on AC plug/unplug, so
-    ;; every AC change writes %sustained-power-limit-uw again (absolute store
-    ;; path, no herd from udev). See set-sustained-power-limit above; revert by
+    ;; every AC change writes the limit for the new AC state again (absolute
+    ;; store path, no herd from udev). See set-sustained-power-limit above; revert by
     ;; deleting this service.
     (simple-service 'cpu-power-limit-ac udev-service-type
                     (list (file->udev-rule
@@ -751,6 +767,17 @@ root ALL=(ALL) ALL
               (cpu-boost-on-bat? #t)
               (cpu-scaling-governor-on-ac '("powersave"))
               (cpu-max-perf-on-ac 100)
+              ;; Cap AC at 3.8 GHz (CPU_SCALING_MAX_FREQ_ON_AC, in kHz). The
+              ;; 4.6 GHz single-core turbo spikes hit 100C PROCHOT on this
+              ;; cooler: about 250-600 throttle events per 20 s of interactive
+              ;; bursts. Measured 2026-11-29 (bd home-manager-vq51): 3.8 GHz
+              ;; gave 0 burst throttles, burst p99 29-42 ms instead of
+              ;; 62-74 ms, and the best sustained throughput (13262 ops/s).
+              ;; PL1 15 W plus balance_performance, and thermald --adaptive
+              ;; (dropped PL1 to 11 W, busy p99 1.8 s) were both worse.
+              ;; Battery uses the same cap (see the battery EPP below).
+              (cpu-scaling-max-freq-on-ac 3800000)
+              (cpu-scaling-max-freq-on-bat 3800000)
               (sched-powersave-on-ac? #f)
               ;; AC uses EPP 64 (TLP 1.9 accepts 0-255) instead of
               ;; balance_performance (128). Measured 2026-11-28, single-thread
@@ -758,19 +785,24 @@ root ALL=(ALL) ALL
               ;; about 44-57 ms, EPP 64 about 22 ms. Idle package power on AC
               ;; rose from about 4 W to about 7 W. performance (0) was rejected:
               ;; about 19 ms, but it idles at 12-17 W and runs hotter.
-              ;; hwp_dynamic_boost made no difference. Battery stays on
-              ;; balance_performance. Revert: set both back to
-              ;; "balance_performance".
+              ;; hwp_dynamic_boost made no difference. Battery uses EPP 80
+              ;; (see below). Revert: set both back to "balance_performance".
               (energy-perf-policy-on-ac "64")
               (cpu-energy-perf-policy-on-ac "64")
               ;; Reduce charging heat and battery wear; resume charging below 75%, stop at 85%.
               (start-charge-thresh-bat0 75)
               (stop-charge-thresh-bat0 85)
               ;; Both aliases, so tlp-configuration writes the same preference
-              ;; under either name; balance_performance still lets HWP drop to
-              ;; the lowest frequency when idle instead of holding a bias.
-              (energy-perf-policy-on-bat "balance_performance")
-              (cpu-energy-perf-policy-on-bat "balance_performance")
+              ;; under either name. Battery uses EPP 80 instead of
+              ;; balance_performance (128). Measured 2026-11-29 on battery
+              ;; (bd home-manager-vq51), 300k-iteration Python burst every
+              ;; 150 ms: balance_performance burst p50 54.8 ms, EPP 80
+              ;; 24.2 ms (p99 47.5 ms). Back-to-back idle A/B runs: EPP 80
+              ;; costs about 0.1-0.5 W (about 3%) more battery draw. EPP 64
+              ;; was rejected for battery: idle package power 8.8 W instead
+              ;; of about 4 W. Revert: set both back to "balance_performance".
+              (energy-perf-policy-on-bat "80")
+              (cpu-energy-perf-policy-on-bat "80")
               (pcie-aspm-on-ac "powersave")
               ;; powersupersave adds the L1.1/L1.2 substates (NVMe, WiFi, the
               ;; PCH ports). Measured 2026-11-12 at idle: package C10 went from
@@ -1000,9 +1032,9 @@ COMMIT
                       (requirement '(file-systems udev user-processes kernel-module-loader))
                       (documentation "Apply CPU/GPU undervolt via MSR 0x150, then the sustained power limit.")
                       (one-shot? #t)
-                      ;; Undervolt values and the 20 W PL1 are defined once near
-                      ;; the top of this file (%undervolt-arguments,
-                      ;; %sustained-power-limit-uw). The PL1 write runs even if
+                      ;; Undervolt values and the AC/battery PL1 are defined once
+                      ;; near the top of this file (%undervolt-arguments,
+                      ;; %sustained-power-limit-ac-uw, -bat-uw). The PL1 write runs even if
                       ;; the undervolt fails; the service status stays the
                       ;; undervolt's. The powercap file may appear after the MSR
                       ;; device, so wait for it too.

@@ -97,29 +97,32 @@
     }
   },
   "change": {
-    "id": "change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
+    "id": "change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
     "base_commit": "3dd4d1a17fae42575b83fecb4467129039045ba0",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "verify-recover-docs",
-      "summary": "Document the recovery of done-but-unverified todos for PROOF_HOOK_FAILED in OPERATIONS.md",
-      "input_digest": "sha256:e8e0cfbedb3630fbc081f3a07b4e7c5e1efb232b5add5dce2bd469c760380590"
+      "id": "k8ed-doom-org-indent",
+      "summary": "Doom: org-startup-indented nil (neomacs#893) and org-crypt-disable-auto-save t",
+      "input_digest": "sha256:2079e0629d904707855d58e6c2ab2261c26805fba8b949d797ae6839c6920b3f"
     },
     {
-      "id": "verify-recover-inventory",
-      "summary": "Re-pin reviewed_sources_digest after review: since 14b88de8 only Justfile, flake.nix, flake.lock and two test scripts changed; no workflow changed, so source_coverage stays correct",
-      "input_digest": "sha256:a5e24833449cd86a6256941022bfb56b5683fdeaea0e21021e04086ceea4b65e"
+      "id": "k8ed-doom-org-indent-2",
+      "summary": "plan approved; same material",
+      "input_digest": "sha256:98f23c0b738b63dfad68a37df17e1524ec14c503b4591b417cf0c32871a0af9c"
     },
     {
-      "id": "verify-recover-blockers",
-      "summary": "Document the two recover blockers: ambient GIT_EXEC_PATH and the accepted-contract transition approval (#1738)",
-      "input_digest": "sha256:ed367060c01c58605040dc7432c7ce8a47e473e5e362195f676b965f203508f0"
+      "id": "k8ed-doom-org-indent-on-c18de01a",
+      "summary": "Doom: org-startup-indented nil and org-crypt-disable-auto-save t (neomacs#893), reapplied on main c18de01a",
+      "input_digest": "sha256:3094677628c60d3272ce34a99527550eecc6c57217df62d7c0e1cbb2f771863a",
+      "proof_refs": [
+        "just check"
+      ]
     }
   ],
   "intents": {
-    "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER": {
+    "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -129,14 +132,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
+      "id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Recover verification baselines for 5 done-unverified todos (PROOF_HOOK_FAILED)",
-      "refined_intent": "Recover verification baselines for 5 done-unverified todos (PROOF_HOOK_FAILED)",
+      "raw_intent": "Doom: disable org-indent (neomacs#893) and org-crypt auto-save prompt (bead home-manager-k8ed)",
+      "refined_intent": "Doom: disable org-indent (neomacs#893) and org-crypt auto-save prompt (bead home-manager-k8ed)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -149,7 +152,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Recover verification baselines for 5 done-unverified todos (PROOF_HOOK_FAILED)",
+      "intent": "Doom: disable org-indent (neomacs#893) and org-crypt auto-save prompt (bead home-manager-k8ed)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -157,30 +160,26 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Recover verification baselines for 5 done-unverified todos (PROOF_HOOK_FAILED)",
+      "title": "Doom: disable org-indent (neomacs#893) and org-crypt auto-save prompt (bead home-manager-k8ed)",
       "todo_ids": [
-        "code_01m8hb9dygrppceg"
+        "code_01m8jz0429sv40jg"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1795878661Z"
+      "updated_at": "1795934011Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:0fa6e463a10f4b3d56f41b61713743f9cc74f91181799925a9c71b8b202f3615",
+      "artifact_hash": "sha256:6a56ed23cdee99ab08630624e3e90078f708cd9bdeb8b4fefcf45a85574aa1d8",
       "checks": [
         {
-          "name": "inventory-review",
+          "name": "elisp-read-all-forms",
           "status": "passed"
         },
         {
-          "name": "recover",
-          "status": "failed"
-        },
-        {
-          "name": "specs.refresh",
+          "name": "grep-no-other-org-indent-enable",
           "status": "passed"
         }
       ],
@@ -189,57 +188,51 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
+            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
+            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M8HB9X740ZFRH3SE4941Y6J9",
+            "detail": "trajectory:branch_01M8JZ2TWGVPTKSSS1CBVF78G0",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
+            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           },
           {
-            "detail": "trajectory:branch_01M8HB9X740ZFRH3SE4941Y6J9",
+            "detail": "trajectory:branch_01M8JZ2TWGVPTKSSS1CBVF78G0",
             "event_id": "event:5",
-            "intent_id": "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
+            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
             "kind": "trajectory_step_recorded",
             "sequence": 5
-          },
-          {
-            "detail": "trajectory:branch_01M8HB9X740ZFRH3SE4941Y6J9",
-            "event_id": "event:6",
-            "intent_id": "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
-            "kind": "trajectory_step_recorded",
-            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M8HB9X740ZFRH3SE4941Y6J9": {
+          "branch_01M8JZ2TWGVPTKSSS1CBVF78G0": {
             "evidence_only": true,
-            "id": "branch_01M8HB9X740ZFRH3SE4941Y6J9",
-            "intent_id": "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
+            "id": "branch_01M8JZ2TWGVPTKSSS1CBVF78G0",
+            "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/OVERRIDE.md",
-                  ".decapod/managed/specs/OPERATIONS.md"
+                  "modules/doom.d/config.el",
+                  "modules/doom.d/init.el",
+                  ".decapod/managed/specs/ARCHITECTURE.md"
                 ],
                 "proof_refs": [
-                  "specs.refresh"
+                  "elisp-read-all-forms",
+                  "grep-no-other-org-indent-enable"
                 ],
                 "scope": [
                   "root"
@@ -249,55 +242,45 @@
               },
               {
                 "action": "trajectory.record",
+                "command": "emacsclient -e (read all forms of config.el)",
                 "custody_event_id": "event:5",
                 "observations": [
-                  ".decapod/config.toml",
-                  "Justfile",
-                  "flake.nix",
-                  ".decapod/config.toml"
+                  "modules/doom.d/config.el",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/.manifest.json",
+                  "emacsclient read-all-forms returned \"ok\"",
+                  "grep org-indent/org-startup-indented: only the new nil setting"
                 ],
-                "proof_refs": [
-                  "inventory-review"
-                ],
+                "proof_refs": [],
                 "scope": [
                   "root"
                 ],
                 "sequence": 5,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:6",
-                "observations": [
-                  ".decapod/managed/specs/OPERATIONS.md"
-                ],
-                "proof_refs": [
-                  "recover"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 6,
                 "validation_findings": []
               }
             ]
           }
         }
       },
-      "declared_commands": [],
-      "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [
-        ".decapod/OVERRIDE.md",
-        ".decapod/config.toml",
-        ".decapod/managed/specs/OPERATIONS.md",
-        "Justfile",
-        "flake.nix"
+      "declared_commands": [
+        "decapod rpc --op specs.refresh",
+        "emacsclient -e (read all forms of config.el)"
       ],
-      "intent_id": "intent:change_01M8HB9X6EWGC4VTZJJ3MXF1ER",
+      "destination": "pull request",
+      "evidence": [
+        "emacsclient read-all-forms returned \"ok\"",
+        "grep org-indent/org-startup-indented: only the new nil setting"
+      ],
+      "inspected_files": [
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "modules/doom.d/config.el",
+        "modules/doom.d/init.el"
+      ],
+      "intent_id": "intent:change_01M8JZ2TVSRHCCXTBNG3JCTR4S",
       "modified_files": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/OPERATIONS.md"
+        ".decapod/managed/specs/.manifest.json",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "modules/doom.d/config.el"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -305,10 +288,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8HB9X740ZFRH3SE4941Y6J9",
+      "run_id": "branch_01M8JZ2TWGVPTKSSS1CBVF78G0",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m8hb9dygrppceg",
+      "task_id": "code_01m8jz0429sv40jg",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

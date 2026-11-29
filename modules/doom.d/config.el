@@ -346,11 +346,27 @@ Prompts for source type: book (page table) or conversation (bullet list)."
 
 
 ;;; --------------------------------------------------------------------------
+;;; org-indent — off on Neomacs (frame freeze)
+;;; --------------------------------------------------------------------------
+
+;; Neomacs 0.0.21 (commit 7b3fa9d) rejects every frame with
+;; `LayoutConvergenceError { retry_count: 12, max_retries: 12 ... }' while
+;; org-indent-mode is on. The window then freezes, but keys still reach the
+;; buffer. Upstream bug: https://github.com/eval-exec/neomacs/issues/893
+;; Our A/B evidence:
+;; https://github.com/eval-exec/neomacs/issues/893#issuecomment-7251708308
+;; Remove this when a Neomacs release fixes #893.
+(after! org
+  (setq org-startup-indented nil))
+
+;;; --------------------------------------------------------------------------
 ;;; org-crypt — auto-encrypt journal entries
 ;;; --------------------------------------------------------------------------
 
 (after! org-crypt
-  (setq org-crypt-key "58892604DFA04187"))
+  (setq org-crypt-key "58892604DFA04187")
+  ;; Decrypting journal entries disables auto-save without the y-or-n prompt.
+  (setq org-crypt-disable-auto-save t))
 
 (defun +journal-auto-crypt-tag ()
   "Add :crypt: tag to top-level headings in journal files."

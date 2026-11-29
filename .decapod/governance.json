@@ -109,6 +109,14 @@
       "proof_refs": [
         "decapod govern plan approve"
       ]
+    },
+    {
+      "id": "r7g2-ops-reverify-doc",
+      "summary": "Document transition ID derivation, operator approval and epoch/custody re-verification in OPERATIONS.md",
+      "input_digest": "sha256:df842cd284a2fd388682ca7d9e476820765d41228d20b267a0117aa233dea6a7",
+      "proof_refs": [
+        "decapod rpc --op specs.refresh"
+      ]
     }
   ],
   "intents": {

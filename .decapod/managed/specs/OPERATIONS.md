@@ -185,6 +185,26 @@ output. Two causes blocked recover on mahakala on 2026-11-28:
   <transition-id> --scope repo.pr-readiness.v1` (#1738). An agent must not
   approve its own transition.
 
+On 2026-11-29 the repository owner authorized the transition, and PR #205
+merged it. Validate does not print the transition ID while PROOF_HOOK_FAILED
+is present. The ID is `repository_profile::repo_policy_transition_id`: the
+SHA-256 of the compact JSON array `["repo.pr-readiness.policy-transition.v1",
+"repo.pr-readiness.v1", base, head, old sources digest, new sources digest,
+old commands digest, new commands digest]`. `base` is the full `origin/main`
+SHA and `head` is the full candidate SHA. The `policy.control` zone needs
+`core` trust, so the approval ran as the reserved `operator` identity.
+
+Verification proof is bound to the validation epoch and the task custody.
+If `main` advances, the epoch changes. If you then run `decapod qa verify
+todo` from the root checkout, it marks the todos `blocked`, and
+PROOF_HOOK_FAILED returns. `decapod session release` also changes the
+custody of a claimed todo. A `validated_commit` proof then fails with
+`TASK_LIFECYCLE_CUSTODY_CHANGED`. Recover cannot replace a
+`validated_commit` proof plan ("additional proof obligations"). For that todo,
+run `decapod qa verify prune <id>` and complete it again with
+`decapod todo done --id <id> --validated` in a workspace where validation
+passes. Run `decapod qa verify` commands only in an isolated workspace.
+
 ### pr-reviewer (M-02877)
 `modules/M-02877/pr-reviewer.nix` runs the PR review daemon as the launchd
 agent `com.dktaohan.pr-reviewer`, built from the flake that

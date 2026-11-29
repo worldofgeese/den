@@ -679,6 +679,17 @@ command toggles the focused layout for the current buffer; `SPC t Z` also
 full-screens the Emacs frame. Doom supplies Writeroom through its Zen module,
 so this workflow does not add a separately managed Olivetti package.
 
+`modules/doom.d/config.el` also holds two Org workarounds for Neomacs.
+Neomacs 0.0.21 (commit 7b3fa9d) rejects every frame with
+`LayoutConvergenceError` while `org-indent-mode` is on. The window then
+freezes, but keys still reach the buffer. The upstream bug is
+eval-exec/neomacs#893. To prevent the freeze, `(after! org ...)` sets
+`org-startup-indented` to `nil`. No other Doom setting turns `org-indent-mode`
+on. When a Neomacs release fixes #893, delete this setting. The
+`(after! org-crypt ...)` block sets `org-crypt-disable-auto-save` to `t`.
+Thus, when you decrypt a journal entry, Org disables auto-save for that buffer
+and does not show the y-or-n prompt.
+
 ## Secret Resolution Flow
 `secretspec.toml` names every secret and routes all of them through the
 `personal` provider alias, then the keyring. Home Manager

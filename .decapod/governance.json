@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "66beec605b5f7439a66c85ebe6ad55f6951cf378",
+    "accepted_commit": "bd8170b0898a8c14cdf7dc72c7701bc0a65f8e68",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,23 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8MS8NMKJE5CP4AM1XA3TRVR",
-    "base_commit": "66beec605b5f7439a66c85ebe6ad55f6951cf378",
+    "id": "change_01M8MTJ6VN23S2SD91J45N4CWX",
+    "base_commit": "bd8170b0898a8c14cdf7dc72c7701bc0a65f8e68",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "o0hn-tracker3-dconf",
-      "summary": "Disable LocalSearch Tracker3 miner via HM dconf in modules/worldofgeese.nix and document it in OPERATIONS.md",
-      "input_digest": "sha256:2272b759415848bc2e0a6cd266a4f532b4c331f416946ca07965803071c46164",
-      "proof_refs": [
-        "decapod rpc --op specs.refresh",
-        "nix eval homeConfigurations.worldofgeese dconf.settings"
-      ]
+      "id": "vopp-localsearch-pkg",
+      "summary": "Drop localsearch from gnome-desktop-configuration extra-packages in guix/system.scm and document it in OPERATIONS.md",
+      "input_digest": "sha256:d66cf74fdf174dd0c56256b7e0ad9087e256f942231447ae877accad1963d0cd"
     }
   ],
   "intents": {
-    "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR": {
+    "intent:change_01M8MTJ6VN23S2SD91J45N4CWX": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -123,14 +119,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR",
+      "id": "intent:change_01M8MTJ6VN23S2SD91J45N4CWX",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Disable GNOME LocalSearch Tracker3 indexer via HM dconf (bead home-manager-o0hn)",
-      "refined_intent": "Disable GNOME LocalSearch Tracker3 indexer via HM dconf (bead home-manager-o0hn)",
+      "raw_intent": "Remove LocalSearch indexer package from Guix system",
+      "refined_intent": "Remove LocalSearch indexer package from Guix system",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -143,7 +139,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Disable GNOME LocalSearch Tracker3 indexer via HM dconf (bead home-manager-o0hn)",
+      "intent": "Remove LocalSearch indexer package from Guix system",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -151,32 +147,32 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Disable GNOME LocalSearch Tracker3 indexer via HM dconf (bead home-manager-o0hn)",
+      "title": "Remove LocalSearch indexer package from Guix system",
       "todo_ids": [
-        "arch_01m8ms853bk3rt9e"
+        "fend_01m8mthpzvyn5n59"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1795993995Z"
+      "updated_at": "1795995478Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:cb331aa5d8aa31c25f365d2ffd78841249c6f168aaa29ec4e160fdb1b6b7a2dd",
+      "artifact_hash": "sha256:bff45ac8dd08019e63f2a465fa15289c93bc9167ae2a310f0daa617988fc6e11",
       "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR",
+            "intent_id": "intent:change_01M8MTJ6VN23S2SD91J45N4CWX",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR",
+            "intent_id": "intent:change_01M8MTJ6VN23S2SD91J45N4CWX",
             "kind": "refined",
             "sequence": 3
           }
@@ -190,7 +186,7 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [],
-      "intent_id": "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR",
+      "intent_id": "intent:change_01M8MTJ6VN23S2SD91J45N4CWX",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -198,10 +194,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8MS8NN6MPH1NC8FG40SGXVC",
+      "run_id": "branch_01M8MTJ6W820V4KSX8808DKE9Q",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "arch_01m8ms853bk3rt9e",
+      "task_id": "fend_01m8mthpzvyn5n59",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

@@ -1421,11 +1421,22 @@ lifecycle (set, `show --json`, clear, sleeper killed), the timezone list, DNS,
 channel, Plymouth, and the `pkg-add` refusals were exercised on mahakala.
 The EWM module load check passed, but a full GDM login remains unverified.
 
-### mahakala desktop: the LocalSearch file indexer is off
+### mahakala desktop: the LocalSearch file indexer is not installed
 
 GNOME LocalSearch (Tracker3) does not index files on mahakala.
-D-Bus starts `localsearch-3` on demand, so we cannot delete a service to stop it.
-Instead, `dconf.settings."org/freedesktop/tracker3/miner/files"` in
+The Guix system profile does not contain the `localsearch` package.
+In `guix/system.scm`, the `gnome-desktop-configuration` sets `extra-packages`
+to the default `gnome-desktop-configuration-extra-packages` without
+`localsearch`. That package was the only source of the D-Bus service files
+`org.freedesktop.LocalSearch3*.service` and
+`org.freedesktop.Tracker3.Miner.Files*.service`. Thus D-Bus cannot start
+`localsearch-3`. The `tinysparql` library stays in the closure, because
+GTK 4, gnome-shell, Nautilus, and other packages link it. It is not in
+`extra-packages` and it has no miner.
+
+The dconf settings from PR #209 stay as a second layer. If a later Guix or
+Home Manager change installs LocalSearch again, the miner still does not crawl.
+`dconf.settings."org/freedesktop/tracker3/miner/files"` in
 `modules/worldofgeese.nix` sets these keys:
 
 - `crawling-interval = -2`: the miner never crawls.
@@ -1441,11 +1452,12 @@ Instead, `dconf.settings."org/freedesktop/tracker3/miner/files"` in
   It wrote about 56,000 respawns into `~/.local/state/shepherd/dbus.log` with the
   error "Could not open sqlite3 database". Nautilus is not usually open, so
   nothing uses the index.
-- **Check**: after `just deploy-mahakala-hm-only`, run
-  `gsettings get org.freedesktop.Tracker3.Miner.Files crawling-interval`.
-  The output must be `-2`. `pgrep -a localsearch` must show no process, or an
-  idle one.
-- **Bead**: `home-manager-o0hn`.
+- **Check**: after `just deploy-mahakala-system`, run
+  `ls /run/current-system/profile/share/dbus-1/services | grep -iE 'localsearch|tracker3'`.
+  The output must be empty. `pgrep -a localsearch` must show no process.
+  The `org.freedesktop.Tracker3.Miner.Files` GSettings schema came from the
+  same package, so `gsettings get` on it can report "No such schema".
+- **Beads**: `home-manager-o0hn` (dconf), `home-manager-vopp` (package).
 
 ### mahakala boot: one password, and agent reboots
 

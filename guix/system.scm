@@ -704,6 +704,15 @@ root ALL=(ALL) ALL
                                     "showtime"
                                     "gnome-text-editor")))
                         (gnome-desktop-configuration-utilities
+                         (gnome-desktop-configuration))))
+               ;; Do not install the LocalSearch (Tracker3) indexer. Its D-Bus
+               ;; services let anything start it. On 2026-11-30 it read 14 GB of
+               ;; $HOME, then its extractor crash-looped for 28 h. Nautilus works
+               ;; without it. tinysparql stays, because GTK 4 and others link it.
+               (extra-packages
+                (remove (lambda (pkg)
+                          (member (package-name pkg) '("localsearch")))
+                        (gnome-desktop-configuration-extra-packages
                          (gnome-desktop-configuration))))))
     (service bluetooth-service-type)
     (service fwupd-service-type

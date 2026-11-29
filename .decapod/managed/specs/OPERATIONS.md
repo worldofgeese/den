@@ -1421,6 +1421,32 @@ lifecycle (set, `show --json`, clear, sleeper killed), the timezone list, DNS,
 channel, Plymouth, and the `pkg-add` refusals were exercised on mahakala.
 The EWM module load check passed, but a full GDM login remains unverified.
 
+### mahakala desktop: the LocalSearch file indexer is off
+
+GNOME LocalSearch (Tracker3) does not index files on mahakala.
+D-Bus starts `localsearch-3` on demand, so we cannot delete a service to stop it.
+Instead, `dconf.settings."org/freedesktop/tracker3/miner/files"` in
+`modules/worldofgeese.nix` sets these keys:
+
+- `crawling-interval = -2`: the miner never crawls.
+- `enable-monitors = false`: the miner adds no inotify watches.
+- `index-recursive-directories` and `index-single-directories` are `@as []`.
+  Home Manager dconf needs `lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string`
+  for an empty list, because a bare `[ ]` has no GVariant type.
+- `index-removable-devices = false` and `index-optical-discs = false`.
+
+- **Reason**: on 2026-11-30 we measured that `localsearch-3` 3.10.2 read 14 GB
+  to index `$HOME`, which holds a 163 GB phone backup. After `~/.cache/tracker3`
+  was deleted on 2026-11-28, the extractor crash-looped once per second for 28 h.
+  It wrote about 56,000 respawns into `~/.local/state/shepherd/dbus.log` with the
+  error "Could not open sqlite3 database". Nautilus is not usually open, so
+  nothing uses the index.
+- **Check**: after `just deploy-mahakala-hm-only`, run
+  `gsettings get org.freedesktop.Tracker3.Miner.Files crawling-interval`.
+  The output must be `-2`. `pgrep -a localsearch` must show no process, or an
+  idle one.
+- **Bead**: `home-manager-o0hn`.
+
 ### mahakala boot: one password, and agent reboots
 
 `/boot` is inside the LUKS1 root (`cryptroot`), so GRUB asks for the disk

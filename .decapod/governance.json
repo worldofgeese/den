@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "18220e51d22cd360e794637e8539c1acb9e29362",
+    "accepted_commit": "66beec605b5f7439a66c85ebe6ad55f6951cf378",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,30 +97,23 @@
     }
   },
   "change": {
-    "id": "change_01M8MFR59EC95S3H8JG00QN3T3",
-    "base_commit": "18220e51d22cd360e794637e8539c1acb9e29362",
+    "id": "change_01M8MS8NMKJE5CP4AM1XA3TRVR",
+    "base_commit": "66beec605b5f7439a66c85ebe6ad55f6951cf378",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "r7g2-plan-approved",
-      "summary": "Approve plan to re-verify done work units after main advanced",
-      "input_digest": "sha256:3e586ef00af09f6e4716333a15a4c61351f03b7489c5681d792ae62a369d30d3",
+      "id": "o0hn-tracker3-dconf",
+      "summary": "Disable LocalSearch Tracker3 miner via HM dconf in modules/worldofgeese.nix and document it in OPERATIONS.md",
+      "input_digest": "sha256:2272b759415848bc2e0a6cd266a4f532b4c331f416946ca07965803071c46164",
       "proof_refs": [
-        "decapod govern plan approve"
-      ]
-    },
-    {
-      "id": "r7g2-ops-reverify-doc",
-      "summary": "Document transition ID derivation, operator approval and epoch/custody re-verification in OPERATIONS.md",
-      "input_digest": "sha256:df842cd284a2fd388682ca7d9e476820765d41228d20b267a0117aa233dea6a7",
-      "proof_refs": [
-        "decapod rpc --op specs.refresh"
+        "decapod rpc --op specs.refresh",
+        "nix eval homeConfigurations.worldofgeese dconf.settings"
       ]
     }
   ],
   "intents": {
-    "intent:change_01M8MFR59EC95S3H8JG00QN3T3": {
+    "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -130,14 +123,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8MFR59EC95S3H8JG00QN3T3",
+      "id": "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Re-verify 6 done work units after main advanced (bd re-verify)",
-      "refined_intent": "Re-verify 6 done work units after main advanced (bd re-verify)",
+      "raw_intent": "Disable GNOME LocalSearch Tracker3 indexer via HM dconf (bead home-manager-o0hn)",
+      "refined_intent": "Disable GNOME LocalSearch Tracker3 indexer via HM dconf (bead home-manager-o0hn)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -150,7 +143,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Re-verify 6 done work units after main advanced (bd re-verify)",
+      "intent": "Disable GNOME LocalSearch Tracker3 indexer via HM dconf (bead home-manager-o0hn)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -158,32 +151,32 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Re-verify 6 done work units after main advanced (bd re-verify)",
+      "title": "Disable GNOME LocalSearch Tracker3 indexer via HM dconf (bead home-manager-o0hn)",
       "todo_ids": [
-        "test_01m8mfqbqwrfhrs1"
+        "arch_01m8ms853bk3rt9e"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1795984058Z"
+      "updated_at": "1795993995Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:45c5d976f2586057d53b4e85aab06966b495b34d9a1d61919a07b27f34b28fd1",
+      "artifact_hash": "sha256:cb331aa5d8aa31c25f365d2ffd78841249c6f168aaa29ec4e160fdb1b6b7a2dd",
       "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8MFR59EC95S3H8JG00QN3T3",
+            "intent_id": "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8MFR59EC95S3H8JG00QN3T3",
+            "intent_id": "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR",
             "kind": "refined",
             "sequence": 3
           }
@@ -197,7 +190,7 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [],
-      "intent_id": "intent:change_01M8MFR59EC95S3H8JG00QN3T3",
+      "intent_id": "intent:change_01M8MS8NMKJE5CP4AM1XA3TRVR",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -205,10 +198,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8MFR5A2H53ZFZQGY90FFQY3",
+      "run_id": "branch_01M8MS8NN6MPH1NC8FG40SGXVC",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "test_01m8mfqbqwrfhrs1",
+      "task_id": "arch_01m8ms853bk3rt9e",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

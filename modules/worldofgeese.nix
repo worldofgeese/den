@@ -177,6 +177,19 @@
           use-system-font = false;
           custom-font = "JetBrains Mono 11";
         };
+        # Turn off the GNOME LocalSearch (Tracker3) file indexer.
+        # D-Bus starts localsearch-3 on demand. On 2026-11-30 we measured that
+        # it read 14 GB to index $HOME, which holds a 163 GB phone backup.
+        # After ~/.cache/tracker3 was deleted, its extractor crash-looped
+        # once per second for 28 h into ~/.local/state/shepherd/dbus.log.
+        "org/freedesktop/tracker3/miner/files" = {
+          crawling-interval = -2; # never crawl
+          enable-monitors = false; # no inotify watches
+          index-recursive-directories = lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string;
+          index-single-directories = lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string;
+          index-removable-devices = false;
+          index-optical-discs = false;
+        };
       };
     };
   };

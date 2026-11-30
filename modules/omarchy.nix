@@ -756,11 +756,11 @@
                 # nothing, and the exit 0 means nothing anywhere reports it.
                 #
                 # Shimmed at uwsm-app rather than at the 29 scripts that call
-                # it: every real invocation in the tree is the single form
-                # `uwsm-app -- CMD ARGS...` (verified by enumerating all of
-                # them; no -s/-a slice flags, and the only non-`--` hits are a
-                # doc comment and a QML execDetached argv that is also `--`), so
-                # one replacement covers all of them and there is one place to
+                # it: every real invocation in the tree is one of two forms --
+                # `uwsm-app -- CMD ARGS...` in shell scripts (verified by
+                # enumerating all of them; no -s/-a slice flags) or the QML
+                # argv-list form ["uwsm-app", "--", ...] -- so two
+                # replacements cover all of them and there is one place to
                 # delete when a user manager ever exists.
                 #
                 # Not a PATH shim, for the reason the rest of this block is not
@@ -815,12 +815,25 @@
                 done
 
                 # The QML argv form, which is a list and so has no ' -- ' to
-                # match: ["uwsm-app", "--", "nautilus", ...].
-                dropbox=$out/share/omarchy/shell/plugins/panels/dropbox/Service.qml
-                if grep -q '"uwsm-app"' "$dropbox"; then
-                  substituteInPlace "$dropbox" \
-                    --replace-fail '"uwsm-app"' '"omarchy-guix-app"'
+                # match: ["uwsm-app", "--", "nautilus", ...]. In 4.6.0-rc1
+                # these call sites live in services/AppLibrary.qml,
+                # plugins/agents/Panel.qml, plugins/panels/fingerprint/Panel.qml
+                # and plugins/panels/dropbox/Service.qml; grep -rl keeps the
+                # rewrite covering whatever a future Omarchy adds, and the
+                # count assertion makes "it silently matched nothing" a build
+                # error.
+                mapfile -t qml_callers < <(grep -rl '"uwsm-app"' \
+                  $out/share/omarchy/shell $out/share/omarchy/bin \
+                  $out/share/omarchy/default 2>/dev/null || true)
+                if [ ''${#qml_callers[@]} -eq 0 ]; then
+                  echo "no argv-form uwsm-app callers found; the QML rewrite in" >&2
+                  echo "modules/omarchy.nix matched nothing." >&2
+                  exit 1
                 fi
+                for qcaller in "''${qml_callers[@]}"; do
+                  substituteInPlace "$qcaller" \
+                    --replace-fail '"uwsm-app"' '"omarchy-guix-app"'
+                done
 
                 # Audio restart, via herd instead of systemctl --user.
                 #
@@ -918,14 +931,16 @@
                   echo "and shutdown override in modules/omarchy.nix is stale." >&2
                   exit 1
                 fi
-                # nixarchy's 1659-system-authorise-first.patch schedules reboot
-                # and shutdown through logind first (`systemctl ... --when=+5s`)
-                # and then runs the command only for logout. elogind has no
-                # scheduled shutdown, so the schedule becomes a no-op and every
-                # action runs its command at the end, as before that patch;
-                # loginctl still checks authorisation. The patch also splits the
-                # systemd-run call over lines and adds a timeout notification
-                # (ExecStopPost); setsid has neither, so both lines go.
+                # nixarchy's 1659-system-authorise-first-edge patch (the -edge
+                # variant, for 4.6.0-rc1 and newer; adds a firmware case too)
+                # schedules reboot and shutdown through logind first
+                # ("''${command[@]}" --when=+5s) and then runs the command only
+                # for logout. elogind has no scheduled shutdown, so the schedule
+                # becomes a no-op and every action runs its command at the end,
+                # as before that patch; loginctl still checks authorisation.
+                # firmware goes through elogind's loginctl as well; if elogind's
+                # version lacks --firmware-setup that action fails at RUNTIME,
+                # not silently, and the rest of the menu is unaffected.
                 substituteInPlace "$system" \
                   --replace-fail \
                     'logout) command=(uwsm stop) ;;' \
@@ -934,14 +949,17 @@
                     'reboot) command=(systemctl reboot --no-wall) ;;' \
                     'reboot) command=(/run/current-system/profile/bin/loginctl reboot) ;;' \
                   --replace-fail \
+                    'firmware) command=(systemctl reboot --firmware-setup --no-wall) ;;' \
+                    'firmware) command=(/run/current-system/profile/bin/loginctl reboot --firmware-setup) ;;' \
+                  --replace-fail \
                     'shutdown) command=(systemctl poweroff --no-wall) ;;' \
                     'shutdown) command=(/run/current-system/profile/bin/loginctl poweroff) ;;' \
                   --replace-fail \
-                    'systemctl "''${command[1]}" --no-wall --when=+5s || return $?' \
+                    '"''${command[@]}" --when=+5s || return $?' \
                     ':' \
                   --replace-fail \
-                    '  if [[ $action == "logout" ]]; then' \
-                    '  if :; then' \
+                    '  if [[ $action != "logout" ]] || "''${command[@]}"; then' \
+                    '  if "''${command[@]}"; then' \
                   --replace-fail \
                     'systemd-inhibit --what=' \
                     '/run/current-system/profile/bin/elogind-inhibit --what=' \

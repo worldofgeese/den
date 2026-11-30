@@ -98,6 +98,7 @@
           wl-clipboard
           wl-clip-persist
           gopass
+          bitwarden-cli # bw: human-readable secret store; gopass stays the machine/agent store
           isort
           nixfmt
           devbox

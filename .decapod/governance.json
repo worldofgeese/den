@@ -97,67 +97,43 @@
     }
   },
   "change": {
-    "id": "change_01M8N9YRHASEX0K7X7CHNFKPJW",
+    "id": "change_01M8NCSKM0CJPMXYZVHNBPNBTY",
     "base_commit": "4f491f094b2314a684398d1b789a09e3c7733b9e",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "folio-file-manager",
-      "summary": "Install Folio as the mahakala file manager, default inode/directory handler, Hyprland bindings, and portal FileChooser",
-      "input_digest": "sha256:93c62fb75d960915bf316a7139c1e0ee040bf52c7199cda78c01d9d3913a89f4",
-      "proof_refs": [
-        "just check",
-        "nix build .#homeConfigurations.worldofgeese.activationPackage"
-      ]
+      "id": "v2rn-desktop-cgroups",
+      "summary": "Add desktop-cgroups root Shepherd service (desktop/batch cgroups, MGLRU min_ttl), cap the headroom container on mahakala, document in ARCHITECTURE and OPERATIONS",
+      "input_digest": "sha256:3559fa207b7800c52a7c95ded2f0f829c6a8ac2e080ad0f5c8071229dab40de4"
     },
     {
-      "id": "folio-file-manager-approved",
-      "summary": "Install Folio as the mahakala file manager, default inode/directory handler, Hyprland bindings, and portal FileChooser; plan approved",
-      "input_digest": "sha256:821b827ebde5750a0739fc62ddb4c707c141acd2c45abc997c974527ee4758df",
-      "proof_refs": [
-        "just check",
-        "nix build .#homeConfigurations.worldofgeese.activationPackage"
-      ]
-    },
-    {
-      "id": "folio-file-manager-repin",
-      "summary": "Install Folio as the mahakala file manager, default inode/directory handler, Hyprland bindings, and portal FileChooser; re-pin the reviewed proof source inventory",
-      "input_digest": "sha256:358c3625ef0f08dcc77efc434149bb309efb8ec6dd02d44b00a069f581e2253e",
-      "proof_refs": [
-        "just check",
-        "nix build .#homeConfigurations.worldofgeese.activationPackage"
-      ]
-    },
-    {
-      "id": "folio-file-manager-manifest",
-      "summary": "Install Folio as the mahakala file manager, default inode/directory handler, Hyprland bindings, and portal FileChooser; re-pin the reviewed proof source inventory and refresh the spec manifest",
-      "input_digest": "sha256:a91c5aa9e51d28d5a6e7fe95ca4695a766b4af1d045354cc8937fae7ca14f9b2",
-      "proof_refs": [
-        "just check",
-        "nix build .#homeConfigurations.worldofgeese.activationPackage"
-      ]
+      "id": "v2rn-desktop-cgroups-r2",
+      "summary": "Rebase onto main after #211: desktop-cgroups root Shepherd service, headroom cap on mahakala, ARCHITECTURE and OPERATIONS notes",
+      "input_digest": "sha256:b9257fbb103cf304e4fa59eb2778e0d577bcc06e8a686727971d5badb787d448"
     }
   ],
   "intents": {
-    "intent:change_01M8N9YRHASEX0K7X7CHNFKPJW": {
+    "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
         "Current claimed task and isolated work branch"
       ],
       "constraints": [
-        "root"
+        "guix/system.scm",
+        "guix/home-configuration.scm",
+        ".decapod/managed/specs"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8N9YRHASEX0K7X7CHNFKPJW",
+      "id": "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Install Folio file manager on mahakala as default and portal FileChooser",
-      "refined_intent": "Install Folio file manager on mahakala as default and portal FileChooser",
+      "raw_intent": "Desktop/batch cgroups, MGLRU min_ttl, headroom cap (home-manager-v2rn)",
+      "refined_intent": "Desktop/batch cgroups, MGLRU min_ttl, headroom cap (home-manager-v2rn)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -170,7 +146,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Install Folio file manager on mahakala as default and portal FileChooser",
+      "intent": "Desktop/batch cgroups, MGLRU min_ttl, headroom cap (home-manager-v2rn)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -178,32 +154,32 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Install Folio file manager on mahakala as default and portal FileChooser",
+      "title": "Desktop/batch cgroups, MGLRU min_ttl, headroom cap (home-manager-v2rn)",
       "todo_ids": [
-        "code_01m8n9y7cm2atd03"
+        "code_01m8ncbdp46pmdrw"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796012471Z"
+      "updated_at": "1796016021Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b094a27381d99241a7a0cf08793a0c67887d047b1af2b9bc5ee901665dae3a97",
+      "artifact_hash": "sha256:4d7a8c37eb336c4008f4367b50dde96635c7ff97528f739f7457e1e24f97c00b",
       "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8N9YRHASEX0K7X7CHNFKPJW",
+            "intent_id": "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8N9YRHASEX0K7X7CHNFKPJW",
+            "intent_id": "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY",
             "kind": "refined",
             "sequence": 3
           }
@@ -217,18 +193,20 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [],
-      "intent_id": "intent:change_01M8N9YRHASEX0K7X7CHNFKPJW",
+      "intent_id": "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
-        "root"
+        ".decapod/managed/specs",
+        "guix/home-configuration.scm",
+        "guix/system.scm"
       ],
-      "run_id": "branch_01M8N9YRJ1TZEF63STX110TY79",
+      "run_id": "branch_01M8NCSKMMFAER6HYSCB1189QA",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m8n9y7cm2atd03",
+      "task_id": "code_01m8ncbdp46pmdrw",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

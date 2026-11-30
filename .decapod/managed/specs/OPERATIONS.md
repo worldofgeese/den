@@ -1686,6 +1686,83 @@ users of `set-sustained-power-limit`. Set the four `*-energy-perf-policy-*`
 fields back to `balance_performance`. Remove `cpu-scaling-max-freq-on-ac` and
 `cpu-scaling-max-freq-on-bat`. Then run `just deploy-mahakala-system`.
 
+### Desktop and batch cgroups (mahakala)
+
+mahakala has 16 GB of RAM, and agent work can ask for about 18 GB. On
+2026-11-30 at 05:22:09, memory pressure swapped out the compositor. Beeper
+(1.6 GB) started during agent nix evaluations. Memory PSI "some" was 62%,
+with 27.6k swap-ins in one second. Hyprland took 1,739 major faults, and
+quickshell took 960. The UI paused (bead `home-manager-v2rn`).
+
+The root Shepherd service `desktop-cgroups` in `guix/system.scm` runs the
+Guile program `desktop-cgroups-program`. At start, the program does these
+steps:
+
+- It makes `/sys/fs/cgroup/desktop` with `memory.low` 1200M and
+  `cpu.weight` 200.
+- It makes `/sys/fs/cgroup/batch` with `memory.high` 6G and `cpu.weight` 30.
+- It writes 1000 to `/sys/kernel/mm/lru_gen/min_ttl_ms`. MGLRU then keeps
+  the working set of the last second in memory.
+
+Then the program reads `/proc` once each second and moves processes by
+`/proc/PID/comm`. It reads the comm of new pids each second, and of all pids
+each tenth second, because an exec changes the comm but not the pid. The
+loop measured about 0.5% of one CPU. A first version that read two files for
+each pid each second used 4.9%.
+
+- Hyprland, quickshell, Xwayland, the xdg-desktop-portal processes, pipewire
+  and wireplumber go to `desktop`.
+- `pi`, `nix`, `nix-daemon`, `guix-daemon`, decapod and headroom go to
+  `batch`. Their children start in `batch` too.
+- Any other process in `desktop` goes back to `/sys/fs/cgroup/c1`. That is
+  an application that the compositor started.
+
+The program moves a process only from the root cgroup, a login-session
+cgroup (`/cN`) or `desktop`. Podman containers keep their own cgroups. The
+prototype moved the headroom process out of its container cgroup into
+`batch`, and the container memory cap then had no effect.
+
+The service starts at boot and does not wait for `user-processes`. cgroup v2
+charges a page to the cgroup that allocated it, and the charge does not move
+with the process. So Hyprland must be in `desktop` before it allocates
+memory. A login through GDM comes many seconds after boot.
+
+Measured on 2026-11-30 with the same rules in a prototype and a 7 GiB memory
+hog: desktop major faults fell from 295 to 0, stall seconds from 37 to 16, and
+the memory PSI peak from 64% to 42%. Later A/B pairs were confounded, because
+memory was already free.
+
+The headroom container on mahakala runs with `--memory 768m`,
+`--memory-swap 1536m`, `--cpus 2` and `--cpu-shares 300`
+(`guix/home-configuration.scm`). crun writes these as `memory.max` 768M,
+`memory.swap.max` 768M, `cpu.max` `200000 100000` and `cpu.weight` 39 in the
+container cgroup. The default `cpu.weight` is 100. gateway.json `headroom.memory` (4g) still
+applies to M-02877.
+
+Inspect:
+
+- `sudo herd status desktop-cgroups` and `/var/log/desktop-cgroups.log`.
+- `cat /sys/fs/cgroup/desktop/cgroup.procs`, then read each `/proc/PID/comm`.
+  Expect the Hyprland, quickshell, Xwayland, portal and pipewire pids.
+- `cat /sys/fs/cgroup/desktop/memory.current` and
+  `cat /sys/fs/cgroup/desktop/memory.events`. A `low` count above 0 means
+  that reclaim went below the protection.
+- `cat /sys/fs/cgroup/batch/memory.stat` and
+  `cat /sys/fs/cgroup/batch/memory.events`. The `high` count shows how often
+  batch work was throttled at 6G.
+- `cat /sys/kernel/mm/lru_gen/min_ttl_ms`. Expect `1000`.
+- `podman inspect headroom --format '{{.HostConfig.Memory}}'`. Expect
+  `805306368`.
+
+Disable:
+
+1. Run `sudo herd stop desktop-cgroups`. The cgroups and their limits stay.
+2. To remove the limits now, write `max` to `batch/memory.high` and `0` to
+   `desktop/memory.low`.
+3. To disable it for good, delete the `desktop-cgroups` service from
+   `guix/system.scm` and run `just deploy-mahakala-system`. After a reboot,
+   the cgroups are gone.
+
 ### Herdr phone app connects to herdr-core (mahakala)
 
 The Herdr phone app connects over SSH to `herdr-core`, whose command is `hc`.

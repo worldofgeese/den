@@ -1012,4 +1012,12 @@ download-buffer-size = 536870912
                       ("npm_config_prefix" . "$HOME/.local")
                       ("EDITOR" . "emacs")
                       ;; Force Qt apps to use native Wayland — fixes Telegram EGL mismatch
-                      ("QT_QPA_PLATFORM" . "wayland")))))))
+                      ("QT_QPA_PLATFORM" . "wayland")
+                      ;; Node's Happy Eyeballs gives each address 250 ms. If the RTT is
+                      ;; longer (a saturated uplink), connects to dual-stack hosts such as
+                      ;; opencode.ai fail with ETIMEDOUT. The billion-context acp-proxy then
+                      ;; opens its circuit, and pi agents on that provider stall. On
+                      ;; 2026-11-30 `node -e fetch(...)` failed 3/3 with ETIMEDOUT, and with
+                      ;; this flag it returned 200. A value that is already set is kept.
+                      ;; Upstream: https://github.com/ranxianglei/billion-context/issues/8065
+                      ("NODE_OPTIONS" . "${NODE_OPTIONS:+$NODE_OPTIONS }--network-family-autoselection-attempt-timeout=2000")))))))

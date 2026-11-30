@@ -502,6 +502,29 @@
       # existing, so hosts without omarchy/Hyprland (e.g. the GNOME/darwin
       # machines this aspect is also shared with) are left untouched and
       # fall back to the XDG autostart entries above.
+      # gpg-preset-signing: gpg-agent only caches a passphrase until the agent
+      # restarts, so every fresh session used to prompt for the OpenPGP
+      # passphrase the first time a repo with commit.gpgsign=true committed.
+      # Pushing the passphrase into the agent at session start removes that
+      # dialog. The secret lives in gopass; a missing entry makes this a no-op.
+      home.file.".local/bin/gpg-preset-signing" = {
+        executable = true;
+        text = ''
+          #!/usr/bin/env bash
+          set -uo pipefail
+          pw="$(gopass show -o dev/gpg-signing-passphrase 2>/dev/null)" || exit 0
+          [ -n "''${pw:-}" ] || exit 0
+          # Use the libexecdir of the running GnuPG: a mismatched build answers
+          # "caching passphrase failed: Not supported".
+          preset="$(gpgconf --list-dirs libexecdir)/gpg-preset-passphrase"
+          gpg --with-keygrip --with-colons -K 2>/dev/null |
+            awk -F: '/^grp/{print $10}' |
+            while read -r grip; do
+              printf '%s' "$pw" | "$preset" --preset "$grip" 2>/dev/null || true
+            done
+        '';
+      };
+
       home.activation.autostartHyprland = let
         # synology-drive: `autostart` (not `start`) sleeps 10s before
         # launching -- the vendor script's own accommodation for exactly
@@ -514,6 +537,7 @@
         commands = [
           "synology-drive autostart"
           "wl-clip-persist --clipboard both"
+          "gpg-preset-signing"
         ];
         launchLines =
           lib.concatMapStringsSep "\n        " (cmd: "echo 'o.launch_on_start(\"${cmd}\")'") commands;

@@ -263,6 +263,10 @@ mv \"$tmp\" \"$target\""))
               (default-cache-ttl-ssh 60480000)
               (max-cache-ttl 60480000)
               (max-cache-ttl-ssh 60480000)
+              ;; Lets ~/.local/bin/gpg-preset-signing push the passphrase into the
+              ;; agent at session start (read from gopass), so a signed git commit
+              ;; never raises a pinentry dialog during unattended work.
+              (extra-content "allow-preset-passphrase\n")
               (pinentry-program
                (file-append pinentry-gnome3 "/bin/pinentry-gnome3"))))
 

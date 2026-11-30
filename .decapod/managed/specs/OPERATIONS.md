@@ -1459,6 +1459,58 @@ Home Manager change installs LocalSearch again, the miner still does not crawl.
   same package, so `gsettings get` on it can report "No such schema".
 - **Beads**: `home-manager-o0hn` (dconf), `home-manager-vopp` (package).
 
+### mahakala desktop: Folio is the file manager and the Open/Save dialog
+
+Folio 0.7.5 (https://github.com/omacom/folio) is Omarchy's file manager.
+It does not crawl the home folder in the background.
+The `nixarchy` flake input stays at rev `20c1f82c`, and that rev has no Folio.
+The `nixarchy-folio` flake input in `flake.nix` is a second pin of nixarchy.
+It exists only for `packages.x86_64-linux.folio`.
+When the `nixarchy` pin moves past `pkgs/apps/folio.nix`, delete `nixarchy-folio`.
+`pkgs.folio` in nixpkgs is a different notes app, so the repository does not use it.
+
+`nixarchy-folio` follows this flake's `nixpkgs`.
+No binary cache that mahakala uses holds Folio, so Folio builds locally.
+With the input's own nixpkgs, the build fetched 471 MiB, mostly a second Qt 6.
+With this flake's nixpkgs, the build fetched 65 MiB.
+The Home Manager generation grew by 68 MiB.
+
+`modules/omarchy.nix` sets these items:
+
+- `home.packages` gets `lib.hiPrio folio`. Folio and Nautilus both ship
+  `share/dbus-1/services/org.freedesktop.FileManager1.service`. Folio's copy
+  wins. Nautilus stays installed.
+- `xdg.dataFile` links `org.freedesktop.impl.portal.desktop.folio.service` and
+  `org.freedesktop.FileManager1.service` into `~/.local/share/dbus-1/services`.
+  The session bus does not read `home-path/share/dbus-1/services`.
+  `$XDG_DATA_HOME/dbus-1/services` is a standard session service directory.
+- `~/.config/xdg-desktop-portal/hyprland-portals.conf` adds
+  `org.freedesktop.impl.portal.FileChooser=folio`. The portal frontend finds
+  `folio.portal` in `home-path/share`, because its `XDG_DATA_DIRS` starts there.
+- `home.activation.omarchyGuixFolio` writes a block between
+  `-- BEGIN home-manager folio` and `-- END home-manager folio`.
+  In `~/.config/hypr/bindings.lua`, SUPER+SHIFT+F opens Folio.
+  SUPER+ALT+SHIFT+F opens Nautilus, which is the fallback for drag and drop.
+  In `~/.config/hypr/hyprland.lua`, the block floats windows with the class
+  `folio-chooser`. Omarchy 4.5.0 binds SUPER+F to Full screen, not to a file
+  manager, so the block does not change SUPER+F.
+
+Guix Home owns `~/.config/mimeapps.list`.
+Thus `inode/directory . folio.desktop` is in the
+`home-xdg-mime-applications-service-type` defaults in
+`guix/home-configuration.scm`, not in Home Manager `xdg.mimeApps`.
+
+- **Reason**: Folio is the Omarchy default, and it does not index `$HOME`.
+  GTK apps had no Folio dialog, because FileChooser went to the gtk backend.
+- **Check**: after `just deploy-mahakala-hm-only` and
+  `just deploy-mahakala-guix-only`, `xdg-mime query default inode/directory`
+  must print `folio.desktop`. Reload the session bus with
+  `busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig`.
+  Then stop `xdg-desktop-portal`, and D-Bus starts it again on the next call.
+  `GTK_USE_PORTAL=1 zenity --file-selection` must open a window with the class
+  `folio-chooser` in `hyprctl clients -j`.
+- **Bead**: `home-manager-hsh8`.
+
 ### mahakala boot: one password, and agent reboots
 
 `/boot` is inside the LUKS1 root (`cryptroot`), so GRUB asks for the disk

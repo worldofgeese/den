@@ -193,6 +193,155 @@
                    status)))
        (system* #$set-sustained-power-limit))))
 
+;; Desktop and batch cgroups, so that memory pressure does not swap out the
+;; compositor (bd home-manager-v2rn).
+;;
+;; This host has 16 GB of RAM, and agent work can ask for about 18 GB. At
+;; 2026-11-30 05:22:09 Beeper (1.6 GB) started during agent nix evaluations.
+;; Memory PSI "some" was 62%, with 27.6k swap-ins in one second. Hyprland took
+;; 1,739 major faults and quickshell took 960, and the UI paused.
+;;
+;; The program makes two cgroups below the cgroup v2 root:
+;;   /sys/fs/cgroup/desktop  memory.low 1200M, cpu.weight 200
+;;   /sys/fs/cgroup/batch    memory.high 6G,   cpu.weight 30
+;; It also sets the MGLRU working-set guard (lru_gen/min_ttl_ms) to 1000 ms.
+;; Then it reads /proc once each second and moves processes by their comm:
+;;   - the compositor, the shell, the portals and audio go to desktop;
+;;   - pi, nix, the build daemons, decapod and headroom go to batch;
+;;   - any other process in desktop (an application that the compositor
+;;     started) goes back to the login-session cgroup /sys/fs/cgroup/c1.
+;; It moves a process only from the root cgroup, a login-session cgroup
+;; (/cN) or desktop. Podman containers keep their own cgroups, so the
+;; memory cap of the headroom container stays in force.
+;;
+;; The service starts at boot, before anyone logs in through GDM. cgroup v2
+;; charges a page to the cgroup that allocated it, and the charge does not
+;; move with the process. So Hyprland must be in desktop when it starts.
+;;
+;; Live A/B test with a 7 GiB memory hog (2026-11-30, the same rules as a
+;; prototype): desktop major faults 295 -> 0, stall seconds 37 -> 16, and
+;; memory PSI peak 64% -> 42%. Later pairs were confounded, because memory was
+;; already free.
+;;
+;; A pid that is gone, or a write that fails, is ignored. The loop starts no
+;; subprocess. Each second it reads /proc/PID/comm of new pids only, and each
+;; tenth second of all pids. It reads /proc/PID/cgroup only on a comm match.
+;; Disable: `sudo herd stop desktop-cgroups`, or delete the service below.
+(define desktop-cgroups-program
+  (program-file
+   "desktop-cgroups"
+   #~(begin
+       (use-modules (ice-9 rdelim) (ice-9 regex))
+       (define root "/sys/fs/cgroup")
+       (define (put file value)
+         ;; #t on success. Errors (gone pid, missing file) return #f.
+         (catch #t
+           (lambda ()
+             (call-with-output-file file
+               (lambda (port) (display value port)))
+             #t)
+           (lambda _ #f)))
+       (define (put/log file value)
+         (unless (put file value)
+           (format (current-error-port)
+                   "desktop-cgroups: cannot write ~a to ~a~%" value file)))
+       (define (first-line file)
+         (catch #t
+           (lambda () (call-with-input-file file read-line))
+           (lambda _ #f)))
+       (define (unified-cgroup file)
+         ;; The cgroup v2 path from the "0::" line. elogind adds a
+         ;; "1:name=elogind:" line before it.
+         (catch #t
+           (lambda ()
+             (call-with-input-file file
+               (lambda (port)
+                 (let next ((line (read-line port)))
+                   (cond ((eof-object? line) #f)
+                         ((string-prefix? "0::" line) (substring line 3))
+                         (else (next (read-line port))))))))
+           (lambda _ #f)))
+       (define core
+         (make-regexp
+          "^(\\.?Hyprland.*|\\.?quickshell.*|\\.?xdg-desktop-po.*|xdg-desktop-portal.*|Xwayland|\\.?pipewire.*|\\.?wireplumber.*)$"))
+       (define batch
+         (make-regexp
+          "^(pi|nix|nix-daemon|guix-daemon|\\.?decapod.*|\\.?headroom.*)$"))
+       ;; Cgroups that the program can move a process out of.
+       (define movable (make-regexp "^/($|c[0-9]+(/|$)|desktop$)"))
+
+       (for-each (lambda (group)
+                   (let ((dir (string-append root "/" group)))
+                     (unless (file-exists? dir)
+                       (catch #t (lambda () (mkdir dir)) (lambda _ #f)))))
+                 '("desktop" "batch"))
+       (put/log (string-append root "/cgroup.subtree_control") "+cpu +memory")
+       (put/log (string-append root "/desktop/memory.low") "1200M")
+       (put/log (string-append root "/desktop/cpu.weight") "200")
+       (put/log (string-append root "/batch/memory.high") "6G")
+       (put/log (string-append root "/batch/cpu.weight") "30")
+       (put/log "/sys/kernel/mm/lru_gen/min_ttl_ms" "1000")
+
+       (define (comm-of pid)
+         (first-line (string-append "/proc/" pid "/comm")))
+       (define (move pid group)
+         (put (string-append root "/" group "/cgroup.procs") pid))
+
+       ;; A process in /proc: move it to desktop or batch if its comm
+       ;; matches. Only a match costs the second read (/proc/PID/cgroup).
+       (define (classify pid)
+         (let ((comm (comm-of pid)))
+           (when (string? comm)
+             (let ((group (cond ((regexp-exec core comm) "desktop")
+                                ((regexp-exec batch comm) "batch")
+                                (else #f))))
+               (when group
+                 (let ((cgroup (unified-cgroup
+                                (string-append "/proc/" pid "/cgroup"))))
+                   (when (and cgroup
+                              (regexp-exec movable cgroup)
+                              (not (string=? cgroup (string-append "/" group))))
+                     (move pid group))))))))
+
+       ;; A process in desktop that is not core (an application that the
+       ;; compositor started) goes back to the login-session cgroup.
+       (define (sweep-desktop)
+         (when (file-exists? (string-append root "/c1"))
+           (for-each (lambda (pid)
+                       (let ((comm (comm-of pid)))
+                         (when (and (string? comm)
+                                    (not (regexp-exec core comm)))
+                           (move pid "c1"))))
+                     (catch #t
+                       (lambda ()
+                         (call-with-input-file
+                             (string-append root "/desktop/cgroup.procs")
+                           (lambda (port)
+                             (let next ((line (read-line port)) (pids '()))
+                               (if (eof-object? line)
+                                   pids
+                                   (next (read-line port) (cons line pids)))))))
+                       (lambda _ '())))))
+
+       ;; Each second, examine only pids that are new since the last tick.
+       ;; Each tenth tick, examine all pids again: an exec changes the comm
+       ;; but not the pid. This keeps the loop below 1% of one CPU.
+       (let loop ((tick 0) (seen (make-hash-table)))
+         (let ((full? (zero? (modulo tick 10)))
+               (now (make-hash-table))
+               (proc (opendir "/proc")))
+           (let next ((name (readdir proc)))
+             (unless (eof-object? name)
+               (when (char-numeric? (string-ref name 0))
+                 (hash-set! now name #t)
+                 (when (or full? (not (hash-ref seen name)))
+                   (classify name)))
+               (next (readdir proc))))
+           (closedir proc)
+           (sweep-desktop)
+           (sleep 1)
+           (loop (+ tick 1) now))))))
+
 
 (define %my-services
   (modify-services %desktop-services
@@ -1086,6 +1235,18 @@ COMMIT
                                        "echo '+cpu +cpuset +memory +pids' > /sys/fs/cgroup/cgroup.subtree_control && "
                                        "g=users && chgrp -R $g /sys/fs/cgroup/ && "
                                        "u=" '#$username " && chown -R $u: /sys/fs/cgroup"))))
+                      (stop #~(make-kill-destructor)))))
+    ;; See desktop-cgroups-program above. No dependency on user-processes, so
+    ;; it runs before GDM can start a session.
+    (simple-service 'desktop-cgroups shepherd-root-service-type
+                    (list
+                     (shepherd-service
+                      (provision '(desktop-cgroups))
+                      (requirement '(file-systems))
+                      (documentation "Keep the compositor in a protected desktop cgroup and agent work in a batch cgroup.")
+                      (start #~(make-forkexec-constructor
+                                (list #$desktop-cgroups-program)
+                                #:log-file "/var/log/desktop-cgroups.log"))
                       (stop #~(make-kill-destructor)))))
     (simple-service 'etc-subuid etc-service-type
                     (list `("subuid" ,(plain-file "subuid" (string-append "root:0:65536\n" username ":100000:65536\n")))))

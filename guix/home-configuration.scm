@@ -423,9 +423,19 @@ mv \"$tmp\" \"$target\""))
                         ;; 2026-10-30 shepherd started headroom at login before
                         ;; the network was up; every `--pull always` run exited
                         ;; 125, and shepherd disabled the service for days.
+                        ;;
+                        ;; mahakala caps headroom below gateway.json's "memory"
+                        ;; (4g, which M-02877 still uses). This host has 16 GB of
+                        ;; RAM, and on 2026-11-30 memory pressure swapped out the
+                        ;; compositor. 768m of RAM plus 768m of swap, two CPUs,
+                        ;; and a low CPU weight keep headroom behind the desktop.
+                        ;; See the desktop-cgroups service in guix/system.scm.
                         (extra-arguments
                          (list "--pull" "newer"
-                               "-m" (gateway-ref "headroom" "memory")
+                               "--memory" "768m"
+                               "--memory-swap" "1536m"
+                               "--cpus" "2"
+                               "--cpu-shares" "300"
                                ;; podman writes the container's host PID here at
                                ;; once; see (pid-file ...) below.
                                "--pidfile" (oci-container-pid-file "headroom")))

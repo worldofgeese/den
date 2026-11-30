@@ -117,6 +117,20 @@
     # binary cache is keyed on, and overriding it would mean building Hyprland
     # and ~80 dependencies from source.
     nixarchy.url = "github:olafkfreund/nixarchy";
+    # A second pin of nixarchy. It exists only for Folio, Omarchy's file
+    # manager (packages.x86_64-linux.folio), which the `nixarchy` pin does
+    # not have yet. Delete it when the `nixarchy` pin is bumped past
+    # pkgs/apps/folio.nix, and use inputs.nixarchy instead.
+    #
+    # nixpkgs IS followed here, unlike the `nixarchy` input. No binary cache
+    # that this machine uses holds Folio, so Folio builds locally in both
+    # cases. With its own nixpkgs, the build fetched 471 MiB of a second Qt 6
+    # stack. With this flake's nixpkgs, the build fetched 65 MiB and the
+    # runtime closure shares Qt with the rest of the profile.
+    nixarchy-folio = {
+      url = "github:olafkfreund/nixarchy";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Package set for Python 3.15, the latest CPython. The main nixpkgs pin
     # fails to bootstrap python315Packages (flit-core trips over argparse's
     # new `color` argument); nixpkgs-unstable has the fix. Only the Python

@@ -626,6 +626,10 @@
 
         exec "$@"
       '';
+
+      # Folio 0.7.5, from the nixarchy-folio flake input, built against this
+      # flake's nixpkgs.
+      folio = inputs.nixarchy-folio.packages.${pkgs.stdenv.hostPlatform.system}.folio;
     in {
       imports = [inputs.nixarchy.homeManagerModules.nixarchy];
 
@@ -1223,13 +1227,92 @@
       # org.freedesktop.impl.portal.Settings is deliberately left to gtk too: it
       # is what carries the light/dark preference to GTK4 and Chromium, and the
       # hyprland backend does not implement it.
+      #
+      # FileChooser goes to Folio, Omarchy's file manager, through its
+      # `folio chooser` backend. The frontend finds folio.portal in
+      # home-path/share, because its XDG_DATA_DIRS starts there. The D-Bus
+      # service that starts the backend is linked below.
       xdg.configFile."xdg-desktop-portal/hyprland-portals.conf".text = ''
         [preferred]
         default=gtk
         org.freedesktop.impl.portal.Screenshot=hyprland
         org.freedesktop.impl.portal.ScreenCast=hyprland
         org.freedesktop.impl.portal.GlobalShortcuts=hyprland
+        org.freedesktop.impl.portal.FileChooser=folio
       '';
+
+      # Folio's D-Bus services, where the session bus can find them.
+      #
+      # The session bus reads the share/dbus-1/services of the XDG_DATA_DIRS
+      # that it started with, and that list does not include
+      # home-path/share (see the portal note in guix/system.scm).
+      # $XDG_DATA_HOME/dbus-1/services is a standard session service
+      # directory, so the links go there. On NixOS, nixarchy gets the same
+      # result from the system path.
+      #
+      # org.freedesktop.impl.portal.desktop.folio starts `folio chooser`,
+      # the FileChooser backend. org.freedesktop.FileManager1 makes Folio the
+      # handler for "show in folder" requests from other apps.
+      xdg.dataFile = lib.genAttrs [
+        "dbus-1/services/org.freedesktop.impl.portal.desktop.folio.service"
+        "dbus-1/services/org.freedesktop.FileManager1.service"
+      ] (path: {source = "${folio}/share/${path}";});
+
+      # Folio's keys and its dialog window rule, in the user Hyprland config.
+      #
+      # ~/.config/hypr/*.lua is Omarchy's mutable per-user config, which
+      # nixarchySeed copies once. It is not a store symlink, so the lines go
+      # into a marker-delimited block, the same way as the
+      # autostartHyprland activation in modules/workstation.nix. If the
+      # activation runs again, it writes the block again and does not add
+      # duplicate lines.
+      #
+      # - SUPER+SHIFT+F opens Folio. Omarchy 4.5.0 binds it to
+      #   omarchy-launch-nautilus.
+      # - SUPER+ALT+SHIFT+F opens Nautilus. Omarchy binds it to
+      #   nautilus-cwd. Nautilus stays as the fallback for drag and drop.
+      # - SUPER+F stays as Full screen. Omarchy 4.5.0 binds no file manager
+      #   to it.
+      # - Folio's Open/Save dialogs have the app id folio-chooser. Omarchy
+      #   floats them with the same rule.
+      home.activation.omarchyGuixFolio = let
+        bindings = pkgs.writeText "folio-bindings.lua" ''
+          o.rebind("SUPER + SHIFT + F", "File manager", { launch = "folio" })
+          o.rebind("SUPER + ALT + SHIFT + F", "File manager (Nautilus)", { omarchy = "nautilus" })
+        '';
+        windowRules = pkgs.writeText "folio-window-rules.lua" ''
+          o.window("folio-chooser", { tag = "+floating-window" })
+        '';
+      in
+        lib.hm.dag.entryAfter ["nixarchySeed"] ''
+          folio_block() {
+            file="$1" body="$2"
+            begin_marker="-- BEGIN home-manager folio"
+            end_marker="-- END home-manager folio"
+            if [[ -v DRY_RUN ]]; then
+              echo "Would write the home-manager folio block in $file"
+            elif [ -f "$file" ]; then
+              tmp="$(mktemp)"
+              ${pkgs.gawk}/bin/awk -v begin="$begin_marker" -v end="$end_marker" '
+                $0 == begin { skip = 1; next }
+                $0 == end   { skip = 0; next }
+                skip { next }
+                { a[++n] = $0 }
+                END { while (n > 0 && a[n] == "") n--; for (i = 1; i <= n; i++) print a[i] }
+              ' "$file" > "$tmp"
+              {
+                echo ""
+                echo "$begin_marker"
+                cat "$body"
+                echo "$end_marker"
+              } >> "$tmp"
+              cat "$tmp" > "$file"
+              rm -f "$tmp"
+            fi
+          }
+          folio_block "${config.xdg.configHome}/hypr/bindings.lua" ${bindings}
+          folio_block "${config.xdg.configHome}/hypr/hyprland.lua" ${windowRules}
+        '';
 
       # The schemas omarchy-theme-set-gnome writes into. Without them every
       # `gsettings set org.gnome.desktop.interface ...` is a silent no-op --
@@ -1288,6 +1371,14 @@
           gnome-themes-extra
           nerd-fonts.jetbrains-mono
           perl
+          # Folio, Omarchy's file manager. Not pkgs.folio: that is an
+          # unrelated notes app. See the nixarchy-folio input in flake.nix.
+          #
+          # hiPrio because Folio and Nautilus both ship
+          # share/dbus-1/services/org.freedesktop.FileManager1.service, which
+          # is a buildEnv conflict. Folio's copy wins, which agrees with the
+          # xdg.dataFile link above. All other Nautilus files stay.
+          (lib.hiPrio folio)
         ]
         # What the Install menu added (scripts/omarchy-guix/den-apps.sh), as
         # nixpkgs attribute paths resolved against nixarchy's overlay so its

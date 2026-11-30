@@ -755,7 +755,11 @@ download-buffer-size = 536870912
                   (image/svg+xml-compressed . org.gnome.Loupe.desktop)
                   (image/avif . org.gnome.Loupe.desktop)
                   (image/heic . org.gnome.Loupe.desktop)
-                  (image/jxl . org.gnome.Loupe.desktop)))
+                  (image/jxl . org.gnome.Loupe.desktop)
+                  ;; Folio, Omarchy's file manager, opens folders. Home
+                  ;; Manager installs it (modules/omarchy.nix). Nautilus
+                  ;; stays installed as the fallback on SUPER+ALT+SHIFT+F.
+                  (inode/directory . folio.desktop)))
                (added
                 '((text/plain . drracket.desktop)
                   (video/x-msvideo . io.github.celluloid_player.Celluloid.desktop)

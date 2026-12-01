@@ -1325,6 +1325,19 @@ Review the diff and merge. The next upgrade applies it. To apply it now, run
 `sudo systemctl start nixos-upgrade.service` on the host. If you forget the
 refresh, the new key is not authorized yet. Upgrades keep working.
 
+Marble's key (bead home-manager-832c.12.24, openclaw-config ADR-0007) is
+the one non-human key with the owner's reach on paphos. `modules/paphos/_keys.nix`
+holds it as `marble`, and `modules/paphos/system.nix` adds it to kypris'
+`authorized_keys` with `from="192.168.99.134,100.80.28.13"` (loving-kypris'
+LAN and tailnet addresses) and `command=` a login shim. The shim does not
+filter. It writes one journal line per request under tag `marble`
+(`journalctl -t marble`) and then runs the command unchanged, interactive
+logins included. The `from=` pair only stops a stolen copy of the key from
+working elsewhere. paphos ran this change from its workspace branch before it
+merged (generation 120, 2026-12-01). Until it is on `main`, the daily
+auto-upgrade rebuilds from `main` and drops the key. Check from marble with
+`ssh paphos id -un`, which prints `kypris`.
+
 Incident 2026-10-07: both hosts' upgrades failed with `hash mismatch in file
 downloaded from 'https://github.com/worldofgeese.keys'` after the
 `google-pixel-fold` key was added on GitHub (2026-09-30). This was the second

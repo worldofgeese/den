@@ -236,13 +236,14 @@ class CheckpointTests(unittest.TestCase):
                 checkpoint.nas_json("prepare", b"")
         ssh = checkpoint.subprocess.CompletedProcess([], 255, b"", b"ssh: connect to host port 2235: No route\x1b[0m\nmore\n")
         with patch.object(checkpoint.subprocess, "run", return_value=ssh):
-            with self.assertRaisesRegex(checkpoint.CheckpointError, r"\(exit 255\): ssh: connect to host port 2235: No route\[0m$"):
+            with self.assertRaisesRegex(checkpoint.CheckpointError, r"^The NAS plan operation failed \(exit 255\)$"):
                 checkpoint.nas_json("plan", b"")
         silent = checkpoint.subprocess.CompletedProcess([], 1, b"", b"")
         with patch.object(checkpoint.subprocess, "run", return_value=silent):
             with self.assertRaisesRegex(checkpoint.CheckpointError, r"failed \(exit 1\)$"):
                 checkpoint.nas_json("plan", b"")
-        self.assertLessEqual(len(checkpoint.helper_message(b"x" * 5000)), 300)
+        long = json.dumps({"status": "failed", "message": "x" * 5000}).encode()
+        self.assertEqual(len(checkpoint.helper_message(long)), 300)
 
     def test_the_outcome_reaches_the_journal_not_only_swamp(self) -> None:
         lines: list[tuple[int, str]] = []

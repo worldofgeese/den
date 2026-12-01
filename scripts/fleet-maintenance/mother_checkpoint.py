@@ -215,17 +215,18 @@ def helper_message(stderr: bytes) -> str:
     """Return the NAS helper's own failure message, or an empty string.
 
     mother_recovery.py prints one JSON object with a fixed, data-free message on
-    failure (it never forwards command output). Anything else, such as an ssh
-    error, is reduced to its first bounded line of printable text.
+    failure (it never forwards command output). Any other stderr, such as an
+    ssh error, is external program output and is not copied: the exit code
+    (255 for ssh) is what the error text carries then.
     """
     lines = stderr[-8192:].decode("utf-8", "replace").strip().splitlines()
-    if not lines:
-        return ""
     try:
-        value = json.loads(lines[-1])
+        value = json.loads(lines[-1]) if lines else None
     except ValueError:
-        value = None
-    text = value.get("message") if isinstance(value, dict) else lines[0]
+        return ""
+    if not isinstance(value, dict) or value.get("status") != "failed":
+        return ""
+    text = value.get("message")
     if not isinstance(text, str):
         return ""
     return "".join(c for c in text if c.isprintable())[:300]

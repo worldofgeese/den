@@ -56,9 +56,17 @@ itself (headroomlabs-ai/headroom#4442). `.decapod/managed/specs/OPERATIONS.md`,
 "Token proxy chain (M-02877)" and "pi through the chain", has the
 measurements.
 
-### mahakala (Guix System + Guix Home) — headroom only
+### mahakala (Guix System + Guix Home) — no proxy since 2026-12-01
 
-headroom runs as a Guix Home OCI service under rootless podman
+mahakala does not run headroom since 2026-12-01 (`home-manager-gr04`). pi, omp,
+Caveman Code, Claude Code and agent-shell send requests straight to
+`https://api.genai.thelegogroup.com/anthropic`. In 24 h, headroom saved 0.055%
+of input tokens (43.5k of 78.9M). It cost about 1,470 CPU-s and 1.1 GB, and it
+added p90 1.6 s and max 24 s of latency (headroomlabs-ai/headroom#5105). The
+`headroom-data` volume stays, with its ledgers and models. The rest of this
+section is the history of the headroom service.
+
+headroom ran as a Guix Home OCI service under rootless podman
 (`guix/home-configuration.scm`), published on `127.0.0.1:18787`. The 8787 host
 port on mahakala belongs to caveman-proxy, so headroom cannot use it
 (`home-manager-y23`). mahakala runs

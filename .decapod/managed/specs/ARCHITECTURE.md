@@ -217,6 +217,9 @@ On M-02877, `modules/M-02877/token-toolchain.nix` declares separate Caveman comp
 Pi names Headroom as its upstream. The Caveman extension selects a verified route only when its recovery gate permits it.
 Headroom receives explicit Anthropic and OpenAI targets from `modules/M-02877/darwin.nix`; neither route relies on a public API default.
 
+mahakala runs no Headroom since 2026-12-01 (`home-manager-gr04`). On that host, `modules/agent-providers.nix` and `modules/doom-emacs.nix` use `gateway.anthropicUrl` for pi, omp, Caveman Code, Claude Code and agent-shell.
+In 24 h, Headroom saved 0.055% of input tokens there, for about 1,470 CPU-s, 1.1 GB, and p90 1.6 s of added latency (headroomlabs-ai/headroom#5105).
+
 `modules/agent-providers.nix` owns provider activation. Its `pi-providers.jq` filter replaces the two managed Claude providers.
 For an existing OpenAI provider, it changes only the route and project header, then supplies a direct escape provider.
 The user retains the OpenAI model catalog and authentication configuration. `scripts/test-pi-gateway-provider.sh` tests this boundary and repeated activation.
@@ -273,7 +276,7 @@ The LUKS root `cryptroot` is mapped with `(arguments '(#:allow-discards? #t))` o
 
 `avahi-service-type` is deleted from `%desktop-services`. Nothing resolves mDNS here (nsswitch hosts is `files dns`, there is no cups), and the daemon used about 32 CPU-minutes in 30 hours while restarting often.
 
-The Guix Home containers (headroom, signet) track `:latest`: headroom through `gateway.json` `headroom.image`, signet through `signet-image` in `guix/home-configuration.scm`. Both come from one `oci-containers` list of `(shepherd-service container-name image)` entries, which feeds the boot-time `oci-images` pull and the daily `container-updater` service (`guix/container-updater.sh`). The tradeoff is deliberate: no digest pin means no reproducible image and no rollback by editing a pin. The updater snapshots `~/.agents/memory` before every signet restart instead; see OPERATIONS.md.
+The Guix Home container signet tracks `:latest` through `signet-image` in `guix/home-configuration.scm`. Headroom left that list on 2026-12-01; only its `headroom-data` volume stays declared. The containers come from one `oci-containers` list of `(shepherd-service container-name image)` entries, which feeds the boot-time `oci-images` pull and the daily `container-updater` service (`guix/container-updater.sh`). The tradeoff is deliberate: no digest pin means no reproducible image and no rollback by editing a pin. The updater snapshots `~/.agents/memory` before every signet restart instead; see OPERATIONS.md.
 
 The Guix System kernel is `linux-omarchy` from `guix-packages/linux-omarchy.scm`. It ports the Omarchy Arch PKGBUILD (`omacom/omarchy-pkgs`, `pkgbuilds/linux-omarchy`) at a pinned commit: the kernel.org tarball, the sorted `*.patch` stack applied with `patch -Np1 --fuzz=0` in an origin snippet (the same order as `makepkg`), and Omarchy `config.x86_64` as the defconfig. The NVIDIA subpackage and Rust (`CONFIG_RUST`) are not carried over. `guix-packages/linux-cachyos.scm` stays packaged as the rollback kernel. Panel self-refresh is enabled again (`i915.enable_psr=0` removed) for battery life; it was disabled only for a GNOME Shell compositor problem, and the session is now Hyprland.
 

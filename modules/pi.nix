@@ -225,7 +225,7 @@
           billion-context) echo "package: billion-context compression between turns" ;;
           context-mode) echo "package: context-mode context tooling" ;;
           caveman) echo "extension: caveman prompt and reply compression proxy" ;;
-          headroom) echo "provider: route requests through lego-claude (Headroom)" ;;
+          headroom) echo "provider: route requests through lego-claude (Headroom on M-02877, the gateway on mahakala)" ;;
           *) return 1 ;;
         esac
       }

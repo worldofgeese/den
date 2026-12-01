@@ -183,7 +183,12 @@ Headroom has separate approved Anthropic and OpenAI targets. An empty
 `lego-claude-direct` and `lego-openai-direct` keep an explicit path to the
 approved gateway without local proxies. The OpenAI direct variant copies the
 existing model and authentication data, but omits the local project header.
-The other Anthropic harnesses continue to use Headroom as their first hop.
+On M-02877, the other Anthropic harnesses continue to use Headroom as their
+first hop. On mahakala, `lego-claude`, omp, Caveman Code, Claude Code and
+agent-shell use `https://api.genai.thelegogroup.com/anthropic` directly, since
+2026-12-01. On mahakala, activation replaces `providers.lego-claude` in
+`~/.omp/agent/models.json` and `~/.cave/agent/models.json` and keeps every
+other key. On M-02877, activation writes those files only when they are absent.
 
 The credential is never a value in this repository. It crosses as a *command*
 that prints it when an agent process starts, so it reaches neither the store nor

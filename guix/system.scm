@@ -203,7 +203,7 @@
 ;;
 ;; The program makes two cgroups below the cgroup v2 root:
 ;;   /sys/fs/cgroup/desktop  memory.low 1200M, cpu.weight 200
-;;   /sys/fs/cgroup/batch    memory.high 6G,   cpu.weight 30
+;;   /sys/fs/cgroup/batch    memory.high 6G,   cpu.weight 30, cpu.idle 1
 ;; It also sets the MGLRU working-set guard (lru_gen/min_ttl_ms) to 1000 ms.
 ;; Then it reads /proc once each second and moves processes by their comm:
 ;;   - the compositor, the shell, the portals and audio go to desktop;
@@ -222,6 +222,18 @@
 ;; prototype): desktop major faults 295 -> 0, stall seconds 37 -> 16, and
 ;; memory PSI peak 64% -> 42%. Later pairs were confounded, because memory was
 ;; already free.
+;;
+;; cpu.idle 1 puts the batch group in SCHED_IDLE (bd home-manager-6l4p).
+;; The perf-lab autoresearch ran 40 experiments (~/perf-lab/FINDINGS.md).
+;; Compared to the deployed baseline, the repeated results were:
+;;   ui_p50      6.52-6.64 ms   vs 7.20-7.83 ms
+;;   ui_max      49.9-60.3 ms   vs 56.0-78.4 ms
+;;   cold sweep  41.2-44.0 ms   vs 47.3-51.2 ms
+;;   batch work  16.6k-18.0k    vs 15.1k-16.9k (higher is better)
+;; The kernel ignores cpu.weight while cpu.idle is 1. We keep cpu.weight 30,
+;; because it is harmless and it applies again if cpu.idle goes back to 0.
+;; Trade-off: batch (nix, guix-daemon, pi, decapod) gets only spare CPU.
+;; If the desktop uses all CPU, batch work almost stops.
 ;;
 ;; A pid that is gone, or a write that fails, is ignored. The loop starts no
 ;; subprocess. Each second it reads /proc/PID/comm of new pids only, and each
@@ -279,7 +291,11 @@
        (put/log (string-append root "/desktop/memory.low") "1200M")
        (put/log (string-append root "/desktop/cpu.weight") "200")
        (put/log (string-append root "/batch/memory.high") "6G")
-       (put/log (string-append root "/batch/cpu.weight") "30")
+       ;; The kernel refuses a cpu.weight write (EINVAL) while cpu.idle is 1.
+       ;; It keeps the old weight, so a restart writes only cpu.idle.
+       (unless (equal? (first-line (string-append root "/batch/cpu.idle")) "1")
+         (put/log (string-append root "/batch/cpu.weight") "30"))
+       (put/log (string-append root "/batch/cpu.idle") "1")
        (put/log "/sys/kernel/mm/lru_gen/min_ttl_ms" "1000")
 
        (define (comm-of pid)

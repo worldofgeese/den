@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "template_version": "scaffold-v4",
-  "generated_at": "1796093107Z",
+  "generated_at": "1796098781Z",
   "repo_signal_fingerprint": "f8c5bb93d8015d31c23ef0a27e99bcdddbdd913e83783c675498269d924449b9",
   "declared_capabilities": [
     "infrastructure-management",
@@ -9,7 +9,7 @@
   ],
   "capability_definition_version": "1.0.0",
   "config_input_hash": "fdf1c44a2373ab323873a4d2e65aa7f4e76fe9cc5784b66ba1c72c13d7359893",
-  "spec_input_hash": "da3514006b17575eb1d28e650e0ee5e21ccb26bc3640ea84634f3c6d428dccba",
+  "spec_input_hash": "5b58f99c986b4f21acbddf67262f082f83fa469641f2bcd66f3abbbc98ee7e74",
   "decapod_release": "0.164.0",
   "entrypoints": [
     {
@@ -53,7 +53,7 @@
     {
       "path": ".decapod/managed/specs/ARCHITECTURE.md",
       "template_hash": "d3d1b35e1d66160f552a8d0140475756b33d4f33ec80bb2001f7d8e921a19539",
-      "content_hash": "f9fec98393ab747d5158d21409a9e881a690b03c0cc174b2a05209abcb9b8869",
+      "content_hash": "1589b020a4501599462d914d97a92290b3f1b178cc3b31de4a2a2409e3df4724",
       "fingerprint": ""
     },
     {
@@ -77,7 +77,7 @@
     {
       "path": ".decapod/managed/specs/OPERATIONS.md",
       "template_hash": "0636ac7163dd3a9369fbe46b80df87ecfd43f3f6215c0b761876d9e57236956c",
-      "content_hash": "19644ede436ca1d4de4ae4fa1536aa7357c2fd62872f84a17eb297a6c1c50d85",
+      "content_hash": "9ee65a1418e004ea4ce0f411ed3c7866b106550583088940fd7ba3f689d998ce",
       "fingerprint": ""
     },
     {

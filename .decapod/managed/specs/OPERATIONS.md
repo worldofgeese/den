@@ -1782,6 +1782,22 @@ keeps the authorized key after that. A stable port needs one `adb tcpip 5555`
 call, and that setting resets on every reboot. No one has tested these steps on
 the phone.
 
+### Node connect timeout for dual-stack hosts (mahakala)
+
+The `additional-env-vars-service` in `guix/home-configuration.scm` exports
+`NODE_OPTIONS=--network-family-autoselection-attempt-timeout=2000`. If
+`NODE_OPTIONS` already has a value, the flag is added after that value.
+The Guix Home login environment reaches Hyprland and every terminal shell,
+so every pi process and the billion-context acp-proxy get the flag.
+
+Node's Happy Eyeballs gives each address 250 ms by default. If the RTT is
+longer (a saturated uplink), connects to dual-stack hosts such as
+`opencode.ai` fail with `ETIMEDOUT`. The acp-proxy then opens its circuit,
+and agents on that provider stall. On 2026-11-30, `node -e fetch(...)`
+failed 3/3 with `ETIMEDOUT`. With the flag, it returned 200. Processes that
+started before the deploy keep their old environment until they restart.
+Upstream: https://github.com/ranxianglei/billion-context/issues/8065.
+
 ## Service Level Objectives
 | SLI | SLO Target | Measurement Window | Owner |
 |---|---|---|---|

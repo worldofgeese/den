@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "4f491f094b2314a684398d1b789a09e3c7733b9e",
+    "accepted_commit": "1a61e2289ee0459298f50a1ffffb6f6b8152fca8",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,43 +97,51 @@
     }
   },
   "change": {
-    "id": "change_01M8NCSKM0CJPMXYZVHNBPNBTY",
-    "base_commit": "4f491f094b2314a684398d1b789a09e3c7733b9e",
+    "id": "change_01M8QB2YC9MKGGCY16K03YJQGP",
+    "base_commit": "1a61e2289ee0459298f50a1ffffb6f6b8152fca8",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "v2rn-desktop-cgroups",
-      "summary": "Add desktop-cgroups root Shepherd service (desktop/batch cgroups, MGLRU min_ttl), cap the headroom container on mahakala, document in ARCHITECTURE and OPERATIONS",
-      "input_digest": "sha256:3559fa207b7800c52a7c95ded2f0f829c6a8ac2e080ad0f5c8071229dab40de4"
+      "id": "7rs5-node-options",
+      "summary": "Export NODE_OPTIONS Happy Eyeballs attempt timeout 2000 ms in the Guix Home login environment; document in OPERATIONS",
+      "input_digest": "sha256:3caba2dd1387f6961feab8d80bd20f8230dda280ffdbf4b2609a43408d86000b"
     },
     {
-      "id": "v2rn-desktop-cgroups-r2",
-      "summary": "Rebase onto main after #211: desktop-cgroups root Shepherd service, headroom cap on mahakala, ARCHITECTURE and OPERATIONS notes",
-      "input_digest": "sha256:b9257fbb103cf304e4fa59eb2778e0d577bcc06e8a686727971d5badb787d448"
+      "id": "7rs5-node-options-r2",
+      "summary": "Rebase onto main after 54b628b2: NODE_OPTIONS Happy Eyeballs attempt timeout in Guix Home env, OPERATIONS note",
+      "input_digest": "sha256:465fe420598a9c65982ccae54d88a9f27366374d963398e46569beeea8573430"
+    },
+    {
+      "id": "7rs5-node-options-r3",
+      "summary": "Re-pin reviewed_sources_digest for the changed source inventory",
+      "input_digest": "sha256:672263ae74b79969ac82313c7917978642426fc2ecc861cfd3ce08284a3e53f7"
+    },
+    {
+      "id": "7rs5-node-options-r4",
+      "summary": "Re-pin reviewed_sources_digest and refresh the specs manifest config hash",
+      "input_digest": "sha256:89630412802ad1f22f40044bb75efc87cce6687b7557e40deb366adf0aa02598"
     }
   ],
   "intents": {
-    "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY": {
+    "intent:change_01M8QB2YC9MKGGCY16K03YJQGP": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
         "Current claimed task and isolated work branch"
       ],
       "constraints": [
-        "guix/system.scm",
-        "guix/home-configuration.scm",
-        ".decapod/managed/specs"
+        "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY",
+      "id": "intent:change_01M8QB2YC9MKGGCY16K03YJQGP",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Desktop/batch cgroups, MGLRU min_ttl, headroom cap (home-manager-v2rn)",
-      "refined_intent": "Desktop/batch cgroups, MGLRU min_ttl, headroom cap (home-manager-v2rn)",
+      "raw_intent": "Set NODE_OPTIONS Happy Eyeballs attempt timeout in login session env",
+      "refined_intent": "Set NODE_OPTIONS Happy Eyeballs attempt timeout in login session env",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -146,7 +154,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Desktop/batch cgroups, MGLRU min_ttl, headroom cap (home-manager-v2rn)",
+      "intent": "Set NODE_OPTIONS Happy Eyeballs attempt timeout in login session env",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -154,59 +162,99 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Desktop/batch cgroups, MGLRU min_ttl, headroom cap (home-manager-v2rn)",
+      "title": "Set NODE_OPTIONS Happy Eyeballs attempt timeout in login session env",
       "todo_ids": [
-        "code_01m8ncbdp46pmdrw"
+        "code_01m8qb02dm01qkdm"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796016021Z"
+      "updated_at": "1796080652Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:4d7a8c37eb336c4008f4367b50dde96635c7ff97528f739f7457e1e24f97c00b",
-      "checks": [],
+      "artifact_hash": "sha256:8e5ab40044654b956e999f1876b1dd7f12ce0b64eac54a8b4944e136ce53e064",
+      "checks": [
+        {
+          "name": "guix-home-reconfigure",
+          "status": "passed"
+        },
+        {
+          "name": "just-check",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY",
+            "intent_id": "intent:change_01M8QB2YC9MKGGCY16K03YJQGP",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY",
+            "intent_id": "intent:change_01M8QB2YC9MKGGCY16K03YJQGP",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M8QB2YE84EYH7N45633ZYRV5",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M8QB2YC9MKGGCY16K03YJQGP",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M8QB2YE84EYH7N45633ZYRV5": {
+            "evidence_only": true,
+            "id": "branch_01M8QB2YE84EYH7N45633ZYRV5",
+            "intent_id": "intent:change_01M8QB2YC9MKGGCY16K03YJQGP",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "guix/home-configuration.scm"
+                ],
+                "proof_refs": [
+                  "just-check",
+                  "guix-home-reconfigure"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M8NCSKM0CJPMXYZVHNBPNBTY",
+      "inspected_files": [
+        "guix/home-configuration.scm"
+      ],
+      "intent_id": "intent:change_01M8QB2YC9MKGGCY16K03YJQGP",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
-        ".decapod/managed/specs",
-        "guix/home-configuration.scm",
-        "guix/system.scm"
+        "root"
       ],
-      "run_id": "branch_01M8NCSKMMFAER6HYSCB1189QA",
+      "run_id": "branch_01M8QB2YE84EYH7N45633ZYRV5",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m8ncbdp46pmdrw",
+      "task_id": "code_01m8qb02dm01qkdm",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

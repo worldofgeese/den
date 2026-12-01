@@ -1700,7 +1700,12 @@ steps:
 
 - It makes `/sys/fs/cgroup/desktop` with `memory.low` 1200M and
   `cpu.weight` 200.
-- It makes `/sys/fs/cgroup/batch` with `memory.high` 6G and `cpu.weight` 30.
+- It makes `/sys/fs/cgroup/batch` with `memory.high` 6G, `cpu.weight` 30 and
+  `cpu.idle` 1. `cpu.idle` 1 puts the batch group in SCHED_IDLE (bead
+  `home-manager-6l4p`). The kernel ignores `cpu.weight` while `cpu.idle` is 1,
+  and it refuses a `cpu.weight` write with EINVAL. So the program writes
+  `cpu.weight` only while `cpu.idle` is not 1. The kernel keeps the weight,
+  and the weight applies again if `cpu.idle` goes back to 0.
 - It writes 1000 to `/sys/kernel/mm/lru_gen/min_ttl_ms`. MGLRU then keeps
   the working set of the last second in memory.
 
@@ -1732,6 +1737,22 @@ hog: desktop major faults fell from 295 to 0, stall seconds from 37 to 16, and
 the memory PSI peak from 64% to 42%. Later A/B pairs were confounded, because
 memory was already free.
 
+The perf-lab autoresearch ran 40 experiments for `cpu.idle` 1
+(`~/perf-lab/FINDINGS.md`). Compared to the deployed baseline, the repeated
+results were:
+
+| Metric | `cpu.idle` 1 | Baseline |
+| --- | --- | --- |
+| ui_p50 | 6.52–6.64 ms | 7.20–7.83 ms |
+| ui_max | 49.9–60.3 ms | 56.0–78.4 ms |
+| cold sweep | 41.2–44.0 ms | 47.3–51.2 ms |
+| batch throughput | 16.6k–18.0k | 15.1k–16.9k |
+
+The result held with a 10 GiB memory hog. Memory knobs, `cpu.weight` changes,
+`cpu.max` quotas and BORE knobs did not help. Trade-off: batch work (nix,
+guix-daemon, pi, decapod) gets only spare CPU. If the desktop uses all CPU,
+batch work almost stops.
+
 The headroom container on mahakala runs with `--memory 768m`,
 `--memory-swap 1536m`, `--cpus 2` and `--cpu-shares 300`
 (`guix/home-configuration.scm`). crun writes these as `memory.max` 768M,
@@ -1751,14 +1772,15 @@ Inspect:
   `cat /sys/fs/cgroup/batch/memory.events`. The `high` count shows how often
   batch work was throttled at 6G.
 - `cat /sys/kernel/mm/lru_gen/min_ttl_ms`. Expect `1000`.
+- `cat /sys/fs/cgroup/batch/cpu.idle`. Expect `1`.
 - `podman inspect headroom --format '{{.HostConfig.Memory}}'`. Expect
   `805306368`.
 
 Disable:
 
 1. Run `sudo herd stop desktop-cgroups`. The cgroups and their limits stay.
-2. To remove the limits now, write `max` to `batch/memory.high` and `0` to
-   `desktop/memory.low`.
+2. To remove the limits now, write `max` to `batch/memory.high`, `0` to
+   `batch/cpu.idle` and `0` to `desktop/memory.low`.
 3. To disable it for good, delete the `desktop-cgroups` service from
    `guix/system.scm` and run `just deploy-mahakala-system`. After a reboot,
    the cgroups are gone.

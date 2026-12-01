@@ -116,6 +116,11 @@
       "id": "cp-832c-8-9-2c",
       "summary": "Spec reviews recorded",
       "input_digest": "sha256:a265493f586fde0a046ee3a01c7aa25a35b50c768359a473a76a4400e55eaa5d"
+    },
+    {
+      "id": "cp-832c-8-9-2d",
+      "summary": "INTERFACES spec review recorded",
+      "input_digest": "sha256:6fc1f42aba01a5ae436547a9901195856eb7cc240b5ed3b0ed23932a90fccdc4"
     }
   ],
   "intents": {
@@ -166,7 +171,7 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Mother checkpoint paths now name openclaw-config fleet-maintenance/ (moved, bead home-manager-832c.8.9.2); scripts/fleet-maintenance/README.md is a pointer; immediate fleet-alert@ and daily host-drift noted",
+          "reason": "Mother checkpoint command paths now name openclaw-config fleet-maintenance/ (moved, bead home-manager-832c.8.9.2)",
           "reviewed_code_fingerprint": "85364e6f88e8ca8a3cd0fee79e5b818be22baaa2663f8f25684e8ca745e154e1",
           "spec_material_hash": "043cb6c134e46a2ef0487d041848c951a72fb8c90e639841c1d3cf80d085bef3"
         }
@@ -179,7 +184,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796119561Z"
+      "updated_at": "1796119695Z"
     },
     "trajectory": {
       "active_boundaries": [

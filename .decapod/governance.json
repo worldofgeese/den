@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "1ee0493c10069e3b35f1f4e39aed8d879aa94ce1",
+    "accepted_commit": "05808efb45198de0e7b74ba4084b5da9891085f1",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,24 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
-    "base_commit": "1ee0493c10069e3b35f1f4e39aed8d879aa94ce1",
+    "id": "change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+    "base_commit": "05808efb45198de0e7b74ba4084b5da9891085f1",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "recover-merged-1",
-      "summary": "Record how to close open todos whose PR merged: claim, yield, done, then qa verify recover.",
-      "input_digest": "sha256:a4cf0063442b19a25474309dc712f6c3f824199fff8c084c37a837dd52eb18fe"
-    },
-    {
-      "id": "recover-merged-2",
-      "summary": "Re-pin reviewed_sources_digest to the current agent.init inventory_digest so recover can run.",
-      "input_digest": "sha256:1ceda9b8cda5baff6865630b8301391e9cd3d1460a8fb9e74200dbc8cf0643e6"
+      "id": "recover-notes-1",
+      "summary": "Complete the open-todo recovery notes from the PR #217 review and record the recovery evidence.",
+      "input_digest": "sha256:e697b14a840a2817c92138f87d29d5aaf895d86c547943c71668dec2af5c4e74"
     }
   ],
   "intents": {
-    "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ": {
+    "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -124,14 +119,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
+      "id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Recover five stale merged work units (n604, #199 #202 #204/#207 #211 #215) via qa verify recover (bead home-manager-n604)",
-      "refined_intent": "Recover five stale merged work units (n604, #199 #202 #204/#207 #211 #215) via qa verify recover (bead home-manager-n604)",
+      "raw_intent": "Address PR #217 review: complete the open-todo recovery notes in OPERATIONS.md and record the recovery evidence (bead home-manager-n604)",
+      "refined_intent": "Address PR #217 review: complete the open-todo recovery notes in OPERATIONS.md and record the recovery evidence (bead home-manager-n604)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -144,7 +139,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Recover five stale merged work units (n604, #199 #202 #204/#207 #211 #215) via qa verify recover (bead home-manager-n604)",
+      "intent": "Address PR #217 review: complete the open-todo recovery notes in OPERATIONS.md and record the recovery evidence (bead home-manager-n604)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -152,57 +147,122 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Recover five stale merged work units (n604, #199 #202 #204/#207 #211 #215) via qa verify recover (bead home-manager-n604)",
+      "title": "Address PR #217 review: complete the open-todo recovery notes in OPERATIONS.md and record the recovery evidence (bead home-manager-n604)",
       "todo_ids": [
-        "test_01m8s0ypb070s44v"
+        "feat_01m8s39mvn7znxz0"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796136257Z"
+      "updated_at": "1796138672Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:f6fcfc9e0958327de3a651b7cd43df504e4d58a610a34df258397da5a087f6da",
-      "checks": [],
+      "artifact_hash": "sha256:6c5d37cb2100d78a2233261daefbd21d3c2988e451771fd0682090b2e6ed9829",
+      "checks": [
+        {
+          "name": "pr217_ci_validate",
+          "status": "passed"
+        },
+        {
+          "name": "pr217_decapod_validate",
+          "status": "passed"
+        },
+        {
+          "name": "qa_verify_recover",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
+            "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
+            "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M8S3A1EPK4WPW9KVQWMQC367",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M8S3A1EPK4WPW9KVQWMQC367": {
+            "evidence_only": true,
+            "id": "branch_01M8S3A1EPK4WPW9KVQWMQC367",
+            "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "command": "decapod todo claim/yield/done for code_01m8qy155mvcjmzx test_01m8fvd3017aj4x1 code_01m8g2awbg8ydea3 code_01m8h9j7g016ar8m code_01m8n9y7cm2atd03",
+                "custody_event_id": "event:4",
+                "observations": [
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "PR #217 recover: recovered=5 status=ok validation_epoch=ve_79d5cd5b8d2b556a",
+                  "PR #217 decapod validate at 8a070e5c: pass=192 fail=0; merged as 05808efb",
+                  "Approval 01M8S201S0KRP0R5JEDMXM6GPT for transition 56fa827e (operator); lineage node F_01M8S1Q7QZMP44BSMZ3QR07F8Z + depends_on edge from F_01M8N9Y7F0S72M00HNQY3HFWCH",
+                  "test_01m8s0ypb070s44v done --validated before merge of PR #217"
+                ],
+                "proof_refs": [
+                  "qa_verify_recover",
+                  "pr217_decapod_validate",
+                  "pr217_ci_validate"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "decapod data federation add/link (operator): F_01M8S1Q7QZMP44BSMZ3QR07F8Z",
+        "decapod govern policy approve --id 56fa827e835f8fe5555ad61653d7ac6b6aa019359469d6c50c9c671891312ec2 --scope repo.pr-readiness.v1 (operator)",
+        "decapod qa verify recover --json --artifact (5 work units)",
+        "decapod todo claim/yield/done for code_01m8qy155mvcjmzx test_01m8fvd3017aj4x1 code_01m8g2awbg8ydea3 code_01m8h9j7g016ar8m code_01m8n9y7cm2atd03"
+      ],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
-      "modified_files": [],
+      "evidence": [
+        "Approval 01M8S201S0KRP0R5JEDMXM6GPT for transition 56fa827e (operator); lineage node F_01M8S1Q7QZMP44BSMZ3QR07F8Z + depends_on edge from F_01M8N9Y7F0S72M00HNQY3HFWCH",
+        "PR #217 decapod validate at 8a070e5c: pass=192 fail=0; merged as 05808efb",
+        "PR #217 recover: recovered=5 status=ok validation_epoch=ve_79d5cd5b8d2b556a",
+        "test_01m8s0ypb070s44v done --validated before merge of PR #217"
+      ],
+      "inspected_files": [
+        ".decapod/managed/specs/OPERATIONS.md"
+      ],
+      "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+      "modified_files": [
+        ".decapod/managed/specs/OPERATIONS.md"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8S0ZQ00BSS9608CFAVDNQ4X",
+      "run_id": "branch_01M8S3A1EPK4WPW9KVQWMQC367",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "test_01m8s0ypb070s44v",
+      "task_id": "feat_01m8s39mvn7znxz0",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

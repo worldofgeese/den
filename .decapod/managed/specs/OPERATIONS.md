@@ -181,10 +181,27 @@ merged branch has no diff. `recover --stale` does not list an open todo. On
    that holds an exclusive lease.
 3. Run `decapod todo done --id <todo>`. The todo is then `done` with proof
    status CLAIMED.
-4. Run step 6 above with an artifact from the merged PR of that todo.
+4. Run `decapod qa verify recover --json --artifact <todo>=<file> ...`. Use
+   a current file that the merged PR of that todo changed.
+
+Two more blockers stopped recover in PR #217:
+- `todo done` writes the federation node `Proof: Task <todo> completed`
+  after the status change. If the process stops before that write, the
+  Lineage Hard Gate reports `task.done <todo> missing commitment/decision
+  lineage nodes`. Do not stop `todo done` early. Give it more than 60
+  seconds. To repair, add a `decision` node with that title and the source
+  `event:<todo>`, then link the task commitment node to it with
+  `depends_on`. `federation.mutate` needs `verified` trust, so the reserved
+  `operator` identity wrote the node. That identity held the work-unit lease
+  and ran `decapod workspace ensure` in the workspace first.
+- Readiness reported PROOF_PROFILE_RECONCILIATION_REQUIRED. Re-pin
+  `reviewed_sources_digest` and approve the transition, as the paragraph about
+  `reviewed_sources_digest` above tells. Each new head commit needs a new
+  transition ID and a new approval.
 
 To prevent this, run `decapod todo done --validated` in the workspace before
-`gh pr merge`.
+the PR merges. That is before `gh pr merge`, or before you mark the PR ready
+for the shepherd.
 
 Recover runs a child `decapod validate`, and it does not show the child
 output. Two causes blocked recover on mahakala on 2026-11-28:

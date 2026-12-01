@@ -171,6 +171,21 @@ Do these steps in order:
 Do not prune or reopen a todo to get past the proof gate. Do not weaken a
 gate.
 
+Some todos stay `open` after their PR merges. After the merge,
+`decapod todo done --validated` fails with STALE_ACCEPTED_BASE, because the
+merged branch has no diff. `recover --stale` does not list an open todo. On
+2026-12-01 five such todos closed this way (PRs #199, #202, #204 and #207,
+#211, #215):
+1. In the workspace, run `decapod todo claim --id <todo>`.
+2. Run `decapod todo yield --id <todo>`. A plain `todo done` refuses a todo
+   that holds an exclusive lease.
+3. Run `decapod todo done --id <todo>`. The todo is then `done` with proof
+   status CLAIMED.
+4. Run step 6 above with an artifact from the merged PR of that todo.
+
+To prevent this, run `decapod todo done --validated` in the workspace before
+`gh pr merge`.
+
 Recover runs a child `decapod validate`, and it does not show the child
 output. Two causes blocked recover on mahakala on 2026-11-28:
 - The Guix shell exports `GIT_EXEC_PATH`. Historical proof refuses ambient

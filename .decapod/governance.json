@@ -111,6 +111,16 @@
       "id": "7rs5-node-options-r2",
       "summary": "Rebase onto main after 54b628b2: NODE_OPTIONS Happy Eyeballs attempt timeout in Guix Home env, OPERATIONS note",
       "input_digest": "sha256:465fe420598a9c65982ccae54d88a9f27366374d963398e46569beeea8573430"
+    },
+    {
+      "id": "7rs5-node-options-r3",
+      "summary": "Re-pin reviewed_sources_digest for the changed source inventory",
+      "input_digest": "sha256:672263ae74b79969ac82313c7917978642426fc2ecc861cfd3ce08284a3e53f7"
+    },
+    {
+      "id": "7rs5-node-options-r4",
+      "summary": "Re-pin reviewed_sources_digest and refresh the specs manifest config hash",
+      "input_digest": "sha256:89630412802ad1f22f40044bb75efc87cce6687b7557e40deb366adf0aa02598"
     }
   ],
   "intents": {

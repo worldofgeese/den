@@ -1,14 +1,14 @@
 {
   "schema_version": "1.1.0",
   "template_version": "scaffold-v4",
-  "generated_at": "1796080655Z",
+  "generated_at": "1796093107Z",
   "repo_signal_fingerprint": "f8c5bb93d8015d31c23ef0a27e99bcdddbdd913e83783c675498269d924449b9",
   "declared_capabilities": [
     "infrastructure-management",
     "secrets-handling"
   ],
   "capability_definition_version": "1.0.0",
-  "config_input_hash": "0e22fcde58faffab57f98bcfa0ce12a7e05ea157007302e1df3857f7ffa99da5",
+  "config_input_hash": "fdf1c44a2373ab323873a4d2e65aa7f4e76fe9cc5784b66ba1c72c13d7359893",
   "spec_input_hash": "da3514006b17575eb1d28e650e0ee5e21ccb26bc3640ea84634f3c6d428dccba",
   "decapod_release": "0.164.0",
   "entrypoints": [

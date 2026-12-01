@@ -81,7 +81,7 @@ deploy-mahakala-hm-only:
     # fails with "Service X is currently disabled". Re-enable the long-lived
     # daemons here so a deploy never leaves one unstartable. Bit us on
     # 2026-11-28: signet sat stopped until `herd enable signet` was run by hand.
-    for svc in signet headroom; do
+    for svc in signet; do
       herd enable "$svc" >/dev/null 2>&1 || true
     done
     just cachix-push || echo "warning: cachix push failed; cache is stale but the deploy succeeded" >&2

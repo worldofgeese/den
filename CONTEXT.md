@@ -32,11 +32,11 @@ Owner of every fact below: **`gateway.json`** at the repo root, read by
 |---|---|
 | **gateway** | The LEGO AI Model Gateway at `api.genai.thelegogroup.com` — the only route to a model. Not a proxy we run. Exposes `/claude` (Claude Code / native Anthropic shape) and `/anthropic` (SDK shape). |
 | **headroom** | A token-efficiency proxy we run locally, in front of the gateway. Compresses and freezes prior turns. Container-internal port is always 8787. |
-| **proxy chain** | headroom on the `proxy-chain` container network, in front of the gateway. Both M-02877 and mahakala run headroom alone. pi on M-02877 reaches it through Caveman's proxy: its `lego-claude` provider points at Caveman's `lego-claude` compat mount, which forwards to headroom. |
+| **proxy chain** | headroom on the `proxy-chain` container network, in front of the gateway. Only M-02877 runs headroom. mahakala stopped it on 2026-12-01 (home-manager-gr04), and its agents go straight to the gateway. pi on M-02877 reaches it through Caveman's proxy: its `lego-claude` provider points at Caveman's `lego-claude` compat mount, which forwards to headroom. |
 | **local-model-proxy** | Deleted on 2026-10-14. A transparent proxy that counted tokens and sent OpenTelemetry spans to Phoenix. The gateway's own request log replaces it. |
 | **phoenix** | Deleted on 2026-10-14 with local-model-proxy. It was the OpenTelemetry sink of the chain. |
 | **gateway request log** | The gateway's app API at `app.genai.thelegogroup.com` (`/logs`, `/usage`). It records every request with billed usage and cost. It takes an Entra token, not the gateway key. |
-| **published port** | The host port an entity exposes a container-internal port on. Keyed by entity in `gateway.json`, because the host port is a per-machine fact: 8787 is container-internal on both machines and published as 18787, while mahakala's 8787 host port belongs to another process. |
+| **published port** | The host port an entity exposes a container-internal port on. Keyed by entity in `gateway.json`, because the host port is a per-machine fact: 8787 is container-internal, and M-02877 publishes it as 18787. |
 | **keyRef** | How a consumer obtains the gateway key: a *command string* that prints it, never a value. Resolved when an agent process starts, so the key never enters the Nix store or the tree. |
 
 One key for every consumer, deliberately: per-harness virtual keys were

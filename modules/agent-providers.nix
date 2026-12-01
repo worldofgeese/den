@@ -36,15 +36,19 @@
   }: let
     agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 
-    # headroom rewrites prior turns and forwards upstream, so pointing the
-    # harnesses at its loopback port is what makes a prefix cache hit across
-    # them. Same address agent-shell already uses; entity-keyed because the
-    # published host port is a per-machine fact (18787 on both today).
-    baseUrl = gateway.headroom.loopbackUrl (
+    # On M-02877 the harnesses use headroom's loopback port. headroom rewrites
+    # prior turns and forwards upstream, so a prefix cache hits across them.
+    #
+    # mahakala goes straight to the gateway's /anthropic endpoint, the same
+    # URL as pi's lego-claude-direct provider. In 24 h on mahakala, headroom
+    # saved 0.055% of input tokens (43.5k of 78.9M). It cost about 1,470
+    # CPU-s and 1.1 GB, and it added p90 1.6 s and max 24 s of latency
+    # (headroomlabs-ai/headroom#5105). The owner stopped it on 2026-12-01
+    # (home-manager-gr04). agent-shell uses the same address.
+    baseUrl =
       if pkgs.stdenv.hostPlatform.isDarwin
-      then "M-02877"
-      else "mahakala"
-    );
+      then gateway.headroom.loopbackUrl "M-02877"
+      else gateway.anthropicUrl;
 
     keyCommand = gateway.keyCommand config.home.homeDirectory;
 
@@ -137,22 +141,35 @@
       then null
       else config.agentProviders.pi.openai // {directBaseUrl = "${gateway.openaiUrl}/v1";}
     ));
-    piModels = builtins.toJSON {providers.lego-claude = mkProvider piModel;};
-    ompModels = builtins.toJSON {providers.lego-claude = mkProvider ompModel;};
+    piModels = mkProvider piModel;
+    ompModels = mkProvider ompModel;
 
     # These files are the harness's own scratchpad as much as ours: /model
-    # writes a picked default back. A store symlink would make that write fail,
-    # so seed the file when absent and otherwise leave it be -- the same
-    # treatment pi's agent .md files already get. Drift is then a deliberate
-    # local edit rather than something HM silently reverts on every switch.
-    seedJson = name: path: text: let
-      source = pkgs.writeText name text;
+    # writes a picked default back. A store symlink would make that write fail.
+    # So HM writes only providers.lego-claude and keeps every other key.
+    # Until 2026-12-01 HM seeded the file only when it was absent. The omp and
+    # Caveman Code files on mahakala then kept a dead 127.0.0.1:8787 address.
+    # M-02877 still only seeds an absent file, so its local edits stay.
+    seedOnly = pkgs.stdenv.hostPlatform.isDarwin;
+    mergeProvider = name: path: provider: let
+      source = pkgs.writeText name (builtins.toJSON provider);
+      file = lib.escapeShellArg path;
     in
       lib.hm.dag.entryAfter ["writeBoundary"] ''
-        if [ ! -e ${lib.escapeShellArg path} ]; then
-          run mkdir -p ${lib.escapeShellArg (builtins.dirOf path)}
-          run cp ${source} ${lib.escapeShellArg path}
-          run chmod 600 ${lib.escapeShellArg path}
+        if [ -e ${file} ] && ${lib.boolToString seedOnly}; then
+          :
+        elif merged="$( (cat ${file} 2>/dev/null || echo '{}') | ${lib.getExe pkgs.jq} --slurpfile p ${source} \
+            '.providers = ((.providers // {}) + {"lego-claude": $p[0]})')"; then
+          if [ ! -e ${file} ] || [ "$merged" != "$(${lib.getExe pkgs.jq} . ${file})" ]; then
+            run mkdir -p ${lib.escapeShellArg (builtins.dirOf path)}
+            if [ -z "''${DRY_RUN:-}" ]; then
+              (umask 077 && printf '%s\n' "$merged" >${file}.hm-tmp) && mv ${file}.hm-tmp ${file}
+            else
+              echo "would write ${path}"
+            fi
+          fi
+        else
+          warnEcho "could not merge the lego-claude provider into ${path}; left it unchanged"
         fi
       '';
 
@@ -175,7 +192,8 @@
         type = lib.types.str;
         default = baseUrl;
         description = ''
-          Upstream for pi's `lego-claude` provider. Defaults to Headroom.
+          Upstream for pi's `lego-claude` provider. Defaults to Headroom on
+          M-02877 and to the gateway's /anthropic endpoint on mahakala.
           The Caveman extension can select a verified proxy route to it.
         '';
       };
@@ -200,7 +218,7 @@
     };
 
     config.home.activation = {
-      ompGatewayProvider = seedJson "omp-models.json" "${home}/.omp/agent/models.json" ompModels;
+      ompGatewayProvider = mergeProvider "omp-lego-claude.json" "${home}/.omp/agent/models.json" ompModels;
       # Den owns the two Claude providers and the optional OpenAI routes.
       # Keep the existing OpenAI models, authentication and extra headers.
       # lego-openai-direct stays usable if a local proxy is unavailable.
@@ -222,7 +240,7 @@
           warnEcho "pi: could not merge managed providers into $models; left it unchanged"
         fi
       '';
-      caveGatewayProvider = seedJson "cave-models.json" "${home}/.cave/agent/models.json" piModels;
+      caveGatewayProvider = mergeProvider "cave-lego-claude.json" "${home}/.cave/agent/models.json" piModels;
     };
 
     # Claude Code takes the plain ANTHROPIC_* environment the vendor docs

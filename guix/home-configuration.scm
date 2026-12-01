@@ -72,27 +72,7 @@ than quietly substituting #f into a container's environment."
               (error "gateway.json: missing key" (car path) keys)
               (loop value (cdr path)))))))
 
-(define (gateway-port->string port)
-  ;; guile-json returns exact integers for JSON integers.  Round-tripping
-  ;; through inexact->exact keeps a port from ever rendering as "8787.0" if a
-  ;; future reader hands back a float.
-  (number->string (inexact->exact (round port))))
-
-(define (gateway-publish-spec service)
-  "Render podman's -p value for SERVICE as published on this machine.  An
-empty host means all interfaces and yields a bare port pair; a non-empty one
-yields the three-part form, e.g. 127.0.0.1:8787:8787."
-  (let ((host (gateway-ref service "published" "mahakala" "host"))
-        (port (gateway-ref service "published" "mahakala" "port"))
-        (container-port (gateway-ref service "containerPort")))
-    (string-append (if (string-null? host)
-                       ""
-                       (string-append host ":"))
-                   (gateway-port->string port)
-                   ":"
-                   (gateway-port->string container-port))))
-
-;; :latest on purpose, like headroom's image in gateway.json: the
+;; :latest on purpose, like headroom's image in gateway.json. The
 ;; container-updater service below pulls it daily and restarts signet when the
 ;; image changed. There is no digest pin and no rollback; the updater snapshots
 ;; ~/.agents/memory before each signet restart instead.
@@ -108,8 +88,7 @@ yields the three-part form, e.g. 127.0.0.1:8787:8787."
 ;; the comment on that service for why a container must never do the first
 ;; pull. `container-updater` keeps them current.
 (define oci-containers
-  (list (list "headroom" "headroom" (gateway-ref "headroom" "image"))
-        (list "signet" "signet" signet-image)))
+  (list (list "signet" "signet" signet-image)))
 
 (define oci-images (map caddr oci-containers))
 
@@ -298,7 +277,7 @@ mv \"$tmp\" \"$target\""))
                             ,(plain-file "containers-storage.conf"
                                          "[storage]\ndriver = \"overlay\"\n"))))
 
-    ;; Headroom token-efficiency proxy (rootless Podman via system profile)
+    ;; Rootless Podman containers (podman from the system profile)
     (service home-oci-service-type
              (for-home
               (oci-configuration
@@ -322,7 +301,7 @@ mv \"$tmp\" \"$target\""))
     ;; Pulling here makes acquisition idempotent (a present image is reused) and
     ;; tolerant of a late network: ten attempts ~15 s apart, then success anyway,
     ;; so a registry outage delays container start-up instead of disabling the
-    ;; container for good. Both containers require this service, so neither ever
+    ;; container for good. Every container requires this service, so none
     ;; starts against a missing image.
     (simple-service
      'oci-images
@@ -354,117 +333,18 @@ mv \"$tmp\" \"$target\""))
                   #t))
        (stop #~(const #f)))))
 
-    (simple-service 'headroom-proxy
+    ;; mahakala ran headroom here until 2026-12-01 (home-manager-gr04).  In
+    ;; 24 h it saved 0.055% of input tokens (43.5k of 78.9M) for about 1,470
+    ;; CPU-s, 1.1 GB, and p90 1.6 s / max 24 s of added latency
+    ;; (headroomlabs-ai/headroom#5105).  The coding agents now go straight to
+    ;; the gateway; see modules/agent-providers.nix.  The headroom-data volume
+    ;; stays declared, so its savings ledgers and models are kept.
+    (simple-service 'headroom-data
                     home-oci-service-type
                     (oci-extension
                      (volumes
                       (list
-                       (oci-volume-configuration (name "headroom-data"))))
-                     (containers
-                      (list
-                       (oci-container-configuration
-                        (provision "headroom")
-                        (image (gateway-ref "headroom" "image"))
-                        (ports (list (gateway-publish-spec "headroom")))
-                        (volumes '(("headroom-data" . "/data")))
-                        (environment
-                         (list
-                          "HEADROOM_HOST=0.0.0.0"
-                          ;; Newer images refuse a 0.0.0.0 bind without this and exit
-                          ;; at start. Safe only because the port is published on
-                          ;; loopback; gateway.json carries the reasoning.
-                          (string-append "HEADROOM_ALLOW_UNAUTHENTICATED_BIND="
-                                         (gateway-ref "headroom" "allowUnauthenticatedBind"))
-                          ;; All of headroom's state, and its HuggingFace model
-                          ;; cache, on the headroom-data volume. The image runs as
-                          ;; root with HOME=/root, so anything else sits in the
-                          ;; container layer and resets at each restart
-                          ;; (headroomlabs-ai/headroom#4443, den#62), and every
-                          ;; start downloads ~350 MB of models before it listens.
-                          ;; Same values as modules/M-02877/darwin.nix. The
-                          ;; storeUrl and savingsPath keys these lines used to read
-                          ;; left gateway.json on 2026-10-23, and gateway-ref
-                          ;; stopped `guix home reconfigure` on the missing key.
-                          (string-append "HEADROOM_WORKSPACE_DIR="
-                                         (gateway-ref "headroom" "workspaceDir"))
-                          (string-append "HEADROOM_MEMORY_DB_PATH="
-                                         (gateway-ref "headroom" "workspaceDir")
-                                         "/memory.db")
-                          (string-append "HF_HOME="
-                                         (gateway-ref "headroom" "workspaceDir")
-                                         "/huggingface")
-                          ;; The xet transfer stalled at 0 bytes on 2026-11-01
-                          ;; while plain HTTPS downloads moved.
-                          "HF_HUB_DISABLE_XET=1"
-                          (string-append "HEADROOM_TELEMETRY="
-                                         (gateway-ref "headroom" "telemetry"))
-                          ;; Was missing here entirely; see the note above.
-                          (string-append "HEADROOM_MODE="
-                                         (gateway-ref "headroom" "mode"))
-                          ;; Load-bearing: the gateway speaks HTTP/2 and recycles
-                          ;; connections with a GOAWAY that headroom's pool does not
-                          ;; recover from, wedging its single uvicorn worker so even
-                          ;; /livez stops answering. See modules/M-02877/darwin.nix.
-                          (string-append "HEADROOM_HTTP2="
-                                         (gateway-ref "headroom" "http2"))
-                          (string-append "ANTHROPIC_TARGET_API_URL="
-                                         (gateway-ref "baseUrl")
-                                         (gateway-ref "paths" "claude"))))
-                        (command
-                         (list "--host" "0.0.0.0"
-                               "--port" (gateway-port->string
-                                         (gateway-ref "headroom" "containerPort"))
-                               "--memory"
-                               "--learn"))
-                        ;; -m matters here even though podman, unlike Apple
-                        ;; container, does not cap memory by default: headroom's
-                        ;; working set measured ~967 MB with no swap, so an
-                        ;; unbounded container just moves the OOM up to the host.
-                        ;; See modules/M-02877/darwin.nix for the measurement.
-                        ;;
-                        ;; --pull newer, not always: podman then runs the local
-                        ;; image when the registry cannot be reached. On
-                        ;; 2026-10-30 shepherd started headroom at login before
-                        ;; the network was up; every `--pull always` run exited
-                        ;; 125, and shepherd disabled the service for days.
-                        ;;
-                        ;; mahakala caps headroom below gateway.json's "memory"
-                        ;; (4g, which M-02877 still uses). This host has 16 GB of
-                        ;; RAM, and on 2026-11-30 memory pressure swapped out the
-                        ;; compositor. 768m of RAM plus 768m of swap, two CPUs,
-                        ;; and a low CPU weight keep headroom behind the desktop.
-                        ;; See the desktop-cgroups service in guix/system.scm.
-                        (extra-arguments
-                         (list "--pull" "newer"
-                               "--memory" "768m"
-                               "--memory-swap" "1536m"
-                               "--cpus" "2"
-                               "--cpu-shares" "300"
-                               ;; podman writes the container's host PID here at
-                               ;; once; see (pid-file ...) below.
-                               "--pidfile" (oci-container-pid-file "headroom")))
-                        ;; home-oci-service-type starts the container and then waits
-                        ;; up to 5 s (shepherd's default pid-file timeout) for a pid
-                        ;; file that, by default, the container writes inside its
-                        ;; own /run. A daemon that takes longer than 5 s to get there
-                        ;; is SIGTERMed and the service is left failed -- Shepherd
-                        ;; does not retry a failed start. Measured on 2026-11-27:
-                        ;;   PID file '/run/signet/signet.pid' did not show up;
-                        ;;   terminating process 31410.
-                        ;; twice in a row, while the daemon's own log showed it
-                        ;; starting normally. `podman run --pidfile' writes the
-                        ;; container's host PID immediately, so point both at the
-                        ;; same path and the handshake stops racing the daemon.
-                        (pid-file (oci-container-pid-file "headroom"))
-                        ;; Appended to the requirements home-oci-service-type adds
-                        ;; itself; oci-images owns the image pull, so this start
-                        ;; never waits on (or fails over) the registry.
-                        (requirement '(oci-images))
-                        (respawn? #t)
-                        (auto-start? #t)
-                        (log-file
-                         (string-append (getenv "HOME")
-                                        "/.local/state/headroom.log")))))))
+                       (oci-volume-configuration (name "headroom-data"))))))
 
     ;; Clear signet's single-instance lock before the daemon starts.
     ;;
@@ -508,16 +388,16 @@ mv \"$tmp\" \"$target\""))
     ;;
     ;; Upstream moved the daemon out of the npm package and into a published
     ;; container image (ghcr.io/signet-ai/signet) around 2026-08-03. This
-    ;; service manages that image with the same home-oci-service-type base
-    ;; declared above for headroom, not distrobox. Two reasons distrobox is
+    ;; service manages that image with the home-oci-service-type base
+    ;; declared above, not distrobox. Two reasons distrobox is
     ;; wrong here: the image's own entrypoint.sh only seeds agent.yaml,
     ;; memories.db, scripts, and skills templates when those files are
     ;; absent, so it is safe against our already-populated ~/.agents
     ;; workspace; and the entrypoint's last line execs the daemon as
     ;; container PID 1, so a plain OCI-managed container delivers the
     ;; Shepherd stop signal straight to the daemon process, matching the
-    ;; standard container lifecycle contract that headroom already relies
-    ;; on. The prior distrobox-enter design execed a second process into an
+    ;; standard container lifecycle contract that headroom relied on
+    ;; until 2026-12-01. The prior distrobox-enter design execed a second process into an
     ;; already-running, separately-managed distrobox, so Shepherd's
     ;; make-kill-destructor only killed the host-side distrobox-enter
     ;; wrapper and left the real /app/bin/signet process orphaned inside
@@ -573,12 +453,17 @@ mv \"$tmp\" \"$target\""))
                         ;; (both appended to the requirements home-oci-service-type
                         ;; adds itself, not a replacement for them).
                         (requirement '(signet-lock-clean oci-images))
-                        ;; See the (pid-file ...) note on headroom above: the
-                        ;; daemon needs longer than shepherd's 5 s default pid-file
-                        ;; timeout to write its own, and a timed-out start is never
-                        ;; retried. `podman run --pidfile' writes the container's
-                        ;; host PID at once, so the service no longer depends on
-                        ;; how fast the daemon gets to its lock.
+                        ;; home-oci-service-type starts the container and then
+                        ;; waits up to 5 s (shepherd's default pid-file timeout)
+                        ;; for a pid file that, by default, the container writes
+                        ;; inside its own /run. The daemon needs longer, and
+                        ;; Shepherd does not retry a failed start. Measured on
+                        ;; 2026-11-27, twice in a row:
+                        ;;   PID file '/run/signet/signet.pid' did not show up;
+                        ;;   terminating process 31410.
+                        ;; `podman run --pidfile' writes the container's host PID
+                        ;; at once, so the service no longer depends on how fast
+                        ;; the daemon gets to its lock.
                         (extra-arguments
                          (list "--pidfile" (oci-container-pid-file "signet")))
                         (pid-file (oci-container-pid-file "signet"))

@@ -11,14 +11,14 @@
       lib,
       ...
     }: let
-      # agent-shell uses headroom's loopback URL so prior turns get prefix-cached.
-      # Darwin uses M-02877's published loopback port; Linux uses mahakala's.
+      # agent-shell uses the same address as the CLI harnesses: headroom's
+      # loopback URL on M-02877, and the gateway's /anthropic endpoint on
+      # mahakala. modules/agent-providers.nix gives the reason for the split.
       # Both addresses come from gateway.json.
-      gatewayBaseUrl = gateway.headroom.loopbackUrl (
+      gatewayBaseUrl =
         if pkgs.stdenv.hostPlatform.isDarwin
-        then "M-02877"
-        else "mahakala"
-      );
+        then gateway.headroom.loopbackUrl "M-02877"
+        else gateway.anthropicUrl;
       # Printed on stdout and resolved when an agent process starts.
       gatewayKeyCommand = gateway.keyCommand config.home.homeDirectory;
       # Claude Code model ids published by LEGO AI Model Gateway.

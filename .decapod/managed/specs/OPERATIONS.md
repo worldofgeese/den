@@ -699,6 +699,46 @@ without intervention once `az` answered again. If the tunnel log shows sessions
 ending and none starting, run `AWS_PROFILE=bts-devrel aws sts
 get-caller-identity` before anything else.
 
+### mahakala model path: direct to the gateway
+
+Since 2026-12-01 (`home-manager-gr04`), mahakala runs no Headroom. pi
+(`lego-claude`), omp, Caveman Code, Claude Code and agent-shell send requests
+to `https://api.genai.thelegogroup.com/anthropic`. That is `baseUrl` +
+`paths.anthropic` in `gateway.json`, the same URL as `lego-claude-direct`.
+
+The measurement for the decision, over 24 h on mahakala with Headroom 0.45.0:
+- Headroom saved 43.5k of 78.9M input tokens (0.055%).
+- It used about 1,470 CPU-s and about 1.1 GB of RAM and swap.
+- It added p90 1.6 s and max 24 s of latency
+  (headroomlabs-ai/headroom#5105).
+
+Guix Home no longer declares the headroom container, and `container-updater`
+no longer pulls its image. The `headroom-data` volume stays declared, so its
+savings ledgers and models are kept. M-02877 is not changed.
+
+The gateway refuses a request body with a `diagnostics` field:
+`400 diagnostics: Extra inputs are not permitted`. Claude Code 2.1.332 sends
+that field when `_CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL=1` is set. Headroom
+removed the field, so the problem was not visible before. On 2026-12-01 we
+removed that variable and the `127.0.0.1:18787` `ANTHROPIC_BASE_URL` from the
+user-owned `~/.claude/settings.json` (backup `settings.json.bak-gr04`). Its
+`env` has priority over the wrapper's `--set-default` values.
+
+On the day of the change, a temporary pass-through
+(`~/.local/state/headroom-bypass/shim.mjs`) listened on `127.0.0.1:18787`.
+It forwarded sessions that started before the change to the gateway's
+`/claude` endpoint. Stop it when no process uses port 18787.
+
+Verify:
+- `grep -h baseUrl ~/.pi/agent/models.json ~/.omp/agent/models.json
+  ~/.cave/agent/models.json` shows the gateway, not `127.0.0.1`.
+- `grep ANTHROPIC_BASE_URL "$(readlink -f "$(command -v claude)")"` shows the
+  gateway.
+- `herd status` does not list `headroom`.
+
+To go back, revert the `home-manager-gr04` change, run
+`just deploy-mahakala-hm-only` and `guix home reconfigure`.
+
 ### Token proxy chain (M-02877)
 
 One launchd agent runs Headroom in an Apple `container` image on the
@@ -970,7 +1010,7 @@ recycled it, every 10 minutes, and pi, Claude Code and omp had no Headroom for
 hours. On the volume the models download once, and an interrupted download
 resumes over plain HTTPS.
 
-mahakala's Guix Home config sets the same variables
+Until 2026-12-01, mahakala's Guix Home config set the same variables
 (`guix/home-configuration.scm`): `HEADROOM_WORKSPACE_DIR`,
 `HEADROOM_MEMORY_DB_PATH`, `HF_HOME` and `HF_HUB_DISABLE_XET`. Until 2026-11-01 it still read the
 `storeUrl` and `savingsPath` keys, which left `gateway.json` on 2026-10-23, so
@@ -1753,7 +1793,8 @@ The result held with a 10 GiB memory hog. Memory knobs, `cpu.weight` changes,
 guix-daemon, pi, decapod) gets only spare CPU. If the desktop uses all CPU,
 batch work almost stops.
 
-The headroom container on mahakala runs with `--memory 768m`,
+From 2026-11-30 until mahakala stopped Headroom on 2026-12-01, the headroom
+container on mahakala ran with `--memory 768m`,
 `--memory-swap 1536m`, `--cpus 2` and `--cpu-shares 300`
 (`guix/home-configuration.scm`). crun writes these as `memory.max` 768M,
 `memory.swap.max` 768M, `cpu.max` `200000 100000` and `cpu.weight` 39 in the
@@ -2021,8 +2062,8 @@ publication.
 
 ## Guix containers and the Shepherd PID handshake
 
-`guix/home-configuration.scm` starts Headroom and Signet through
-`home-oci-service-type`. That service runs `podman run --rm --replace` and then
+`guix/home-configuration.scm` starts Signet through `home-oci-service-type`.
+It also started Headroom until 2026-12-01. That service runs `podman run --rm --replace` and then
 waits for the container's PID, which Shepherd reads through
 `make-forkexec-constructor … #:pid-file`. The generated entrypoint never passes
 `--pidfile` to podman, so the wait depends on the daemon writing
@@ -2036,8 +2077,8 @@ Service signet could not be started.
 
 A start that times out that way is a *failed* start, and Shepherd does not retry
 failed starts (`respawn?` applies only after a successful one), so the service
-stays down until someone starts it. Both containers therefore pass
-`--pidfile ~/.local/state/<name>.pid` through `extra-arguments` and point
+stays down until someone starts it. The signet container therefore passes
+`--pidfile ~/.local/state/<name>.pid` through `extra-arguments` and points
 `(pid-file …)` at the same path; podman writes the container's host PID within
 milliseconds, before the daemon has to do anything. Verify with
 `ls -l ~/.local/state/*.pid` and `herd status <name>`.
@@ -2051,9 +2092,9 @@ hooks that call the `signet` shim failed for 15 days.
 
 ### Guix containers track :latest
 
-Headroom (`gateway.json` `headroom.image`) and Signet (`signet-image`) run
-`:latest` with no digest pin, on mahakala and on M-02877 alike. Headroom also
-starts with `--pull newer`, so any restart can move it. On mahakala the
+Headroom (`gateway.json` `headroom.image`) on M-02877 and Signet
+(`signet-image`) run `:latest` with no digest pin. Headroom also starts with
+`--pull newer`, so any restart can move it. On mahakala the
 `container-updater` home service checks once a day: an hourly loop runs the
 check when `~/.local/state/container-updater.stamp` is older than 24 hours, so
 suspend and reboots do not postpone it forever (a plain `sleep 86400` stops
@@ -2097,6 +2138,8 @@ with a backup of `~/.agents`, before the updater takes over. Watch
 `~/.local/state/container-updater.log`.
 
 ### Headroom cannot bind 8787 on mahakala while Caveman owns it
+
+This section is history. mahakala does not run Headroom since 2026-12-01.
 
 `gateway.json` publishes Headroom on `127.0.0.1:8787` for `mahakala`, but the
 Caveman proxy owns that port on this host: `~/.caveman/run/8787.json` carries

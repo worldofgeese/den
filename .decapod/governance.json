@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "05808efb45198de0e7b74ba4084b5da9891085f1",
+    "accepted_commit": "90314bbb407dfd7c4985c6f48f22258510546df3",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,102 +97,74 @@
     }
   },
   "change": {
-    "id": "change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
-    "base_commit": "05808efb45198de0e7b74ba4084b5da9891085f1",
+    "id": "change_marble_paphos_ssh",
+    "base_commit": "90314bbb407dfd7c4985c6f48f22258510546df3",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "recover-notes-1",
-      "summary": "Complete the open-todo recovery notes from the PR #217 review and record the recovery evidence.",
-      "input_digest": "sha256:e697b14a840a2817c92138f87d29d5aaf895d86c547943c71668dec2af5c4e74"
+      "id": "marble-paphos-ssh",
+      "summary": "Paphos: Marble's key logs in as kypris through a logging shim (from= loving-kypris); OPERATIONS.md records it",
+      "input_digest": "sha256:ac84212acb22c9a318f1910366d42300150f9f7ef14426639e542ba2c82ff670"
     }
   ],
   "intents": {
-    "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY": {
+    "intent:marble-paphos-ssh": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
-        "Current claimed task and isolated work branch"
+        "modules/paphos only; no other host changes"
       ],
       "constraints": [
-        "root"
+        "modules/paphos/_keys.nix modules/paphos/system.nix .decapod/managed/specs/OPERATIONS.md"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+      "id": "intent:marble-paphos-ssh",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Address PR #217 review: complete the open-todo recovery notes in OPERATIONS.md and record the recovery evidence (bead home-manager-n604)",
-      "refined_intent": "Address PR #217 review: complete the open-todo recovery notes in OPERATIONS.md and record the recovery evidence (bead home-manager-n604)",
+      "raw_intent": "Paphos: give Marble's key SSH access equal to the owner's (bead home-manager-832c.12.24)",
+      "refined_intent": "Add Marble's key to kypris@paphos authorized_keys behind from= loving-kypris and a logging command= shim; document it in OPERATIONS.md",
       "status": "refined",
       "updated_sequence": 3
     }
   },
   "sections": {
-    "plan": {
-      "constraints": {
-        "file_touch_budget": null,
-        "forbidden_paths": []
-      },
-      "deferred_questions": [],
-      "human_questions": [],
-      "intent": "Address PR #217 review: complete the open-todo recovery notes in OPERATIONS.md and record the recovery evidence (bead home-manager-n604)",
-      "phases": [],
-      "proof_hooks": [
-        "decapod validate"
-      ],
-      "schema_version": "1.1.0",
-      "state": "APPROVED",
-      "stop_conditions": [],
-      "title": "Address PR #217 review: complete the open-todo recovery notes in OPERATIONS.md and record the recovery evidence (bead home-manager-n604)",
-      "todo_ids": [
-        "feat_01m8s39mvn7znxz0"
-      ],
-      "unknowns": [],
-      "unresolved_contradictions": [],
-      "updated_at": "1796138672Z"
-    },
     "trajectory": {
       "active_boundaries": [
-        "Current claimed task and isolated work branch"
+        "modules/paphos only; no other host changes"
       ],
-      "artifact_hash": "sha256:6c5d37cb2100d78a2233261daefbd21d3c2988e451771fd0682090b2e6ed9829",
+      "artifact_hash": "sha256:75cdcc4189272f806262da3320cddfaaefdcc9ec20d7ab94f1fcb354399ce843",
       "checks": [
         {
-          "name": "pr217_ci_validate",
+          "name": "just-check-precommit",
           "status": "passed"
         },
         {
-          "name": "pr217_decapod_validate",
-          "status": "passed"
-        },
-        {
-          "name": "qa_verify_recover",
+          "name": "paphos-generation-120-marble-ssh",
           "status": "passed"
         }
       ],
-      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+            "intent_id": "intent:marble-paphos-ssh",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+            "intent_id": "intent:marble-paphos-ssh",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M8S3A1EPK4WPW9KVQWMQC367",
+            "detail": "trajectory:marble-paphos-ssh",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+            "intent_id": "intent:marble-paphos-ssh",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -201,30 +173,24 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M8S3A1EPK4WPW9KVQWMQC367": {
+          "marble-paphos-ssh": {
             "evidence_only": true,
-            "id": "branch_01M8S3A1EPK4WPW9KVQWMQC367",
-            "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
+            "id": "marble-paphos-ssh",
+            "intent_id": "intent:marble-paphos-ssh",
             "steps": [
               {
                 "action": "trajectory.record",
-                "command": "decapod todo claim/yield/done for code_01m8qy155mvcjmzx test_01m8fvd3017aj4x1 code_01m8g2awbg8ydea3 code_01m8h9j7g016ar8m code_01m8n9y7cm2atd03",
                 "custody_event_id": "event:4",
                 "observations": [
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  "PR #217 recover: recovered=5 status=ok validation_epoch=ve_79d5cd5b8d2b556a",
-                  "PR #217 decapod validate at 8a070e5c: pass=192 fail=0; merged as 05808efb",
-                  "Approval 01M8S201S0KRP0R5JEDMXM6GPT for transition 56fa827e (operator); lineage node F_01M8S1Q7QZMP44BSMZ3QR07F8Z + depends_on edge from F_01M8N9Y7F0S72M00HNQY3HFWCH",
-                  "test_01m8s0ypb070s44v done --validated before merge of PR #217"
+                  "modules/paphos/system.nix",
+                  "modules/paphos/_keys.nix"
                 ],
                 "proof_refs": [
-                  "qa_verify_recover",
-                  "pr217_decapod_validate",
-                  "pr217_ci_validate"
+                  "paphos-generation-120-marble-ssh",
+                  "just-check-precommit"
                 ],
                 "scope": [
-                  "root"
+                  "modules/paphos/_keys.nix modules/paphos/system.nix .decapod/managed/specs/OPERATIONS.md"
                 ],
                 "sequence": 4,
                 "validation_findings": []
@@ -233,36 +199,21 @@
           }
         }
       },
-      "declared_commands": [
-        "decapod data federation add/link (operator): F_01M8S1Q7QZMP44BSMZ3QR07F8Z",
-        "decapod govern policy approve --id 56fa827e835f8fe5555ad61653d7ac6b6aa019359469d6c50c9c671891312ec2 --scope repo.pr-readiness.v1 (operator)",
-        "decapod qa verify recover --json --artifact (5 work units)",
-        "decapod todo claim/yield/done for code_01m8qy155mvcjmzx test_01m8fvd3017aj4x1 code_01m8g2awbg8ydea3 code_01m8h9j7g016ar8m code_01m8n9y7cm2atd03"
-      ],
-      "destination": "pull request",
-      "evidence": [
-        "Approval 01M8S201S0KRP0R5JEDMXM6GPT for transition 56fa827e (operator); lineage node F_01M8S1Q7QZMP44BSMZ3QR07F8Z + depends_on edge from F_01M8N9Y7F0S72M00HNQY3HFWCH",
-        "PR #217 decapod validate at 8a070e5c: pass=192 fail=0; merged as 05808efb",
-        "PR #217 recover: recovered=5 status=ok validation_epoch=ve_79d5cd5b8d2b556a",
-        "test_01m8s0ypb070s44v done --validated before merge of PR #217"
-      ],
+      "declared_commands": [],
+      "evidence": [],
       "inspected_files": [
-        ".decapod/managed/specs/OPERATIONS.md"
+        "modules/paphos/_keys.nix",
+        "modules/paphos/system.nix"
       ],
-      "intent_id": "intent:change_01M8S3A1E1RJK5AZ9JNY5Q2RKY",
-      "modified_files": [
-        ".decapod/managed/specs/OPERATIONS.md"
-      ],
-      "next_transitions": [
-        "Refine plan and declare falsifiable checks"
-      ],
+      "intent_id": "intent:marble-paphos-ssh",
+      "modified_files": [],
       "repo_scope": [
-        "root"
+        "modules/paphos/_keys.nix modules/paphos/system.nix .decapod/managed/specs/OPERATIONS.md"
       ],
-      "run_id": "branch_01M8S3A1EPK4WPW9KVQWMQC367",
+      "run_id": "marble-paphos-ssh",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "feat_01m8s39mvn7znxz0",
+      "task_id": "code_01m8s328endv427m",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

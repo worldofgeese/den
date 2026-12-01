@@ -1,7 +1,24 @@
 {den, ...}: {
-  den.aspects.paphos.nixos = {...}: let
+  den.aspects.paphos.nixos = {pkgs, ...}: let
     worldofgeeseGithubSshKeys = import ../_github-ssh-keys.nix;
     keys = import ./_keys.nix;
+
+    # Marble logs in with the owner's reach (openclaw-config ADR-0007, bead
+    # home-manager-832c.12.24). This shim logs, it does not filter: it writes one
+    # journal line per request under tag marble (`journalctl -t marble`) and then
+    # runs the command unchanged as kypris, interactive logins included. The
+    # from= pair is loving-kypris's LAN and tailnet address: it only stops a
+    # stolen copy of the key being used anywhere else. Same shape as
+    # openclaw-config marble/host-shell.sh on loving-kypris.
+    marbleLoginShim = pkgs.writeShellScript "marble-login-shim" ''
+      cmd=''${SSH_ORIGINAL_COMMAND-}
+      if [ -z "$cmd" ]; then
+        ${pkgs.util-linux}/bin/logger -t marble --size 65536 -- "ssh: interactive shell from ''${SSH_CLIENT%% *}"
+        exec ${pkgs.bashInteractive}/bin/bash -l
+      fi
+      ${pkgs.util-linux}/bin/logger -t marble --size 65536 -- "ssh: $cmd"
+      exec ${pkgs.bashInteractive}/bin/bash -c "$cmd"
+    '';
   in {
     system.stateVersion = "25.11";
 
@@ -55,7 +72,10 @@
       description = "Loving Kypris";
       extraGroups = ["networkmanager" "wheel"];
       openssh.authorizedKeys.keyFiles = [worldofgeeseGithubSshKeys];
-      openssh.authorizedKeys.keys = keys.remote ++ keys.local;
+      openssh.authorizedKeys.keys =
+        keys.remote
+        ++ keys.local
+        ++ [''from="192.168.99.134,100.80.28.13",command="${marbleLoginShim}" ${keys.marble}''];
     };
 
     security.sudo.extraRules = [

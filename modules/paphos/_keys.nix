@@ -25,4 +25,10 @@
   local = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILDJoQwR2VX/GixAthlOPkA8kfGh+5wXF3mjd9lnwCUi kypris@paphos"
   ];
+
+  # Marble's own key (the Gas City factory on loving-kypris; private half at
+  # /srv/marble/state/ssh/id_ed25519 inside the marble container). It logs in as
+  # kypris with the owner's reach (openclaw-config ADR-0007, bead
+  # home-manager-832c.12.24); system.nix pins it with from= and a logging shim.
+  marble = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG1585OVB5HicdmLgyiMuSRSHFAKc9fKdoSRqQvSo1WX marble@loving-kypris";
 }

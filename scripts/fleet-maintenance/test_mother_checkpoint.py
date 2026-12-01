@@ -225,5 +225,39 @@ class CheckpointTests(unittest.TestCase):
         self.assertEqual(list(self.config.staging.iterdir()), [])
 
 
+    def test_a_failed_nas_operation_names_the_helper_message(self) -> None:
+        # bead home-manager-832c.8.9: "The NAS prepare operation failed" alone
+        # hid that the helper had rejected a container mount.
+        stderr = b'{"status": "failed", "error_type": "RecoveryError", "message": "Application mount changed: jellyfin"}\n'
+        failed = checkpoint.subprocess.CompletedProcess([], 1, b"", stderr)
+        with patch.object(checkpoint.subprocess, "run", return_value=failed):
+            with self.assertRaisesRegex(checkpoint.CheckpointError,
+                                        r"^The NAS prepare operation failed \(exit 1\): Application mount changed: jellyfin$"):
+                checkpoint.nas_json("prepare", b"")
+        ssh = checkpoint.subprocess.CompletedProcess([], 255, b"", b"ssh: connect to host port 2235: No route\x1b[0m\nmore\n")
+        with patch.object(checkpoint.subprocess, "run", return_value=ssh):
+            with self.assertRaisesRegex(checkpoint.CheckpointError, r"^The NAS plan operation failed \(exit 255\)$"):
+                checkpoint.nas_json("plan", b"")
+        silent = checkpoint.subprocess.CompletedProcess([], 1, b"", b"")
+        with patch.object(checkpoint.subprocess, "run", return_value=silent):
+            with self.assertRaisesRegex(checkpoint.CheckpointError, r"failed \(exit 1\)$"):
+                checkpoint.nas_json("plan", b"")
+        long = json.dumps({"status": "failed", "message": "x" * 5000}).encode()
+        self.assertEqual(len(checkpoint.helper_message(long)), 300)
+
+    def test_the_outcome_reaches_the_journal_not_only_swamp(self) -> None:
+        lines: list[tuple[int, str]] = []
+        with patch.object(checkpoint, "journal", side_effect=lambda priority, line: lines.append((priority, line))), \
+                patch.object(checkpoint.Configuration, "load", side_effect=checkpoint.CheckpointError(
+                    "The backup configuration differs from its approved binding")), \
+                patch.object(checkpoint.sys, "argv", ["mother_checkpoint.py", "--config", "/x", "--execute"]), \
+                patch.object(checkpoint.sys, "stderr", io.StringIO()):
+            with self.assertRaises(SystemExit):
+                checkpoint.main()
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(lines[0][0], checkpoint.syslog.LOG_ERR)
+        self.assertIn("differs from its approved binding", json.loads(lines[0][1])["message"])
+
+
 if __name__ == "__main__":
     unittest.main()

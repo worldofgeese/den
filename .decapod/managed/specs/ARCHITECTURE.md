@@ -758,13 +758,13 @@ delete the stopgap.
 
 Swamp authentication uses a private API-key file outside the repository. The installed CLI and its runtime state do not yet form a scheduled recovery or update service. The archive helper does not control DSM, SRM, firmware, reboots, or the other backup jobs.
 
-`scripts/fleet-maintenance/mother_checkpoint.py` is the caller for the limited checkpoint. It holds a local lock and keeps a private journal. It compares the approved Zerobyte binding before a backup request. It requires a new snapshot and an independent native restore before cleanup. Its failure path preserves the incomplete state for review instead of replaying an uncertain request. A systemd user timer on loving-kypris starts the caller through a Swamp workflow at 00:30 UTC each day. Swamp records each run. The design does not use `swamp serve`, because that server can run shell behaviors for any local client. After each verified run, loving-kypris refreshes a heartbeat file on paphos through a restricted key. `paphos-health-check` alerts when the heartbeat is absent or older than 36 hours.
+`scripts/fleet-maintenance/mother_checkpoint.py` is the caller for the limited checkpoint. It holds a local lock and keeps a private journal. It compares the approved Zerobyte binding before a backup request. The binding hash covers the disabled Zerobyte job's cron, so openclaw-config `marble/city/assets/zerobyte-schedules.json` pins that cron (`"pinnedCron": "0 3 * * *"`) and the schedule stagger does not move it. On 2026-11-30 the stagger moved it and the next checkpoint failed. It requires a new snapshot and an independent native restore before cleanup. Its failure path preserves the incomplete state for review instead of replaying an uncertain request. A systemd user timer on loving-kypris starts the caller through a Swamp workflow at 00:30 UTC each day. Swamp records each run. The design does not use `swamp serve`, because that server can run shell behaviors for any local client. After each verified run, loving-kypris refreshes a heartbeat file on paphos through a restricted key. `paphos-health-check` alerts when the heartbeat is absent or older than 36 hours.
 
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `f8c5bb93d8015d31c23ef0a27e99bcdddbdd913e83783c675498269d924449b9`
+- Repository signal fingerprint: `99396109f4f96563fa1f83b8ca1fe70232efd8ec442e803affb28bbd9fb6bc33`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (19 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

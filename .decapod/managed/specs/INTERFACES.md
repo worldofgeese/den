@@ -534,7 +534,7 @@ Make the container once with `just dagger-check`, then call for example
 
 ## Mother Recovery Commands
 
-`scripts/fleet-maintenance/mother_recovery.py` exposes `plan`, `prepare`, `stream RUN_ID`, and `cleanup RUN_ID`. The default `plan` command reads state without snapshots or filesystem changes. `prepare` returns a JSON receipt with the run identifier, archive size, and SHA-256. A ready receipt requires successful archive creation and deletion of the temporary source snapshots.
+`scripts/fleet-maintenance/mother_recovery.py` exposes `plan`, `prepare`, `stream RUN_ID`, and `cleanup RUN_ID`. The default `plan` command reads state without snapshots or filesystem changes. `prepare` returns a JSON receipt with the run identifier, archive size, and SHA-256. The container mount check treats `/var/services/homes/taohansen` as the Synology alias of `/volume1/homes/taohansen`. A ready receipt requires successful archive creation and deletion of the temporary source snapshots.
 
 `stream RUN_ID` writes binary archive data to stdout. Its caller must direct those bytes to a private file, not a text log. `cleanup RUN_ID` requires the exact owned run identifier. It checks the private directory, state, and any remaining snapshot UUID before deletion.
 
@@ -542,7 +542,7 @@ The helper refuses unknown persistent mounts, source escapes, substituted symlin
 
 Zerobyte 0.44 uses its organization recovery key for a new repository. `customPassword` only selects a key when `isExistingRepository` is true. An API response that accepts the field does not prove independent recovery. The native Restic test must use the exported organization key.
 
-`mother_checkpoint.py --config FILE` checks local prerequisites and the dedicated Zerobyte binding. `--execute` also prepares, transfers, backs up, restores, and cleans the new source. The configuration identifies the two resources, private paths, secret files, and approved binding hash. The caller prints a bounded JSON result and excludes external program output from its error text.
+`mother_checkpoint.py --config FILE` checks local prerequisites and the dedicated Zerobyte binding. `--execute` also prepares, transfers, backs up, restores, and cleans the new source. The configuration identifies the two resources, private paths, secret files, and approved binding hash. The caller prints a bounded JSON result and excludes external program output from its error text. It copies the same outcome line to syslog as `mother-checkpoint`, so `journalctl --user -u mother-recovery-checkpoint` shows it without `swamp data query`, which needs a swamp-club login. A failed NAS step names its exit code and, when the helper printed one, the helper's own fixed JSON `message`; other stderr, such as ssh errors, stays out.
 
 `completed_snapshot` requires a newer `lastBackupAt`, status `success`, no error, and no active backup task. It also requires a new snapshot identifier, the correct job tag, the expected source path, and a timestamp after the trigger. A `warning` result cannot pass.
 
@@ -605,7 +605,7 @@ ownership that is easy to break:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `f8c5bb93d8015d31c23ef0a27e99bcdddbdd913e83783c675498269d924449b9`
+- Repository signal fingerprint: `99396109f4f96563fa1f83b8ca1fe70232efd8ec442e803affb28bbd9fb6bc33`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (19 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

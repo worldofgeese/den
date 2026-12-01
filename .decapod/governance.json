@@ -126,6 +126,11 @@
       "id": "cp-832c-8-9-2e",
       "summary": "SECURITY spec review recorded",
       "input_digest": "sha256:db23344809dd59a4746a8edc51b6811c3c8d63d7645952bd5e35eacd3b746fbb"
+    },
+    {
+      "id": "cp-832c-8-9-2f",
+      "summary": "Reviewed sources digest: scripts/fleet-maintenance files removed (moved to openclaw-config); inventory otherwise unchanged",
+      "input_digest": "sha256:5f2b892bb981fb27f54c9d564dc355e1875a642e9be83c0439a7bccc709602d7"
     }
   ],
   "intents": {

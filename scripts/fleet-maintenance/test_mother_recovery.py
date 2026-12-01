@@ -111,6 +111,23 @@ class RecoveryBoundaryTests(unittest.TestCase):
         with self.assertRaises(recovery.RecoveryError):
             recovery.validate_containers([])
 
+    def test_the_synology_homes_alias_is_the_same_mount(self) -> None:
+        # 2026-11-29: a recreated container reported /var/services/homes/...,
+        # the prepare step rejected it as a changed mount, and three checkpoint
+        # runs failed (bead home-manager-832c.8.9).
+        name, mounts = next((n, m) for n, m in recovery.EXPECTED_MOUNTS.items()
+                            if any(v.startswith("/volume1/homes/taohansen/") for v in m.values()))
+        containers: List[Dict[str, Any]] = [
+            {"Name": "/" + other, "Mounts": [
+                {"Destination": d, "Source": v.replace("/volume1/homes/taohansen", "/var/services/homes/taohansen", 1)
+                 if other == name else v}
+                for d, v in expected.items()
+            ]}
+            for other, expected in recovery.EXPECTED_MOUNTS.items()
+        ]
+        recovery.validate_containers(containers)
+        self.assertEqual(recovery.canonical_source("/var/services/homes/taohansenx"), "/var/services/homes/taohansenx")
+
     def test_fingerprint_ignores_only_unordered_mount_list_order(self) -> None:
         from copy import deepcopy
 

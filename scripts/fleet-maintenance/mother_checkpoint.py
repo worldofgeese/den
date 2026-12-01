@@ -16,6 +16,7 @@ import sqlite3
 import stat
 import subprocess
 import sys
+import syslog
 import tarfile
 import tempfile
 import time
@@ -210,11 +211,33 @@ def ssh_command(action: str, run_id: str | None, seconds: int) -> list[str]:
             "sudo", "-n", "python3", "-", *arguments]
 
 
+def helper_message(stderr: bytes) -> str:
+    """Return the NAS helper's own failure message, or an empty string.
+
+    mother_recovery.py prints one JSON object with a fixed, data-free message on
+    failure (it never forwards command output). Anything else, such as an ssh
+    error, is reduced to its first bounded line of printable text.
+    """
+    lines = stderr[-8192:].decode("utf-8", "replace").strip().splitlines()
+    if not lines:
+        return ""
+    try:
+        value = json.loads(lines[-1])
+    except ValueError:
+        value = None
+    text = value.get("message") if isinstance(value, dict) else lines[0]
+    if not isinstance(text, str):
+        return ""
+    return "".join(c for c in text if c.isprintable())[:300]
+
+
 def nas_json(action: str, helper: bytes, run_id: str | None = None) -> dict[str, Any]:
     result = subprocess.run(ssh_command(action, run_id, 7200 if action == "prepare" else 300),
                             input=helper, capture_output=True, timeout=7220 if action == "prepare" else 320)
     if result.returncode or len(result.stdout) > 1024**2:
-        raise CheckpointError(f"The NAS {action} operation failed")
+        detail = helper_message(result.stderr) if result.returncode else "oversized response"
+        raise CheckpointError(f"The NAS {action} operation failed (exit {result.returncode})"
+                              + (f": {detail}" if detail else ""))
     value = json.loads(result.stdout)
     if not isinstance(value, dict):
         raise CheckpointError("The NAS returned an unsupported response")
@@ -489,6 +512,22 @@ def checkpoint(config: Configuration, execute: bool) -> dict[str, Any]:
             raise
 
 
+def journal(priority: int, line: str) -> None:
+    """Copy the outcome line to the journal of the calling unit.
+
+    Swamp captures this process's stdout and stderr in its own data store, which
+    `swamp data query` only reads with a swamp-club login. The syslog socket is
+    attributed to the caller's cgroup, so the line appears in
+    `journalctl --user -u mother-recovery-checkpoint` (bead home-manager-832c.8.9).
+    """
+    try:
+        syslog.openlog("mother-checkpoint", 0, syslog.LOG_USER)
+        syslog.syslog(priority, line)
+        syslog.closelog()
+    except OSError:
+        pass
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
@@ -497,9 +536,14 @@ def main() -> None:
     try:
         result = checkpoint(Configuration.load(args.config), args.execute)
         print(json.dumps(result, sort_keys=True))
+        journal(syslog.LOG_INFO, json.dumps({key: result.get(key) for key in
+                                             ("status", "phase", "snapshot", "finished_at") if key in result},
+                                            sort_keys=True))
     except Exception as error:
-        print(json.dumps({"status": "failed", "error_type": type(error).__name__,
-                          "message": str(error) if isinstance(error, CheckpointError) else "Checkpoint operation failed"}), file=sys.stderr)
+        line = json.dumps({"status": "failed", "error_type": type(error).__name__,
+                           "message": str(error) if isinstance(error, CheckpointError) else "Checkpoint operation failed"})
+        print(line, file=sys.stderr)
+        journal(syslog.LOG_ERR, line)
         sys.exit(1)
 
 

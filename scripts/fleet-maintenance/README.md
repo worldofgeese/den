@@ -84,6 +84,14 @@ Without `--execute`, the runner only checks local prerequisites and the Zerobyte
 
 The runner keeps a private journal in `state_root`. If a run fails, inspect that journal before another attempt. It does not replay an uncertain backup request or delete an unknown temporary source. Restic restoration has the same byte limit as the source archive.
 
+## Diagnosing a failed run
+
+The runner writes its outcome line to the journal as `mother-checkpoint`, so `journalctl --user -u mother-recovery-checkpoint` shows the real error. Swamp keeps the same stderr in its data store, but `swamp data query` needs a swamp-club login. A failed NAS step includes the helper's own message, for example `The NAS prepare operation failed (exit 1): Application mount changed: jellyfin`.
+
+The Zerobyte job's cron is part of the approved binding. `marble/city/assets/zerobyte-schedules.json` in openclaw-config pins it with `"pinnedCron": "0 3 * * *"`, so the schedule applier does not move it. When `The backup configuration differs from its approved binding` appears, compare the job with that pin before you approve a new `binding_sha256`.
+
+A failed run leaves no heartbeat. paphos sends a Telegram alert when the heartbeat is older than 36 hours (`modules/paphos/ops.nix`).
+
 ## Deployment on loving-kypris
 
 The deployed copies live outside git. Copy `mother_checkpoint.py`, `mother_recovery.py`, `checkpoint-heartbeat.sh`, and this README to `~/.local/share/fleet-maintenance/checkpoint/`. The runner sends `mother_recovery.py` from that folder to mother.

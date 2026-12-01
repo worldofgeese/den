@@ -47,6 +47,25 @@ EXPECTED_MOUNTS = {
     "gluetun": {"/gluetun": "/volume1/homes/taohansen/docker/gluetun"},
     "dockhand": {"/app/data": "/volume1/homes/taohansen/docker/dockhand/data"},
 }
+# Synology exposes home directories through /var/services/homes as an alias of
+# /volume1/homes. Docker reports whichever path was used when the container was
+# created; both names identify the same inode. Normalize the alias before the
+# allowlist comparison so a path spelling change is not mistaken for a mount
+# change.
+SOURCE_ALIASES = {
+    "/var/services/homes/taohansen": "/volume1/homes/taohansen",
+}
+
+
+def canonical_source(value: str) -> str:
+    for alias, canonical in SOURCE_ALIASES.items():
+        if value == alias:
+            return canonical
+        if value.startswith(alias + "/"):
+            return canonical + value[len(alias):]
+    return value
+
+
 EXCLUDED_MOUNT_DESTINATIONS = {
     "/downloads", "/downloads/nzbget", "/intermediate", "/tv", "/movies", "/media/music",
     "/media/movies", "/media/tv", "/data/movies", "/data/tvshows",
@@ -142,7 +161,7 @@ def validate_containers(containers: List[Dict[str, Any]]) -> None:
     if set(by_name) != set(EXPECTED_MOUNTS):
         raise RecoveryError("Container coverage changed; review the recovery allowlist")
     for name, expected in EXPECTED_MOUNTS.items():
-        actual = {m.get("Destination"): m.get("Source") for m in by_name[name].get("Mounts", [])}
+        actual = {m.get("Destination"): canonical_source(m.get("Source")) for m in by_name[name].get("Mounts", [])}
         if any(actual.get(destination) != source for destination, source in expected.items()):
             raise RecoveryError("Application mount changed: " + name)
         if set(actual) - set(expected) - EXCLUDED_MOUNT_DESTINATIONS:

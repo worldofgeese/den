@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "58dd4c4817b04121ae0251ada55916d017a11396",
+    "accepted_commit": "1ee0493c10069e3b35f1f4e39aed8d879aa94ce1",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,39 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8QY2M0WB7TP1Q2QDC3SR71B",
-    "base_commit": "58dd4c4817b04121ae0251ada55916d017a11396",
+    "id": "change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
+    "base_commit": "1ee0493c10069e3b35f1f4e39aed8d879aa94ce1",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "gr04-gateway-direct",
-      "summary": "mahakala agents go direct to the LEGO gateway; headroom container removed from Guix Home",
-      "input_digest": "sha256:f228bc8a0bbcb0f7ff290d196eb26ed7c7ac16c90c322d9338846c43133d3c19"
-    },
-    {
-      "id": "gr04-rebase-pr214",
-      "summary": "Rebase onto origin/main after PR 214",
-      "input_digest": "sha256:1d03fba99bb201ac5263621aeebaf8b68e651870d1a6aab323dd632c2322ef2c"
-    },
-    {
-      "id": "gr04-rebase-bbr",
-      "summary": "Rebase onto origin/main after the BBR commit",
-      "input_digest": "sha256:cd2a5ace545d8ffc0ea25630baa519c7f9c3239b6a9471a8dd033214792b8835"
-    },
-    {
-      "id": "gr04-repin-sources",
-      "summary": "Re-pin reviewed_sources_digest for the changed source inventory",
-      "input_digest": "sha256:24bc88c5f5ccdd4b0d80fb0a2c4ef43a24652414c0deee0754436ef0bf772c8d"
-    },
-    {
-      "id": "gr04-claude-first-party",
-      "summary": "Record the Claude Code diagnostics-field finding",
-      "input_digest": "sha256:b5d6061e47e6575fde4c92670c943fa05d38a34194691abec38fee8295471a7b"
+      "id": "recover-merged-1",
+      "summary": "Record how to close open todos whose PR merged: claim, yield, done, then qa verify recover.",
+      "input_digest": "sha256:a4cf0063442b19a25474309dc712f6c3f824199fff8c084c37a837dd52eb18fe"
     }
   ],
   "intents": {
-    "intent:change_01M8QY2M0WB7TP1Q2QDC3SR71B": {
+    "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -139,14 +119,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8QY2M0WB7TP1Q2QDC3SR71B",
+      "id": "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "mahakala: route coding agents direct to LEGO gateway, retire headroom (bead home-manager-gr04)",
-      "refined_intent": "mahakala: route coding agents direct to LEGO gateway, retire headroom (bead home-manager-gr04)",
+      "raw_intent": "Recover five stale merged work units (n604, #199 #202 #204/#207 #211 #215) via qa verify recover (bead home-manager-n604)",
+      "refined_intent": "Recover five stale merged work units (n604, #199 #202 #204/#207 #211 #215) via qa verify recover (bead home-manager-n604)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -159,7 +139,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "mahakala: route coding agents direct to LEGO gateway, retire headroom (bead home-manager-gr04)",
+      "intent": "Recover five stale merged work units (n604, #199 #202 #204/#207 #211 #215) via qa verify recover (bead home-manager-n604)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -167,168 +147,57 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "mahakala: route coding agents direct to LEGO gateway, retire headroom (bead home-manager-gr04)",
+      "title": "Recover five stale merged work units (n604, #199 #202 #204/#207 #211 #215) via qa verify recover (bead home-manager-n604)",
       "todo_ids": [
-        "code_01m8qy155mvcjmzx"
+        "test_01m8s0ypb070s44v"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796100269Z"
+      "updated_at": "1796136257Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:2d917007de63f6b173d1a0f574f97cbbeb991efcbd2c260f3880b06a054acaee",
-      "checks": [
-        {
-          "name": "claude-code-direct-request",
-          "status": "passed"
-        },
-        {
-          "name": "gateway-direct-streaming-200",
-          "status": "passed"
-        },
-        {
-          "name": "guix-home-build-dry-run",
-          "status": "passed"
-        },
-        {
-          "name": "hm-deploy-mahakala",
-          "status": "passed"
-        },
-        {
-          "name": "just-check",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:f6fcfc9e0958327de3a651b7cd43df504e4d58a610a34df258397da5a087f6da",
+      "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8QY2M0WB7TP1Q2QDC3SR71B",
+            "intent_id": "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8QY2M0WB7TP1Q2QDC3SR71B",
+            "intent_id": "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01M8QY2M1Q4V7TY0P6DMBMGHAW",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01M8QY2M0WB7TP1Q2QDC3SR71B",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01M8QY2M1Q4V7TY0P6DMBMGHAW",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01M8QY2M0WB7TP1Q2QDC3SR71B",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01M8QY2M1Q4V7TY0P6DMBMGHAW": {
-            "evidence_only": true,
-            "id": "branch_01M8QY2M1Q4V7TY0P6DMBMGHAW",
-            "intent_id": "intent:change_01M8QY2M0WB7TP1Q2QDC3SR71B",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "modules/agent-providers/pi-providers.jq",
-                  "guix/container-updater.sh",
-                  ".decapod/managed/specs/.manifest.json",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  "CONTEXT.md",
-                  "Justfile",
-                  "docs/solutions/proxy-chain-and-harness-auth.md",
-                  "gateway.json",
-                  "guix/home-configuration.scm",
-                  "modules/agent-providers.nix",
-                  "modules/doom-emacs.nix",
-                  "modules/gateway.nix",
-                  "modules/pi.nix",
-                  "curl streaming POST /anthropic/v1/messages and /claude/v1/messages returned 200 with text OK (haiku 4.5)"
-                ],
-                "proof_refs": [
-                  "just-check",
-                  "guix-home-build-dry-run",
-                  "gateway-direct-streaming-200"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:5",
-                "observations": [
-                  "just deploy-mahakala-hm-only exit 0; pi/omp/cave models.json lego-claude baseUrl = gateway /anthropic; claude wrapper ANTHROPIC_BASE_URL = gateway /anthropic; claude -p returned OK after removing _CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL"
-                ],
-                "proof_refs": [
-                  "hm-deploy-mahakala",
-                  "claude-code-direct-request"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "curl streaming POST /anthropic/v1/messages and /claude/v1/messages returned 200 with text OK (haiku 4.5)",
-        "just deploy-mahakala-hm-only exit 0; pi/omp/cave models.json lego-claude baseUrl = gateway /anthropic; claude wrapper ANTHROPIC_BASE_URL = gateway /anthropic; claude -p returned OK after removing _CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL"
-      ],
-      "inspected_files": [
-        "guix/container-updater.sh",
-        "modules/agent-providers/pi-providers.jq"
-      ],
-      "intent_id": "intent:change_01M8QY2M0WB7TP1Q2QDC3SR71B",
-      "modified_files": [
-        ".decapod/managed/specs/.manifest.json",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        "CONTEXT.md",
-        "Justfile",
-        "docs/solutions/proxy-chain-and-harness-auth.md",
-        "gateway.json",
-        "guix/home-configuration.scm",
-        "modules/agent-providers.nix",
-        "modules/doom-emacs.nix",
-        "modules/gateway.nix",
-        "modules/pi.nix"
-      ],
+      "evidence": [],
+      "inspected_files": [],
+      "intent_id": "intent:change_01M8S0ZPZ8J9GT3FDE4Z1552ZZ",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8QY2M1Q4V7TY0P6DMBMGHAW",
+      "run_id": "branch_01M8S0ZQ00BSS9608CFAVDNQ4X",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m8qy155mvcjmzx",
+      "task_id": "test_01m8s0ypb070s44v",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

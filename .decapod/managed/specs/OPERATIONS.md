@@ -2036,7 +2036,7 @@ The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026
 
 ## Limited NAS Recovery Evidence
 
-The procedure is in `scripts/fleet-maintenance/README.md`. Bead `home-manager-zym` records the private deployment evidence. The first checkpoint passed native Restic `check --read-data` and a byte-identical archive restore on 2026-11-01. Three restored SQLite databases passed `PRAGMA quick_check`. The archive also contained all 14 PostgreSQL exports. These results do not prove a full NAS or application rebuild.
+The procedure is in openclaw-config `fleet-maintenance/README.md`; `scripts/fleet-maintenance/README.md` here points to it. Bead `home-manager-zym` records the private deployment evidence. The first checkpoint passed native Restic `check --read-data` and a byte-identical archive restore on 2026-11-01. Three restored SQLite databases passed `PRAGMA quick_check`. The archive also contained all 14 PostgreSQL exports. These results do not prove a full NAS or application rebuild.
 
 The organization recovery key has a separate copy in the Mac Keychain. The source receipt, encrypted snapshot, restore result, and key reference must describe the same repository. The operator deleted both owned NAS runs and the plaintext archive on loving-kypris after the restore passed. The encrypted snapshot remains.
 
@@ -2044,7 +2044,7 @@ The new recurring job stays disabled until each run prepares fresh source data a
 
 Swamp authentication passed with the supplied API key through `SWAMP_API_KEY_FILE`. The private key file has mode `0600`. Telemetry is disabled in the private Swamp profile. The CLI installation does not prove a scheduled service, a safe repair procedure, or an unattended firmware update. SRM recovery and an independent observer still need proof. The installed loving-kypris BIOS used the user's manual F7 selection, not an autonomous flash.
 
-The checkpoint caller passes offline tests for stale receipts, changed bindings, old success results, partial backups, bounded copies, and restored artifacts. Its simulated full run requires restoration before cleanup. Two live runs passed on 2026-11-01. A direct run made snapshot `88b1a016`. A run through the Swamp service made `02562414`. Each run restored a byte-identical archive and passed all its archive checks. The Zerobyte API has no per-repository key scopes. The user approved a dedicated key without expiry and with organization-wide access. The user timer `mother-recovery-checkpoint.timer` runs the workflow at 00:30 UTC each day. `paphos-health-check` reports `mother-checkpoint-stale-Nh` or `mother-checkpoint-never` when the heartbeat from loving-kypris stops.
+The checkpoint caller passes offline tests for stale receipts, changed bindings, old success results, partial backups, bounded copies, and restored artifacts. Its simulated full run requires restoration before cleanup. Two live runs passed on 2026-11-01. A direct run made snapshot `88b1a016`. A run through the Swamp service made `02562414`. Each run restored a byte-identical archive and passed all its archive checks. The Zerobyte API has no per-repository key scopes. The user approved a dedicated key without expiry and with organization-wide access. The user timer `mother-recovery-checkpoint.timer` runs the workflow at 00:30 UTC each day. `paphos-health-check` reports `mother-checkpoint-stale-Nh` or `mother-checkpoint-never` when the heartbeat from loving-kypris stops. Since 2026-12-01 a failed run also alerts on Telegram within minutes through `fleet-alert@` (bead home-manager-832c.8.9.1), and the daily `host-drift.timer` reports an installed checkpoint file that differs from openclaw-config (bead home-manager-832c.8.9.2).
 
 ## Deploy Report and loving-kypris Liveness
 
@@ -2177,7 +2177,7 @@ rather than at boot; check `cat /sys/bus/usb/devices/1-5/power/control` (expect
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `99396109f4f96563fa1f83b8ca1fe70232efd8ec442e803affb28bbd9fb6bc33`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (19 files), `terraform/` (1 files)
+- Repository signal fingerprint: `85364e6f88e8ca8a3cd0fee79e5b818be22baaa2663f8f25684e8ca745e154e1`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (15 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

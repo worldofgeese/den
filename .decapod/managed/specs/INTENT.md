@@ -205,7 +205,7 @@ deploy of M-02877 uses only inputs that CI checked (plan P6).
 
 ## Limited NAS Recovery
 
-The repository supplies code and tests for the approved NAS recovery set. `scripts/fleet-maintenance/mother_recovery.py` prepares configuration and application data from mother. The user selected loving-kypris as the destination. Bulk media, downloads, Docker images, and the Drive internal repository stay outside this scope.
+The openclaw-config repository supplies code and tests for the approved NAS recovery set; they moved there from `scripts/fleet-maintenance/` (bead home-manager-832c.8.9.2). Its `fleet-maintenance/mother_recovery.py` prepares configuration and application data from mother. The user selected loving-kypris as the destination. Bulk media, downloads, Docker images, and the Drive internal repository stay outside this scope.
 
 An encrypted backup must pass an independent read and restore test before the operator deletes its plaintext source copies. A local Btrfs snapshot does not protect against loss of the NAS. A partial restore test does not prove a full NAS rebuild or a supported DSM downgrade.
 
@@ -226,7 +226,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `99396109f4f96563fa1f83b8ca1fe70232efd8ec442e803affb28bbd9fb6bc33`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (19 files), `terraform/` (1 files)
+- Repository signal fingerprint: `85364e6f88e8ca8a3cd0fee79e5b818be22baaa2663f8f25684e8ca745e154e1`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (15 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

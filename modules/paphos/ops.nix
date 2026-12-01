@@ -12,7 +12,7 @@
   haTailnetName = "home-assistant.hound-celsius.ts.net";
   hostKeys = import ../_host-keys.nix;
   # loving-kypris refreshes this file after each verified Mother recovery
-  # checkpoint (scripts/fleet-maintenance/checkpoint-heartbeat.sh). The key
+  # checkpoint (openclaw-config fleet-maintenance/checkpoint-heartbeat.sh). The key
   # can only write the current time to this one file.
   heartbeatDir = "/var/lib/fleet-heartbeat";
   motherCheckpointKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPQtJL7eaPwnIbpe2Ur3/kEaKvP95f3r9p/1JJc9cyBI fleet-heartbeat@loving-kypris";

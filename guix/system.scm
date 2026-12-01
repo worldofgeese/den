@@ -427,7 +427,16 @@
                       ("vm.vfs_cache_pressure" . "50")
                       ("vm.min_free_kbytes" . "65536")
                       ("vm.watermark_scale_factor" . "200")
-                      ("vm.page-cluster" . "0"))))))
+                      ("vm.page-cluster" . "0")
+                      ;; BBR instead of cubic. Measured on the phone-backup
+                      ;; uploads over a 200 ms RTT path with 1-2% loss: cubic
+                      ;; treats every loss as congestion and settled at ~40-95
+                      ;; KiB/s per ssh stream (2.1 MB/s aggregate over 30
+                      ;; streams); BBR held the same 30 streams at 5.7-6.2 MB/s
+                      ;; of payload, 8-10 MB/s on the wire. See bbr-modules and
+                      ;; bbr-sysctl below for why the settings are re-applied.
+                      ("net.core.default_qdisc" . "fq")
+                      ("net.ipv4.tcp_congestion_control" . "bbr"))))))
     (elogind-service-type config =>
                           (elogind-configuration (inherit config)
                                                  (handle-power-key 'suspend)
@@ -922,6 +931,35 @@ root ALL=(ALL) ALL
              (tailscale-configuration
               (tailscale tailscale-direct-resolv)))
     (simple-service 'msr-module kernel-module-loader-service-type '("msr"))
+
+    ;; tcp_bbr and sch_fq ship as loadable modules on this kernel, so
+    ;; net.ipv4.tcp_congestion_control=bbr above only sticks once they are
+    ;; loaded. The sysctl service has no ordering requirement at all, so at
+    ;; boot it can run before kernel-module-loader and silently leave the host
+    ;; on cubic; bbr-sysctl re-applies the two keys after the modules exist.
+    (simple-service 'bbr-modules kernel-module-loader-service-type
+                    '("tcp_bbr" "sch_fq"))
+    (simple-service 'bbr-sysctl shepherd-root-service-type
+                    (list
+                     (shepherd-service
+                      (provision '(bbr-sysctl))
+                      (requirement '(kernel-module-loader user-processes))
+                      (documentation "Re-apply the BBR sysctls after their modules load.")
+                      ;; procps installs sysctl in sbin, not bin: "/bin/sysctl"
+                      ;; made the first activation fail with ENOENT at 05:41.
+                      (one-shot? #t)
+                      (stop #~(const #t))
+                      (start #~(lambda _
+                                 (and (zero? (system* #$(file-append
+                                                          (specification->package "procps")
+                                                          "/sbin/sysctl")
+                                                      "-q" "-w"
+                                                      "net.core.default_qdisc=fq"))
+                                      (zero? (system* #$(file-append
+                                                          (specification->package "procps")
+                                                          "/sbin/sysctl")
+                                                      "-q" "-w"
+                                                      "net.ipv4.tcp_congestion_control=bbr"))))))))
 
     ;; Power & thermal management (Dell XPS 13 9380)
     ;; See .rpi/designs/2026-05-14-power-thermal-optimization.md for revert instructions

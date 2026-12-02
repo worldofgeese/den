@@ -16,6 +16,10 @@
   # can only write the current time to this one file.
   heartbeatDir = "/var/lib/fleet-heartbeat";
   motherCheckpointKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPQtJL7eaPwnIbpe2Ur3/kEaKvP95f3r9p/1JJc9cyBI fleet-heartbeat@loving-kypris";
+  # Marble refreshes ${heartbeatDir}/marble every 5m from deadman-ping.py
+  # (bead home-manager-832c.15.6), providing a LAN/Tailscale off-box watchdog
+  # independent of Cloudflare and the internet.
+  marbleHeartbeatKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG1585OVB5HicdmLgyiMuSRSHFAKc9fKdoSRqQvSo1WX marble@loving-kypris";
 in {
   den.aspects.paphos.nixos = {
     config,
@@ -97,6 +101,27 @@ in {
         fi
       else
         record_failure mother-checkpoint-never
+      fi
+
+      # Off-box Marble watchdog (bead home-manager-832c.15.6): once Marble has
+      # sent its first LAN/Tailscale heartbeat, alert if it goes silent >45m.
+      # Evaluated on the hourly timer (45-115m effective latency).
+      marble_beat_file="${heartbeatDir}/marble"
+      if [[ -f "$marble_beat_file" ]]; then
+        marble_epoch=$(${coreutils}/bin/cat "$marble_beat_file")
+        if [[ "$marble_epoch" =~ ^[0-9]+$ ]]; then
+          marble_age_mins=$(( ($(${coreutils}/bin/date +%s) - marble_epoch) / 60 ))
+          if [[ "$marble_age_mins" -gt 45 ]]; then
+            record_failure "marble-heartbeat-stale-''${marble_age_mins}m"
+          fi
+        fi
+      fi
+
+      # Standby recovery readiness: verify Forgejo holds kypris/openclaw-config
+      # locally on disk (works for private repos and independently of Forgejo HTTP).
+      standby_repo="/var/lib/forgejo/repositories/kypris/openclaw-config.git"
+      if ! ${pkgs.git}/bin/git -c "safe.directory=$standby_repo" --git-dir="$standby_repo" rev-parse --verify --quiet refs/heads/main >/dev/null 2>&1; then
+        record_failure marble-standby-repo-unhealthy
       fi
 
       # An installed kernel that is not booted means unattended reboots are not
@@ -365,6 +390,7 @@ in {
       shell = pkgs.bash;
       openssh.authorizedKeys.keys = [
         ''restrict,from="192.168.99.134,100.80.28.13",command="${coreutils}/bin/date +%s > ${heartbeatDir}/mother-checkpoint" ${motherCheckpointKey}''
+        ''restrict,from="192.168.99.134,100.80.28.13",command="t=$(${coreutils}/bin/mktemp ${heartbeatDir}/.marble.XXXXXX) && ${coreutils}/bin/date +%s > \"$t\" && ${coreutils}/bin/mv -f \"$t\" ${heartbeatDir}/marble" ${marbleHeartbeatKey}''
       ];
     };
 

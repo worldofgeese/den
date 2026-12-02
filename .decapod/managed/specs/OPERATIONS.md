@@ -1275,6 +1275,17 @@ alerts:
 The last two catch upgrades that stop landing without a failed unit. That is
 how paphos ran kernel 7.0.3 for 175 days with 7.3 installed.
 
+paphos also acts as an off-box LAN watchdog for Marble (`modules/paphos/ops.nix`,
+`home-manager-832c.15.6`): `users.users.fleet-heartbeat` authorizes
+`marble@loving-kypris` (from `modules/paphos/_keys.nix`) with a restricted
+command that atomically writes the current Unix epoch to
+`/var/lib/fleet-heartbeat/marble`. On the hourly health check timer (45–115 min
+effective detection latency once the first heartbeat lands — confirm the first
+heartbeat after deploy), paphos alerts on Telegram if `marble` is stale for >45
+minutes (`marble-heartbeat-stale-<n>m`) or if the local Forgejo bare repo
+`/var/lib/forgejo/repositories/kypris/openclaw-config.git` lacks `refs/heads/main`
+(`marble-standby-repo-unhealthy`).
+
 Unattended reboot on paphos: the LUKS root unlocks through Tang, which is
 network-bound disk encryption. `boot.initrd.clevis` holds the passphrase
 sealed to the Tang server on mother (`192.168.99.200:7500`). That server is a

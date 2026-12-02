@@ -105,20 +105,23 @@ in {
 
       # Off-box Marble watchdog (bead home-manager-832c.15.6): once Marble has
       # sent its first LAN/Tailscale heartbeat, alert if it goes silent >45m.
+      # Evaluated on the hourly timer (45-115m effective latency).
       marble_beat_file="${heartbeatDir}/marble"
       if [[ -f "$marble_beat_file" ]]; then
         marble_epoch=$(${coreutils}/bin/cat "$marble_beat_file")
-        [[ "$marble_epoch" =~ ^[0-9]+$ ]] || marble_epoch=0
-        marble_age_mins=$(( ($(${coreutils}/bin/date +%s) - marble_epoch) / 60 ))
-        if [[ "$marble_age_mins" -gt 45 ]]; then
-          record_failure "marble-heartbeat-stale-''${marble_age_mins}m"
+        if [[ "$marble_epoch" =~ ^[0-9]+$ ]]; then
+          marble_age_mins=$(( ($(${coreutils}/bin/date +%s) - marble_epoch) / 60 ))
+          if [[ "$marble_age_mins" -gt 45 ]]; then
+            record_failure "marble-heartbeat-stale-''${marble_age_mins}m"
+          fi
         fi
       fi
 
       # Standby recovery readiness: verify Forgejo holds kypris/openclaw-config
-      # locally so Marble's city config is always recoverable from paphos.
-      if ! ${curl}/bin/curl -fsS --max-time 10 http://127.0.0.1:3000/kypris/openclaw-config >/dev/null; then
-        record_failure marble-standby-repo-unreachable
+      # locally on disk (works for private repos and independently of Forgejo HTTP).
+      standby_repo="/var/lib/forgejo/repositories/kypris/openclaw-config.git"
+      if ! ${pkgs.git}/bin/git -c "safe.directory=$standby_repo" --git-dir="$standby_repo" rev-parse --verify --quiet refs/heads/main >/dev/null 2>&1; then
+        record_failure marble-standby-repo-unhealthy
       fi
 
       # An installed kernel that is not booted means unattended reboots are not
@@ -387,7 +390,7 @@ in {
       shell = pkgs.bash;
       openssh.authorizedKeys.keys = [
         ''restrict,from="192.168.99.134,100.80.28.13",command="${coreutils}/bin/date +%s > ${heartbeatDir}/mother-checkpoint" ${motherCheckpointKey}''
-        ''restrict,from="192.168.99.134,100.80.28.13",command="${coreutils}/bin/date +%s > ${heartbeatDir}/marble" ${marbleHeartbeatKey}''
+        ''restrict,from="192.168.99.134,100.80.28.13",command="t=$(${coreutils}/bin/mktemp ${heartbeatDir}/.marble.XXXXXX) && ${coreutils}/bin/date +%s > \"$t\" && ${coreutils}/bin/mv -f \"$t\" ${heartbeatDir}/marble" ${marbleHeartbeatKey}''
       ];
     };
 

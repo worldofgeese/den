@@ -116,6 +116,11 @@
       "id": "cp-paphos-watchdog-final",
       "summary": "Off-box Marble LAN heartbeat watchdog and Forgejo standby check ready for PR",
       "input_digest": "sha256:5763d7f2ca341b88acbccc368c5e1b0a619b35d403405fd6437808821e11876f"
+    },
+    {
+      "id": "cp-paphos-watchdog-review",
+      "summary": "Address pr-reviewer findings: on-disk git standby check, atomic heartbeat write, accurate OPERATIONS.md wording",
+      "input_digest": "sha256:4e06ed0c78841cf25aafc56f9849b14f69f02a1fab9fbf411261eb949dff765e"
     }
   ],
   "intents": {

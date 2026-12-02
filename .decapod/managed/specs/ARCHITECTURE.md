@@ -550,6 +550,21 @@ file. Since 2026-11-01 the backup goes over the LAN. Mother's
 `authorized_keys` accepts the backup key only from paphos' addresses
 (`from=`, since 2026-10-31), and over MagicDNS mother refused it.
 
+### SSH Agent Policy Belongs to `modules/ssh.nix`
+`modules/ssh.nix` is the only definition of `Host *`: it offers
+`~/.ssh/id_bulk_ed25519` alone, sets `IdentityAgent none` and
+`AddKeysToAgent no`, and makes prompts impossible (`BatchMode yes`,
+`NumberOfPasswordPrompts 0`). Since 2026-11-30 that keeps a gpg-agent refusal
+from becoming a pinentry dialog in unattended work. `modules/hosts.nix`
+includes `den.aspects.ssh` in every Home Manager host, so a host aspect that
+restates the same `settings."*"` key produces two `types.str` definitions with
+no merge function, and evaluation fails with "conflicting definition values".
+`modules/M-02877/dktaohan.nix` carried such a leftover
+(`"*".AddKeysToAgent = "yes"`, from May) and broke
+`darwinConfigurations.M-02877` until it was deleted on 2026-12-02. A host
+aspect may add host-specific keys, such as `github.com.IdentityFile` on
+M-02877, but must not restate a shared one.
+
 ### Homebrew Cask Upgrade Guard
 Activation's `brew bundle` upgrades casks, including self-updating ones. The
 self-updaters of apps in `/Applications` (ShipIt, Sparkle, JetBrains Toolbox)

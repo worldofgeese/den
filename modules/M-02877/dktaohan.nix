@@ -446,7 +446,6 @@
       # SSH base config (settings for *, github.com, fleet hosts) comes from
       # den.aspects.ssh. Only macOS-specific overrides here.
       programs.ssh.settings = {
-        "*".AddKeysToAgent = "yes";
         "github.com".IdentityFile = githubKey;
       };
 

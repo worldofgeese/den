@@ -1455,6 +1455,21 @@ uses a Nix wrapper that supplies both dependencies. A plain Python
 interpreter cannot import `gi`. Guix also has no `/usr/bin/python3`.
 The Suspend and Hibernate menu actions use Guix's `loginctl`, not `systemctl`.
 
+The brightness keys need write access to
+`/sys/class/backlight/<device>/brightness`, which the kernel creates root-only
+`0644`. eudev tags backlight devices `TAG+="seat"` for elogind's
+`Session.SetBrightness` and grants nothing else, while Omarchy's
+`omarchy-brightness-display` runs `brightnessctl`, which writes the sysfs file
+directly instead of going through elogind and discards its stderr. A denied
+write therefore left the OSD repainting the unchanged percentage.
+`guix/system.scm` installs `90-backlight-video-write.rules`, which runs
+`chgrp video` and `chmod g+w` on each backlight device for `add|change`, so a
+driver reload or `udevadm trigger` restores the mode. Verified on 2026-12-02:
+after `udevadm control --reload-rules` and
+`udevadm trigger --subsystem-match=backlight --action=change` the file is
+`root video 664`, `omarchy brightness display +5%` moves `intel_backlight`
+from 40000 to 45600 (33% to 38%), and `10%-` moves it back.
+
 The bar settings remain writable in `~/.config/omarchy/shell.json`.
 On 2026-11-02, this file used an opaque background and `alwaysShow` for
 `omarchy.indicators`. The clock used identical `format` and `formatAlt`

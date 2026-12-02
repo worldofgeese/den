@@ -861,6 +861,27 @@ root ALL=(ALL) ALL
                             "ACTION==\"change\", SUBSYSTEM==\"power_supply\", "
                             "KERNEL==\"AC\", "
                             "RUN+=\"" set-sustained-power-limit "\"\n"))))
+    ;; The brightness keys only move the OSD: /sys/class/backlight/*/brightness is
+    ;; root-only 0644, so Omarchy's omarchy-brightness-display (which shells out
+    ;; to brightnessctl) fails the set with stderr discarded and then repaints the
+    ;; OSD with the unchanged percentage. eudev tags backlight devices
+    ;; TAG+="seat" for elogind's Session.SetBrightness and nothing more, and
+    ;; brightnessctl writes the sysfs file directly instead of going through
+    ;; elogind, so the desktop user needs write access on the file itself.
+    ;; Verified live: chgrp video + chmod g+w on intel_backlight/brightness makes
+    ;; `brightnessctl set 5%+` move 40000 -> 46000. Matched on the backlight
+    ;; subsystem for every past and future backlight device, and on change as well
+    ;; as add so a driver reload or `udevadm trigger` restores the mode.
+    (simple-service 'backlight-video-write udev-service-type
+                    (list (file->udev-rule
+                           "90-backlight-video-write.rules"
+                           (mixed-text-file
+                            "90-backlight-video-write.rules"
+                            "ACTION==\"add|change\", SUBSYSTEM==\"backlight\", "
+                            "RUN+=\"" (file-append (specification->package "coreutils") "/bin/chgrp")
+                            " video /sys/class/backlight/%k/brightness\", "
+                            "RUN+=\"" (file-append (specification->package "coreutils") "/bin/chmod")
+                            " g+w /sys/class/backlight/%k/brightness\"\n"))))
     (service gnome-desktop-service-type
               (gnome-desktop-configuration
                (utilities

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "c991fa743f01cab2734caafaa763d050e2c0acf0",
+    "accepted_commit": "22dd41aadcb6780ff940668fdd9d928719850d1d",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,30 +97,29 @@
     }
   },
   "change": {
-    "id": "change_01M8TTHPJMFMDC2KN3HT2TCJAN",
-    "base_commit": "c991fa743f01cab2734caafaa763d050e2c0acf0",
+    "id": "change_01M8TX4F23WX3CW6V88QBKYFST",
+    "base_commit": "22dd41aadcb6780ff940668fdd9d928719850d1d",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-01m8tt-m02877-ssh",
-      "summary": "Delete the stale \"*\".AddKeysToAgent override in modules/M-02877/dktaohan.nix so modules/ssh.nix is the single definition of Host *, and record that ownership rule in ARCHITECTURE.md.",
-      "input_digest": "sha256:1cbfa3a1f0b60a92bcdebd7b9909734f8fedad17ed41038dcc77bf555d85d667",
-      "proof_refs": [
-        "nix eval of darwinConfigurations.M-02877 .ssh/config text renders exactly one 'AddKeysToAgent no' under Host *"
-      ]
+      "id": "cp-paphos-watchdog",
+      "summary": "Added off-box Marble LAN heartbeat watchdog and Forgejo standby check to modules/paphos/ops.nix and documented in OPERATIONS.md",
+      "input_digest": "sha256:65fe84b862fa7161d943ec7cabc0d9a3d9eaa311f85b5552cb375cda19265429"
     },
     {
-      "id": "cp-01m8tt-m02877-ssh-2",
-      "summary": "Delete the stale \"*\".AddKeysToAgent override in modules/M-02877/dktaohan.nix so modules/ssh.nix is the single definition of Host *, and record that ownership rule in ARCHITECTURE.md.",
-      "input_digest": "sha256:1afe12746cd60553253a820c3381648bf0f89ec93d1e617c353023af96267362",
-      "proof_refs": [
-        "nix eval of darwinConfigurations.M-02877 .ssh/config text renders exactly one 'AddKeysToAgent no' under Host *"
-      ]
+      "id": "cp-paphos-watchdog-approved",
+      "summary": "Plan approved per user directive; ready for PR",
+      "input_digest": "sha256:f0c1f4e0aadfa5a6f8941fc3b6da3ef783bab05c3b81762df17032445923f95b"
+    },
+    {
+      "id": "cp-paphos-watchdog-final",
+      "summary": "Off-box Marble LAN heartbeat watchdog and Forgejo standby check ready for PR",
+      "input_digest": "sha256:5763d7f2ca341b88acbccc368c5e1b0a619b35d403405fd6437808821e11876f"
     }
   ],
   "intents": {
-    "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN": {
+    "intent:change_01M8TX4F23WX3CW6V88QBKYFST": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -130,14 +129,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN",
+      "id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Fix conflicting AddKeysToAgent definitions for dktaohan on M-02877",
-      "refined_intent": "Fix conflicting AddKeysToAgent definitions for dktaohan on M-02877",
+      "raw_intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
+      "refined_intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -150,69 +149,40 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "darwinConfigurations.M-02877 fails to evaluate because home-manager.users.dktaohan.programs.ssh.settings.\"*\".data.AddKeysToAgent has two definitions: \"no\" from modules/ssh.nix:35 (den.aspects.ssh, included in every home by modules/hosts.nix) and \"yes\" from modules/M-02877/dktaohan.nix. Delete the stale host duplicate so modules/ssh.nix is the single authoritative Host * policy, which commit 559b7a4b chose so ssh never consults the agent and no pinentry prompt can interrupt unattended work.",
-      "phases": [
-        {
-          "completed": false,
-          "completed_at": null,
-          "description": "Remove \"*\".AddKeysToAgent from modules/M-02877/dktaohan.nix, keep the shared modules/ssh.nix definition, record the ownership rule in ARCHITECTURE.md, and prove the rendered ssh config has one AddKeysToAgent plus green CI.",
-          "entered": true,
-          "entered_at": "1796197028Z",
-          "entry_gates": [],
-          "exit_gates": [
-            {
-              "description": "modules/M-02877/dktaohan.nix no longer defines AddKeysToAgent and the rendered ~/.ssh/config has exactly one AddKeysToAgent no under Host *",
-              "required_artifacts": [],
-              "satisfied": true,
-              "satisfied_at": "1796197023Z",
-              "validation_checks": []
-            },
-            {
-              "description": "decapod validate passes and den/eval-M-02877 is green on the PR",
-              "required_artifacts": [],
-              "satisfied": false,
-              "satisfied_at": null,
-              "validation_checks": []
-            }
-          ],
-          "id": "1",
-          "name": "Drop the duplicate host definition and prove evaluation"
-        }
-      ],
+      "intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
+      "phases": [],
       "proof_hooks": [
-        "decapod validate",
-        "nix eval of the rendered .ssh/config text shows a single AddKeysToAgent no under Host *",
-        "den/eval-M-02877 passes in CI on macOS"
+        "decapod validate"
       ],
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Fix conflicting AddKeysToAgent definitions for dktaohan on M-02877",
+      "title": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
       "todo_ids": [
-        "feat_01m8tth3ekq1pk3m"
+        "feat_01m8tx2rxa2d59b0"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796197203Z"
+      "updated_at": "1796224862Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:82c6f414dc40ea330c9b1d4bb706c502abd5ff6cd2001ad910a3355b9c1c96e2",
+      "artifact_hash": "sha256:101a45446af3b2d36b997cbb32fcec8fecb655dcc86c28309d4427ff7850c435",
       "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN",
+            "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN",
+            "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
             "kind": "refined",
             "sequence": 3
           }
@@ -226,7 +196,7 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [],
-      "intent_id": "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN",
+      "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -234,10 +204,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8TTHPKKX57Z49T9NGGDD9ZR",
+      "run_id": "branch_01M8TX4F2RXZM7C12MZ5KF7EAK",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "feat_01m8tth3ekq1pk3m",
+      "task_id": "feat_01m8tx2rxa2d59b0",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "9ed809e0cb70671f2c81e98ec60d369608290e91",
+    "accepted_commit": "c991fa743f01cab2734caafaa763d050e2c0acf0",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,23 +97,30 @@
     }
   },
   "change": {
-    "id": "change_01M8TGJC38QA8KCG9EAM55J0K2",
-    "base_commit": "9ed809e0cb70671f2c81e98ec60d369608290e91",
+    "id": "change_01M8TTHPJMFMDC2KN3HT2TCJAN",
+    "base_commit": "c991fa743f01cab2734caafaa763d050e2c0acf0",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-01m8tg-backlight-udev",
-      "summary": "Add 90-backlight-video-write.rules to guix/system.scm so the video group can write each backlight brightness attribute, deploy it with just deploy-mahakala-system, and record the rule and its proof in the OPERATIONS and SECURITY living specs.",
-      "input_digest": "sha256:e997d6daa1c70c5ec8a821f59cba925deeee61102cf9e589bc9fe5a025db3d95",
+      "id": "cp-01m8tt-m02877-ssh",
+      "summary": "Delete the stale \"*\".AddKeysToAgent override in modules/M-02877/dktaohan.nix so modules/ssh.nix is the single definition of Host *, and record that ownership rule in ARCHITECTURE.md.",
+      "input_digest": "sha256:1cbfa3a1f0b60a92bcdebd7b9909734f8fedad17ed41038dcc77bf555d85d667",
       "proof_refs": [
-        "omarchy brightness display +5% moved intel_backlight 40000->45600 and 5%- moved it back",
-        "sudo udevadm trigger --subsystem-match=backlight --action=change reapplied root video 664 after the permission was reset to root:root 0644"
+        "nix eval of darwinConfigurations.M-02877 .ssh/config text renders exactly one 'AddKeysToAgent no' under Host *"
+      ]
+    },
+    {
+      "id": "cp-01m8tt-m02877-ssh-2",
+      "summary": "Delete the stale \"*\".AddKeysToAgent override in modules/M-02877/dktaohan.nix so modules/ssh.nix is the single definition of Host *, and record that ownership rule in ARCHITECTURE.md.",
+      "input_digest": "sha256:1afe12746cd60553253a820c3381648bf0f89ec93d1e617c353023af96267362",
+      "proof_refs": [
+        "nix eval of darwinConfigurations.M-02877 .ssh/config text renders exactly one 'AddKeysToAgent no' under Host *"
       ]
     }
   ],
   "intents": {
-    "intent:change_01M8TGJC38QA8KCG9EAM55J0K2": {
+    "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -123,14 +130,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8TGJC38QA8KCG9EAM55J0K2",
+      "id": "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Grant the video group write on backlight so Omarchy brightness keys work",
-      "refined_intent": "Grant the video group write on backlight so Omarchy brightness keys work",
+      "raw_intent": "Fix conflicting AddKeysToAgent definitions for dktaohan on M-02877",
+      "refined_intent": "Fix conflicting AddKeysToAgent definitions for dktaohan on M-02877",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -139,75 +146,73 @@
     "plan": {
       "constraints": {
         "file_touch_budget": null,
-        "forbidden_paths": [
-          ".decapod/data"
-        ]
+        "forbidden_paths": []
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Brightness keys (XF86MonBrightnessUp/Down) raise the OSD but do not change the panel, because /sys/class/backlight/intel_backlight/brightness is root-only 0644 and brightnessctl (invoked by omarchy-brightness-display) writes it directly. Grant the video group write access with a udev rule in guix/system.scm, reverting the permission by hand to prove the rule reapplies, then confirm omarchy brightness display +5% and 5%- move the panel.",
+      "intent": "darwinConfigurations.M-02877 fails to evaluate because home-manager.users.dktaohan.programs.ssh.settings.\"*\".data.AddKeysToAgent has two definitions: \"no\" from modules/ssh.nix:35 (den.aspects.ssh, included in every home by modules/hosts.nix) and \"yes\" from modules/M-02877/dktaohan.nix. Delete the stale host duplicate so modules/ssh.nix is the single authoritative Host * policy, which commit 559b7a4b chose so ssh never consults the agent and no pinentry prompt can interrupt unattended work.",
       "phases": [
         {
           "completed": false,
           "completed_at": null,
-          "description": "Add 90-backlight-video-write.rules to guix/system.scm, deploy with just deploy-mahakala-system, prove the rule restores video write access after the permission is reset, and confirm the Omarchy brightness handler changes the panel.",
-          "entered": false,
-          "entered_at": null,
+          "description": "Remove \"*\".AddKeysToAgent from modules/M-02877/dktaohan.nix, keep the shared modules/ssh.nix definition, record the ownership rule in ARCHITECTURE.md, and prove the rendered ssh config has one AddKeysToAgent plus green CI.",
+          "entered": true,
+          "entered_at": "1796197028Z",
           "entry_gates": [],
           "exit_gates": [
             {
-              "description": "90-backlight-video-write.rules is installed in /etc/udev/rules.d and reload+trigger turns root:root 0644 into root video 664",
+              "description": "modules/M-02877/dktaohan.nix no longer defines AddKeysToAgent and the rendered ~/.ssh/config has exactly one AddKeysToAgent no under Host *",
               "required_artifacts": [],
               "satisfied": true,
-              "satisfied_at": "1796186294Z",
+              "satisfied_at": "1796197023Z",
               "validation_checks": []
             },
             {
-              "description": "omarchy brightness display +5% and 5%- move intel_backlight, and decapod validate passes",
+              "description": "decapod validate passes and den/eval-M-02877 is green on the PR",
               "required_artifacts": [],
-              "satisfied": true,
-              "satisfied_at": "1796186296Z",
+              "satisfied": false,
+              "satisfied_at": null,
               "validation_checks": []
             }
           ],
           "id": "1",
-          "name": "Install and prove the backlight udev rule"
+          "name": "Drop the duplicate host definition and prove evaluation"
         }
       ],
       "proof_hooks": [
         "decapod validate",
-        "udevadm control --reload-rules + trigger resets root:root 0644 to root video 664",
-        "omarchy brightness display +5%/-5% moves intel_backlight on mahakala"
+        "nix eval of the rendered .ssh/config text shows a single AddKeysToAgent no under Host *",
+        "den/eval-M-02877 passes in CI on macOS"
       ],
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Grant the video group write on backlight so Omarchy brightness keys work",
+      "title": "Fix conflicting AddKeysToAgent definitions for dktaohan on M-02877",
       "todo_ids": [
-        "arch_01m8tgh0at41z131"
+        "feat_01m8tth3ekq1pk3m"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796186299Z"
+      "updated_at": "1796197203Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:74e5d3862602a77066f3ddbe6873fb48253c3faec8b3e7c49de90d2c3e5fb2de",
+      "artifact_hash": "sha256:82c6f414dc40ea330c9b1d4bb706c502abd5ff6cd2001ad910a3355b9c1c96e2",
       "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8TGJC38QA8KCG9EAM55J0K2",
+            "intent_id": "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8TGJC38QA8KCG9EAM55J0K2",
+            "intent_id": "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN",
             "kind": "refined",
             "sequence": 3
           }
@@ -221,7 +226,7 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [],
-      "intent_id": "intent:change_01M8TGJC38QA8KCG9EAM55J0K2",
+      "intent_id": "intent:change_01M8TTHPJMFMDC2KN3HT2TCJAN",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -229,10 +234,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8TGJC4406NBB1031JY0KTJX",
+      "run_id": "branch_01M8TTHPKKX57Z49T9NGGDD9ZR",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "arch_01m8tgh0at41z131",
+      "task_id": "feat_01m8tth3ekq1pk3m",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

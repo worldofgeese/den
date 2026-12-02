@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "90314bbb407dfd7c4985c6f48f22258510546df3",
+    "accepted_commit": "9ed809e0cb70671f2c81e98ec60d369608290e91",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,41 +97,40 @@
     }
   },
   "change": {
-    "id": "change_marble_paphos_ssh",
-    "base_commit": "90314bbb407dfd7c4985c6f48f22258510546df3",
+    "id": "change_01M8TGJC38QA8KCG9EAM55J0K2",
+    "base_commit": "9ed809e0cb70671f2c81e98ec60d369608290e91",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "marble-paphos-ssh",
-      "summary": "Paphos: Marble's key logs in as kypris through a logging shim (from= loving-kypris); OPERATIONS.md records it",
-      "input_digest": "sha256:ac84212acb22c9a318f1910366d42300150f9f7ef14426639e542ba2c82ff670"
-    },
-    {
-      "id": "marble-paphos-plan",
-      "summary": "Approve the plan for the Marble Paphos SSH work unit (owner approval 2026-12-01: 'I grand my explicit human approval')",
-      "input_digest": "sha256:d6a74d5471fd9997969d452b4e56c07791e20add5aab9170e92a3714584ffe85"
+      "id": "cp-01m8tg-backlight-udev",
+      "summary": "Add 90-backlight-video-write.rules to guix/system.scm so the video group can write each backlight brightness attribute, deploy it with just deploy-mahakala-system, and record the rule and its proof in the OPERATIONS and SECURITY living specs.",
+      "input_digest": "sha256:e997d6daa1c70c5ec8a821f59cba925deeee61102cf9e589bc9fe5a025db3d95",
+      "proof_refs": [
+        "omarchy brightness display +5% moved intel_backlight 40000->45600 and 5%- moved it back",
+        "sudo udevadm trigger --subsystem-match=backlight --action=change reapplied root video 664 after the permission was reset to root:root 0644"
+      ]
     }
   ],
   "intents": {
-    "intent:marble-paphos-ssh": {
+    "intent:change_01M8TGJC38QA8KCG9EAM55J0K2": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
-        "modules/paphos only; no other host changes"
+        "Current claimed task and isolated work branch"
       ],
       "constraints": [
-        "modules/paphos/_keys.nix modules/paphos/system.nix .decapod/managed/specs/OPERATIONS.md"
+        "root"
       ],
       "created_sequence": 1,
-      "id": "intent:marble-paphos-ssh",
+      "id": "intent:change_01M8TGJC38QA8KCG9EAM55J0K2",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Paphos: give Marble's key SSH access equal to the owner's (bead home-manager-832c.12.24)",
-      "refined_intent": "Add Marble's key to kypris@paphos authorized_keys behind from= loving-kypris and a logging command= shim; document it in OPERATIONS.md",
+      "raw_intent": "Grant the video group write on backlight so Omarchy brightness keys work",
+      "refined_intent": "Grant the video group write on backlight so Omarchy brightness keys work",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -140,108 +139,100 @@
     "plan": {
       "constraints": {
         "file_touch_budget": null,
-        "forbidden_paths": []
+        "forbidden_paths": [
+          ".decapod/data"
+        ]
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Paphos: give Marble's key SSH access equal to the owner's (bead home-manager-832c.12.24)",
-      "phases": [],
+      "intent": "Brightness keys (XF86MonBrightnessUp/Down) raise the OSD but do not change the panel, because /sys/class/backlight/intel_backlight/brightness is root-only 0644 and brightnessctl (invoked by omarchy-brightness-display) writes it directly. Grant the video group write access with a udev rule in guix/system.scm, reverting the permission by hand to prove the rule reapplies, then confirm omarchy brightness display +5% and 5%- move the panel.",
+      "phases": [
+        {
+          "completed": false,
+          "completed_at": null,
+          "description": "Add 90-backlight-video-write.rules to guix/system.scm, deploy with just deploy-mahakala-system, prove the rule restores video write access after the permission is reset, and confirm the Omarchy brightness handler changes the panel.",
+          "entered": false,
+          "entered_at": null,
+          "entry_gates": [],
+          "exit_gates": [
+            {
+              "description": "90-backlight-video-write.rules is installed in /etc/udev/rules.d and reload+trigger turns root:root 0644 into root video 664",
+              "required_artifacts": [],
+              "satisfied": true,
+              "satisfied_at": "1796186294Z",
+              "validation_checks": []
+            },
+            {
+              "description": "omarchy brightness display +5% and 5%- move intel_backlight, and decapod validate passes",
+              "required_artifacts": [],
+              "satisfied": true,
+              "satisfied_at": "1796186296Z",
+              "validation_checks": []
+            }
+          ],
+          "id": "1",
+          "name": "Install and prove the backlight udev rule"
+        }
+      ],
       "proof_hooks": [
-        "decapod validate"
+        "decapod validate",
+        "udevadm control --reload-rules + trigger resets root:root 0644 to root video 664",
+        "omarchy brightness display +5%/-5% moves intel_backlight on mahakala"
       ],
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Paphos: give Marble's key SSH access equal to the owner's (bead home-manager-832c.12.24)",
+      "title": "Grant the video group write on backlight so Omarchy brightness keys work",
       "todo_ids": [
-        "code_01m8s328endv427m"
+        "arch_01m8tgh0at41z131"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796141968Z"
+      "updated_at": "1796186299Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "modules/paphos only; no other host changes"
+        "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:75cdcc4189272f806262da3320cddfaaefdcc9ec20d7ab94f1fcb354399ce843",
-      "checks": [
-        {
-          "name": "just-check-precommit",
-          "status": "passed"
-        },
-        {
-          "name": "paphos-generation-120-marble-ssh",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:74e5d3862602a77066f3ddbe6873fb48253c3faec8b3e7c49de90d2c3e5fb2de",
+      "checks": [],
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:marble-paphos-ssh",
+            "intent_id": "intent:change_01M8TGJC38QA8KCG9EAM55J0K2",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:marble-paphos-ssh",
+            "intent_id": "intent:change_01M8TGJC38QA8KCG9EAM55J0K2",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:marble-paphos-ssh",
-            "event_id": "event:4",
-            "intent_id": "intent:marble-paphos-ssh",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "marble-paphos-ssh": {
-            "evidence_only": true,
-            "id": "marble-paphos-ssh",
-            "intent_id": "intent:marble-paphos-ssh",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "modules/paphos/system.nix",
-                  "modules/paphos/_keys.nix"
-                ],
-                "proof_refs": [
-                  "paphos-generation-120-marble-ssh",
-                  "just-check-precommit"
-                ],
-                "scope": [
-                  "modules/paphos/_keys.nix modules/paphos/system.nix .decapod/managed/specs/OPERATIONS.md"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
+      "destination": "pull request",
       "evidence": [],
-      "inspected_files": [
-        "modules/paphos/_keys.nix",
-        "modules/paphos/system.nix"
-      ],
-      "intent_id": "intent:marble-paphos-ssh",
+      "inspected_files": [],
+      "intent_id": "intent:change_01M8TGJC38QA8KCG9EAM55J0K2",
       "modified_files": [],
-      "repo_scope": [
-        "modules/paphos/_keys.nix modules/paphos/system.nix .decapod/managed/specs/OPERATIONS.md"
+      "next_transitions": [
+        "Refine plan and declare falsifiable checks"
       ],
-      "run_id": "marble-paphos-ssh",
+      "repo_scope": [
+        "root"
+      ],
+      "run_id": "branch_01M8TGJC4406NBB1031JY0KTJX",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m8s328endv427m",
+      "task_id": "arch_01m8tgh0at41z131",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

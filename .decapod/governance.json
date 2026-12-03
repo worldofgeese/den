@@ -126,6 +126,11 @@
       "id": "forgesync-exclude-mythras-merge-main",
       "summary": "Merge origin/main (d816d1ec); keep active journal, regenerate specs manifest",
       "input_digest": "sha256:ac5c9dffa3dfef2bd5a82a5453bb99207a24cbb88f5b7b2a8ff1bfbf53a3ca55"
+    },
+    {
+      "id": "forgesync-exclude-mythras-review",
+      "summary": "Address review: spec points to forgejo.nix for the list, documents deploy-before-delete order and the public GitHub copy (home-manager-r5r5)",
+      "input_digest": "sha256:60f5ef8a32c12b57fc763fe94851b7a16f3a1eefdf4623665ea7cb918d0b0ca4"
     }
   ],
   "intents": {

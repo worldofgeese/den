@@ -1397,15 +1397,17 @@ same name under `worldofgeese` on GitHub. `remirror = true` deletes and
 recreates the push mirror on every run. A repository therefore stays private
 to paphos only through the `exclude` list. Each entry is a Python regular
 expression matched with `fullmatch` against the bare repository name. The
-list has `cataphract`, `goetia-dashboard`, `openclaw-config`,
-`kypris-workspace`, `meridian`, `form-bus` and `mythras-chargen`.
+list itself lives only in `modules/paphos/forgejo.nix`. Read it there.
 
 An exclude entry stops forgesync from creating new mirrors. It does not
 remove a push mirror that already exists, and it does not delete the GitHub
 repository. When you add an entry for a repository that was already mirrored,
 delete its push mirror by hand through
-`DELETE /api/v1/repos/kypris/<repo>/push_mirrors/<remote_name>`. Archive or
-delete the GitHub copy as a separate step.
+`DELETE /api/v1/repos/kypris/<repo>/push_mirrors/<remote_name>`, and do it
+after the deploy. Until paphos runs the new list, the next daily forgesync run
+recreates the mirror. The GitHub copy keeps its content and history public
+until it is archived or deleted. For `mythras-chargen` that decision is tracked
+in `home-manager-r5r5`.
 
 Deploy an exclude change the way you deploy any paphos change: merge it to
 `main`, then start `nixos-upgrade.service` on paphos (or wait for the 05:00

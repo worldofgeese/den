@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "9741774ceea414799b29677ec5a7bf764424345f",
+    "accepted_commit": "6d8e2401c5c2b3196f4682fd6a3e1177fa7c8654",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,19 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
-    "base_commit": "9741774ceea414799b29677ec5a7bf764424345f",
+    "id": "change_01M8Y8YK1SNMWZNBGPH4E8HQFV",
+    "base_commit": "6d8e2401c5c2b3196f4682fd6a3e1177fa7c8654",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "zen-perf-1",
-      "summary": "Manage Zen Browser Flatpak user.js and tune GPU/VA-API/memory prefs on mahakala",
-      "input_digest": "sha256:cbaf7586087942af48f7ca3af17c25a96a75ddab9c8139d42c2f75165db23769"
+      "id": "chromium-perf-tuning",
+      "summary": "Abstract Intel UHD 620 Chromium/Electron perf tuning across session env, helium, chatgpt, beeper, and chromium on mahakala",
+      "input_digest": "sha256:fc6e36ad1e517279a8c8e21c5d32d2f9a1d7b4b88b76ea024f4b8a0b348adfcd"
     }
   ],
   "intents": {
-    "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8": {
+    "intent:change_01M8Y8YK1SNMWZNBGPH4E8HQFV": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -119,14 +119,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
+      "id": "intent:change_01M8Y8YK1SNMWZNBGPH4E8HQFV",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Optimize Zen Browser performance on mahakala",
-      "refined_intent": "Optimize Zen Browser performance on mahakala",
+      "raw_intent": "Abstract mahakala Intel UHD 620 Chromium/Electron performance tuning for helium, chatgpt, and session env",
+      "refined_intent": "Abstract mahakala Intel UHD 620 Chromium/Electron performance tuning for helium, chatgpt, and session env",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -139,7 +139,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Optimize Zen Browser performance on mahakala",
+      "intent": "Abstract mahakala Intel UHD 620 Chromium/Electron performance tuning for helium, chatgpt, and session env",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -147,57 +147,121 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Optimize Zen Browser performance on mahakala",
+      "title": "Abstract mahakala Intel UHD 620 Chromium/Electron performance tuning for helium, chatgpt, and session env",
       "todo_ids": [
-        "perf_01m8y09s6hd5mmg5"
+        "perf_01m8y7tawhghnwnm"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796303408Z"
+      "updated_at": "1796312372Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:38e759ef2d678fb023483f0bb219d58fed535ddd3129b4e73b9449dc1ba10a8e",
-      "checks": [],
+      "artifact_hash": "sha256:172ffd2626befb1fca3188676fd31d5939844fbf18b9cc78ebec36de9a8f54f9",
+      "checks": [
+        {
+          "name": "alejandra_check",
+          "status": "passed"
+        },
+        {
+          "name": "live_chatgpt_gpu_wayland_verify",
+          "status": "passed"
+        },
+        {
+          "name": "nix_build_worldofgeese_activation",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
+            "intent_id": "intent:change_01M8Y8YK1SNMWZNBGPH4E8HQFV",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
+            "intent_id": "intent:change_01M8Y8YK1SNMWZNBGPH4E8HQFV",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M8Y8YK2DD38BF3ETD1JYY6ND",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M8Y8YK1SNMWZNBGPH4E8HQFV",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M8Y8YK2DD38BF3ETD1JYY6ND": {
+            "evidence_only": true,
+            "id": "branch_01M8Y8YK2DD38BF3ETD1JYY6ND",
+            "intent_id": "intent:change_01M8Y8YK1SNMWZNBGPH4E8HQFV",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/worldofgeese.nix",
+                  "modules/omarchy.nix",
+                  "modules/workstation.nix",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  "modules/_chromium-perf.nix",
+                  "modules/worldofgeese.nix",
+                  "modules/omarchy.nix",
+                  "modules/workstation.nix",
+                  ".decapod/managed/specs/ARCHITECTURE.md"
+                ],
+                "proof_refs": [
+                  "alejandra_check",
+                  "nix_build_worldofgeese_activation",
+                  "live_chatgpt_gpu_wayland_verify"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
-      "modified_files": [],
+      "inspected_files": [
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "modules/omarchy.nix",
+        "modules/workstation.nix",
+        "modules/worldofgeese.nix"
+      ],
+      "intent_id": "intent:change_01M8Y8YK1SNMWZNBGPH4E8HQFV",
+      "modified_files": [
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "modules/_chromium-perf.nix",
+        "modules/omarchy.nix",
+        "modules/workstation.nix",
+        "modules/worldofgeese.nix"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8Y0A7X3RBH4JC34HQHK9FD5",
+      "run_id": "branch_01M8Y8YK2DD38BF3ETD1JYY6ND",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "perf_01m8y09s6hd5mmg5",
+      "task_id": "perf_01m8y7tawhghnwnm",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

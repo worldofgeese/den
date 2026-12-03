@@ -131,6 +131,11 @@
       "id": "forgesync-exclude-mythras-review",
       "summary": "Address review: spec points to forgejo.nix for the list, documents deploy-before-delete order and the public GitHub copy (home-manager-r5r5)",
       "input_digest": "sha256:60f5ef8a32c12b57fc763fe94851b7a16f3a1eefdf4623665ea7cb918d0b0ca4"
+    },
+    {
+      "id": "forgesync-exclude-mythras-merge-main-2",
+      "summary": "Merge origin/main (754ac56e); keep active journal, regenerate specs manifest",
+      "input_digest": "sha256:16ce1ed3eb3dbe8df19d4b9c0e9409a49add3694e0a191d5dee4d99502581307"
     }
   ],
   "intents": {

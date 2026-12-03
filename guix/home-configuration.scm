@@ -277,6 +277,14 @@ mv \"$tmp\" \"$target\""))
                             ,(plain-file "containers-storage.conf"
                                          "[storage]\ndriver = \"overlay\"\n"))))
 
+    ;; This Qualcomm controller fails mSBC/HFP calls; stop apps that open a
+    ;; headset mic from switching Bluetooth audio out of A2DP.
+    (simple-service 'wireplumber-no-headset-autoswitch
+                    home-xdg-configuration-files-service-type
+                    (list `("wireplumber/wireplumber.conf.d/50-bluetooth-no-headset-autoswitch.conf"
+                            ,(plain-file "50-bluetooth-no-headset-autoswitch.conf"
+                                         "wireplumber.settings = {\n  bluetooth.autoswitch-to-headset-profile = false\n}\n"))))
+
     ;; Rootless Podman containers (podman from the system profile)
     (service home-oci-service-type
              (for-home

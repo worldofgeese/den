@@ -30,15 +30,35 @@
       programs.home-manager.enable = true;
       programs.helium = {
         enable = true;
-        # Upstream uses --set FONTCONFIG_FILE which hard-overrides system fonts.
-        # Patch to --set-default so Guix Home's fontconfig takes precedence.
+        # Upstream uses --set FONTCONFIG_FILE, which overrides system fonts.
+        # Upstream also passes a shell expansion string to makeCWrapper, which
+        # forwards that literal string as argv[1]. Replace both, and set the
+        # Intel iHD VA-API defaults for mahakala's UHD 620 GPU.
         package = (pkgs.callPackage "${inputs.helium}/helium.nix" {}).overrideAttrs (old: {
           preFixup =
             builtins.replaceStrings
-            ["--set FONTCONFIG_FILE"]
-            ["--set-default FONTCONFIG_FILE"]
+            [
+              "--set FONTCONFIG_FILE"
+              ''--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"''
+            ]
+            [
+              "--set-default LIBVA_DRIVER_NAME iHD\n      --set-default LIBVA_DRIVERS_PATH /run/opengl-driver/lib/dri\n      --set-default FONTCONFIG_FILE"
+              ''--add-flags "--ozone-platform-hint=auto"''
+            ]
             old.preFixup;
         });
+        # Move 2D rasterization and video decode to the Intel UHD 620 GPU, use
+        # zero-copy DMA-BUF buffers on Wayland, and share same-site renderers
+        # to reduce RAM use on mahakala.
+        flags = [
+          "--ignore-gpu-blocklist"
+          "--enable-gpu-rasterization"
+          "--enable-zero-copy"
+          "--enable-native-gpu-memory-buffers"
+          "--enable-gpu-memory-buffer-video-frames"
+          "--enable-smooth-scrolling"
+          "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,ProcessPerSiteUpToMainFrameThreshold"
+        ];
       };
       fonts.fontconfig.enable = true;
 

@@ -97,19 +97,24 @@
     }
   },
   "change": {
-    "id": "change_01M8XH48NH8915WR2YV5JRFF6N",
+    "id": "change_01M8XHBTGWQAHT6ERR3JM6S66D",
     "base_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-bt-a2dp",
-      "summary": "Disable WirePlumber Bluetooth headset autoswitch",
-      "input_digest": "sha256:00191d0db936198e6f08c0df1eee14a69d78f8ebf1745f507ea4d9622e45beee"
+      "id": "helium-perf-1",
+      "summary": "Tune Helium GPU acceleration, VA-API defaults, Wayland flag fix, and recommended Memory Saver policy on mahakala",
+      "input_digest": "sha256:2993f1bc548005b77e697856690b8ee9aae1dcbc7b04f9038b3e9d2034b52299"
+    },
+    {
+      "id": "helium-perf-3",
+      "summary": "Rebase on origin/main and approve plan for Helium performance tuning",
+      "input_digest": "sha256:55621290e0d5f67f85d355e1663ecf0d4c31baa53ab2fca0e19eaa0e2aac9a94"
     }
   ],
   "intents": {
-    "intent:change_01M8XH48NH8915WR2YV5JRFF6N": {
+    "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -119,14 +124,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+      "id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Make FreeBuds A2DP-only and use built-in microphone",
-      "refined_intent": "Make FreeBuds A2DP-only and use built-in microphone",
+      "raw_intent": "Optimize Helium browser performance on mahakala",
+      "refined_intent": "Optimize Helium browser performance on mahakala",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -139,7 +144,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Make FreeBuds A2DP-only and use built-in microphone",
+      "intent": "Optimize Helium browser performance on mahakala",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -147,112 +152,57 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Make FreeBuds A2DP-only and use built-in microphone",
+      "title": "Optimize Helium browser performance on mahakala",
       "todo_ids": [
-        "fend_01m8xh1tjkz9rnb1"
+        "perf_01m8xhasx9az6fnd"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796287411Z"
+      "updated_at": "1796288095Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:2f1ebf63b4aad1976f97a92626bce3a71de825de1d729f9886cacfcadd06fbac",
-      "checks": [
-        {
-          "name": "a2dp_audio_live",
-          "status": "passed"
-        },
-        {
-          "name": "guix_home_build_dry_run",
-          "status": "passed"
-        },
-        {
-          "name": "runtime_autoswitch_disabled_no_bt_mic",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:b263bd978175296c2e31be5e7451d79e5a9d75c83f52d199a3564fbce8b667fd",
+      "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+            "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+            "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01M8XH48P70711KNYNHF2X7D40",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01M8XH48P70711KNYNHF2X7D40": {
-            "evidence_only": true,
-            "id": "branch_01M8XH48P70711KNYNHF2X7D40",
-            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "<external-path>",
-                  "guix/home-configuration.scm",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  "guix home build -n evaluated; wpctl settings false removed bluez_input loopback; card a2dp-sink, Helium capture on built-in source 60; A2DP monitor peak 19750"
-                ],
-                "proof_refs": [
-                  "guix_home_build_dry_run",
-                  "runtime_autoswitch_disabled_no_bt_mic",
-                  "a2dp_audio_live"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "guix home build -n evaluated; wpctl settings false removed bluez_input loopback; card a2dp-sink, Helium capture on built-in source 60; A2DP monitor peak 19750"
-      ],
-      "inspected_files": [
-        "<external-path>"
-      ],
-      "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
-      "modified_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "guix/home-configuration.scm"
-      ],
+      "evidence": [],
+      "inspected_files": [],
+      "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8XH48P70711KNYNHF2X7D40",
+      "run_id": "branch_01M8XHBTHQMRSBHMYMB69RECEN",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01m8xh1tjkz9rnb1",
+      "task_id": "perf_01m8xhasx9az6fnd",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

@@ -672,10 +672,10 @@ agent can reboot mahakala to a locked desktop without the disk passphrase.")
                                      "/lib/firmware/intel-ucode/06-8e-0b")
                       (string-append dir "/06-8e-0b")))))))
 
-;; NetworkManager refuses every action from the session user because no polkit
-;; authentication agent is registered on the bus (Hyprland session, no agent),
-;; so the bar's network menu fails silently. Grant the netdev group instead of
-;; depending on an agent; local+active keeps SSH sessions out.
+;; NetworkManager administration for "netdev" users needs no authentication agent.
+;; Omit the session predicates because desktop-cgroups moves clients out of
+;; the elogind session cgroup. The "netdev" group therefore also grants this
+;; access over SSH and batch sessions.
 (define polkit-networkmanager-netdev
   (file-union
    "polkit-networkmanager-netdev"
@@ -684,8 +684,7 @@ agent can reboot mahakala to a locked desktop without the disk passphrase.")
         "49-networkmanager-netdev.rules"
         "polkit.addRule(function(action, subject) {
     if (action.id.indexOf(\"org.freedesktop.NetworkManager.\") === 0 &&
-        subject.isInGroup(\"netdev\") &&
-        subject.local && subject.active) {
+        subject.isInGroup(\"netdev\")) {
         return polkit.Result.YES;
     }
 });

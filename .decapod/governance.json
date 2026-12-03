@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "22dd41aadcb6780ff940668fdd9d928719850d1d",
+    "accepted_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,34 +97,24 @@
     }
   },
   "change": {
-    "id": "change_01M8TX4F23WX3CW6V88QBKYFST",
-    "base_commit": "22dd41aadcb6780ff940668fdd9d928719850d1d",
+    "id": "change_01M8XFEB67PSQVQG8QZVDZQNKE",
+    "base_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-paphos-watchdog",
-      "summary": "Added off-box Marble LAN heartbeat watchdog and Forgejo standby check to modules/paphos/ops.nix and documented in OPERATIONS.md",
-      "input_digest": "sha256:65fe84b862fa7161d943ec7cabc0d9a3d9eaa311f85b5552cb375cda19265429"
-    },
-    {
-      "id": "cp-paphos-watchdog-approved",
-      "summary": "Plan approved per user directive; ready for PR",
-      "input_digest": "sha256:f0c1f4e0aadfa5a6f8941fc3b6da3ef783bab05c3b81762df17032445923f95b"
-    },
-    {
-      "id": "cp-paphos-watchdog-final",
-      "summary": "Off-box Marble LAN heartbeat watchdog and Forgejo standby check ready for PR",
-      "input_digest": "sha256:5763d7f2ca341b88acbccc368c5e1b0a619b35d403405fd6437808821e11876f"
-    },
-    {
-      "id": "cp-paphos-watchdog-review",
-      "summary": "Address pr-reviewer findings: on-disk git standby check, atomic heartbeat write, accurate OPERATIONS.md wording",
-      "input_digest": "sha256:4e06ed0c78841cf25aafc56f9849b14f69f02a1fab9fbf411261eb949dff765e"
+      "id": "cp-nm-polkit-validation",
+      "summary": "Document deployed NetworkManager netdev authorization and record build/runtime proof",
+      "input_digest": "sha256:10955ed6f58dadc6ddc32d32bf8b4ce4779db61f2d95fd0ab07c41c0e5adc442",
+      "proof_refs": [
+        "guix_system_build",
+        "unprivileged_nm_rescan",
+        "wifi_connection_preserved"
+      ]
     }
   ],
   "intents": {
-    "intent:change_01M8TX4F23WX3CW6V88QBKYFST": {
+    "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -134,14 +124,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
+      "id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
-      "refined_intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
+      "raw_intent": "Validate deployed NetworkManager polkit correction (home-manager-6ji7)",
+      "refined_intent": "Validate deployed NetworkManager polkit correction (home-manager-6ji7)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -154,7 +144,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
+      "intent": "Validate deployed NetworkManager polkit correction (home-manager-6ji7)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -162,57 +152,120 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
+      "title": "Validate deployed NetworkManager polkit correction (home-manager-6ji7)",
       "todo_ids": [
-        "feat_01m8tx2rxa2d59b0"
+        "cicd_01m8xea230d5qhbj"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796224862Z"
+      "updated_at": "1796285633Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:101a45446af3b2d36b997cbb32fcec8fecb655dcc86c28309d4427ff7850c435",
-      "checks": [],
-      "current_phase": "intent",
+      "artifact_hash": "sha256:d1511881f1573c72f703059380386f16b79914f4103f8971a7a16556233be42c",
+      "checks": [
+        {
+          "name": "guix_system_build",
+          "status": "passed"
+        },
+        {
+          "name": "unprivileged_nm_rescan",
+          "status": "passed"
+        },
+        {
+          "name": "wifi_connection_preserved",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "validation",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
+            "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
+            "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M8XFEB6WF3SH2S7PERQB3JY7",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M8XFEB6WF3SH2S7PERQB3JY7": {
+            "evidence_only": true,
+            "id": "branch_01M8XFEB6WF3SH2S7PERQB3JY7",
+            "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+            "steps": [
+              {
+                "action": "validation",
+                "command": "guix system build -n guix/system.scm",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "guix/system.scm",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  "system-329 deployed; NetworkManager permissions=yes for unprivileged /batch user",
+                  "KEF - FreeWiFi remained connected during authorization verification",
+                  "SECURITY.md records deployed netdev NetworkManager policy and SSH/batch scope"
+                ],
+                "proof_refs": [
+                  "guix_system_build",
+                  "unprivileged_nm_rescan",
+                  "wifi_connection_preserved"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "guix system build -n guix/system.scm",
+        "nmcli device wifi rescan"
+      ],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
-      "modified_files": [],
+      "evidence": [
+        "KEF - FreeWiFi remained connected during authorization verification",
+        "SECURITY.md records deployed netdev NetworkManager policy and SSH/batch scope",
+        "system-329 deployed; NetworkManager permissions=yes for unprivileged /batch user"
+      ],
+      "inspected_files": [
+        ".decapod/managed/specs/SECURITY.md",
+        "guix/system.scm"
+      ],
+      "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+      "modified_files": [
+        ".decapod/managed/specs/SECURITY.md"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8TX4F2RXZM7C12MZ5KF7EAK",
+      "run_id": "branch_01M8XFEB6WF3SH2S7PERQB3JY7",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "feat_01m8tx2rxa2d59b0",
+      "task_id": "cicd_01m8xea230d5qhbj",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

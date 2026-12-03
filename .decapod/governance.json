@@ -106,6 +106,11 @@
       "id": "forgesync-exclude-mythras",
       "summary": "Exclude mythras-chargen from the forgesync GitHub job and document exclude semantics and the stale /etc/nixos deploy trap",
       "input_digest": "sha256:0bb6e5f8167aa26076e7e5ae9d7041b7167329d4b88ac96ea26b80f4945cb702"
+    },
+    {
+      "id": "forgesync-exclude-mythras-plan",
+      "summary": "Approve converged plan; refresh specs manifest",
+      "input_digest": "sha256:2e046045ba607a5033171fd0b29abaf9126b1a2e41f82a1b4b4e191fd50c7841"
     }
   ],
   "intents": {
@@ -133,18 +138,29 @@
   },
   "sections": {
     "plan": {
-      "constraints": {},
-      "intent": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
+      "constraints": {
+        "file_touch_budget": 3,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
+      "intent": "Stop forgesync from mirroring kypris/mythras-chargen to GitHub by adding it to services.forgesync.jobs.github.settings.exclude in modules/paphos/forgejo.nix; deploy via main and nixos-upgrade.service, never a drop-in or /etc/nixos rebuild",
+      "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "state": "DRAFT",
+      "state": "APPROVED",
+      "stop_conditions": [
+        "Any change outside the exclude list and its OPERATIONS.md section"
+      ],
       "title": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
       "todo_ids": [
         "code_01m8xfm1fvefhtj3"
       ],
-      "updated_at": "1796285831Z"
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1796286111Z"
     },
     "trajectory": {
       "active_boundaries": [

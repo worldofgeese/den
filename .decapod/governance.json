@@ -111,6 +111,11 @@
       "id": "helium-perf-3",
       "summary": "Rebase on origin/main and approve plan for Helium performance tuning",
       "input_digest": "sha256:55621290e0d5f67f85d355e1663ecf0d4c31baa53ab2fca0e19eaa0e2aac9a94"
+    },
+    {
+      "id": "helium-perf-merge-main",
+      "summary": "Merge origin/main and refresh specs manifest",
+      "input_digest": "sha256:e8c656e3a0a1e95aa6a53a780221a8b6188072da3f96f7ae9c3fc7541128aa2c"
     }
   ],
   "intents": {

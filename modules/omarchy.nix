@@ -1304,10 +1304,23 @@ in {
       # org.freedesktop.impl.portal.desktop.folio starts `folio chooser`,
       # the FileChooser backend. org.freedesktop.FileManager1 makes Folio the
       # handler for "show in folder" requests from other apps.
-      xdg.dataFile = lib.genAttrs [
-        "dbus-1/services/org.freedesktop.impl.portal.desktop.folio.service"
-        "dbus-1/services/org.freedesktop.FileManager1.service"
-      ] (path: {source = "${folio}/share/${path}";});
+      xdg.dataFile =
+        lib.genAttrs [
+          "dbus-1/services/org.freedesktop.impl.portal.desktop.folio.service"
+          "dbus-1/services/org.freedesktop.FileManager1.service"
+        ] (path: {source = "${folio}/share/${path}";})
+        // {
+          # Disambiguate the native/Electron ChatGPT Desktop package from
+          # Omarchy's built-in Chromium webapp entry (both ship Name=ChatGPT).
+          "applications/chatgpt.desktop".source = pkgs.runCommand "chatgpt-desktop-entry" {} ''
+            substitute ${nixarchyPkgs.chatgpt}/share/applications/chatgpt.desktop "$out" \
+              --replace-fail 'Name=ChatGPT' 'Name=ChatGPT (Desktop)'
+          '';
+          "applications/omarchy-ChatGPT.desktop".source = pkgs.runCommand "omarchy-chatgpt-desktop-entry" {} ''
+            substitute ${config.programs.nixarchy.package}/share/applications/omarchy-ChatGPT.desktop "$out" \
+              --replace-fail 'Name=ChatGPT' 'Name=ChatGPT (Web)'
+          '';
+        };
 
       # Folio's keys and its dialog window rule, in the user Hyprland config.
       #

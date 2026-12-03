@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
+    "accepted_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,24 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8XFEB67PSQVQG8QZVDZQNKE",
-    "base_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
+    "id": "change_01M8XH48NH8915WR2YV5JRFF6N",
+    "base_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-nm-polkit-validation",
-      "summary": "Document deployed NetworkManager netdev authorization and record build/runtime proof",
-      "input_digest": "sha256:10955ed6f58dadc6ddc32d32bf8b4ce4779db61f2d95fd0ab07c41c0e5adc442",
-      "proof_refs": [
-        "guix_system_build",
-        "unprivileged_nm_rescan",
-        "wifi_connection_preserved"
-      ]
+      "id": "cp-bt-a2dp",
+      "summary": "Disable WirePlumber Bluetooth headset autoswitch",
+      "input_digest": "sha256:00191d0db936198e6f08c0df1eee14a69d78f8ebf1745f507ea4d9622e45beee"
     }
   ],
   "intents": {
-    "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE": {
+    "intent:change_01M8XH48NH8915WR2YV5JRFF6N": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -124,14 +119,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+      "id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Validate deployed NetworkManager polkit correction (home-manager-6ji7)",
-      "refined_intent": "Validate deployed NetworkManager polkit correction (home-manager-6ji7)",
+      "raw_intent": "Make FreeBuds A2DP-only and use built-in microphone",
+      "refined_intent": "Make FreeBuds A2DP-only and use built-in microphone",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -144,7 +139,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Validate deployed NetworkManager polkit correction (home-manager-6ji7)",
+      "intent": "Make FreeBuds A2DP-only and use built-in microphone",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -152,52 +147,52 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Validate deployed NetworkManager polkit correction (home-manager-6ji7)",
+      "title": "Make FreeBuds A2DP-only and use built-in microphone",
       "todo_ids": [
-        "cicd_01m8xea230d5qhbj"
+        "fend_01m8xh1tjkz9rnb1"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796285633Z"
+      "updated_at": "1796287411Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:d1511881f1573c72f703059380386f16b79914f4103f8971a7a16556233be42c",
+      "artifact_hash": "sha256:2f1ebf63b4aad1976f97a92626bce3a71de825de1d729f9886cacfcadd06fbac",
       "checks": [
         {
-          "name": "guix_system_build",
+          "name": "a2dp_audio_live",
           "status": "passed"
         },
         {
-          "name": "unprivileged_nm_rescan",
+          "name": "guix_home_build_dry_run",
           "status": "passed"
         },
         {
-          "name": "wifi_connection_preserved",
+          "name": "runtime_autoswitch_disabled_no_bt_mic",
           "status": "passed"
         }
       ],
-      "current_phase": "validation",
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M8XFEB6WF3SH2S7PERQB3JY7",
+            "detail": "trajectory:branch_01M8XH48P70711KNYNHF2X7D40",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -206,27 +201,24 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M8XFEB6WF3SH2S7PERQB3JY7": {
+          "branch_01M8XH48P70711KNYNHF2X7D40": {
             "evidence_only": true,
-            "id": "branch_01M8XFEB6WF3SH2S7PERQB3JY7",
-            "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+            "id": "branch_01M8XH48P70711KNYNHF2X7D40",
+            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
             "steps": [
               {
-                "action": "validation",
-                "command": "guix system build -n guix/system.scm",
+                "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "guix/system.scm",
-                  ".decapod/managed/specs/SECURITY.md",
-                  ".decapod/managed/specs/SECURITY.md",
-                  "system-329 deployed; NetworkManager permissions=yes for unprivileged /batch user",
-                  "KEF - FreeWiFi remained connected during authorization verification",
-                  "SECURITY.md records deployed netdev NetworkManager policy and SSH/batch scope"
+                  "<external-path>",
+                  "guix/home-configuration.scm",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  "guix home build -n evaluated; wpctl settings false removed bluez_input loopback; card a2dp-sink, Helium capture on built-in source 60; A2DP monitor peak 19750"
                 ],
                 "proof_refs": [
-                  "guix_system_build",
-                  "unprivileged_nm_rescan",
-                  "wifi_connection_preserved"
+                  "guix_home_build_dry_run",
+                  "runtime_autoswitch_disabled_no_bt_mic",
+                  "a2dp_audio_live"
                 ],
                 "scope": [
                   "root"
@@ -238,23 +230,18 @@
           }
         }
       },
-      "declared_commands": [
-        "guix system build -n guix/system.scm",
-        "nmcli device wifi rescan"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "KEF - FreeWiFi remained connected during authorization verification",
-        "SECURITY.md records deployed netdev NetworkManager policy and SSH/batch scope",
-        "system-329 deployed; NetworkManager permissions=yes for unprivileged /batch user"
+        "guix home build -n evaluated; wpctl settings false removed bluez_input loopback; card a2dp-sink, Helium capture on built-in source 60; A2DP monitor peak 19750"
       ],
       "inspected_files": [
-        ".decapod/managed/specs/SECURITY.md",
-        "guix/system.scm"
+        "<external-path>"
       ],
-      "intent_id": "intent:change_01M8XFEB67PSQVQG8QZVDZQNKE",
+      "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
       "modified_files": [
-        ".decapod/managed/specs/SECURITY.md"
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "guix/home-configuration.scm"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -262,10 +249,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8XFEB6WF3SH2S7PERQB3JY7",
+      "run_id": "branch_01M8XH48P70711KNYNHF2X7D40",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "cicd_01m8xea230d5qhbj",
+      "task_id": "fend_01m8xh1tjkz9rnb1",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

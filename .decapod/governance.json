@@ -116,6 +116,11 @@
       "id": "forgesync-exclude-mythras-scope",
       "summary": "Declare governance files in scope; budget 4",
       "input_digest": "sha256:1b9343395c95cbc0c5a5493c61f3082b159e884257d98fd6e4fee4d8e1bfb447"
+    },
+    {
+      "id": "forgesync-exclude-mythras-approve",
+      "summary": "Re-approve plan after budget correction",
+      "input_digest": "sha256:b336c249001aa4593389e5102328d50c16f8c548c01f4387ef3847f24df0a40e"
     }
   ],
   "intents": {
@@ -155,7 +160,7 @@
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "state": "DRAFT",
+      "state": "APPROVED",
       "stop_conditions": [
         "Any change outside the exclude list and its OPERATIONS.md section"
       ],
@@ -165,7 +170,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796286365Z"
+      "updated_at": "1796286554Z"
     },
     "trajectory": {
       "active_boundaries": [

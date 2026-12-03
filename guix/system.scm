@@ -672,6 +672,25 @@ agent can reboot mahakala to a locked desktop without the disk passphrase.")
                                      "/lib/firmware/intel-ucode/06-8e-0b")
                       (string-append dir "/06-8e-0b")))))))
 
+;; NetworkManager refuses every action from the session user because no polkit
+;; authentication agent is registered on the bus (Hyprland session, no agent),
+;; so the bar's network menu fails silently. Grant the netdev group instead of
+;; depending on an agent; local+active keeps SSH sessions out.
+(define polkit-networkmanager-netdev
+  (file-union
+   "polkit-networkmanager-netdev"
+   `(("share/polkit-1/rules.d/49-networkmanager-netdev.rules"
+      ,(plain-file
+        "49-networkmanager-netdev.rules"
+        "polkit.addRule(function(action, subject) {
+    if (action.id.indexOf(\"org.freedesktop.NetworkManager.\") === 0 &&
+        subject.isInGroup(\"netdev\") &&
+        subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});
+")))))
+
 (operating-system
   ;; Omarchy kernel (BORE scheduler); keep ananicy-cpp disabled (conflicts with
   ;; BORE). Rollback: (linux-cachyos) linux-cachyos-bore is still packaged.
@@ -1258,6 +1277,8 @@ COMMIT
                                  " -sfT /run/privileged/bin/unix_chkpwd"
                                  " /run/wrappers/bin/unix_chkpwd")))
                       (stop #~(const #f)))))
+    (simple-service 'polkit-networkmanager-netdev polkit-service-type
+                    (list polkit-networkmanager-netdev))
     (simple-service 'cpu-undervolt shepherd-root-service-type
                     (list
                      (shepherd-service

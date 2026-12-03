@@ -53,6 +53,7 @@
             "kypris-workspace"
             "meridian"
             "form-bus"
+            "mythras-chargen"
           ];
         };
         secretFile = "/etc/forgesync/github.env";

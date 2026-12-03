@@ -1388,6 +1388,33 @@ rekey the agenix secrets for paphos. The same file pins mother's host key for
 `paphos-forgejo-backup`. If mother's SSH host key changes, the backup fails
 with "Host key verification failed" until its pin changes.
 
+### Forgejo to GitHub mirroring (paphos)
+
+`services.forgesync.jobs.github` in `modules/paphos/forgejo.nix` runs
+forgesync once a day (`OnCalendar = "daily"`). Each run gives every public,
+non-fork, non-archived repository on paphos' Forgejo a push mirror to the
+same name under `worldofgeese` on GitHub. `remirror = true` deletes and
+recreates the push mirror on every run. A repository therefore stays private
+to paphos only through the `exclude` list. Each entry is a Python regular
+expression matched with `fullmatch` against the bare repository name. The
+list has `cataphract`, `goetia-dashboard`, `openclaw-config`,
+`kypris-workspace`, `meridian`, `form-bus` and `mythras-chargen`.
+
+An exclude entry stops forgesync from creating new mirrors. It does not
+remove a push mirror that already exists, and it does not delete the GitHub
+repository. When you add an entry for a repository that was already mirrored,
+delete its push mirror by hand through
+`DELETE /api/v1/repos/kypris/<repo>/push_mirrors/<remote_name>`. Archive or
+delete the GitHub copy as a separate step.
+
+Deploy an exclude change the way you deploy any paphos change: merge it to
+`main`, then start `nixos-upgrade.service` on paphos (or wait for the 05:00
+run). Do not rebuild from `/etc/nixos`. That checkout is still pinned at
+`4adf67a` with a May 2026 lock. On 2026-12-03 a `nixos-rebuild switch --flake
+/etc/nixos#paphos` downgraded Forgejo from 17.0.2 to 16.0.3. The database
+already carried the v17a migrations, so `forgejo migrate` refused to start
+and Forgejo stayed down until generation 122 was switched back.
+
 ### mahakala desktop: Hyprland and the GPU driver (M-02877)
 
 On mahakala (Guix System), Hyprland and Mesa both come from the Nix Home

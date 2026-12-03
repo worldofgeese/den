@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "22dd41aadcb6780ff940668fdd9d928719850d1d",
+    "accepted_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,34 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8TX4F23WX3CW6V88QBKYFST",
-    "base_commit": "22dd41aadcb6780ff940668fdd9d928719850d1d",
+    "id": "change_01M8XFN64EYKDE2NFJB360HVDF",
+    "base_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-paphos-watchdog",
-      "summary": "Added off-box Marble LAN heartbeat watchdog and Forgejo standby check to modules/paphos/ops.nix and documented in OPERATIONS.md",
-      "input_digest": "sha256:65fe84b862fa7161d943ec7cabc0d9a3d9eaa311f85b5552cb375cda19265429"
-    },
-    {
-      "id": "cp-paphos-watchdog-approved",
-      "summary": "Plan approved per user directive; ready for PR",
-      "input_digest": "sha256:f0c1f4e0aadfa5a6f8941fc3b6da3ef783bab05c3b81762df17032445923f95b"
-    },
-    {
-      "id": "cp-paphos-watchdog-final",
-      "summary": "Off-box Marble LAN heartbeat watchdog and Forgejo standby check ready for PR",
-      "input_digest": "sha256:5763d7f2ca341b88acbccc368c5e1b0a619b35d403405fd6437808821e11876f"
-    },
-    {
-      "id": "cp-paphos-watchdog-review",
-      "summary": "Address pr-reviewer findings: on-disk git standby check, atomic heartbeat write, accurate OPERATIONS.md wording",
-      "input_digest": "sha256:4e06ed0c78841cf25aafc56f9849b14f69f02a1fab9fbf411261eb949dff765e"
+      "id": "forgesync-exclude-mythras",
+      "summary": "Exclude mythras-chargen from the forgesync GitHub job and document exclude semantics and the stale /etc/nixos deploy trap",
+      "input_digest": "sha256:0bb6e5f8167aa26076e7e5ae9d7041b7167329d4b88ac96ea26b80f4945cb702"
     }
   ],
   "intents": {
-    "intent:change_01M8TX4F23WX3CW6V88QBKYFST": {
+    "intent:change_01M8XFN64EYKDE2NFJB360HVDF": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -134,87 +119,164 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
+      "id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
-      "refined_intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
+      "raw_intent": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
+      "refined_intent": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
       "status": "refined",
       "updated_sequence": 3
     }
   },
   "sections": {
     "plan": {
-      "constraints": {
-        "file_touch_budget": null,
-        "forbidden_paths": []
-      },
-      "deferred_questions": [],
-      "human_questions": [],
-      "intent": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
-      "phases": [],
+      "constraints": {},
+      "intent": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "state": "APPROVED",
-      "stop_conditions": [],
-      "title": "Add off-box Marble heartbeat watchdog and standby check to paphos ops.nix (home-manager-832c.15.6)",
+      "state": "DRAFT",
+      "title": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
       "todo_ids": [
-        "feat_01m8tx2rxa2d59b0"
+        "code_01m8xfm1fvefhtj3"
       ],
-      "unknowns": [],
-      "unresolved_contradictions": [],
-      "updated_at": "1796224862Z"
+      "updated_at": "1796285831Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "Current claimed task and isolated work branch"
+        "Current claimed task and isolated work branch",
+        "Only the forgesync exclude list and its living spec; no runtime drop-ins; no rebuild from /etc/nixos"
       ],
-      "artifact_hash": "sha256:101a45446af3b2d36b997cbb32fcec8fecb655dcc86c28309d4427ff7850c435",
-      "checks": [],
-      "current_phase": "intent",
+      "artifact_hash": "sha256:0699fc9f6ff6cd11d08d0cdf53d76484f7f545bcafadfe65ea1f02185f39dbf1",
+      "checks": [
+        {
+          "name": "forgesync-dry-run-paphos-mythras-skipped",
+          "status": "passed"
+        },
+        {
+          "name": "nix-eval-paphos-forgesync-execstart",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "implementation",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M8XFN65STR8PXD9PZX5HVN6X",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01M8XFN65STR8PXD9PZX5HVN6X",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M8XFN65STR8PXD9PZX5HVN6X": {
+            "evidence_only": true,
+            "id": "branch_01M8XFN65STR8PXD9PZX5HVN6X",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/paphos/forgejo.nix",
+                  "modules/paphos/system.nix",
+                  "modules/paphos/forgejo.nix",
+                  ".decapod/managed/specs/OPERATIONS.md"
+                ],
+                "proof_refs": [
+                  "nix-eval-paphos-forgesync-execstart",
+                  "forgesync-dry-run-paphos-mythras-skipped"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              },
+              {
+                "action": "implementation",
+                "command": "nix eval .#nixosConfigurations.paphos.config.systemd.services.forgesync-job-github.serviceConfig.ExecStart",
+                "custody_event_id": "event:5",
+                "observations": [
+                  "nix eval lists --exclude=mythras-chargen; forgejo package stays 17.0.2",
+                  "paphos dry run: 'Repository kypris/mythras-chargen matches excludes, skipping', 5 other tasks, 0 mythras tasks",
+                  "existing GitHub push mirror remote_mirror_hDZZJX6-c7R deleted via Forgejo API (HTTP 204); push_mirrors now []"
+                ],
+                "proof_refs": [],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": [
+                  "GitHub copy worldofgeese/mythras-chargen left in place; archive/delete needs the user's decision"
+                ]
+              }
+            ]
+          }
+        }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "forgesync --dry-run on paphos with --exclude=mythras-chargen",
+        "nix eval .#nixosConfigurations.paphos.config.systemd.services.forgesync-job-github.serviceConfig.ExecStart"
+      ],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M8TX4F23WX3CW6V88QBKYFST",
-      "modified_files": [],
+      "evidence": [
+        "existing GitHub push mirror remote_mirror_hDZZJX6-c7R deleted via Forgejo API (HTTP 204); push_mirrors now []",
+        "nix eval lists --exclude=mythras-chargen; forgejo package stays 17.0.2",
+        "paphos dry run: 'Repository kypris/mythras-chargen matches excludes, skipping', 5 other tasks, 0 mythras tasks"
+      ],
+      "inspected_files": [
+        "modules/paphos/forgejo.nix",
+        "modules/paphos/system.nix"
+      ],
+      "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
+      "modified_files": [
+        ".decapod/managed/specs/OPERATIONS.md",
+        "modules/paphos/forgejo.nix"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
+        ".decapod/managed/specs/OPERATIONS.md",
+        "modules/paphos/forgejo.nix",
         "root"
       ],
-      "run_id": "branch_01M8TX4F2RXZM7C12MZ5KF7EAK",
+      "run_id": "branch_01M8XFN65STR8PXD9PZX5HVN6X",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "feat_01m8tx2rxa2d59b0",
+      "task_id": "code_01m8xfm1fvefhtj3",
       "tool_calls": [],
-      "unresolved_assumptions": []
+      "unresolved_assumptions": [
+        "GitHub copy worldofgeese/mythras-chargen left in place; archive/delete needs the user's decision"
+      ]
     }
   },
   "legacy_digests": {

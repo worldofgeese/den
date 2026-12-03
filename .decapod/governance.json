@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
+    "accepted_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,49 +97,29 @@
     }
   },
   "change": {
-    "id": "change_01M8XFN64EYKDE2NFJB360HVDF",
-    "base_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
+    "id": "change_01M8XHBTGWQAHT6ERR3JM6S66D",
+    "base_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "forgesync-exclude-mythras",
-      "summary": "Exclude mythras-chargen from the forgesync GitHub job and document exclude semantics and the stale /etc/nixos deploy trap",
-      "input_digest": "sha256:0bb6e5f8167aa26076e7e5ae9d7041b7167329d4b88ac96ea26b80f4945cb702"
+      "id": "helium-perf-1",
+      "summary": "Tune Helium GPU acceleration, VA-API defaults, Wayland flag fix, and recommended Memory Saver policy on mahakala",
+      "input_digest": "sha256:2993f1bc548005b77e697856690b8ee9aae1dcbc7b04f9038b3e9d2034b52299"
     },
     {
-      "id": "forgesync-exclude-mythras-plan",
-      "summary": "Approve converged plan; refresh specs manifest",
-      "input_digest": "sha256:2e046045ba607a5033171fd0b29abaf9126b1a2e41f82a1b4b4e191fd50c7841"
+      "id": "helium-perf-3",
+      "summary": "Rebase on origin/main and approve plan for Helium performance tuning",
+      "input_digest": "sha256:55621290e0d5f67f85d355e1663ecf0d4c31baa53ab2fca0e19eaa0e2aac9a94"
     },
     {
-      "id": "forgesync-exclude-mythras-scope",
-      "summary": "Declare governance files in scope; budget 4",
-      "input_digest": "sha256:1b9343395c95cbc0c5a5493c61f3082b159e884257d98fd6e4fee4d8e1bfb447"
-    },
-    {
-      "id": "forgesync-exclude-mythras-approve",
-      "summary": "Re-approve plan after budget correction",
-      "input_digest": "sha256:b336c249001aa4593389e5102328d50c16f8c548c01f4387ef3847f24df0a40e"
-    },
-    {
-      "id": "forgesync-exclude-mythras-merge-main",
-      "summary": "Merge origin/main (d816d1ec); keep active journal, regenerate specs manifest",
-      "input_digest": "sha256:ac5c9dffa3dfef2bd5a82a5453bb99207a24cbb88f5b7b2a8ff1bfbf53a3ca55"
-    },
-    {
-      "id": "forgesync-exclude-mythras-review",
-      "summary": "Address review: spec points to forgejo.nix for the list, documents deploy-before-delete order and the public GitHub copy (home-manager-r5r5)",
-      "input_digest": "sha256:60f5ef8a32c12b57fc763fe94851b7a16f3a1eefdf4623665ea7cb918d0b0ca4"
-    },
-    {
-      "id": "forgesync-exclude-mythras-merge-main-2",
-      "summary": "Merge origin/main (754ac56e); keep active journal, regenerate specs manifest",
-      "input_digest": "sha256:16ce1ed3eb3dbe8df19d4b9c0e9409a49add3694e0a191d5dee4d99502581307"
+      "id": "helium-perf-merge-main",
+      "summary": "Merge origin/main and refresh specs manifest",
+      "input_digest": "sha256:e8c656e3a0a1e95aa6a53a780221a8b6188072da3f96f7ae9c3fc7541128aa2c"
     }
   ],
   "intents": {
-    "intent:change_01M8XFN64EYKDE2NFJB360HVDF": {
+    "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -149,14 +129,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
+      "id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
-      "refined_intent": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
+      "raw_intent": "Optimize Helium browser performance on mahakala",
+      "refined_intent": "Optimize Helium browser performance on mahakala",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -164,162 +144,72 @@
   "sections": {
     "plan": {
       "constraints": {
-        "file_touch_budget": 4,
+        "file_touch_budget": null,
         "forbidden_paths": []
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Stop forgesync from mirroring kypris/mythras-chargen to GitHub by adding it to services.forgesync.jobs.github.settings.exclude in modules/paphos/forgejo.nix; deploy via main and nixos-upgrade.service, never a drop-in or /etc/nixos rebuild",
+      "intent": "Optimize Helium browser performance on mahakala",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
       "state": "APPROVED",
-      "stop_conditions": [
-        "Any change outside the exclude list and its OPERATIONS.md section"
-      ],
-      "title": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
+      "stop_conditions": [],
+      "title": "Optimize Helium browser performance on mahakala",
       "todo_ids": [
-        "code_01m8xfm1fvefhtj3"
+        "perf_01m8xhasx9az6fnd"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796286554Z"
+      "updated_at": "1796288095Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "Current claimed task and isolated work branch",
-        "Only the forgesync exclude list and its living spec; no runtime drop-ins; no rebuild from /etc/nixos"
+        "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:94bf52d094416e5ad8a99fed6f1fb003300be60a7ecc154604b26d5c2bda69b6",
-      "checks": [
-        {
-          "name": "forgesync-dry-run-paphos-mythras-skipped",
-          "status": "passed"
-        },
-        {
-          "name": "nix-eval-paphos-forgesync-execstart",
-          "status": "passed"
-        }
-      ],
-      "current_phase": "implementation",
+      "artifact_hash": "sha256:b263bd978175296c2e31be5e7451d79e5a9d75c83f52d199a3564fbce8b667fd",
+      "checks": [],
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
+            "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
+            "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01M8XFN65STR8PXD9PZX5HVN6X",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01M8XFN65STR8PXD9PZX5HVN6X",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01M8XFN65STR8PXD9PZX5HVN6X": {
-            "evidence_only": true,
-            "id": "branch_01M8XFN65STR8PXD9PZX5HVN6X",
-            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "modules/paphos/forgejo.nix",
-                  "modules/paphos/system.nix",
-                  "modules/paphos/forgejo.nix",
-                  ".decapod/managed/specs/OPERATIONS.md"
-                ],
-                "proof_refs": [
-                  "nix-eval-paphos-forgesync-execstart",
-                  "forgesync-dry-run-paphos-mythras-skipped"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              },
-              {
-                "action": "implementation",
-                "command": "nix eval .#nixosConfigurations.paphos.config.systemd.services.forgesync-job-github.serviceConfig.ExecStart",
-                "custody_event_id": "event:5",
-                "observations": [
-                  "nix eval lists --exclude=mythras-chargen; forgejo package stays 17.0.2",
-                  "paphos dry run: 'Repository kypris/mythras-chargen matches excludes, skipping', 5 other tasks, 0 mythras tasks",
-                  "existing GitHub push mirror remote_mirror_hDZZJX6-c7R deleted via Forgejo API (HTTP 204); push_mirrors now []"
-                ],
-                "proof_refs": [],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
-                "validation_findings": [
-                  "GitHub copy worldofgeese/mythras-chargen left in place; archive/delete needs the user's decision"
-                ]
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
-      "declared_commands": [
-        "forgesync --dry-run on paphos with --exclude=mythras-chargen",
-        "nix eval .#nixosConfigurations.paphos.config.systemd.services.forgesync-job-github.serviceConfig.ExecStart"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "existing GitHub push mirror remote_mirror_hDZZJX6-c7R deleted via Forgejo API (HTTP 204); push_mirrors now []",
-        "nix eval lists --exclude=mythras-chargen; forgejo package stays 17.0.2",
-        "paphos dry run: 'Repository kypris/mythras-chargen matches excludes, skipping', 5 other tasks, 0 mythras tasks"
-      ],
-      "inspected_files": [
-        "modules/paphos/forgejo.nix",
-        "modules/paphos/system.nix"
-      ],
-      "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
-      "modified_files": [
-        ".decapod/managed/specs/OPERATIONS.md",
-        "modules/paphos/forgejo.nix"
-      ],
+      "evidence": [],
+      "inspected_files": [],
+      "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
-        ".decapod/governance.json",
-        ".decapod/managed/specs/.manifest.json",
-        ".decapod/managed/specs/OPERATIONS.md",
-        "modules/paphos/forgejo.nix",
         "root"
       ],
-      "run_id": "branch_01M8XFN65STR8PXD9PZX5HVN6X",
+      "run_id": "branch_01M8XHBTHQMRSBHMYMB69RECEN",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m8xfm1fvefhtj3",
+      "task_id": "perf_01m8xhasx9az6fnd",
       "tool_calls": [],
-      "unresolved_assumptions": [
-        "GitHub copy worldofgeese/mythras-chargen left in place; archive/delete needs the user's decision"
-      ]
+      "unresolved_assumptions": []
     }
   },
   "legacy_digests": {

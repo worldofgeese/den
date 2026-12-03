@@ -290,6 +290,8 @@ Doom Emacs on mahakala runs on Neomacs (`inputs.neomacs`, pinned to the v0.0.20 
 
 The Nix daemon's `extra-trusted-public-keys` in `guix/system.scm` also trusts `nix-community.cachix.org-1:mB9FSh9…`. nix-wpe-webkit.cachix.org serves some paths, such as neomacs sources and `options.json`, that carry only nix-community's signature. Before the key was added, the daemon rejected those substitutes with "not signed by any of the keys in 'trusted-public-keys'" warnings during every Home Manager deploy (2026-11-17).
 
+Helium on mahakala uses Intel UHD 620 hardware acceleration and Memory Saver. `modules/worldofgeese.nix` replaces the unexpanded upstream Wayland flag in `programs.helium.package` with `--ozone-platform-hint=auto`, sets `LIBVA_DRIVER_NAME=iHD` and `LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri` as defaults, and passes GPU rasterization, zero-copy DMA-BUF, VA-API decode/encode, and same-site renderer sharing flags through `programs.helium.flags`. `guix/system.scm` writes `/etc/chromium/policies/recommended/helium-performance.json` so Helium turns on Memory Saver (`HighEfficiencyModeEnabled`) and turns off background mode (`BackgroundModeEnabled`) while settings remain user-editable.
+
 ## Mahakala Topgrade Ownership
 
 `modules/workstation.nix` gives Guix System ownership of Tailscale updates.

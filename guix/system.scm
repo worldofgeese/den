@@ -1127,6 +1127,15 @@ root ALL=(ALL) ALL
               ,(plain-file "01-platform-profile.conf"
                 "PLATFORM_PROFILE_ON_AC=balanced\nPLATFORM_PROFILE_ON_BAT=balanced\n"))))
 
+    ;; Recommended Chromium policy for Helium on mahakala. Turns on Memory
+    ;; Saver to discard inactive tabs, turns off background mode, and keeps
+    ;; hardware acceleration on. Uses recommended/ so the user can still
+    ;; change each option in browser settings.
+    (simple-service 'chromium-performance-policy etc-service-type
+      (list `("chromium/policies/recommended/helium-performance.json"
+              ,(plain-file "helium-performance.json"
+                "{\n  \"HighEfficiencyModeEnabled\": true,\n  \"BackgroundModeEnabled\": false,\n  \"HardwareAccelerationModeEnabled\": true\n}\n"))))
+
     (simple-service 'flatpak-hicolor-icon-index activation-service-type
                     #~(begin
                         (for-each

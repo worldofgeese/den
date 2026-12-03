@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
+    "accepted_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,19 +97,49 @@
     }
   },
   "change": {
-    "id": "change_01M8XH48NH8915WR2YV5JRFF6N",
-    "base_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
+    "id": "change_01M8XFN64EYKDE2NFJB360HVDF",
+    "base_commit": "6e288b367d84bdd08f805d54d4ceabb38305e316",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-bt-a2dp",
-      "summary": "Disable WirePlumber Bluetooth headset autoswitch",
-      "input_digest": "sha256:00191d0db936198e6f08c0df1eee14a69d78f8ebf1745f507ea4d9622e45beee"
+      "id": "forgesync-exclude-mythras",
+      "summary": "Exclude mythras-chargen from the forgesync GitHub job and document exclude semantics and the stale /etc/nixos deploy trap",
+      "input_digest": "sha256:0bb6e5f8167aa26076e7e5ae9d7041b7167329d4b88ac96ea26b80f4945cb702"
+    },
+    {
+      "id": "forgesync-exclude-mythras-plan",
+      "summary": "Approve converged plan; refresh specs manifest",
+      "input_digest": "sha256:2e046045ba607a5033171fd0b29abaf9126b1a2e41f82a1b4b4e191fd50c7841"
+    },
+    {
+      "id": "forgesync-exclude-mythras-scope",
+      "summary": "Declare governance files in scope; budget 4",
+      "input_digest": "sha256:1b9343395c95cbc0c5a5493c61f3082b159e884257d98fd6e4fee4d8e1bfb447"
+    },
+    {
+      "id": "forgesync-exclude-mythras-approve",
+      "summary": "Re-approve plan after budget correction",
+      "input_digest": "sha256:b336c249001aa4593389e5102328d50c16f8c548c01f4387ef3847f24df0a40e"
+    },
+    {
+      "id": "forgesync-exclude-mythras-merge-main",
+      "summary": "Merge origin/main (d816d1ec); keep active journal, regenerate specs manifest",
+      "input_digest": "sha256:ac5c9dffa3dfef2bd5a82a5453bb99207a24cbb88f5b7b2a8ff1bfbf53a3ca55"
+    },
+    {
+      "id": "forgesync-exclude-mythras-review",
+      "summary": "Address review: spec points to forgejo.nix for the list, documents deploy-before-delete order and the public GitHub copy (home-manager-r5r5)",
+      "input_digest": "sha256:60f5ef8a32c12b57fc763fe94851b7a16f3a1eefdf4623665ea7cb918d0b0ca4"
+    },
+    {
+      "id": "forgesync-exclude-mythras-merge-main-2",
+      "summary": "Merge origin/main (754ac56e); keep active journal, regenerate specs manifest",
+      "input_digest": "sha256:16ce1ed3eb3dbe8df19d4b9c0e9409a49add3694e0a191d5dee4d99502581307"
     }
   ],
   "intents": {
-    "intent:change_01M8XH48NH8915WR2YV5JRFF6N": {
+    "intent:change_01M8XFN64EYKDE2NFJB360HVDF": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -119,14 +149,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+      "id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Make FreeBuds A2DP-only and use built-in microphone",
-      "refined_intent": "Make FreeBuds A2DP-only and use built-in microphone",
+      "raw_intent": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
+      "refined_intent": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -134,127 +164,162 @@
   "sections": {
     "plan": {
       "constraints": {
-        "file_touch_budget": null,
+        "file_touch_budget": 4,
         "forbidden_paths": []
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Make FreeBuds A2DP-only and use built-in microphone",
+      "intent": "Stop forgesync from mirroring kypris/mythras-chargen to GitHub by adding it to services.forgesync.jobs.github.settings.exclude in modules/paphos/forgejo.nix; deploy via main and nixos-upgrade.service, never a drop-in or /etc/nixos rebuild",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
       "state": "APPROVED",
-      "stop_conditions": [],
-      "title": "Make FreeBuds A2DP-only and use built-in microphone",
+      "stop_conditions": [
+        "Any change outside the exclude list and its OPERATIONS.md section"
+      ],
+      "title": "Exclude mythras-chargen from forgesync GitHub mirroring on paphos",
       "todo_ids": [
-        "fend_01m8xh1tjkz9rnb1"
+        "code_01m8xfm1fvefhtj3"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796287411Z"
+      "updated_at": "1796286554Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "Current claimed task and isolated work branch"
+        "Current claimed task and isolated work branch",
+        "Only the forgesync exclude list and its living spec; no runtime drop-ins; no rebuild from /etc/nixos"
       ],
-      "artifact_hash": "sha256:2f1ebf63b4aad1976f97a92626bce3a71de825de1d729f9886cacfcadd06fbac",
+      "artifact_hash": "sha256:94bf52d094416e5ad8a99fed6f1fb003300be60a7ecc154604b26d5c2bda69b6",
       "checks": [
         {
-          "name": "a2dp_audio_live",
+          "name": "forgesync-dry-run-paphos-mythras-skipped",
           "status": "passed"
         },
         {
-          "name": "guix_home_build_dry_run",
-          "status": "passed"
-        },
-        {
-          "name": "runtime_autoswitch_disabled_no_bt_mic",
+          "name": "nix-eval-paphos-forgesync-execstart",
           "status": "passed"
         }
       ],
-      "current_phase": "intent",
+      "current_phase": "implementation",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M8XH48P70711KNYNHF2X7D40",
+            "detail": "trajectory:branch_01M8XFN65STR8PXD9PZX5HVN6X",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01M8XFN65STR8PXD9PZX5HVN6X",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M8XH48P70711KNYNHF2X7D40": {
+          "branch_01M8XFN65STR8PXD9PZX5HVN6X": {
             "evidence_only": true,
-            "id": "branch_01M8XH48P70711KNYNHF2X7D40",
-            "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+            "id": "branch_01M8XFN65STR8PXD9PZX5HVN6X",
+            "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "<external-path>",
-                  "guix/home-configuration.scm",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  "guix home build -n evaluated; wpctl settings false removed bluez_input loopback; card a2dp-sink, Helium capture on built-in source 60; A2DP monitor peak 19750"
+                  "modules/paphos/forgejo.nix",
+                  "modules/paphos/system.nix",
+                  "modules/paphos/forgejo.nix",
+                  ".decapod/managed/specs/OPERATIONS.md"
                 ],
                 "proof_refs": [
-                  "guix_home_build_dry_run",
-                  "runtime_autoswitch_disabled_no_bt_mic",
-                  "a2dp_audio_live"
+                  "nix-eval-paphos-forgesync-execstart",
+                  "forgesync-dry-run-paphos-mythras-skipped"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
                 "validation_findings": []
+              },
+              {
+                "action": "implementation",
+                "command": "nix eval .#nixosConfigurations.paphos.config.systemd.services.forgesync-job-github.serviceConfig.ExecStart",
+                "custody_event_id": "event:5",
+                "observations": [
+                  "nix eval lists --exclude=mythras-chargen; forgejo package stays 17.0.2",
+                  "paphos dry run: 'Repository kypris/mythras-chargen matches excludes, skipping', 5 other tasks, 0 mythras tasks",
+                  "existing GitHub push mirror remote_mirror_hDZZJX6-c7R deleted via Forgejo API (HTTP 204); push_mirrors now []"
+                ],
+                "proof_refs": [],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": [
+                  "GitHub copy worldofgeese/mythras-chargen left in place; archive/delete needs the user's decision"
+                ]
               }
             ]
           }
         }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "forgesync --dry-run on paphos with --exclude=mythras-chargen",
+        "nix eval .#nixosConfigurations.paphos.config.systemd.services.forgesync-job-github.serviceConfig.ExecStart"
+      ],
       "destination": "pull request",
       "evidence": [
-        "guix home build -n evaluated; wpctl settings false removed bluez_input loopback; card a2dp-sink, Helium capture on built-in source 60; A2DP monitor peak 19750"
+        "existing GitHub push mirror remote_mirror_hDZZJX6-c7R deleted via Forgejo API (HTTP 204); push_mirrors now []",
+        "nix eval lists --exclude=mythras-chargen; forgejo package stays 17.0.2",
+        "paphos dry run: 'Repository kypris/mythras-chargen matches excludes, skipping', 5 other tasks, 0 mythras tasks"
       ],
       "inspected_files": [
-        "<external-path>"
+        "modules/paphos/forgejo.nix",
+        "modules/paphos/system.nix"
       ],
-      "intent_id": "intent:change_01M8XH48NH8915WR2YV5JRFF6N",
+      "intent_id": "intent:change_01M8XFN64EYKDE2NFJB360HVDF",
       "modified_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "guix/home-configuration.scm"
+        ".decapod/managed/specs/OPERATIONS.md",
+        "modules/paphos/forgejo.nix"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
+        ".decapod/governance.json",
+        ".decapod/managed/specs/.manifest.json",
+        ".decapod/managed/specs/OPERATIONS.md",
+        "modules/paphos/forgejo.nix",
         "root"
       ],
-      "run_id": "branch_01M8XH48P70711KNYNHF2X7D40",
+      "run_id": "branch_01M8XFN65STR8PXD9PZX5HVN6X",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01m8xh1tjkz9rnb1",
+      "task_id": "code_01m8xfm1fvefhtj3",
       "tool_calls": [],
-      "unresolved_assumptions": []
+      "unresolved_assumptions": [
+        "GitHub copy worldofgeese/mythras-chargen left in place; archive/delete needs the user's decision"
+      ]
     }
   },
   "legacy_digests": {

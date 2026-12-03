@@ -38,6 +38,12 @@ flowchart LR
 ## Authorization
 - Role model:
 - Resource-level policy:
+- On mahakala, the deployed `polkit-networkmanager-netdev` rule in
+  `guix/system.scm` grants `org.freedesktop.NetworkManager.*` to users in
+  `netdev` without an authentication agent. The rule deliberately omits local
+  and active session predicates because `desktop-cgroups` moves clients out of
+  the elogind session cgroup. Thus, `netdev` membership also grants
+  NetworkManager administration in SSH and batch sessions.
 - Privilege escalation controls: on M-02877 the user is an admin only while SAP
   Privileges grants it. `security.sudo.extraConfig` in `modules/M-02877/darwin.nix`
   grants `darwin-rebuild switch *` and the exact `sudo -E` commands of Homebrew's

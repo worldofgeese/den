@@ -121,6 +121,11 @@
       "id": "forgesync-exclude-mythras-approve",
       "summary": "Re-approve plan after budget correction",
       "input_digest": "sha256:b336c249001aa4593389e5102328d50c16f8c548c01f4387ef3847f24df0a40e"
+    },
+    {
+      "id": "forgesync-exclude-mythras-merge-main",
+      "summary": "Merge origin/main (d816d1ec); keep active journal, regenerate specs manifest",
+      "input_digest": "sha256:ac5c9dffa3dfef2bd5a82a5453bb99207a24cbb88f5b7b2a8ff1bfbf53a3ca55"
     }
   ],
   "intents": {

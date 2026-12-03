@@ -2,7 +2,9 @@
   den,
   inputs,
   ...
-}: {
+}: let
+  chromiumPerf = import ./_chromium-perf.nix;
+in {
   den.aspects.workstation = {
     includes = [
       den.aspects.sharedDevtools
@@ -117,11 +119,14 @@
           kn
           megasync
           agent-browser
-          beeper
           ollama # embedding server for crucible semantic search (shepherd service in guix/home-configuration.scm)
           stdenv.cc.cc.lib # libstdc++.so.6 for Signet's ONNX native module
         ])
         ++ [
+          (chromiumPerf.wrapApp {
+            inherit pkgs;
+            pkg = pkgs.beeper;
+          })
           # gc — Gas City CLI proxied to remote container on loving-kypris
           (pkgs.writeShellScriptBin "gc" (builtins.readFile ../scripts/gc-remote.sh))
 

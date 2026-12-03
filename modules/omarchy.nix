@@ -58,7 +58,9 @@
   den,
   inputs,
   ...
-}: {
+}: let
+  chromiumPerf = import ./_chromium-perf.nix;
+in {
   den.aspects.omarchy = {
     homeManager = {
       pkgs,
@@ -108,7 +110,12 @@
               wrapSuperwhisper "$out/bin/superwhisper"
             '';
         });
+        chatgpt = chromiumPerf.wrapApp {
+          pkgs = prev;
+          pkg = prev.chatgpt;
+        };
       in {
+        inherit chatgpt;
         nixarchy-apps = prev.nixarchy-apps // {inherit superwhisper;};
       });
       omarchy = nixarchyPkgs.omarchy;
@@ -1153,6 +1160,32 @@
         } "$hook"
         fi
       '';
+
+      # Ensure Omarchy's mutable ~/.config/chromium-flags.conf carries the shared
+      # Intel UHD 620 GPU/VA-API flags without turning the file into a read-only
+      # store symlink (omarchy-chromium-add-feature and extension installers edit
+      # it in place). nixarchy's chromium wrapper merges multiple
+      # --enable-features= lines and deduplicates entries automatically.
+      home.activation.chromiumPerfFlags = let
+        perfFlags = chromiumPerf.mkFlags {inherit lib;};
+      in
+        lib.hm.dag.entryAfter ["nixarchySeed"] ''
+          conf="${config.xdg.configHome}/chromium-flags.conf"
+          run mkdir -p "$(dirname "$conf")"
+          if [ ! -e "$conf" ]; then
+            run touch "$conf"
+          fi
+          if [ -w "$conf" ]; then
+            ${lib.concatMapStringsSep "\n" (flag: ''
+              if ! ${pkgs.gnugrep}/bin/grep -Fqx -- ${lib.escapeShellArg flag} "$conf"; then
+                if [ -z "''${DRY_RUN:-}" ]; then
+                  printf '%s\n' ${lib.escapeShellArg flag} >> "$conf"
+                fi
+              fi
+            '')
+            perfFlags}
+          fi
+        '';
 
       home.activation.omarchyGuixSuperwhisperHook = lib.hm.dag.entryAfter ["nixarchySeed"] ''
         hook_dir="${config.xdg.configHome}/omarchy/hooks/post-boot.d"

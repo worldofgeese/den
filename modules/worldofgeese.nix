@@ -2,7 +2,9 @@
   den,
   inputs,
   ...
-}: {
+}: let
+  chromiumPerf = import ./_chromium-perf.nix;
+in {
   den.aspects.worldofgeese = {
     homeManager = {
       pkgs,
@@ -13,6 +15,7 @@
       home.username = "worldofgeese";
       home.homeDirectory = "/home/worldofgeese";
       home.enableNixpkgsReleaseCheck = false;
+      home.sessionVariables = chromiumPerf.sessionVariables;
 
       home.packages = [
         pkgs.nerd-fonts.fira-code
@@ -42,23 +45,17 @@
               ''--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"''
             ]
             [
-              "--set-default LIBVA_DRIVER_NAME iHD\n      --set-default LIBVA_DRIVERS_PATH /run/opengl-driver/lib/dri\n      --set-default FONTCONFIG_FILE"
+              "--set-default LIBVA_DRIVER_NAME ${chromiumPerf.sessionVariables.LIBVA_DRIVER_NAME}\n      --set-default LIBVA_DRIVERS_PATH ${chromiumPerf.sessionVariables.LIBVA_DRIVERS_PATH}\n      --set-default FONTCONFIG_FILE"
               ''--add-flags "--ozone-platform-hint=auto"''
             ]
             old.preFixup;
         });
-        # Move 2D rasterization and video decode to the Intel UHD 620 GPU, use
-        # zero-copy DMA-BUF buffers on Wayland, and share same-site renderers
-        # to reduce RAM use on mahakala.
-        flags = [
-          "--ignore-gpu-blocklist"
-          "--enable-gpu-rasterization"
-          "--enable-zero-copy"
-          "--enable-native-gpu-memory-buffers"
-          "--enable-gpu-memory-buffer-video-frames"
-          "--enable-smooth-scrolling"
-          "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,ProcessPerSiteUpToMainFrameThreshold"
-        ];
+        # Shared Intel UHD 620 GPU/VA-API/Wayland tuning plus same-site
+        # renderer sharing to reduce browser RAM use on mahakala.
+        flags = chromiumPerf.mkFlags {
+          inherit lib;
+          extraFeatures = ["ProcessPerSiteUpToMainFrameThreshold"];
+        };
       };
       fonts.fontconfig.enable = true;
 

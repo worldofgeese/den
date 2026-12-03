@@ -111,6 +111,11 @@
       "id": "forgesync-exclude-mythras-plan",
       "summary": "Approve converged plan; refresh specs manifest",
       "input_digest": "sha256:2e046045ba607a5033171fd0b29abaf9126b1a2e41f82a1b4b4e191fd50c7841"
+    },
+    {
+      "id": "forgesync-exclude-mythras-scope",
+      "summary": "Declare governance files in scope; budget 4",
+      "input_digest": "sha256:1b9343395c95cbc0c5a5493c61f3082b159e884257d98fd6e4fee4d8e1bfb447"
     }
   ],
   "intents": {
@@ -139,7 +144,7 @@
   "sections": {
     "plan": {
       "constraints": {
-        "file_touch_budget": 3,
+        "file_touch_budget": 4,
         "forbidden_paths": []
       },
       "deferred_questions": [],
@@ -150,7 +155,7 @@
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "state": "APPROVED",
+      "state": "DRAFT",
       "stop_conditions": [
         "Any change outside the exclude list and its OPERATIONS.md section"
       ],
@@ -160,14 +165,14 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796286111Z"
+      "updated_at": "1796286365Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch",
         "Only the forgesync exclude list and its living spec; no runtime drop-ins; no rebuild from /etc/nixos"
       ],
-      "artifact_hash": "sha256:0699fc9f6ff6cd11d08d0cdf53d76484f7f545bcafadfe65ea1f02185f39dbf1",
+      "artifact_hash": "sha256:94bf52d094416e5ad8a99fed6f1fb003300be60a7ecc154604b26d5c2bda69b6",
       "checks": [
         {
           "name": "forgesync-dry-run-paphos-mythras-skipped",
@@ -281,6 +286,8 @@
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
+        ".decapod/governance.json",
+        ".decapod/managed/specs/.manifest.json",
         ".decapod/managed/specs/OPERATIONS.md",
         "modules/paphos/forgejo.nix",
         "root"

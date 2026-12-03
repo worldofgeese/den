@@ -87,6 +87,69 @@
         fi
       '';
 
+      # Zen Browser runs inside a Flatpak sandbox that does not mount /nix/store,
+      # so a home.file symlink would be broken. Copy user.js as a regular file
+      # when the Zen profile exists. All prefs are verified against Gecko 160.
+      home.activation.installZenUserJs = let
+        zenUserJs = pkgs.writeText "zen-user.js" ''
+          // Zen performance tuning for mahakala (i7-8565U, UHD 620, 15 GiB RAM, Wayland Flatpak).
+          // Managed by modules/worldofgeese.nix (home.activation.installZenUserJs).
+
+          // Memory and tab unloading
+          user_pref("zen.tab-unloader.enabled", true);
+          user_pref("zen.tab-unloader.timeout-minutes", 10);
+          user_pref("browser.tabs.unloadOnLowMemory", true);
+          user_pref("browser.low_commit_space_threshold_percent", 20);
+          user_pref("browser.low_commit_space_threshold_mb", 1536);
+          user_pref("browser.sessionstore.restore_on_demand", true);
+          user_pref("browser.sessionstore.restore_pinned_tabs_on_demand", true);
+          user_pref("browser.sessionstore.interval", 60000);
+          user_pref("browser.sessionstore.max_tabs_undo", 10);
+          user_pref("browser.sessionhistory.max_total_viewers", 2);
+          user_pref("dom.ipc.processPrelaunch.fission.number", 1);
+
+          // GPU WebRender, 2D canvas, DMA-BUF, and Intel iHD VA-API
+          // Disable software AV1 so sites serve VP9/H.264 for UHD 620 hardware decode.
+          user_pref("gfx.webrender.all", true);
+          user_pref("gfx.webrender.precache-shaders", true);
+          user_pref("gfx.canvas.accelerated", true);
+          user_pref("gfx.canvas.accelerated.cache-items", 4096);
+          user_pref("gfx.canvas.accelerated.cache-size", 256);
+          user_pref("widget.dmabuf.force-enabled", true);
+          user_pref("media.ffmpeg.vaapi.enabled", true);
+          user_pref("media.rdd-ffmpeg.enabled", true);
+          user_pref("media.hardware-video-decoding.enabled", true);
+          user_pref("media.hardware-video-decoding.force-enabled", true);
+          user_pref("media.av1.enabled", false);
+          user_pref("image.mem.decode_bytes_at_a_time", 65536);
+
+          // Network
+          user_pref("network.http.max-persistent-connections-per-server", 10);
+          user_pref("network.dnsCacheEntries", 1000);
+          user_pref("network.dnsCacheExpiration", 3600);
+
+          // Telemetry and background reporting off
+          user_pref("datareporting.healthreport.uploadEnabled", false);
+          user_pref("datareporting.policy.dataSubmissionEnabled", false);
+          user_pref("toolkit.telemetry.enabled", false);
+          user_pref("toolkit.telemetry.unified", false);
+          user_pref("toolkit.telemetry.archive.enabled", false);
+          user_pref("app.shield.optoutstudies.enabled", false);
+          user_pref("app.normandy.enabled", false);
+          user_pref("browser.ping-centre.telemetry", false);
+          user_pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
+          user_pref("browser.newtabpage.activity-stream.telemetry", false);
+          user_pref("breakpad.reportURL", "");
+          user_pref("browser.tabs.crashReporting.sendReport", false);
+        '';
+      in
+        lib.hm.dag.entryAfter ["writeBoundary"] ''
+          zen_profile="$HOME/.var/app/app.zen_browser.zen/.zen/wxy609bt.Default (release)"
+          if [ -d "$zen_profile" ]; then
+            install -m 644 ${zenUserJs} "$zen_profile/user.js"
+          fi
+        '';
+
       targets.genericLinux.enable = true;
       targets.genericLinux.gpu.enable = true;
       xdg.mime.enable = true;

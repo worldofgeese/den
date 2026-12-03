@@ -292,6 +292,8 @@ The Nix daemon's `extra-trusted-public-keys` in `guix/system.scm` also trusts `n
 
 Helium on mahakala uses Intel UHD 620 hardware acceleration and Memory Saver. `modules/worldofgeese.nix` replaces the unexpanded upstream Wayland flag in `programs.helium.package` with `--ozone-platform-hint=auto`, sets `LIBVA_DRIVER_NAME=iHD` and `LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri` as defaults, and passes GPU rasterization, zero-copy DMA-BUF, VA-API decode/encode, and same-site renderer sharing flags through `programs.helium.flags`. `guix/system.scm` writes `/etc/chromium/policies/recommended/helium-performance.json` so Helium turns on Memory Saver (`HighEfficiencyModeEnabled`) and turns off background mode (`BackgroundModeEnabled`) while settings remain user-editable.
 
+Zen Browser on mahakala runs as a Flatpak (`app.zen_browser.zen`) whose sandbox does not mount `/nix/store`. `modules/worldofgeese.nix` (`home.activation.installZenUserJs`) copies `user.js` as a regular file into the Zen profile directory when it exists. The file enables WebRender, shader precaching, GPU 2D canvas, DMA-BUF, RDD VA-API hardware decode, 10-minute and low-memory tab unloading, and turns off software AV1 (`media.av1.enabled = false`) so video sites serve VP9 or H.264 for Intel UHD 620 hardware decode.
+
 ## Mahakala Topgrade Ownership
 
 `modules/workstation.nix` gives Guix System ownership of Tailscale updates.

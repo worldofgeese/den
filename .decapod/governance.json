@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
+    "accepted_commit": "9741774ceea414799b29677ec5a7bf764424345f",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,29 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8XHBTGWQAHT6ERR3JM6S66D",
-    "base_commit": "d816d1ecd810e76c7aa6d0f8e8baf2a6944906b9",
+    "id": "change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
+    "base_commit": "9741774ceea414799b29677ec5a7bf764424345f",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "helium-perf-1",
-      "summary": "Tune Helium GPU acceleration, VA-API defaults, Wayland flag fix, and recommended Memory Saver policy on mahakala",
-      "input_digest": "sha256:2993f1bc548005b77e697856690b8ee9aae1dcbc7b04f9038b3e9d2034b52299"
-    },
-    {
-      "id": "helium-perf-3",
-      "summary": "Rebase on origin/main and approve plan for Helium performance tuning",
-      "input_digest": "sha256:55621290e0d5f67f85d355e1663ecf0d4c31baa53ab2fca0e19eaa0e2aac9a94"
-    },
-    {
-      "id": "helium-perf-merge-main",
-      "summary": "Merge origin/main and refresh specs manifest",
-      "input_digest": "sha256:e8c656e3a0a1e95aa6a53a780221a8b6188072da3f96f7ae9c3fc7541128aa2c"
+      "id": "zen-perf-1",
+      "summary": "Manage Zen Browser Flatpak user.js and tune GPU/VA-API/memory prefs on mahakala",
+      "input_digest": "sha256:cbaf7586087942af48f7ca3af17c25a96a75ddab9c8139d42c2f75165db23769"
     }
   ],
   "intents": {
-    "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D": {
+    "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -129,14 +119,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
+      "id": "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Optimize Helium browser performance on mahakala",
-      "refined_intent": "Optimize Helium browser performance on mahakala",
+      "raw_intent": "Optimize Zen Browser performance on mahakala",
+      "refined_intent": "Optimize Zen Browser performance on mahakala",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -149,7 +139,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Optimize Helium browser performance on mahakala",
+      "intent": "Optimize Zen Browser performance on mahakala",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -157,32 +147,32 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Optimize Helium browser performance on mahakala",
+      "title": "Optimize Zen Browser performance on mahakala",
       "todo_ids": [
-        "perf_01m8xhasx9az6fnd"
+        "perf_01m8y09s6hd5mmg5"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796288095Z"
+      "updated_at": "1796303408Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b263bd978175296c2e31be5e7451d79e5a9d75c83f52d199a3564fbce8b667fd",
+      "artifact_hash": "sha256:38e759ef2d678fb023483f0bb219d58fed535ddd3129b4e73b9449dc1ba10a8e",
       "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
+            "intent_id": "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
+            "intent_id": "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
             "kind": "refined",
             "sequence": 3
           }
@@ -196,7 +186,7 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [],
-      "intent_id": "intent:change_01M8XHBTGWQAHT6ERR3JM6S66D",
+      "intent_id": "intent:change_01M8Y0A7WDA2T87ZDW0VH7BYP8",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -204,10 +194,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8XHBTHQMRSBHMYMB69RECEN",
+      "run_id": "branch_01M8Y0A7X3RBH4JC34HQHK9FD5",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "perf_01m8xhasx9az6fnd",
+      "task_id": "perf_01m8y09s6hd5mmg5",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "04c3da934dcb1f881d9785d600606adf35272aea",
+    "accepted_commit": "353d0bb1ba3c476dcaa073503a20267a59b8ad53",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,19 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8Y9HDEYTAYQR7E70EK5R89K",
-    "base_commit": "04c3da934dcb1f881d9785d600606adf35272aea",
+    "id": "change_01M8ZVXN22AH02HZTRZEDZKAM0",
+    "base_commit": "353d0bb1ba3c476dcaa073503a20267a59b8ad53",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "chatgpt-desktop-names",
-      "summary": "Rename ChatGPT launcher entries to ChatGPT (Desktop) and ChatGPT (Web)",
-      "input_digest": "sha256:e3b2abb1cb7ffd4a4379ef86bc952dd2dcbbd5ad0803332357c36a37f01432bf"
+      "id": "cp-obsidian-perf-git-exec-path",
+      "summary": "Add Guix obsidian-perf wrapper with UHD 620 Wayland/VA-API flags, obsidian:// handler, and unset host GIT_EXEC_PATH for npx skills",
+      "input_digest": "sha256:28ade03082d67f1b63e629a8de1d246ebdd6909652a9134cddea0146c8290be7"
     }
   ],
   "intents": {
-    "intent:change_01M8Y9HDEYTAYQR7E70EK5R89K": {
+    "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -119,14 +119,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8Y9HDEYTAYQR7E70EK5R89K",
+      "id": "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Rename ChatGPT launcher entries to ChatGPT (Desktop) and ChatGPT (Web)",
-      "refined_intent": "Rename ChatGPT launcher entries to ChatGPT (Desktop) and ChatGPT (Web)",
+      "raw_intent": "Install Obsidian via Guix with perf tuning, Atlas VTT, and fix GIT_EXEC_PATH for npx skills",
+      "refined_intent": "Install Obsidian via Guix with perf tuning, Atlas VTT, and fix GIT_EXEC_PATH for npx skills",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -139,7 +139,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Rename ChatGPT launcher entries to ChatGPT (Desktop) and ChatGPT (Web)",
+      "intent": "Install Obsidian via Guix with perf tuning, Atlas VTT, and fix GIT_EXEC_PATH for npx skills",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -147,106 +147,57 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Rename ChatGPT launcher entries to ChatGPT (Desktop) and ChatGPT (Web)",
+      "title": "Install Obsidian via Guix with perf tuning, Atlas VTT, and fix GIT_EXEC_PATH for npx skills",
       "todo_ids": [
-        "fend_01m8y9h095q3nw8r"
+        "bugs_01m8zvwjm4t8hh6a"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796313327Z"
+      "updated_at": "1796366361Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b9f4dcaac42cc4e86188c9a1775475855c68e961a0f68d336a7d7ae091abb3be",
-      "checks": [
-        {
-          "name": "alejandra_check",
-          "status": "passed"
-        },
-        {
-          "name": "home_manager_switch_verified",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:b2d5e6c6e8cbb1720644c09d4edd03e5db4357972bc846b993517eb8afec8ddb",
+      "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8Y9HDEYTAYQR7E70EK5R89K",
+            "intent_id": "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8Y9HDEYTAYQR7E70EK5R89K",
+            "intent_id": "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01M8Y9HDFMNA2S8N647N9F1J8G",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01M8Y9HDEYTAYQR7E70EK5R89K",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01M8Y9HDFMNA2S8N647N9F1J8G": {
-            "evidence_only": true,
-            "id": "branch_01M8Y9HDFMNA2S8N647N9F1J8G",
-            "intent_id": "intent:change_01M8Y9HDEYTAYQR7E70EK5R89K",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "modules/omarchy.nix",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  "modules/omarchy.nix",
-                  ".decapod/managed/specs/ARCHITECTURE.md"
-                ],
-                "proof_refs": [
-                  "alejandra_check",
-                  "home_manager_switch_verified"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "modules/omarchy.nix"
-      ],
-      "intent_id": "intent:change_01M8Y9HDEYTAYQR7E70EK5R89K",
-      "modified_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "modules/omarchy.nix"
-      ],
+      "inspected_files": [],
+      "intent_id": "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8Y9HDFMNA2S8N647N9F1J8G",
+      "run_id": "branch_01M8ZVXN2P5716ZN8JMFW209GC",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01m8y9h095q3nw8r",
+      "task_id": "bugs_01m8zvwjm4t8hh6a",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

@@ -150,6 +150,9 @@ if [ -r "$HOME/.guix-home/setup-environment" ]; then
   . "$HOME_ENVIRONMENT/setup-environment"
   set -u
   unset HOME_ENVIRONMENT
+  # Guix Home's git profile exports GIT_EXEC_PATH. That points Nix's git at
+  # mismatched Guix helpers and makes simple-git (npx skills) reject clones.
+  unset GIT_EXEC_PATH
 fi
 
 # Starts the user shepherd, which is what actually brings up dbus, pipewire and

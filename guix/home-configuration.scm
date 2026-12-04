@@ -1,10 +1,15 @@
 (use-modules (json)
              (gnu home)
              (gnu packages)
+             (gnu packages bash)
              (gnu packages emacs-xyz)
              (gnu packages gnupg)
+             (gnu packages video)
              (gnu services)
+             (guix build-system trivial)
              (guix gexp)
+             (guix packages)
+             (nongnu packages productivity)
              (gnu home services)
              (gnu home services fontutils)
              (gnu home services gnupg)
@@ -92,6 +97,60 @@ than quietly substituting #f into a container's environment."
 
 (define oci-images (map caddr oci-containers))
 
+;; Wrap Guix's obsidian with mahakala Intel UHD 620 Wayland and VA-API flags
+;; matching modules/_chromium-perf.nix. Point LIBVA_DRIVERS_PATH at Guix's
+;; intel-media-driver so Guix glibc does not dlopen Nix's /run/opengl-driver.
+(define obsidian-perf
+  (package
+    (inherit obsidian)
+    (name "obsidian-perf")
+    (source #f)
+    (build-system trivial-build-system)
+    (native-inputs '())
+    (inputs (list bash-minimal intel-media-driver obsidian))
+    (arguments
+     (list
+      #:modules '((guix build utils))
+      #:builder
+      #~(begin
+          (use-modules (guix build utils))
+          (let* ((out #$output)
+                 (bin (string-append out "/bin"))
+                 (apps (string-append out "/share/applications"))
+                 (wrapper (string-append bin "/obsidian"))
+                 (desktop (string-append apps "/obsidian.desktop"))
+                 (sh (string-append #$bash-minimal "/bin/sh"))
+                 (obs-bin (string-append #$obsidian "/bin/obsidian"))
+                 (dri (string-append #$intel-media-driver "/lib/dri")))
+            (mkdir-p bin)
+            (mkdir-p apps)
+            (symlink (string-append #$obsidian "/share/icons")
+                     (string-append out "/share/icons"))
+            (call-with-output-file wrapper
+              (lambda (port)
+                (format port "#!~a~%" sh)
+                (display "export LIBVA_DRIVER_NAME=\"${LIBVA_DRIVER_NAME:-iHD}\"\n" port)
+                (format port "export LIBVA_DRIVERS_PATH=~s~%" dri)
+                (display "export NIXOS_OZONE_WL=\"${NIXOS_OZONE_WL:-1}\"\n" port)
+                (format port "exec ~s \\~%" obs-bin)
+                (display "  --ignore-gpu-blocklist \\\n" port)
+                (display "  --enable-gpu-rasterization \\\n" port)
+                (display "  --enable-zero-copy \\\n" port)
+                (display "  --enable-native-gpu-memory-buffers \\\n" port)
+                (display "  --enable-gpu-memory-buffer-video-frames \\\n" port)
+                (display "  --enable-smooth-scrolling \\\n" port)
+                (display "  --enable-features=WaylandWindowDecorations,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder \\\n" port)
+                (display "  --ozone-platform-hint=auto \\\n" port)
+                (display "  --enable-wayland-ime=true \\\n" port)
+                (display "  \"$@\"\n" port)))
+            (chmod wrapper #o755)
+            (copy-file (string-append #$obsidian "/share/applications/obsidian.desktop")
+                       desktop)
+            (chmod desktop #o644)
+            (substitute* desktop
+              (("^Exec=.*$")
+               (string-append "Exec=" wrapper " %U\n")))))))))
+
 (home-environment
  (packages (append
             (specifications->packages
@@ -178,7 +237,7 @@ than quietly substituting #f into a container's environment."
                   ;; then log out / log back in.
                   "gnome-shell-extension-appindicator"
                   "yt-dlp"))
-            (list emacs-guix)))
+            (list emacs-guix obsidian-perf)))
 
 
  (services
@@ -260,6 +319,10 @@ mv \"$tmp\" \"$target\""))
                                        "  export GIT_SSL_CAINFO=/etc/ssl/certs/ca-certificates.crt\n"
                                        "  export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt\n"
                                        "  [ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\"\n"
+                                       "else\n"
+                                       "  # Clear Guix Home's GIT_EXEC_PATH on the host so Nix git uses its own\n"
+                                       "  # helpers and simple-git (npx skills) does not reject clones.\n"
+                                       "  unset GIT_EXEC_PATH\n"
                                        "fi"))))
 
     (simple-service 'autostart-config
@@ -695,6 +758,7 @@ download-buffer-size = 536870912
                   (x-scheme-handler/unknown . app.zen_browser.zen.desktop)
                   (text/html . app.zen_browser.zen.desktop)
                   (application/xhtml+xml . app.zen_browser.zen.desktop)
+                  (x-scheme-handler/obsidian . obsidian.desktop)
                   (devpod . DevPod-handler.desktop)
                   (video/quicktime . org.videolan.VLC.desktop)
                   (image/jpeg . org.gnome.Loupe.desktop)

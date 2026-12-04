@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "c770e842b4c99aa7fe3c696236523ad1a4b4792f",
+    "accepted_commit": "36a9c27c4ced8aadadf1ba62f9b9af635241a870",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,34 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
-    "base_commit": "c770e842b4c99aa7fe3c696236523ad1a4b4792f",
+    "id": "change_01M90W9F3B9E76WP1Q5X3XZ572",
+    "base_commit": "36a9c27c4ced8aadadf1ba62f9b9af635241a870",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-go-mobile",
-      "summary": "Add Go Mobile Omarchy bar plugin, omarchy-go-mobile script, tests, and specs",
-      "input_digest": "sha256:f1433f41535be830cb4253d4e3ec98968e01ff3634db562db56135c87794b5e5"
-    },
-    {
-      "id": "cp-go-mobile-approved",
-      "summary": "Approve governance plan for Go Mobile bar widget plugin",
-      "input_digest": "sha256:9b876a15e990aaeaefd50773225a28a2892dd24f2dbaafdc95b5b2951cd3157a"
-    },
-    {
-      "id": "cp-go-mobile-selfcontained",
-      "summary": "Move Go Mobile CLI and test under plugin bin/ to preserve source inventory",
-      "input_digest": "sha256:98a6a2e6377ed5b4d444c718b18f1567fbc8fd1486a8482c318ba555c19ee19f"
-    },
-    {
-      "id": "cp-go-mobile-final",
-      "summary": "Add Go Mobile Omarchy bar widget plugin with monochrome Bane mask icon",
-      "input_digest": "sha256:98a6a2e6377ed5b4d444c718b18f1567fbc8fd1486a8482c318ba555c19ee19f"
+      "id": "cp-luchador-bane-icon-v2",
+      "summary": "Redraw Go Mobile icon as 90s comic luchador Bane mask with larger eyes",
+      "input_digest": "sha256:f4cff3b8453dfc49e8d661d0d5f49fea474e879059afd4fdaa1a211518197a4c"
     }
   ],
   "intents": {
-    "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7": {
+    "intent:change_01M90W9F3B9E76WP1Q5X3XZ572": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -134,14 +119,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
+      "id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Add Go Mobile Omarchy bar widget plugin",
-      "refined_intent": "Add Go Mobile Omarchy bar widget plugin",
+      "raw_intent": "Use 90s comic luchador Bane mask for Go Mobile icon",
+      "refined_intent": "Use 90s comic luchador Bane mask for Go Mobile icon",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -154,7 +139,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Add Go Mobile Omarchy bar widget plugin",
+      "intent": "Redraw the Go Mobile bar widget icon as the 90s Knightfall comic luchador Bane mask with cowl outline, center seam, large bold angled eye frames, negative-space eye cutouts, and solid triangular mouth chevron.",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -162,130 +147,57 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Add Go Mobile Omarchy bar widget plugin",
+      "title": "Use 90s comic luchador Bane mask for Go Mobile icon",
       "todo_ids": [
-        "feat_01m8zzdzp8820ymw"
+        "code_01m90w80m84aw66z"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796371263Z"
+      "updated_at": "1796399946Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:bb2406a36713506da9a828ae8d1ed5a0b0a7100a6caf74d711b2e3feefb9b5e7",
-      "checks": [
-        {
-          "name": "alejandra",
-          "status": "passed"
-        },
-        {
-          "name": "omarchy-go-mobile-test",
-          "status": "passed"
-        },
-        {
-          "name": "omarchy-plugin-validate",
-          "status": "passed"
-        },
-        {
-          "name": "shellcheck",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:e687811afc24351c2f6997fccd793b51f79caba0aaf97bd444718e845a5e840b",
+      "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
+            "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
+            "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01M8ZZHCWRFV7GZS800TZHVDWP",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01M8ZZHCWRFV7GZS800TZHVDWP": {
-            "evidence_only": true,
-            "id": "branch_01M8ZZHCWRFV7GZS800TZHVDWP",
-            "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "modules/omarchy.nix",
-                  ".decapod/config.toml",
-                  ".decapod/OVERRIDE.md",
-                  "modules/omarchy.nix",
-                  "scripts/omarchy-go-mobile.sh",
-                  "scripts/test-omarchy-go-mobile.sh",
-                  "plugins/omarchy-go-mobile/manifest.json",
-                  "plugins/omarchy-go-mobile/BarWidget.qml",
-                  "plugins/omarchy-go-mobile/i18n/en.json",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/INTERFACES.md"
-                ],
-                "proof_refs": [
-                  "omarchy-go-mobile-test",
-                  "shellcheck",
-                  "omarchy-plugin-validate",
-                  "alejandra"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [
-        ".decapod/OVERRIDE.md",
-        ".decapod/config.toml",
-        "modules/omarchy.nix"
-      ],
-      "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
-      "modified_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        "modules/omarchy.nix",
-        "plugins/omarchy-go-mobile/BarWidget.qml",
-        "plugins/omarchy-go-mobile/i18n/en.json",
-        "plugins/omarchy-go-mobile/manifest.json",
-        "scripts/omarchy-go-mobile.sh",
-        "scripts/test-omarchy-go-mobile.sh"
-      ],
+      "inspected_files": [],
+      "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8ZZHCWRFV7GZS800TZHVDWP",
+      "run_id": "branch_01M90W9F3ZRXBH0RBKMT9EW1TB",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "feat_01m8zzdzp8820ymw",
+      "task_id": "code_01m90w80m84aw66z",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

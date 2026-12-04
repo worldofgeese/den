@@ -123,8 +123,12 @@ BarWidget {
       readonly property color iconColor: button.active && button.useActiveColor
         ? button.activeColor
         : button.foreground
-      width: Style.bar.iconSize
-      height: Style.bar.iconSize
+      readonly property int canvasSize: Math.min(
+        Math.round(Style.bar.iconSize * 1.25),
+        Math.max(Style.bar.iconSize, button.fixedHeight - 3)
+      )
+      width: canvasSize
+      height: canvasSize
       anchors.centerIn: parent
       scale: button.pressScale
       antialiasing: true
@@ -150,59 +154,58 @@ BarWidget {
         ctx.lineCap = "round"
         ctx.lineJoin = "round"
 
-        // Top harness straps curving over the brow toward the temples.
-        ctx.lineWidth = 1.8
+        // 90s Knightfall luchador Bane mask: outer cowl outline + center seam.
+        ctx.lineWidth = 1.4
         ctx.beginPath()
-        ctx.moveTo(4.0, 10.5)
-        ctx.quadraticCurveTo(5.0, 3.8, 12.0, 3.2)
-        ctx.quadraticCurveTo(19.0, 3.8, 20.0, 10.5)
-        ctx.stroke()
-
-        // Center brow-to-nose strap.
-        ctx.lineWidth = 1.9
-        ctx.beginPath()
-        ctx.moveTo(12.0, 3.2)
-        ctx.lineTo(12.0, 11.2)
-        ctx.stroke()
-
-        // Angled eye-ridge straps separating the brow from the respirator.
-        ctx.lineWidth = 1.6
-        ctx.beginPath()
-        ctx.moveTo(4.2, 10.2)
-        ctx.lineTo(9.2, 11.4)
-        ctx.lineTo(12.0, 10.4)
-        ctx.lineTo(14.8, 11.4)
-        ctx.lineTo(19.8, 10.2)
-        ctx.stroke()
-
-        // Side cheek intake tubes curving into the lower jaw respirator.
-        ctx.lineWidth = 2.0
-        ctx.beginPath()
-        ctx.moveTo(4.0, 10.5)
-        ctx.quadraticCurveTo(3.6, 16.5, 7.6, 20.4)
-        ctx.moveTo(20.0, 10.5)
-        ctx.quadraticCurveTo(20.4, 16.5, 16.4, 20.4)
-        ctx.stroke()
-
-        // Lower jaw respirator frame.
-        ctx.lineWidth = 1.7
-        ctx.beginPath()
-        ctx.moveTo(7.4, 12.4)
-        ctx.lineTo(16.6, 12.4)
-        ctx.lineTo(15.6, 20.6)
-        ctx.quadraticCurveTo(12.0, 22.0, 8.4, 20.6)
+        ctx.moveTo(3.2, 11.4)
+        ctx.quadraticCurveTo(3.0, 2.0, 12.0, 1.6)
+        ctx.quadraticCurveTo(21.0, 2.0, 20.8, 11.4)
+        ctx.lineTo(19.0, 19.0)
+        ctx.quadraticCurveTo(15.8, 22.4, 12.0, 22.4)
+        ctx.quadraticCurveTo(8.2, 22.4, 5.0, 19.0)
         ctx.closePath()
         ctx.stroke()
 
-        // Three crisp vertical respirator grille pipes for small-size legibility.
-        ctx.lineWidth = 1.35
-        var pipes = [9.4, 12.0, 14.6]
-        for (var i = 0; i < pipes.length; i++) {
-          ctx.beginPath()
-          ctx.moveTo(pipes[i], 12.8)
-          ctx.lineTo(pipes[i], 20.4)
-          ctx.stroke()
-        }
+        ctx.lineWidth = 1.3
+        ctx.beginPath()
+        ctx.moveTo(12.0, 1.6)
+        ctx.lineTo(12.0, 4.6)
+        ctx.stroke()
+
+        // Bold solid luchador X-marking: large fierce slanted eye frames
+        // meeting at the nose bridge + solid triangular lower-face/mouth shield.
+        ctx.beginPath()
+        ctx.moveTo(3.2, 4.6)
+        ctx.lineTo(12.0, 9.2)
+        ctx.lineTo(20.8, 4.6)
+        ctx.lineTo(20.6, 12.6)
+        ctx.lineTo(15.2, 14.4)
+        ctx.lineTo(17.2, 20.0)
+        ctx.lineTo(14.6, 22.2)
+        ctx.lineTo(9.4, 22.2)
+        ctx.lineTo(6.8, 20.0)
+        ctx.lineTo(8.8, 14.4)
+        ctx.lineTo(3.4, 12.6)
+        ctx.closePath()
+        ctx.fill()
+
+        // Punch out large fierce angled eye lenses inside the white frames.
+        ctx.globalCompositeOperation = "destination-out"
+        ctx.fillStyle = "#000000"
+        ctx.beginPath()
+        ctx.moveTo(4.7, 6.8)
+        ctx.lineTo(10.6, 10.2)
+        ctx.lineTo(9.5, 13.0)
+        ctx.lineTo(4.6, 11.2)
+        ctx.closePath()
+        ctx.moveTo(19.3, 6.8)
+        ctx.lineTo(13.4, 10.2)
+        ctx.lineTo(14.5, 13.0)
+        ctx.lineTo(19.4, 11.2)
+        ctx.closePath()
+        ctx.fill()
+
+        ctx.globalCompositeOperation = "source-over"
       }
     }
   }

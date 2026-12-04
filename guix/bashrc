@@ -2,6 +2,11 @@
 # shellcheck source=/dev/null
 [ -f "$HOME"/.nix-profile/etc/profile.d/hm-session-vars.sh ] && source "$HOME"/.nix-profile/etc/profile.d/hm-session-vars.sh
 
+# Guix Home's git profile exports GIT_EXEC_PATH. That points Nix's git at
+# mismatched Guix helpers and makes simple-git (npx skills) reject clones.
+# Both git builds find their own libexec/git-core without this variable.
+unset GIT_EXEC_PATH
+
 case $- in
   *i*) ;;
     *) return;;

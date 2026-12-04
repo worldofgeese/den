@@ -78,6 +78,11 @@ browser --https--> tailscale serve (:443, tailnet only)
   failure leaves the prior preference unchanged and is reported without claiming
   that crash reports were disabled.
   Cancellation installs nothing and writes no preferences or backend selection.
+- `omarchy-go-mobile` accepts `status`, `on`, `off`, and `toggle` (default: `status`).
+  `status` prints one JSON object with `active`, `watts`, `capacity`, `hours`, `platform_profile`, `no_turbo`, `epp`, `refresh_hz`, `brightness_pct`, and `bluetooth_blocked`.
+  `on` saves prior values to `$XDG_STATE_HOME/omarchy/go-mobile/saved.env` only when no saved file exists, then applies ultra power-saving settings without changes to Wi-Fi.
+  `off` restores saved values and deletes `saved.env` and `active`.
+  The `worldofgeese.go-mobile` Omarchy bar plugin (`plugins/omarchy-go-mobile/`) invokes `omarchy-go-mobile` for left-click toggles and right-click live power details.
 - If setup fails after confirmation, it stops only a daemon started by this attempt
   and removes only an app entry that this attempt added.
   It restores the previous dictation selection only if the current selection is still

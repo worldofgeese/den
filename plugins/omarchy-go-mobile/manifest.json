@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "worldofgeese.go-mobile",
+  "name": "Go Mobile",
+  "version": "1.0.0",
+  "author": "worldofgeese",
+  "description": "Toggle ultra power-saving mode from the bar",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Go Mobile",
+    "description": "Toggle ultra power-saving mode from the bar",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

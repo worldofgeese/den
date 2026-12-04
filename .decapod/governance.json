@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "353d0bb1ba3c476dcaa073503a20267a59b8ad53",
+    "accepted_commit": "c770e842b4c99aa7fe3c696236523ad1a4b4792f",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,19 +97,34 @@
     }
   },
   "change": {
-    "id": "change_01M8ZVXN22AH02HZTRZEDZKAM0",
-    "base_commit": "353d0bb1ba3c476dcaa073503a20267a59b8ad53",
+    "id": "change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
+    "base_commit": "c770e842b4c99aa7fe3c696236523ad1a4b4792f",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-obsidian-perf-git-exec-path",
-      "summary": "Add Guix obsidian-perf wrapper with UHD 620 Wayland/VA-API flags, obsidian:// handler, and unset host GIT_EXEC_PATH for npx skills",
-      "input_digest": "sha256:28ade03082d67f1b63e629a8de1d246ebdd6909652a9134cddea0146c8290be7"
+      "id": "cp-go-mobile",
+      "summary": "Add Go Mobile Omarchy bar plugin, omarchy-go-mobile script, tests, and specs",
+      "input_digest": "sha256:f1433f41535be830cb4253d4e3ec98968e01ff3634db562db56135c87794b5e5"
+    },
+    {
+      "id": "cp-go-mobile-approved",
+      "summary": "Approve governance plan for Go Mobile bar widget plugin",
+      "input_digest": "sha256:9b876a15e990aaeaefd50773225a28a2892dd24f2dbaafdc95b5b2951cd3157a"
+    },
+    {
+      "id": "cp-go-mobile-selfcontained",
+      "summary": "Move Go Mobile CLI and test under plugin bin/ to preserve source inventory",
+      "input_digest": "sha256:98a6a2e6377ed5b4d444c718b18f1567fbc8fd1486a8482c318ba555c19ee19f"
+    },
+    {
+      "id": "cp-go-mobile-final",
+      "summary": "Add Go Mobile Omarchy bar widget plugin with monochrome Bane mask icon",
+      "input_digest": "sha256:98a6a2e6377ed5b4d444c718b18f1567fbc8fd1486a8482c318ba555c19ee19f"
     }
   ],
   "intents": {
-    "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0": {
+    "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -119,14 +134,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0",
+      "id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Install Obsidian via Guix with perf tuning, Atlas VTT, and fix GIT_EXEC_PATH for npx skills",
-      "refined_intent": "Install Obsidian via Guix with perf tuning, Atlas VTT, and fix GIT_EXEC_PATH for npx skills",
+      "raw_intent": "Add Go Mobile Omarchy bar widget plugin",
+      "refined_intent": "Add Go Mobile Omarchy bar widget plugin",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -139,7 +154,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Install Obsidian via Guix with perf tuning, Atlas VTT, and fix GIT_EXEC_PATH for npx skills",
+      "intent": "Add Go Mobile Omarchy bar widget plugin",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -147,57 +162,130 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Install Obsidian via Guix with perf tuning, Atlas VTT, and fix GIT_EXEC_PATH for npx skills",
+      "title": "Add Go Mobile Omarchy bar widget plugin",
       "todo_ids": [
-        "bugs_01m8zvwjm4t8hh6a"
+        "feat_01m8zzdzp8820ymw"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796366361Z"
+      "updated_at": "1796371263Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b2d5e6c6e8cbb1720644c09d4edd03e5db4357972bc846b993517eb8afec8ddb",
-      "checks": [],
+      "artifact_hash": "sha256:bb2406a36713506da9a828ae8d1ed5a0b0a7100a6caf74d711b2e3feefb9b5e7",
+      "checks": [
+        {
+          "name": "alejandra",
+          "status": "passed"
+        },
+        {
+          "name": "omarchy-go-mobile-test",
+          "status": "passed"
+        },
+        {
+          "name": "omarchy-plugin-validate",
+          "status": "passed"
+        },
+        {
+          "name": "shellcheck",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0",
+            "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0",
+            "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M8ZZHCWRFV7GZS800TZHVDWP",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M8ZZHCWRFV7GZS800TZHVDWP": {
+            "evidence_only": true,
+            "id": "branch_01M8ZZHCWRFV7GZS800TZHVDWP",
+            "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/omarchy.nix",
+                  ".decapod/config.toml",
+                  ".decapod/OVERRIDE.md",
+                  "modules/omarchy.nix",
+                  "scripts/omarchy-go-mobile.sh",
+                  "scripts/test-omarchy-go-mobile.sh",
+                  "plugins/omarchy-go-mobile/manifest.json",
+                  "plugins/omarchy-go-mobile/BarWidget.qml",
+                  "plugins/omarchy-go-mobile/i18n/en.json",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md"
+                ],
+                "proof_refs": [
+                  "omarchy-go-mobile-test",
+                  "shellcheck",
+                  "omarchy-plugin-validate",
+                  "alejandra"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M8ZVXN22AH02HZTRZEDZKAM0",
-      "modified_files": [],
+      "inspected_files": [
+        ".decapod/OVERRIDE.md",
+        ".decapod/config.toml",
+        "modules/omarchy.nix"
+      ],
+      "intent_id": "intent:change_01M8ZZHCTZRN1XPC9YSBK1BRF7",
+      "modified_files": [
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        "modules/omarchy.nix",
+        "plugins/omarchy-go-mobile/BarWidget.qml",
+        "plugins/omarchy-go-mobile/i18n/en.json",
+        "plugins/omarchy-go-mobile/manifest.json",
+        "scripts/omarchy-go-mobile.sh",
+        "scripts/test-omarchy-go-mobile.sh"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M8ZVXN2P5716ZN8JMFW209GC",
+      "run_id": "branch_01M8ZZHCWRFV7GZS800TZHVDWP",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "bugs_01m8zvwjm4t8hh6a",
+      "task_id": "feat_01m8zzdzp8820ymw",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

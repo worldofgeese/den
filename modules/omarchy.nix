@@ -637,6 +637,11 @@ in {
       # Folio 0.7.5, from the nixarchy-folio flake input, built against this
       # flake's nixpkgs.
       folio = inputs.nixarchy-folio.packages.${pkgs.stdenv.hostPlatform.system}.folio;
+
+      # Toggle ultra power-saving mode from the Go Mobile bar widget.
+      omarchyGoMobile = pkgs.writeShellScriptBin "omarchy-go-mobile" (
+        builtins.readFile ../plugins/omarchy-go-mobile/bin/omarchy-go-mobile.sh
+      );
     in {
       imports = [inputs.nixarchy.homeManagerModules.nixarchy];
 
@@ -1292,6 +1297,9 @@ in {
         org.freedesktop.impl.portal.FileChooser=folio
       '';
 
+      # Go Mobile bar widget plugin for Omarchy's Quickshell bar.
+      xdg.configFile."omarchy/plugins/worldofgeese.go-mobile".source = ../plugins/omarchy-go-mobile;
+
       # Folio's D-Bus services, where the session bus can find them.
       #
       # The session bus reads the share/dbus-1/services of the XDG_DATA_DIRS
@@ -1435,6 +1443,7 @@ in {
           gnome-themes-extra
           nerd-fonts.jetbrains-mono
           perl
+          omarchyGoMobile
           # Folio, Omarchy's file manager. Not pkgs.folio: that is an
           # unrelated notes app. See the nixarchy-folio input in flake.nix.
           #

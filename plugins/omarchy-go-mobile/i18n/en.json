@@ -1,0 +1,17 @@
+{
+  "title": "Go Mobile",
+  "stateOn": "Active",
+  "stateOff": "Standard",
+  "tooltipOn": "Go Mobile: Active (%1 W). Left-click to restore, right-click for details.",
+  "tooltipOff": "Go Mobile: Standard (%1 W). Left-click to save battery, right-click for details.",
+  "tooltipBusy": "Go Mobile: Switching power state...",
+  "batteryLine": "%1% battery · %2 W · ~%3 h left",
+  "batteryLineNoHours": "%1% battery · %2 W",
+  "detailProfile": "CPU: %1 · Turbo %2 · EPP %3",
+  "detailDisplay": "Display: %1 Hz · Brightness %2% · Bluetooth %3",
+  "turboOn": "on",
+  "turboOff": "off",
+  "btOn": "on",
+  "btOff": "off",
+  "hint": "Left-click icon to toggle. Wi-Fi stays on."
+}

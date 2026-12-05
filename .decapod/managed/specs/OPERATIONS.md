@@ -2122,17 +2122,46 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-11-13 it changed 7 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-05 it changed 36 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `decapod` | fc1e2b9 (2026-11-12) | 6f1d2a3 (2026-11-13) |
-| `den` | a66a778 (2026-11-11) | cbe76f2 (2026-11-12) |
-| `devenv` | 215e857 (2026-11-11) | 9eaaab8 (2026-11-12) |
-| `llm-agents` | 1156328 (2026-11-12) | 860075d (2026-11-13) |
-| `nixarchy` | a4757e4 (2026-11-12) | b08ff2f (2026-11-13) |
-| `nixpkgs_7` | 9397dcb (2026-11-11) | 2074cc6 (2026-11-12) |
-| `rust-overlay_3` | d1e30fd (2026-11-12) | 8bbfc85 (2026-11-12) |
+| `bun2nix` | b8243c1 (2026-11-20) | 3dd3c33 (2026-12-01) |
+| `darwin` | 594c680 (2026-11-27) | 577bc86 (2026-12-04) |
+| `den` | e52998a (2026-11-30) | dc18e45 (2026-12-05) |
+| `devenv` | 20c3e81 (2026-11-30) | a025877 (2026-12-02) |
+| `doomemacs` | 6d98984 (2026-11-26) | 348189f (2026-12-03) |
+| `doomemacs-modules` | f054be8 (2026-11-04) | 68a8e81 (2026-12-03) |
+| `emacs-overlay` | e13c4a6 (2026-11-30) | 9044906 (2026-12-04) |
+| `ewm` | 3e836e8 (2026-11-29) | 2b460be (2026-12-04) |
+| `flake-parts_2` | ea2630b (2026-11-01) | 63bf28d (2026-12-01) |
+| `flake-parts_3` | ea2630b (2026-11-01) | 63bf28d (2026-12-01) |
+| `ghostty` | 22d1317 (2026-08-06) | 108cacb (2026-11-11) |
+| `helium` | e78a6de (2026-11-26) | a3871e0 (2026-12-04) |
+| `home-manager` | 8773bc1 (2026-11-30) | 40c962e (2026-12-05) |
+| `home-manager_3` | c5bd0dc (2026-11-29) | 84b10ba (2026-11-30) |
+| `home-manager_7` | c5bd0dc (2026-11-29) | 84b10ba (2026-11-30) |
+| `llm-agents` | e9bd839 (2026-11-30) | 55404fe (2026-12-05) |
+| `nix-doom-emacs-unstraightened` | a33914c (2026-11-30) | eb12beb (2026-12-04) |
+| `nixarchy` | bd2fcbb (2026-11-30) | 483063f (2026-12-04) |
+| `nixarchy-folio` | bd2fcbb (2026-11-30) | 483063f (2026-12-04) |
+| `nixarchy-microvm` | 61610c6 (2026-11-17) | 562b61f (2026-12-04) |
+| `nixarchy-microvm_2` | 61610c6 (2026-11-17) | 562b61f (2026-12-04) |
+| `nixarchy-omatheme` | 51fb129 (2026-10-20) | 84afb3a (2026-12-03) |
+| `nixarchy-omatheme_2` | 51fb129 (2026-10-20) | 84afb3a (2026-12-03) |
+| `nixpkgs-lib` | 7851ba6 (2026-11-01) | 052e13f (2026-11-29) |
+| `nixpkgs-python315` | d947996 (2026-11-29) | 478c831 (2026-12-01) |
+| `nixpkgs_2` | d947996 (2026-11-29) | 478c831 (2026-12-01) |
+| `nixpkgs_6` | e713fda (2026-11-29) | c555305 (2026-12-01) |
+| `nixpkgs_8` | d947996 (2026-11-29) | 478c831 (2026-12-01) |
+| `omarchroma` | 7048180 (2026-09-28) | 195269b (2026-12-01) |
+| `omarchroma_2` | 7048180 (2026-09-28) | 195269b (2026-12-01) |
+| `omarchy` | 745271c (2026-11-26) | 68a637d (2026-12-02) |
+| `omarchy_2` | 745271c (2026-11-26) | 68a637d (2026-12-02) |
+| `rust-overlay_3` | b444040 (2026-11-30) | 1928353 (2026-12-04) |
+| `treefmt-nix_2` | 36bb248 (2026-11-28) | (removed) |
+| `zen-browser` | 6c4d107 (2026-11-25) | 1499709 (2026-12-04) |
+| `zen-browser_2` | 6c4d107 (2026-11-25) | 1499709 (2026-12-04) |
 
 ## Limited NAS Recovery Evidence
 

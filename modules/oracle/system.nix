@@ -21,6 +21,20 @@
     ...
   }: let
     worldofgeeseGithubSshKeys = import ../_github-ssh-keys.nix;
+    paphosKeys = import ../paphos/_keys.nix;
+
+    # Marble logs in with the owner's reach (openclaw-config ADR-0007). Logs
+    # each command under journal tag marble (`journalctl -t marble`) and runs
+    # it unchanged, pinned to loving-kypris's LAN and tailnet addresses.
+    marbleLoginShim = pkgs.writeShellScript "marble-login-shim" ''
+      cmd=''${SSH_ORIGINAL_COMMAND-}
+      if [ -z "$cmd" ]; then
+        ${pkgs.util-linux}/bin/logger -t marble --size 65536 -- "ssh: interactive shell from ''${SSH_CLIENT%% *}"
+        exec ${pkgs.bashInteractive}/bin/bash -l
+      fi
+      ${pkgs.util-linux}/bin/logger -t marble --size 65536 -- "ssh: $cmd"
+      exec ${pkgs.bashInteractive}/bin/bash -c "$cmd"
+    '';
   in {
     # Was a module-list entry on the retired nixosSystem call. den has no place
     # to pass extra NixOS modules for a host, and does not need one: a NixOS
@@ -144,6 +158,9 @@
       description = "Oracle Cloud bootstrap user";
       extraGroups = ["wheel"];
       openssh.authorizedKeys.keyFiles = [worldofgeeseGithubSshKeys];
+      openssh.authorizedKeys.keys = [
+        ''from="192.168.99.134,100.80.28.13",command="${marbleLoginShim}" ${paphosKeys.marble}''
+      ];
     };
 
     security.sudo.wheelNeedsPassword = false;

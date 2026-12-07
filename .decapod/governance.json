@@ -97,29 +97,42 @@
     }
   },
   "change": {
-    "id": "change_01M9909P6HHT1ADQESDTG9HVP8",
+    "id": "change_01M990JYRAWR4SS7PMHDJ7NRDQ",
     "base_commit": "cabaa2e890c211f06f4bff70d572b917023df408",
     "target_base": "origin/main"
   },
   "claims": {
-    "tlp-usb-udev-wrapped": {
-      "statement": "Guix tlp-without-laptop-mode wraps lib/udev/tlp-usb-udev with PATH and 80-webcam-0c45-no-autosuspend.rules sets power/control=on for USB 0c45:6723.",
-      "falsifier": "Running tlp-usb-udev under env -i PATH=/bin:/usr/bin logs command not found, or re-enumerated 0c45:6723 keeps power/control=auto after system reconfigure.",
+    "transfer-monitors-removed": {
+      "statement": "The activated Guix Home startup config no longer registers either temporary transfer monitor on mahakala.",
+      "falsifier": "The active generated Shepherd config names either transfer monitor, or either name remains registered in the live user Shepherd after the one-time unload.",
       "status": "supported",
       "proof_refs": [
-        "guix build tlp-without-laptop-mode -> /gnu/store/45sa2cylnjvjqhxfbqcdwyyykkjdbbpc-tlp-1.9.0; env -i PATH=/bin:/usr/bin test exit 0"
+        "local deployment: just deploy-mahakala-guix-only; active startup grep and herd status of both services after unload"
       ]
     }
   },
   "checkpoints": [
     {
-      "id": "cp-1-tlp-webcam-udev",
-      "summary": "Wrap tlp-usb-udev with PATH, add 80-webcam-0c45-no-autosuspend.rules, and update INTERFACES.md and OPERATIONS.md",
-      "input_digest": "sha256:cfe59c15d9e12ccb079eb523bc00ebfde115713a8052d09c03298acea452e4cd"
+      "id": "retire-transfer-monitors",
+      "summary": "Remove both temporary Guix Home transfer monitors and document one-time unload of obsolete live services.",
+      "input_digest": "sha256:b99de5b372909cca6b3b9e1ce00f28b32e8a10bcba47f3263745d4e7353a9588",
+      "proof_refs": [
+        "just check-guix passed; active Guix Home generation and live user Shepherd verified"
+      ]
+    },
+    {
+      "id": "retire-transfer-monitors-sync-main",
+      "summary": "Integrate the latest accepted main without altering the monitor removal.",
+      "input_digest": "sha256:19ed1d7fee1f55cae988e9fa1f0708fb25c0ee4c3cf75911f340ff706e3e1bf6"
+    },
+    {
+      "id": "retire-transfer-monitors-review",
+      "summary": "Clarify the live Shepherd commands and record the passing validation for the previous candidate.",
+      "input_digest": "sha256:9e89d79aab64b1b507c3df5a7e654ddeb6b5e69eeaf331e6f5c7466f979e9540"
     }
   ],
   "intents": {
-    "intent:change_01M9909P6HHT1ADQESDTG9HVP8": {
+    "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -129,14 +142,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+      "id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Fix TLP udev PATH wrapping and webcam 0c45:6723 USB autosuspend churn",
-      "refined_intent": "Fix TLP udev PATH wrapping and webcam 0c45:6723 USB autosuspend churn",
+      "raw_intent": "Delete the temporary phone transfer monitor services from mahakala Guix Home. Preserve phone backups and Wayback records.",
+      "refined_intent": "Delete the temporary phone transfer monitor services from mahakala Guix Home. Preserve phone backups and Wayback records.",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -149,46 +162,54 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Fix TLP udev PATH wrapping and webcam 0c45:6723 USB autosuspend churn",
+      "intent": "Delete transfer-monitor and transfer-agent-monitor from the mahakala Guix Home configuration, apply it locally, and confirm neither service remains registered. Preserve bookmarks, backups, logs, and unrelated changes. No commit or push without separate authority.",
       "phases": [],
       "proof_hooks": [
-        "decapod validate"
+        "just check-guix; verify the deployed Shepherd configuration and service status"
       ],
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Fix TLP udev PATH wrapping and webcam 0c45:6723 USB autosuspend churn",
+      "title": "Delete the temporary phone transfer monitor services from mahakala Guix Home. Preserve phone backups and Wayback records.",
       "todo_ids": [
-        "bugs_01m9907cttnmpanr"
+        "fend_01m990h6daqcvmhz"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796673164Z"
+      "updated_at": "1796672760Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:88fc30ce6c2a46c3b397cbeb999a25ed007ac5f0a4a6435f5bdf0e840081cebf",
+      "artifact_hash": "sha256:b3308ca1f435c5acf41857e704da9e9f7f69ff224129d3040329205d60ec497f",
       "checks": [
         {
-          "name": "alejandra",
+          "name": "9659167a full decapod validation against 35445cc2",
           "status": "passed"
         },
         {
-          "name": "guix-build-tlp",
+          "name": "Guix Home deployment",
           "status": "passed"
         },
         {
-          "name": "guix-system-dry-run",
+          "name": "absence in generated startup and live Shepherd registry",
           "status": "passed"
         },
         {
-          "name": "shellcheck",
+          "name": "baseline just check-guix",
           "status": "passed"
         },
         {
-          "name": "tlp-usb-udev-minimal-path",
+          "name": "full publication readiness",
+          "status": "failed"
+        },
+        {
+          "name": "scoped just check-guix",
+          "status": "passed"
+        },
+        {
+          "name": "scoped service dependency and deployment review",
           "status": "passed"
         }
       ],
@@ -197,55 +218,96 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9909P79EH437A1VZQPSEGPS",
+            "detail": "trajectory:branch_01M990JYS7MKS4STCZ4BVV982Y",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01M990JYS7MKS4STCZ4BVV982Y",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01M990JYS7MKS4STCZ4BVV982Y",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9909P79EH437A1VZQPSEGPS": {
+          "branch_01M990JYS7MKS4STCZ4BVV982Y": {
             "evidence_only": true,
-            "id": "branch_01M9909P79EH437A1VZQPSEGPS",
-            "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+            "id": "branch_01M990JYS7MKS4STCZ4BVV982Y",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "guix/system.scm",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  "guix/system.scm",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/OPERATIONS.md"
+                  "guix/home-configuration.scm",
+                  "Justfile"
                 ],
                 "proof_refs": [
-                  "guix-build-tlp",
-                  "tlp-usb-udev-minimal-path",
-                  "guix-system-dry-run",
-                  "alejandra",
-                  "shellcheck"
+                  "baseline just check-guix",
+                  "scoped service dependency and deployment review"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
+                "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:5",
+                "observations": [
+                  "guix/home-configuration.scm",
+                  ".decapod/managed/specs/ARCHITECTURE.md"
+                ],
+                "proof_refs": [
+                  "scoped just check-guix",
+                  "Guix Home deployment",
+                  "absence in generated startup and live Shepherd registry",
+                  "full publication readiness"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  "Initial unstaged preflight failed with UNSTAGED_GOVERNANCE_ARTIFACT. Exact committed candidate 9659167a036bdb4ffbc24af7826b6c99f1720964 then passed all 194 checks against accepted base 35445cc215e3401610e2ce1559232ab53e967394 (decapod-readiness-w1dW5I)."
+                ],
+                "proof_refs": [
+                  "9659167a full decapod validation against 35445cc2"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
                 "validation_findings": []
               }
             ]
@@ -254,17 +316,17 @@
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        "guix/system.scm"
+      "evidence": [
+        "Initial unstaged preflight failed with UNSTAGED_GOVERNANCE_ARTIFACT. Exact committed candidate 9659167a036bdb4ffbc24af7826b6c99f1720964 then passed all 194 checks against accepted base 35445cc215e3401610e2ce1559232ab53e967394 (decapod-readiness-w1dW5I)."
       ],
-      "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+      "inspected_files": [
+        "Justfile",
+        "guix/home-configuration.scm"
+      ],
+      "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
       "modified_files": [
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        "guix/system.scm"
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "guix/home-configuration.scm"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -272,10 +334,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9909P79EH437A1VZQPSEGPS",
+      "run_id": "branch_01M990JYS7MKS4STCZ4BVV982Y",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "bugs_01m9907cttnmpanr",
+      "task_id": "fend_01m990h6daqcvmhz",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

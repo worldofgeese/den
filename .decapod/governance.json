@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "36a9c27c4ced8aadadf1ba62f9b9af635241a870",
+    "accepted_commit": "cabaa2e890c211f06f4bff70d572b917023df408",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,19 +97,29 @@
     }
   },
   "change": {
-    "id": "change_01M90W9F3B9E76WP1Q5X3XZ572",
-    "base_commit": "36a9c27c4ced8aadadf1ba62f9b9af635241a870",
+    "id": "change_01M9909P6HHT1ADQESDTG9HVP8",
+    "base_commit": "cabaa2e890c211f06f4bff70d572b917023df408",
     "target_base": "origin/main"
+  },
+  "claims": {
+    "tlp-usb-udev-wrapped": {
+      "statement": "Guix tlp-without-laptop-mode wraps lib/udev/tlp-usb-udev with PATH and 80-webcam-0c45-no-autosuspend.rules sets power/control=on for USB 0c45:6723.",
+      "falsifier": "Running tlp-usb-udev under env -i PATH=/bin:/usr/bin logs command not found, or re-enumerated 0c45:6723 keeps power/control=auto after system reconfigure.",
+      "status": "supported",
+      "proof_refs": [
+        "guix build tlp-without-laptop-mode -> /gnu/store/45sa2cylnjvjqhxfbqcdwyyykkjdbbpc-tlp-1.9.0; env -i PATH=/bin:/usr/bin test exit 0"
+      ]
+    }
   },
   "checkpoints": [
     {
-      "id": "cp-luchador-bane-icon-v2",
-      "summary": "Redraw Go Mobile icon as 90s comic luchador Bane mask with larger eyes",
-      "input_digest": "sha256:f4cff3b8453dfc49e8d661d0d5f49fea474e879059afd4fdaa1a211518197a4c"
+      "id": "cp-1-tlp-webcam-udev",
+      "summary": "Wrap tlp-usb-udev with PATH, add 80-webcam-0c45-no-autosuspend.rules, and update INTERFACES.md and OPERATIONS.md",
+      "input_digest": "sha256:cfe59c15d9e12ccb079eb523bc00ebfde115713a8052d09c03298acea452e4cd"
     }
   ],
   "intents": {
-    "intent:change_01M90W9F3B9E76WP1Q5X3XZ572": {
+    "intent:change_01M9909P6HHT1ADQESDTG9HVP8": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -119,14 +129,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
+      "id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Use 90s comic luchador Bane mask for Go Mobile icon",
-      "refined_intent": "Use 90s comic luchador Bane mask for Go Mobile icon",
+      "raw_intent": "Fix TLP udev PATH wrapping and webcam 0c45:6723 USB autosuspend churn",
+      "refined_intent": "Fix TLP udev PATH wrapping and webcam 0c45:6723 USB autosuspend churn",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -139,7 +149,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Redraw the Go Mobile bar widget icon as the 90s Knightfall comic luchador Bane mask with cowl outline, center seam, large bold angled eye frames, negative-space eye cutouts, and solid triangular mouth chevron.",
+      "intent": "Fix TLP udev PATH wrapping and webcam 0c45:6723 USB autosuspend churn",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -147,57 +157,125 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Use 90s comic luchador Bane mask for Go Mobile icon",
+      "title": "Fix TLP udev PATH wrapping and webcam 0c45:6723 USB autosuspend churn",
       "todo_ids": [
-        "code_01m90w80m84aw66z"
+        "bugs_01m9907cttnmpanr"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796399946Z"
+      "updated_at": "1796673164Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:e687811afc24351c2f6997fccd793b51f79caba0aaf97bd444718e845a5e840b",
-      "checks": [],
+      "artifact_hash": "sha256:88fc30ce6c2a46c3b397cbeb999a25ed007ac5f0a4a6435f5bdf0e840081cebf",
+      "checks": [
+        {
+          "name": "alejandra",
+          "status": "passed"
+        },
+        {
+          "name": "guix-build-tlp",
+          "status": "passed"
+        },
+        {
+          "name": "guix-system-dry-run",
+          "status": "passed"
+        },
+        {
+          "name": "shellcheck",
+          "status": "passed"
+        },
+        {
+          "name": "tlp-usb-udev-minimal-path",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
+            "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
+            "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9909P79EH437A1VZQPSEGPS",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M9909P79EH437A1VZQPSEGPS": {
+            "evidence_only": true,
+            "id": "branch_01M9909P79EH437A1VZQPSEGPS",
+            "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "guix/system.scm",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "guix/system.scm",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/OPERATIONS.md"
+                ],
+                "proof_refs": [
+                  "guix-build-tlp",
+                  "tlp-usb-udev-minimal-path",
+                  "guix-system-dry-run",
+                  "alejandra",
+                  "shellcheck"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
-      "modified_files": [],
+      "inspected_files": [
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        "guix/system.scm"
+      ],
+      "intent_id": "intent:change_01M9909P6HHT1ADQESDTG9HVP8",
+      "modified_files": [
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        "guix/system.scm"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M90W9F3ZRXBH0RBKMT9EW1TB",
+      "run_id": "branch_01M9909P79EH437A1VZQPSEGPS",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m90w80m84aw66z",
+      "task_id": "bugs_01m9907cttnmpanr",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

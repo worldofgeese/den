@@ -82,6 +82,26 @@
           doCheck = !final.stdenv.hostPlatform.isDarwin;
         };
       })
+      (final: prev: {
+        # Go's cmd/go rejects cgo archives that carry LTO bitcode sections, and
+        # tantivy-go's staticlib inherits `.llvmbc` from the toolchain's
+        # prebuilt std, so anytype-heart fails to build with
+        # `disallowed LTO section ".llvmbc" in #cgo LDFLAGS`. Passing
+        # `-C embed-bitcode=no` does not remove the sections; stripping them
+        # from the copied archive does. Drop this once nixpkgs or upstream
+        # tantivy-go ships bitcode-free archives. Part of home-manager-l1xs.
+        anytype-heart = prev.anytype-heart.overrideAttrs (o: {
+          nativeBuildInputs = (o.nativeBuildInputs or []) ++ [prev.binutils];
+          preBuild =
+            (o.preBuild or "")
+            + ''
+              for lib in deps/libs/*/libtantivy_go.a; do
+                chmod u+w "$lib"
+                objcopy --remove-section=.llvmbc --remove-section=.llvmcmd "$lib"
+              done
+            '';
+        });
+      })
     ];
     nixpkgs.config.allowUnfree = true;
   };

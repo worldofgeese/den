@@ -121,6 +121,12 @@ in {
           agent-browser
           ollama # embedding server for crucible semantic search (shepherd service in guix/home-configuration.scm)
           stdenv.cc.cc.lib # libstdc++.so.6 for Signet's ONNX native module
+          # Flatpak replacements (2026-12-07, home-manager-l1xs): installed here because no
+          # Guix package matches the installed versions; Thunderbird and Packet are dropped,
+          # Zen/Flatseal/Whisper stay Flatpak.
+          flowtime
+          stremio-linux-shell
+          switcheroo
         ])
         ++ [
           (chromiumPerf.wrapApp {
@@ -163,6 +169,25 @@ in {
             fi
             exec ${pkgs.appimage-run}/bin/appimage-run "$appimage" "$@"
           '')
+
+          # Electron half of the Flatpak replacements noted above.
+          (chromiumPerf.wrapApp {
+            inherit pkgs;
+            pkg = pkgs.anytype;
+          })
+          (chromiumPerf.wrapApp {
+            inherit pkgs;
+            pkg = pkgs.deltachat-desktop;
+            bin = "deltachat";
+          })
+          (chromiumPerf.wrapApp {
+            inherit pkgs;
+            pkg = pkgs.logseq_2;
+          })
+          (chromiumPerf.wrapApp {
+            inherit pkgs;
+            pkg = pkgs.podman-desktop;
+          })
         ];
 
       # openclaw's OpenAI device-code auth, driven over SSH against

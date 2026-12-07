@@ -81,15 +81,18 @@
                     ((entry) ""))
                   #t)))))))))
 
-;; TLP 1.9 writes /proc/sys/vm/laptop_mode from func.d/15-tlp-func-disk
-;; whenever DISK_IDLE_SECS_ON_{AC,BAT} is numeric, and tlp-configuration always
-;; serialises both, so every boot logs it (470 lines in /var/log/messages, three
-;; per boot):
-;;   sh: vm.laptop_mode is deprecated. Ignoring setting.
-;; The "sh:" prefix is the writing `write_sysf` shell -- not the sysctl service:
-;; /etc/sysctl.conf contains no laptop_mode (checked with grep). The kernel
-;; dropped the knob, so the write can never take effect. Skip it instead of
-;; warning.
+;; TLP 1.9 has two defects on mahakala:
+;; 1. `func.d/15-tlp-func-disk` writes `/proc/sys/vm/laptop_mode` when
+;;    `DISK_IDLE_SECS_ON_{AC,BAT}` is numeric. The kernel removed that
+;;    sysctl, so every boot logs `sh: vm.laptop_mode is deprecated.`.
+;;    Skip that write.
+;; 2. Upstream Guix `tlp` wraps `bin/` and `sbin/`, not
+;;    `lib/udev/tlp-usb-udev`. Under eudev's minimal `PATH`,
+;;    `85-tlp.rules` runs `tlp-usb-udev` and `read_config` fails with
+;;    `id: command not found` and `mktemp: command not found`. Wrap
+;;    `lib/udev/tlp-usb-udev` with `wrap-program` and the same `PATH`
+;;    prefix so udev events apply `usb-blacklist` without Guile startup
+;;    cost.
 (define tlp-without-laptop-mode
   (package
     (inherit tlp)
@@ -102,6 +105,28 @@
                 (substitute* "func.d/15-tlp-func-disk"
                   (("write_sysf \"\\$isec\" /proc/sys/vm/laptop_mode")
                    "true  # vm.laptop_mode was removed from the kernel"))
+                #t))
+            (add-after 'wrap 'wrap-udev-helper
+              (lambda* (#:key inputs outputs #:allow-other-keys)
+                (define (bin-directory input-name)
+                  (let ((p (assoc-ref inputs input-name)))
+                    (and p (string-append p "/bin"))))
+                (define (sbin-directory input-name)
+                  (let ((p (assoc-ref inputs input-name)))
+                    (and p (string-append p "/sbin"))))
+                (wrap-program
+                  (string-append (assoc-ref outputs "out")
+                                 "/lib/udev/tlp-usb-udev")
+                  `("PATH" ":" prefix
+                    ,(append
+                      (filter-map bin-directory
+                                  '("bash" "coreutils" "dbus" "eudev"
+                                    "grep" "inetutils" "kmod" "perl"
+                                    "sed" "usbutils" "util-linux"
+                                    "x86-energy-perf-policy"))
+                      (filter-map sbin-directory
+                                  '("ethtool" "hdparm" "iw" "pciutils"
+                                    "util-linux" "wireless-tools")))))
                 #t))))))))
 
 (define username "worldofgeese")
@@ -867,6 +892,19 @@ root ALL=(ALL) ALL
                             "ACTION==\"add\", SUBSYSTEM==\"pci\", "
                             "DRIVERS==\"ath10k_pci\", "
                             "ATTR{power/control}=\"on\"\n"))))
+    ;; Integrated_Webcam_HD (0c45:6723 on USB 1-5) drops off the bus when
+    ;; USB autosuspend triggers. Repeated disconnect and re-enumeration
+    ;; stalls WirePlumber's `WpEventDispatcher` and breaks PipeWire audio.
+    ;; Force `power/control` to `on` at device probe independent of TLP.
+    (simple-service 'webcam-0c45-no-autosuspend udev-service-type
+                    (list (udev-rule
+                           "80-webcam-0c45-no-autosuspend.rules"
+                           (string-append
+                            "ACTION==\"add\", SUBSYSTEM==\"usb\", "
+                            "ENV{DEVTYPE}==\"usb_device\", "
+                            "ATTR{idVendor}==\"0c45\", "
+                            "ATTR{idProduct}==\"6723\", "
+                            "ATTR{power/control}=\"on\"\n"))))
     ;; Firmware may reassert the 15 W sustained limit on AC plug/unplug, so
     ;; every AC change writes the limit for the new AC state again (absolute
     ;; store path, no herd from udev). See set-sustained-power-limit above; revert by
@@ -1102,16 +1140,12 @@ root ALL=(ALL) ALL
               ;; proved to keep the port awake. See the kernel-arguments comment
               ;; in the operating-system record.
               (runtime-pm-driver-blacklist '("radeon" "nouveau" "ath10k_pci"))
-              ;; The Integrated_Webcam_HD (0c45:6723) re-enumerated on USB 1-5
-              ;; over and over (470 device lines in /var/log/messages, 15 on
-              ;; 2026-11-27 alone) and every cycle upset the xHCI controller:
-              ;;   xhci_hcd 0000:00:14.0: Event dma 0x... for ep 0 status 6
-              ;;   not part of TD
-              ;; /sys/bus/usb/devices/1-5/power/control reads "auto", i.e. TLP
-              ;; autosuspends the camera when idle. Denying autosuspend for this
-              ;; one device keeps it enumerated without changing autosuspend for
-              ;; every other USB device, which is why this is the TLP blacklist
-              ;; and not usbcore.autosuspend=-1.
+              ;; Integrated_Webcam_HD (0c45:6723 on USB 1-5) drops and
+              ;; re-enumerates when USB autosuspend triggers, which stalls
+              ;; WirePlumber's `WpEventDispatcher`. `tlp-without-laptop-mode`
+              ;; wraps `lib/udev/tlp-usb-udev` so this denylist runs under
+              ;; eudev. `80-webcam-0c45-no-autosuspend.rules` also forces
+              ;; `power/control` to `on` at probe.
               (usb-blacklist "0c45:6723")
               (sata-linkpwr-on-ac "med_power_with_dipm")
               (sata-linkpwr-on-bat "med_power_with_dipm")))

@@ -119,6 +119,11 @@
       "proof_refs": [
         "just check-guix passed; active Guix Home generation and live user Shepherd verified"
       ]
+    },
+    {
+      "id": "retire-transfer-monitors-sync-main",
+      "summary": "Integrate the latest accepted main without altering the monitor removal.",
+      "input_digest": "sha256:19ed1d7fee1f55cae988e9fa1f0708fb25c0ee4c3cf75911f340ff706e3e1bf6"
     }
   ],
   "intents": {

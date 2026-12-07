@@ -2262,16 +2262,27 @@ calls, so the port assignment is a human decision — either Caveman leaves 8787
 ## Boot-time warnings this system no longer emits
 
 `sh: vm.laptop_mode is deprecated. Ignoring setting.` came from TLP 1.9, not from
-Guix's `%default-sysctl-settings`: `func.d/15-tlp-func-disk` writes
-`/proc/sys/vm/laptop_mode` on every start, and `tlp-configuration` always serialises
-`DISK_IDLE_SECS_ON_*`, so the kernel dropped knob was written on every boot (470
-lines in `/var/log/messages`). Writing the same file by hand prints the same
-warning with the writer's own name, which is what identifies TLP as the source;
-`/etc/sysctl.conf` never contained the key. `tlp-without-laptop-mode` in
-`guix/system.scm` skips that one write. TLP does not re-apply USB state on
-`tlp init start`, so the webcam blacklist takes effect through the udev rule
-rather than at boot; check `cat /sys/bus/usb/devices/1-5/power/control` (expect
-`on`) after a replug.
+Guix's `%default-sysctl-settings`. `func.d/15-tlp-func-disk` writes
+`/proc/sys/vm/laptop_mode` on every start, and `tlp-configuration` always writes
+`DISK_IDLE_SECS_ON_*`. The kernel removed that knob, so every boot logged the
+warning. `tlp-without-laptop-mode` in `guix/system.scm` skips that write.
+
+`tlp-without-laptop-mode` also adds the `wrap-udev-helper` phase after `wrap`.
+Upstream Guix `tlp` wraps `bin/` and `sbin/` but leaves `lib/udev/tlp-usb-udev`
+unwrapped. Under eudev's minimal `PATH`, `85-tlp.rules` failed in `read_config`
+(`id: command not found`, `mktemp: command not found`) and left USB devices at
+`power/control=auto`. The `wrap-udev-helper` phase uses `wrap-program` with the
+same `PATH` prefix as `wrap`, so `tlp-usb-udev` runs without Guile startup cost.
+The `'webcam-0c45-no-autosuspend` service in `guix/system.scm` also installs
+`80-webcam-0c45-no-autosuspend.rules` to force `power/control` to `on` for
+`0c45:6723` at device probe.
+
+To verify after a system deploy or USB replug:
+
+- Check the sysfs attribute: `cat /sys/bus/usb/devices/1-5/power/control` (expect `on`).
+- Check the udev helper under a minimal `PATH`:
+  `env -i PATH=/bin:/usr/bin "$(dirname "$(dirname "$(readlink -f /etc/udev/rules.d/85-tlp.rules)")")/tlp-usb-udev" usb /devices/pci0000:00/0000:00:14.0/usb1/1-5`
+  (expect zero `command not found` errors).
 
 <!-- decapod:codebase-attestation:start -->
 

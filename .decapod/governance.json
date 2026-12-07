@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "36a9c27c4ced8aadadf1ba62f9b9af635241a870",
+    "accepted_commit": "cabaa2e890c211f06f4bff70d572b917023df408",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,19 +97,32 @@
     }
   },
   "change": {
-    "id": "change_01M90W9F3B9E76WP1Q5X3XZ572",
-    "base_commit": "36a9c27c4ced8aadadf1ba62f9b9af635241a870",
+    "id": "change_01M990JYRAWR4SS7PMHDJ7NRDQ",
+    "base_commit": "cabaa2e890c211f06f4bff70d572b917023df408",
     "target_base": "origin/main"
+  },
+  "claims": {
+    "transfer-monitors-removed": {
+      "statement": "The activated Guix Home startup config no longer registers either temporary transfer monitor on mahakala.",
+      "falsifier": "The active generated Shepherd config names either transfer monitor, or either name remains registered in the live user Shepherd after the one-time unload.",
+      "status": "supported",
+      "proof_refs": [
+        "local deployment: just deploy-mahakala-guix-only; active startup grep and herd status of both services after unload"
+      ]
+    }
   },
   "checkpoints": [
     {
-      "id": "cp-luchador-bane-icon-v2",
-      "summary": "Redraw Go Mobile icon as 90s comic luchador Bane mask with larger eyes",
-      "input_digest": "sha256:f4cff3b8453dfc49e8d661d0d5f49fea474e879059afd4fdaa1a211518197a4c"
+      "id": "retire-transfer-monitors",
+      "summary": "Remove both temporary Guix Home transfer monitors and document one-time unload of obsolete live services.",
+      "input_digest": "sha256:b99de5b372909cca6b3b9e1ce00f28b32e8a10bcba47f3263745d4e7353a9588",
+      "proof_refs": [
+        "just check-guix passed; active Guix Home generation and live user Shepherd verified"
+      ]
     }
   ],
   "intents": {
-    "intent:change_01M90W9F3B9E76WP1Q5X3XZ572": {
+    "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -119,14 +132,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
+      "id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Use 90s comic luchador Bane mask for Go Mobile icon",
-      "refined_intent": "Use 90s comic luchador Bane mask for Go Mobile icon",
+      "raw_intent": "Delete the temporary phone transfer monitor services from mahakala Guix Home. Preserve phone backups and Wayback records.",
+      "refined_intent": "Delete the temporary phone transfer monitor services from mahakala Guix Home. Preserve phone backups and Wayback records.",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -139,65 +152,154 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Redraw the Go Mobile bar widget icon as the 90s Knightfall comic luchador Bane mask with cowl outline, center seam, large bold angled eye frames, negative-space eye cutouts, and solid triangular mouth chevron.",
+      "intent": "Delete transfer-monitor and transfer-agent-monitor from the mahakala Guix Home configuration, apply it locally, and confirm neither service remains registered. Preserve bookmarks, backups, logs, and unrelated changes. No commit or push without separate authority.",
       "phases": [],
       "proof_hooks": [
-        "decapod validate"
+        "just check-guix; verify the deployed Shepherd configuration and service status"
       ],
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Use 90s comic luchador Bane mask for Go Mobile icon",
+      "title": "Delete the temporary phone transfer monitor services from mahakala Guix Home. Preserve phone backups and Wayback records.",
       "todo_ids": [
-        "code_01m90w80m84aw66z"
+        "fend_01m990h6daqcvmhz"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796399946Z"
+      "updated_at": "1796672760Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:e687811afc24351c2f6997fccd793b51f79caba0aaf97bd444718e845a5e840b",
-      "checks": [],
+      "artifact_hash": "sha256:9a699321adf1c263ca14f98787f3153999719653b678096dd4621b8a87e591c3",
+      "checks": [
+        {
+          "name": "Guix Home deployment",
+          "status": "passed"
+        },
+        {
+          "name": "absence in generated startup and live Shepherd registry",
+          "status": "passed"
+        },
+        {
+          "name": "baseline just check-guix",
+          "status": "passed"
+        },
+        {
+          "name": "full publication readiness",
+          "status": "failed"
+        },
+        {
+          "name": "scoped just check-guix",
+          "status": "passed"
+        },
+        {
+          "name": "scoped service dependency and deployment review",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M990JYS7MKS4STCZ4BVV982Y",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01M990JYS7MKS4STCZ4BVV982Y",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M990JYS7MKS4STCZ4BVV982Y": {
+            "evidence_only": true,
+            "id": "branch_01M990JYS7MKS4STCZ4BVV982Y",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "guix/home-configuration.scm",
+                  "Justfile"
+                ],
+                "proof_refs": [
+                  "baseline just check-guix",
+                  "scoped service dependency and deployment review"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:5",
+                "observations": [
+                  "guix/home-configuration.scm",
+                  ".decapod/managed/specs/ARCHITECTURE.md"
+                ],
+                "proof_refs": [
+                  "scoped just check-guix",
+                  "Guix Home deployment",
+                  "absence in generated startup and live Shepherd registry",
+                  "full publication readiness"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M90W9F3B9E76WP1Q5X3XZ572",
-      "modified_files": [],
+      "inspected_files": [
+        "Justfile",
+        "guix/home-configuration.scm"
+      ],
+      "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
+      "modified_files": [
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "guix/home-configuration.scm"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M90W9F3ZRXBH0RBKMT9EW1TB",
+      "run_id": "branch_01M990JYS7MKS4STCZ4BVV982Y",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m90w80m84aw66z",
+      "task_id": "fend_01m990h6daqcvmhz",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

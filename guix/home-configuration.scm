@@ -662,63 +662,6 @@ mv \"$tmp\" \"$target\""))
        (respawn? #t)
        (auto-start? #t))))
 
-    ;; Transfer monitor for the phone-backup migration (added 2026-11-30).
-    ;;
-    ;; Why: on 2026-11-30 sixteen vault lanes died at 18:48 with
-    ;; "Timeout, server ... not responding" and nothing noticed for 3 h 15 min.
-    ;; A dud process and a live-but-frozen one look identical from outside, so
-    ;; monitor.py samples the remote byte count, checks the lane count, and
-    ;; restarts only the job that is actually broken; agent-monitor.sh adds a
-    ;; headless cheap-model pass when those rules report trouble. Both are
-    ;; idempotent (uploads resume by size, publish_vault_tar.sh only starts
-    ;; lanes whose flock is free), so a respawn never duplicates work.
-    (simple-service
-     'transfer-monitor
-     home-shepherd-service-type
-     (list
-      (shepherd-service
-       (provision '(transfer-monitor))
-       (documentation "Watch the phone-backup transfers and restart stalled jobs")
-       (start #~(make-forkexec-constructor
-                 (list #$(file-append (specification->package "bash") "/bin/sh")
-                       "-c"
-                       "cd \"$HOME/phone-backup-20261128\" && exec ./monitor.sh")
-                 #:environment-variables
-                 (append (default-environment-variables)
-                         (list (string-append "HOME=" (getenv "HOME"))
-                               "XDG_RUNTIME_DIR=/run/user/1000"
-                               "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus"
-                               (string-append "PATH="
-                                              (getenv "HOME") "/.nix-profile/bin:"
-                                              (getenv "HOME") "/.guix-home/profile/bin:"
-                                              "/run/current-system/profile/bin")))
-                 #:log-file (string-append (getenv "HOME")
-                                           "/.local/state/transfer-monitor.log")))
-       (stop #~(make-kill-destructor))
-       (respawn? #t)
-       (auto-start? #t))
-      (shepherd-service
-       (provision '(transfer-agent-monitor))
-       (documentation "Judgment layer: a headless agent diagnoses transfer trouble")
-       (start #~(make-forkexec-constructor
-                 (list #$(file-append (specification->package "bash") "/bin/sh")
-                       "-c"
-                       "cd \"$HOME/phone-backup-20261128\" && exec ./agent-monitor.sh --watch")
-                 #:environment-variables
-                 (append (default-environment-variables)
-                         (list (string-append "HOME=" (getenv "HOME"))
-                               "XDG_RUNTIME_DIR=/run/user/1000"
-                               "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus"
-                               (string-append "PATH="
-                                              (getenv "HOME") "/.nix-profile/bin:"
-                                              (getenv "HOME") "/.guix-home/profile/bin:"
-                                              "/run/current-system/profile/bin")))
-                 #:log-file (string-append (getenv "HOME")
-                                           "/.local/state/transfer-agent-monitor.log")))
-       (stop #~(make-kill-destructor))
-       (respawn? #t)
-       (auto-start? #t))))
-
     ;; Guix channels — single source of truth in this repo
     (simple-service 'guix-channels
                     home-xdg-configuration-files-service-type

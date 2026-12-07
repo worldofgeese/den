@@ -124,6 +124,11 @@
       "id": "retire-transfer-monitors-sync-main",
       "summary": "Integrate the latest accepted main without altering the monitor removal.",
       "input_digest": "sha256:19ed1d7fee1f55cae988e9fa1f0708fb25c0ee4c3cf75911f340ff706e3e1bf6"
+    },
+    {
+      "id": "retire-transfer-monitors-review",
+      "summary": "Clarify the live Shepherd commands and record the passing validation for the previous candidate.",
+      "input_digest": "sha256:9e89d79aab64b1b507c3df5a7e654ddeb6b5e69eeaf331e6f5c7466f979e9540"
     }
   ],
   "intents": {
@@ -177,8 +182,12 @@
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:9a699321adf1c263ca14f98787f3153999719653b678096dd4621b8a87e591c3",
+      "artifact_hash": "sha256:b3308ca1f435c5acf41857e704da9e9f7f69ff224129d3040329205d60ec497f",
       "checks": [
+        {
+          "name": "9659167a full decapod validation against 35445cc2",
+          "status": "passed"
+        },
         {
           "name": "Guix Home deployment",
           "status": "passed"
@@ -232,10 +241,17 @@
             "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01M990JYS7MKS4STCZ4BVV982Y",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01M990JYRAWR4SS7PMHDJ7NRDQ",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01M990JYS7MKS4STCZ4BVV982Y": {
@@ -278,6 +294,21 @@
                 ],
                 "sequence": 5,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  "Initial unstaged preflight failed with UNSTAGED_GOVERNANCE_ARTIFACT. Exact committed candidate 9659167a036bdb4ffbc24af7826b6c99f1720964 then passed all 194 checks against accepted base 35445cc215e3401610e2ce1559232ab53e967394 (decapod-readiness-w1dW5I)."
+                ],
+                "proof_refs": [
+                  "9659167a full decapod validation against 35445cc2"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
@@ -285,7 +316,9 @@
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [],
+      "evidence": [
+        "Initial unstaged preflight failed with UNSTAGED_GOVERNANCE_ARTIFACT. Exact committed candidate 9659167a036bdb4ffbc24af7826b6c99f1720964 then passed all 194 checks against accepted base 35445cc215e3401610e2ce1559232ab53e967394 (decapod-readiness-w1dW5I)."
+      ],
       "inspected_files": [
         "Justfile",
         "guix/home-configuration.scm"

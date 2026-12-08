@@ -144,7 +144,7 @@ class OmarchyLauncherTest(unittest.TestCase):
 
     def test_session_keeps_its_generation_when_the_profile_changes(self):
         with tempfile.TemporaryDirectory(prefix="omarchy-launcher-") as work:
-            root = Path(work)
+            root = Path(work).resolve()
             home = root / "home"
             profile = home / ".local/state/nix/profiles/home-manager/home-path"
             profile.parent.mkdir(parents=True)

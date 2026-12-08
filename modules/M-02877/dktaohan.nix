@@ -202,7 +202,7 @@
         config.scrollback_lines = 10000
         -- WezTerm's built-in agent proxy replaces SSH_AUTH_SOCK with a symlink named
         -- after the GUI process (~/.local/share/wezterm/agent.<pid>). Long-lived
-        -- programs started from a pane (herdr, tmux, agents) keep that path after
+        -- programs started from a pane (rex, tmux, agents) keep that path after
         -- WezTerm restarts, and then every ssh and Dagger call fails with a dead
         -- agent. Keep the system agent socket instead: it lives for the whole
         -- login session.
@@ -454,17 +454,14 @@
         [ -r ~/.nix-profile/etc/profile.d/nix.sh ] && source  ~/.nix-profile/etc/profile.d/nix.sh
         export XCURSOR_PATH=$XCURSOR_PATH:/usr/share/icons:~/.local/share/icons:~/.icons:~/.nix-profile/share/icons
       '';
-      # A herdr pane starts with the herdr server's environment, which is as
-      # old as the server, __HM_SESS_VARS_SOURCED included. Home Manager's
+      # A Rex block starts with the Rex server's environment, which is as old
+      # as the server, __HM_SESS_VARS_SOURCED included. Home Manager's
       # source-once guard then skips the current session variables, so each
-      # pane missed everything set since the server started: on 2026-10-08
-      # panes had no SIGNET_* and pi fell back to the personal daemon on 3850
-      # as agent `default`. Restarting WezTerm does not help; herdr keeps its
-      # server. Load the current file once per pane; nested shells in the
-      # same pane keep the guard.
+      # block misses everything set since the server started. Load the current
+      # file once per block; nested shells in the same block keep the guard.
       programs.zsh.envExtra = ''
-        if [[ -n ''${HERDR_PANE_ID-} && ''${__DEN_HERDR_PANE-} != "$HERDR_PANE_ID" ]]; then
-          export __DEN_HERDR_PANE="$HERDR_PANE_ID"
+        if [[ -n ''${REX_BLOCK-} && ''${__DEN_REX_BLOCK-} != "$REX_BLOCK" ]]; then
+          export __DEN_REX_BLOCK="$REX_BLOCK"
           unset __HM_SESS_VARS_SOURCED
           . "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh"
         fi

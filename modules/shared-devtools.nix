@@ -51,6 +51,8 @@
         then pkgs.python313
         else python;
     in {
+      imports = [inputs.rex.homeManagerModules.default];
+
       home.packages = with pkgs;
         [
           nodejs
@@ -80,11 +82,6 @@
           age
           # Pushes to the worldofgeese binary cache via `just cachix-push`.
           cachix
-          # herdr is the terminal program. The Herdr phone app connects over SSH
-          # to herdr-core (`hc`), which is a different program with its own
-          # server.
-          herdr
-          herdr-core
           # adb drives the Android phone over the tailnet.
           android-tools
           # ACP agents query current NixOS, Home Manager, and nix-darwin data.
@@ -261,6 +258,10 @@
       programs.bat.enable = true;
       programs.zoxide.enable = true;
       programs.jq.enable = true;
+
+      # Superlogical Rex terminal multiplexer (CLI, xterm-rex terminfo, and SSH
+      # fallback guard). Replaces herdr and herdr-core across workstations.
+      programs.rex.enable = true;
 
       programs.atuin = {
         enable = true;

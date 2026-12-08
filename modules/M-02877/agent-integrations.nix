@@ -326,39 +326,17 @@
           fi
         fi
       '';
-    };
 
-    # Memory curator, one unattended pass every ten minutes (auto.py, `./run
-    # auto`): publishes team-level personal memories to the team pool and mirrors
-    # the pool back. devrel-infra is internal and this flake is public, so it
-    # cannot be a flake input (see toolboxDocsRev); the job runs the script from
-    # the main clone, which has no auto.py until devrel-infra merges it. Runs
-    # fail harmlessly until then. There is no RunAtLoad: a login or a switch
-    # starts no pass, and the first one comes ten minutes later.
-    launchd.agents.signet-auto-curator = {
-      enable = true;
-      config = {
-        Label = "com.dktaohan.signet-auto-curator";
-        ProgramArguments = [
-          (lib.getExe pkgs.python3)
-          "-u"
-          "${home}/projects/devrel-infra/projects/aws-signet/tools/memory-curator/auto.py"
-        ];
-        EnvironmentVariables = {
-          HOME = home;
-          PATH = "${lib.makeBinPath [pkgs.python3 pkgs.gh]}:/usr/bin:/bin";
-          SIGNET_TEAM_URL = teamSignetUrl;
-          SIGNET_AGENT_ID = signetEnv.SIGNET_AGENT_ID;
-          SIGNET_PATH = "${home}/.agents";
-          # Repositories and machines whose notes never become team facts.
-          CURATOR_PERSONAL = "den,henry-sugar,paphos,loving-kypris,M-02877,mahakala";
-          CURATOR_IDENTITY = "worldofgeese";
-        };
-        StartInterval = 600;
-        ProcessType = "Background";
-        StandardOutPath = "${home}/.local/state/signet-auto-curator.log";
-        StandardErrorPath = "${home}/.local/state/signet-auto-curator.log";
-      };
+      # Keep unmanaged battery-drain LaunchAgents disabled across logins and
+      # tool upgrades. Podman auto-starts an 8-vCPU VM at login; btsbox's
+      # devrel serve agent crash-loops when idle.
+      disableBatteryDrainAgents = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        uid="$(/usr/bin/id -u)"
+        for label in com.podman.machine.default com.lego.btsbox.devrel.serve; do
+          run /bin/launchctl disable "gui/$uid/$label" || true
+          run /bin/launchctl bootout "gui/$uid/$label" 2>/dev/null || true
+        done
+      '';
     };
 
     launchd.agents.chorus-pi-daemon = {

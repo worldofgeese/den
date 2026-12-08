@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "5ac849f2b2a472c9fed2675b0a5011b178813a64",
+    "accepted_commit": "5d20c2af302befad0ad34774e69d476603fad2ce",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,54 +97,24 @@
     }
   },
   "change": {
-    "id": "change_01M9B6F4VV1BXNXVZEM9BB1VPZ",
-    "base_commit": "5ac849f2b2a472c9fed2675b0a5011b178813a64",
+    "id": "change_01M9BQP58DMSRSVG85N5NEXR9F",
+    "base_commit": "5d20c2af302befad0ad34774e69d476603fad2ce",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "rex-migration-initial",
-      "summary": "Migrate from herdr/herdr-core to Superlogical Rex across workstations and servers and update living specs",
-      "input_digest": "sha256:2adb3ea464b3fe9b1b308481625e4f398a41290edfac553df35fbb674537723c"
+      "id": "chk_m02877_battery",
+      "summary": "Remove Signet LaunchAgents, disable unmanaged Podman and btsbox LaunchAgents, and set pmset -b battery defaults on M-02877",
+      "input_digest": "sha256:3f8c98efdc9cb45e4d1236651eefc3cf9b83e5c5c9a030bbffab96cb74709634"
     },
     {
-      "id": "rex-migration-v2",
-      "summary": "Migrate from herdr/herdr-core to Rex across all hosts, update living specs, and make test-container-updater.sh POSIX-portable on macOS",
-      "input_digest": "sha256:8d4a84d951f8247c5c2fa279b709138110cdb6a57ce19789008d784fc77e3a55"
-    },
-    {
-      "id": "rex-migration-v3",
-      "summary": "Migrate from herdr/herdr-core to Rex across all hosts, update living specs, and fix macOS test portability",
-      "input_digest": "sha256:8e1dd2348e15447a1f105bf1014ae9091b5524809d9f93b4e25bfc9e281fbc28"
-    },
-    {
-      "id": "rex-migration-final",
-      "summary": "Stage refreshed spec manifests and bind final governance checkpoint",
-      "input_digest": "sha256:d825eb6ec15415db0e67422088fe93da6613de024e906764625bb321c8bce2a2"
-    },
-    {
-      "id": "rex-migration-clean",
-      "summary": "Migrate from herdr/herdr-core to Rex across all hosts, update living specs, and fix macOS test portability",
-      "input_digest": "sha256:d825eb6ec15415db0e67422088fe93da6613de024e906764625bb321c8bce2a2"
-    },
-    {
-      "id": "rex-migration-all-specs-reviewed",
-      "summary": "Migrate from herdr/herdr-core to Rex everywhere, update living specs, record canonical spec reviews, and fix macOS test portability",
-      "input_digest": "sha256:c4fd7782227fca317a78479ceed5b7350ab1ba8e43f8d2558ba66f442dce3456"
-    },
-    {
-      "id": "rex-migration-reconciled",
-      "summary": "Migrate from herdr/herdr-core to Rex everywhere, update living specs and reviewed_sources_digest, and fix macOS test portability",
-      "input_digest": "sha256:c702a595d5be37c073d7854da2509255a2a1c1a8e79fbc0c37294d91b87a636f"
-    },
-    {
-      "id": "rex-migration-final-clean",
-      "summary": "Migrate from herdr/herdr-core to Rex everywhere, update living specs, manifest, and reviewed_sources_digest, and fix macOS test portability",
-      "input_digest": "sha256:f06b5d579493511e18dba669bbe9c4321e545f684012b1199b6e9fefaaf60c42"
+      "id": "chk_m02877_battery_final",
+      "summary": "Disable Signet/Podman/btsbox auto-start and set pmset -b battery defaults on M-02877",
+      "input_digest": "sha256:185584d5f41614ab2eaf4cb2704c867075c1d43d8b28632faac9f3a9004af0b7"
     }
   ],
   "intents": {
-    "intent:change_01M9B6F4VV1BXNXVZEM9BB1VPZ": {
+    "intent:change_01M9BQP58DMSRSVG85N5NEXR9F": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -154,14 +124,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9B6F4VV1BXNXVZEM9BB1VPZ",
+      "id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Migrate from herdr to Rex everywhere and enable Atuin Threads",
-      "refined_intent": "Migrate from herdr to Rex everywhere and enable Atuin Threads",
+      "raw_intent": "Disable Signet, Podman, and btsbox auto-start and set battery pmset defaults on M-02877",
+      "refined_intent": "Disable Signet, Podman, and btsbox auto-start and set battery pmset defaults on M-02877",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -174,53 +144,34 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Migrate from herdr to Rex everywhere and enable Atuin Threads",
+      "intent": "Disable Signet, Podman, and btsbox auto-start and set battery pmset defaults on M-02877",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "spec_reviews": [
-        {
-          "disposition": "updated",
-          "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Updated shared-devtools, M-02877, mahakala, and server.nix documentation from herdr/herdr-core to Superlogical Rex.",
-          "reviewed_code_fingerprint": "e0300efd7f0af56081cba9a544ec9d214e4db79f87ee6bc7a1d6fd62294f1326",
-          "spec_material_hash": "ad664f367b7dfed810428f9661cd774437fe5356b54eb3e4f2503fac19822204"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Verified no stale herdr references; Atuin Threads (programs.atuin.settings and atuin mcp install pi) is already accurately documented.",
-          "reviewed_code_fingerprint": "e0300efd7f0af56081cba9a544ec9d214e4db79f87ee6bc7a1d6fd62294f1326",
-          "spec_material_hash": "de0ced359af25b4260196315f32f18c4f716d120bd6f352e402fedb90d40e10f"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Verified Rex uses SSH-attached personal servers with no new firewall ports, no plaintext secrets, and no sudoers changes.",
-          "reviewed_code_fingerprint": "e0300efd7f0af56081cba9a544ec9d214e4db79f87ee6bc7a1d6fd62294f1326",
-          "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
-        }
-      ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Migrate from herdr to Rex everywhere and enable Atuin Threads",
+      "title": "Disable Signet, Podman, and btsbox auto-start and set battery pmset defaults on M-02877",
       "todo_ids": [
-        "fend_01m9azjxwa7emkfc"
+        "code_01m9bqmnjj2szdk4"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796748587Z"
+      "updated_at": "1796764599Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:eea42bebb1c26aee6cbb1ab7b1276c7c42a91a8bb2e7b126669f73fd172893b5",
+      "artifact_hash": "sha256:0dae49e177a554b0b80de8d94f5e1b7d29360d819ee21c5fefe27884bff77876",
       "checks": [
         {
           "name": "alejandra",
+          "status": "passed"
+        },
+        {
+          "name": "nix-eval-M-02877",
           "status": "passed"
         }
       ],
@@ -229,20 +180,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9B6F4VV1BXNXVZEM9BB1VPZ",
+            "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9B6F4VV1BXNXVZEM9BB1VPZ",
+            "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9B6F4Z0585WCSK8DH3KGZP8",
+            "detail": "trajectory:branch_01M9BQP5AKJYWQQYK1G2MEP670",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9B6F4VV1BXNXVZEM9BB1VPZ",
+            "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -251,27 +202,26 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9B6F4Z0585WCSK8DH3KGZP8": {
+          "branch_01M9BQP5AKJYWQQYK1G2MEP670": {
             "evidence_only": true,
-            "id": "branch_01M9B6F4Z0585WCSK8DH3KGZP8",
-            "intent_id": "intent:change_01M9B6F4VV1BXNXVZEM9BB1VPZ",
+            "id": "branch_01M9BQP5AKJYWQQYK1G2MEP670",
+            "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "flake.nix",
-                  "flake.lock",
-                  "modules/shared-devtools.nix",
                   "modules/M-02877/darwin.nix",
-                  "modules/M-02877/dktaohan.nix",
-                  "modules/terminal.nix",
-                  "modules/server.nix",
+                  "modules/M-02877/agent-integrations.nix",
+                  "modules/M-02877/darwin.nix",
+                  "modules/M-02877/agent-integrations.nix",
+                  ".decapod/managed/specs/INTENT.md",
                   ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/OPERATIONS.md"
+                  ".decapod/managed/specs/INTERFACES.md"
                 ],
                 "proof_refs": [
-                  "alejandra"
+                  "alejandra",
+                  "nix-eval-M-02877"
                 ],
                 "scope": [
                   "root"
@@ -286,18 +236,17 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M9B6F4VV1BXNXVZEM9BB1VPZ",
+      "inspected_files": [
+        "modules/M-02877/agent-integrations.nix",
+        "modules/M-02877/darwin.nix"
+      ],
+      "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
       "modified_files": [
         ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        "flake.lock",
-        "flake.nix",
-        "modules/M-02877/darwin.nix",
-        "modules/M-02877/dktaohan.nix",
-        "modules/server.nix",
-        "modules/shared-devtools.nix",
-        "modules/terminal.nix"
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        "modules/M-02877/agent-integrations.nix",
+        "modules/M-02877/darwin.nix"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -305,10 +254,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9B6F4Z0585WCSK8DH3KGZP8",
+      "run_id": "branch_01M9BQP5AKJYWQQYK1G2MEP670",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01m9azjxwa7emkfc",
+      "task_id": "code_01m9bqmnjj2szdk4",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

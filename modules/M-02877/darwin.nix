@@ -182,13 +182,6 @@
             wait "$session_pid"
           '';
         };
-      signetTeamTunnel = mkSsmTunnel {
-        name = "signet-team-tunnel";
-        app = "aws-signet";
-        document = "Signet-$stage-Daemon";
-        port = 3860;
-        probePath = "/health/ready";
-      };
       # launchd environment for the Systems Manager tunnels below.
       ssmTunnelEnv = {
         # Any profile whose credential_process is the LEGO CLI works; that
@@ -589,214 +582,9 @@
           };
         };
 
-        # Containerised Signet daemon. Every flag
-        # here diverges from the first-party compose on purpose: that one is
-        # server-shaped (Caddy in front, 0.0.0.0 published, named volume, team
-        # auth) and a single-user workstation needs none of it.
-        #
-        # Three of them are load-bearing rather than taste:
-        #
-        #   --unshare-netns -- distrobox otherwise passes `--network host`, and
-        #     on macOS "host" is the podman VM, so a published port never
-        #     reaches the mac and `-p` silently does nothing. Unsharing the net
-        #     namespace puts the container on the normal bridge, which is the
-        #     only way a loopback 3850 can exist on this machine at all.
-        #   --volume /var/folders -- distrobox-enter forwards the *entire* host
-        #     environment, macOS TMPDIR=/var/folders/... included. Without the
-        #     mount every invocation dies inside materializeEmbeddedAssetTree
-        #     with EACCES mkdir '/var/folders'. Mounting it at the identical
-        #     path is the same trick as distrobox's own $HOME mount, and it is
-        #     what keeps host-indexed paths resolving inside the container.
-        #   SIGNET_DAEMON_ENTRYPOINT=0 -- the image sets it to 1 globally and
-        #     signet routes *any* invocation to the daemon while it is 1, so
-        #     left alone the exported `signet status` becomes a second daemon.
-        #     Only the exec line below re-enables it, for its own process.
-        #
-        # `distrobox assemble` would be the declarative way to say this and is
-        # unusable here: its ini parser runs sed 's/\s*$//g', BSD sed reads \s
-        # as a literal s, and every value silently loses a trailing "s"
-        # (/data/agents arrives as /data/agent). The create call is the manifest.
-        signet-container = {
-          serviceConfig = {
-            Label = "com.dktaohan.signet-container";
-            ProgramArguments = [
-              "/bin/sh"
-              "-c"
-              ''
-                set -eu
-                export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
-                home=${config.users.users.dktaohan.home}
-                bin=$home/.local/bin
-
-                # Podman's macOS VM shares /Users, /private, /var/folders and
-                # /etc/containers, and nothing else. distrobox derives
-                # distrobox-init/-export/-host-exec from dirname($0) and
-                # bind-mounts them into the container, so driving Homebrew's
-                # copy asks podman to mount an /opt/homebrew path the VM cannot
-                # see. Real copies under $HOME are visible at an identical path
-                # inside the VM; symlinks are not, they still resolve to
-                # /opt/homebrew. Refreshing them on every start is also what
-                # keeps them current after a `brew upgrade distrobox`, and the
-                # exported launcher hardcodes the distrobox-enter it was
-                # generated with, so this is the path every host `signet` call
-                # goes through.
-                mkdir -p "$bin"
-                for f in /opt/homebrew/opt/distrobox/bin/distrobox*; do
-                  cp -f "$f" "$bin/$(basename "$f")"
-                done
-                chmod +x "$bin"/distrobox*
-
-                # `machine inspect` can report a stale "running" state after an
-                # unclean host shutdown, and `machine start` then refuses, so
-                # trusting that state once leaves this loop spinning forever
-                # against a VM that never boots. Drive off real reachability:
-                # `machine start` blocks until the VM answers, and `stop`
-                # reconciles a stale state (a no-op when already stopped).
-                # One failed `podman info` is not proof of a dead VM: the call
-                # also fails while the VM is busy. A cycle stops every
-                # container in the VM, so retry for 30 s first (den#59).
-                tries=0
-                until podman info >/dev/null 2>&1; do
-                  tries=$((tries + 1))
-                  if [ "$tries" -le 6 ]; then
-                    sleep 5
-                    continue
-                  fi
-                  podman machine stop >/dev/null 2>&1 || true
-                  podman machine start || sleep 5
-                  tries=0
-                done
-
-                # The image owns both the CLI and daemon version. It tracks
-                # :latest like every other container, but only a newly created
-                # box pulls it: an existing container keeps its image. To move
-                # to a newer one, back up ~/.agents, stop this job, then rename
-                # and stop the old container before restarting this job. Keep
-                # it until verification passes. Rollback restores both the old
-                # container name and workspace data.
-                podman container exists signet ||
-                  DBX_CONTAINER_MANAGER=podman "$bin/distrobox" create --yes --no-entry --unshare-netns \
-                    --name signet \
-                    --image ghcr.io/signet-ai/signet:latest \
-                    --volume "$home/.agents:/data/agents" \
-                    --volume /var/folders:/var/folders \
-                    --additional-flags "--publish 127.0.0.1:3850:3850 --env SIGNET_DAEMON_ENTRYPOINT=0 --env SIGNET_PATH=/data/agents --env SIGNET_BIND=0.0.0.0 --env SIGNET_PORT=3850"
-
-                # First enter runs distrobox-init (user, sudo, mounts, ~3 min);
-                # every later one is a no-op that just starts the container.
-                "$bin/distrobox-enter" --no-tty --name signet -- true
-
-                # Distrobox owns the host launcher; invoke the helper through
-                # its stable home-directory mount. The transient /usr/bin
-                # injection disappears before a no-TTY command can exec it.
-                # --clean-path prevents Linux from resolving host Mach-O tools.
-                "$bin/distrobox-enter" --no-tty --name signet -- \
-                  "$bin/distrobox-export" --bin /app/bin/signet \
-                    --export-path "$bin" --enter-flags "--clean-path"
-
-                # GraphIQ's verified installer reads GitHub release digests
-                # with jq. Its awk fallback uses a non-portable \s regexp and
-                # fails closed on this Debian image. Install jq only when a
-                # newly-created box lacks it.
-                if ! "$bin/distrobox-enter" --no-tty --name signet -- test -x /usr/bin/jq; then
-                  "$bin/distrobox-enter" --no-tty --name signet -- \
-                    sudo env DEBIAN_FRONTEND=noninteractive apt-get update
-                  "$bin/distrobox-enter" --no-tty --name signet -- \
-                    sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y jq
-                fi
-
-                # Host $HOME is shared into distrobox and contains a Mach-O
-                # graphiq binary. Install the checked Linux build in preserved
-                # workspace storage, then expose it on the container's clean
-                # FHS PATH. Keeping HOME unchanged for the daemon preserves
-                # host transcript discovery under ~/.claude.
-                graphiq=/data/agents/.container-home/.local/bin/graphiq
-                if ! "$bin/distrobox-enter" --no-tty --name signet -- test -x "$graphiq"; then
-                  "$bin/distrobox-enter" --no-tty --clean-path \
-                    --additional-flags "--env HOME=/data/agents/.container-home" \
-                    --name signet -- /app/bin/signet graphiq install
-                  "$bin/distrobox-enter" --no-tty --name signet -- test -x "$graphiq"
-                fi
-                "$bin/distrobox-enter" --no-tty --name signet -- \
-                  sudo ln -sf "$graphiq" /usr/local/bin/graphiq
-
-                # launchd owns the only daemon, and this job has not started
-                # its daemon yet. So a daemon that answers now belongs to an
-                # earlier job. When launchd stops a job, it ends the host's
-                # distrobox-enter, and the daemon in the container lives on.
-                # Its lock makes each new daemon exit ("Another daemon
-                # instance is already running"), and launchd starts this job
-                # again every 10 s. On 2026-10-30 that loop had run 277 times
-                # (den#59). Stop the container, which stops the orphan.
-                # distrobox-enter below starts the container again.
-                if curl -sf --max-time 2 http://127.0.0.1:3850/health >/dev/null 2>&1; then
-                  podman stop -t 30 signet >/dev/null 2>&1 || true
-                fi
-
-                # A host restart kills the daemon without releasing its lock,
-                # and the recorded pid belongs to the container's dead pid
-                # namespace, where the number is reusable after a restart, so
-                # the next daemon refuses to start. launchd owns the only
-                # instance: when nothing answers the published port, the lock
-                # is stale by definition. Signet 0.232 and later (workspace
-                # layout v2) keep the lock in runtime/; layout v1 kept it in
-                # .daemon/. Clear both, so the cleanup works for either
-                # release (from den#25).
-                if ! curl -sf --max-time 2 http://127.0.0.1:3850/health >/dev/null 2>&1; then
-                  rm -f "$home/.agents/runtime/daemon.lock" "$home/.agents/runtime/pid" \
-                    "$home/.agents/.daemon/daemon.lock" "$home/.agents/.daemon/pid"
-                fi
-
-                # Clean PATH excludes host Mach-O binaries while retaining the
-                # normal host HOME for transcript and source paths.
-                exec "$bin/distrobox-enter" --no-tty --clean-path --name signet -- \
-                  env SIGNET_DAEMON_ENTRYPOINT=1 /app/bin/signet
-              ''
-            ];
-            RunAtLoad = true;
-            # Restart daemon failures; leave intentional clean exits stopped.
-            KeepAlive = {SuccessfulExit = false;};
-            # When the script above starts the podman VM, vfkit and gvproxy
-            # keep this job's process group, and launchd kills the whole
-            # group when the job stops. On 2026-10-08 a bootout of this agent
-            # took the VM down, with the Gas City container on it. Stopping
-            # the agent must stop only the daemon.
-            AbandonProcessGroup = true;
-            ProcessType = "Background";
-            StandardOutPath = "${config.users.users.dktaohan.home}/.local/state/signet-container.log";
-            StandardErrorPath = "${config.users.users.dktaohan.home}/.local/state/signet-container.log";
-          };
-        };
-
-        # Team Signet, always reachable on http://127.0.0.1:3860.
-        #
-        # KeepAlive is unconditional rather than SuccessfulExit = false, because a
-        # clean end here is not a reason to stop: an SSM session ends whenever ECS
-        # replaces the task, and the point of this agent is that nobody has to
-        # notice. The script sleeps before failing on a missing prerequisite, so a
-        # missing credential or a stopped service costs one wait rather than a hot
-        # restart loop; ThrottleInterval is the floor under that.
-        #
-        # Signet clients here use the personal daemon on 3850 by default. This
-        # tunnel serves the memory curator's auto pass (signet-auto-curator in
-        # M-02877/agent-integrations.nix), and a shell with SIGNET_STORE=team.
-        signet-team-tunnel = {
-          serviceConfig = {
-            Label = "com.dktaohan.signet-team-tunnel";
-            ProgramArguments = ["${signetTeamTunnel}/bin/signet-team-tunnel"];
-            EnvironmentVariables = ssmTunnelEnv;
-            RunAtLoad = true;
-            KeepAlive = true;
-            ThrottleInterval = 30;
-            ProcessType = "Background";
-            StandardOutPath = "${config.users.users.dktaohan.home}/.local/state/signet-team-tunnel.log";
-            StandardErrorPath = "${config.users.users.dktaohan.home}/.local/state/signet-team-tunnel.log";
-          };
-        };
-
         # Chorus (http://127.0.0.1:3870, MCP at /api/mcp) and tfh
-        # (http://127.0.0.1:3880), reached like team Signet since
-        # devrel-infra#279 and #280: no load balancer, only Systems Manager.
+        # (http://127.0.0.1:3880), reached through Systems Manager since
+        # devrel-infra#279 and #280: no load balancer.
         chorus-team-tunnel = {
           serviceConfig = {
             Label = "com.dktaohan.chorus-team-tunnel";
@@ -822,50 +610,6 @@
             ProcessType = "Background";
             StandardOutPath = "${config.users.users.dktaohan.home}/.local/state/tfh-tunnel.log";
             StandardErrorPath = "${config.users.users.dktaohan.home}/.local/state/tfh-tunnel.log";
-          };
-        };
-
-        # Signet's `anthropic` executor sends its credential as `x-api-key`
-        # unless the key literally contains "sk-ant-oat" (isOAuthToken in the
-        # bundled pi-ai client). The gateway only accepts `Authorization:
-        # Bearer`, so a virtual key 401s. This shim is the smallest thing that
-        # closes that gap: loopback-only, rewrites the auth header, forwards
-        # everything else untouched including SSE.
-        #
-        # It matters because dreaming -- the only automatic semantic writer --
-        # cannot use an acpx target at all: resolveMcpEntrypoint() derives its
-        # MCP stdio path from import.meta.url, which inside the compiled binary
-        # is /$bunfs/mcp-stdio.js and does not exist. A non-acpx executor skips
-        # that binding entirely, so a direct gateway target is the only route
-        # dreaming has from the compiled container image.
-        signet-gateway-shim = {
-          serviceConfig = {
-            Label = "com.dktaohan.signet-gateway-shim";
-            ProgramArguments = [
-              "${pkgs.bun}/bin/bun"
-              "${config.users.users.dktaohan.home}/.local/libexec/signet-gateway-shim.mjs"
-            ];
-            EnvironmentVariables = {
-              HOME = config.users.users.dktaohan.home;
-              SHIM_PORT = "3851";
-              SHIM_UPSTREAM = gateway.claudeUrl;
-              # The same key as pi's: the gateway aspect's keyCommand reads
-              # LEGO_GATEWAY_API_KEY from secretspec and serves the 0600
-              # cache when the keybag is locked, so one rotation updates both.
-              # The shim reads it once at startup, so after a rotation run
-              # `launchctl kickstart -k gui/$(id -u)/com.dktaohan.signet-gateway-shim`.
-              # (This replaced a copy in Signet's secret store, which went
-              # stale and made the shim answer 401 until 2026-11-04.) The
-              # command needs secretspec on PATH, and launchd gives none.
-              # The shim receives the value over a private child-process pipe.
-              SHIM_TOKEN_COMMAND = gateway.keyCommand config.users.users.dktaohan.home;
-              PATH = "/etc/profiles/per-user/dktaohan/bin:/usr/bin:/bin:/usr/sbin:/sbin";
-            };
-            RunAtLoad = true;
-            KeepAlive = true;
-            ProcessType = "Background";
-            StandardOutPath = "${config.users.users.dktaohan.home}/.local/state/signet-gateway-shim.log";
-            StandardErrorPath = "${config.users.users.dktaohan.home}/.local/state/signet-gateway-shim.log";
           };
         };
       };
@@ -912,6 +656,12 @@
             export HOMEBREW_GITHUB_API_TOKEN="$token"
           fi
         fi
+      '';
+
+      # Battery power defaults on M-02877: enable Low Power Mode on battery,
+      # disable Power Nap and TTY wake locks, and sleep the display after 10 min.
+      system.activationScripts.postActivation.text = ''
+        /usr/bin/pmset -b displaysleep 10 lowpowermode 1 powernap 0 ttyskeepawake 0
       '';
 
       environment.systemPackages = [neardrop];

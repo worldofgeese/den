@@ -991,6 +991,8 @@
           # macOS client owns login, system extension, and tailscaled.
           "tailscale-app"
           "genai-menu"
+          # Superlogical Rex native macOS app and server.
+          "rex-app"
         ];
         taps = [
           "atlassian/homebrew-acli"

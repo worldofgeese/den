@@ -156,6 +156,12 @@
       url = "github:j03-dev/libsql-python/a524d79b938b394ecf405f5958157e4bd55b3f85";
       flake = false;
     };
+    # Superlogical Rex terminal multiplexer (replaces herdr and herdr-core).
+    # Tracks upstream stable so `nix flake update` keeps Rex current.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:

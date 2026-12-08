@@ -626,15 +626,14 @@ authentication" until the current key was stored there by hand. The shim reads
 the key once, at start: after a rotation, run
 `launchctl kickstart -k gui/$(id -u)/com.dktaohan.signet-gateway-shim`.
 
-The team pool needs the `SIGNET_*` session variables in every shell. A herdr
-pane starts with the herdr server's environment, which is as old as the
-server, `__HM_SESS_VARS_SOURCED` included, so Home Manager's source-once guard
-skipped every variable added since. Restarting WezTerm does not help, because
-herdr keeps its server. On 2026-10-08 the server dated from 2026-09-30, its
-panes had no `SIGNET_*`, and pi fell back to the personal daemon as agent
-`default`. `programs.zsh.envExtra` (dktaohan.nix) now loads
-`hm-session-vars.sh` once per `HERDR_PANE_ID`. A pi started before that keeps
-its old environment: start it again in a new pane.
+The team pool needs the `SIGNET_*` session variables in every shell. A long-lived
+multiplexer server (previously `herdr`, now Superlogical `Rex`) passes its own
+server environment into new blocks, `__HM_SESS_VARS_SOURCED` included, so Home
+Manager's source-once guard skipped every variable added since the server started.
+`programs.zsh.envExtra` (`modules/M-02877/dktaohan.nix`) loads
+`hm-session-vars.sh` once per `REX_BLOCK` (replacing the earlier `HERDR_PANE_ID`
+guard). A pi started before that keeps its old environment: start it again in a
+new block.
 
 The live personal daemon still reported 0.238.0 on 2026-11-10. The source
 selected the digest-pinned 1.0.1 security release, and now selects `:latest`.
@@ -1926,14 +1925,23 @@ Disable:
    `guix/system.scm` and run `just deploy-mahakala-system`. After a reboot,
    the cgroups are gone.
 
-### Herdr phone app connects to herdr-core (mahakala)
+### Rex terminal multiplexer (workstations and servers)
 
-The Herdr phone app connects over SSH to `herdr-core`, whose command is `hc`.
-It does not connect to the `herdr` terminal program. `herdr` runs its own
-server, and the agents in a `herdr` pane do not appear on the phone. Both
-programs come from the package list in `modules/shared-devtools.nix`. If
-`herdr-core` is missing, the phone reports "Herdr is not installed yet". The
-phone needs Tailscale SSH reachability to mahakala.
+Superlogical's Rex replaces `herdr` and `herdr-core` across all hosts:
+- Workstations (`M-02877` and `mahakala`) enable `programs.rex.enable = true` in
+  `modules/shared-devtools.nix` via `inputs.rex.homeManagerModules.default`,
+  installing `rex`, `rex-open`, `xterm-rex` terminfo (`~/.terminfo`), and the
+  SSH `TERM` fallback guard (`~/.ssh/config` include). `services.rex.enable`
+  stays off because it is Linux systemd-only (not applicable to macOS launchd or
+  mahakala's Guix Shepherd).
+- `M-02877` additionally installs the `rex-app` Homebrew cask in
+  `modules/M-02877/darwin.nix` for the native macOS app and bundled server.
+- NixOS servers (`paphos` and `oracle`) install `inputs.rex.packages.<system>.rex`
+  via `modules/server.nix` so remote Rex sessions attach over SSH
+  (`ssh://kypris@paphos`, `ssh://nixos@oracle`) using the user's personal Rex
+  server without opening any new firewall ports.
+- Run `rex skill setup` on a workstation after deploying to install Rex's agent
+  skill into local coding agents.
 
 ### adb reaches the Android phone over wireless debugging (mahakala)
 
@@ -2288,7 +2296,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `99396109f4f96563fa1f83b8ca1fe70232efd8ec442e803affb28bbd9fb6bc33`
+- Repository signal fingerprint: `e0300efd7f0af56081cba9a544ec9d214e4db79f87ee6bc7a1d6fd62294f1326`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (19 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

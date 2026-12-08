@@ -11,7 +11,7 @@ mkdir -p "$tmp/bin" "$home/.agents/memory"
 echo db > "$home/.agents/memory/memories.db"
 for i in 1 2 3; do
   mkdir "$home/.agents/memory.bak-old$i-2020"
-  touch -d "2020-01-0$i" "$home/.agents/memory.bak-old$i-2020"
+  touch -t "2020010${i}0000" "$home/.agents/memory.bak-old$i-2020"
 done
 
 cat > "$tmp/bin/podman" <<'EOF'

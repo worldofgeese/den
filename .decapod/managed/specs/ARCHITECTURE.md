@@ -252,7 +252,7 @@ An adapter that fails its own installation tests remains uninstalled rather than
 
 The system configuration is `guix/system.scm`. The home configuration is `guix/home-configuration.scm`. System deploy and kernel recipes use `justfile_directory()` so an isolated worktree supplies its own source files.
 
-Home Manager takes the shared user tools from `modules/shared-devtools.nix`. That list holds `herdr-core` (`hc`) for the Herdr phone app and the separate `herdr` terminal program.
+Home Manager takes the shared user tools from `modules/shared-devtools.nix`. It imports `inputs.rex.homeManagerModules.default` and sets `programs.rex.enable = true` (from the `rex` flake input at `https://pkgs.superlogical.com/rex/nix/stable.tar.gz`), replacing `herdr` and `herdr-core` with Superlogical's Rex CLI (`rex`, `rex-open`), `xterm-rex` terminfo, and SSH fallback guard across workstations (`M-02877` and `mahakala`). On macOS (`modules/M-02877/darwin.nix`), Homebrew also installs the `rex-app` cask for the native GUI app and server; on NixOS servers (`modules/server.nix`, covering `paphos` and `oracle`), `environment.systemPackages` includes `inputs.rex.packages.<system>.rex` so personal Rex sessions attach over SSH without opening new firewall ports.
 
 `just deploy-mahakala-system` reconfigures only the Guix System generation from this checkout. Unlike the composite `just deploy-mahakala` recipe, it does not pull channels, update the shared Nix flake, or invoke M-02877. Repository-wide publication proof remains a separate contract.
 
@@ -793,7 +793,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `99396109f4f96563fa1f83b8ca1fe70232efd8ec442e803affb28bbd9fb6bc33`
+- Repository signal fingerprint: `e0300efd7f0af56081cba9a544ec9d214e4db79f87ee6bc7a1d6fd62294f1326`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (19 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

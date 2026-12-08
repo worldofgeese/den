@@ -116,7 +116,7 @@
           config.font_size = 14.0
           -- WezTerm's built-in agent proxy replaces SSH_AUTH_SOCK with a symlink named
           -- after the GUI process (~/.local/share/wezterm/agent.<pid>). Long-lived
-          -- programs started from a pane (herdr, tmux, agents) keep that path after
+          -- programs started from a pane (rex, tmux, agents) keep that path after
           -- WezTerm restarts, and then every ssh and Dagger call fails with a dead
           -- agent. Keep the system agent socket instead: it lives for the whole
           -- login session.

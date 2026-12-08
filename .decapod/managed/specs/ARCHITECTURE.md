@@ -54,11 +54,16 @@ This project's architecture consists of the following key layers/directories:
   writable files (`mcp.json`, `settings.json`) instead of linking store files,
   because pi writes to both.
 - `modules/M-02877/agent-integrations.nix`: work-Mac-only team integrations
-  (Chorus, Beads, Signet, toolbox-docs), the Chorus pi daemon launchd agent,
-  the `signet-auto-curator` launchd agent (the memory curator's auto pass every
-  600 s), and the session environment that points Signet clients at the
-  personal Signet. The team pool is reached only by the curator and by a shell
-  with `SIGNET_STORE=team`. It also installs the pi extension
+  (Chorus, Beads, Signet environment, toolbox-docs), the Chorus pi daemon
+  launchd agent, and `home.activation.disableBatteryDrainAgents`. That
+  activation hook disables and boots out `com.podman.machine.default` and
+  `com.lego.btsbox.devrel.serve` so neither restarts at login.
+  `modules/M-02877/darwin.nix` no longer declares `signet-container`,
+  `signet-team-tunnel`, or `signet-gateway-shim`, and `agent-integrations.nix`
+  no longer declares `signet-auto-curator`. `modules/M-02877/darwin.nix` sets
+  macOS battery defaults in `system.activationScripts.postActivation.text`
+  with `/usr/bin/pmset -b displaysleep 10 lowpowermode 1 powernap 0 ttyskeepawake 0`.
+  `agent-integrations.nix` also installs the pi extension
   `~/.pi/agent/extensions/decapod-gate.ts` (source
   `modules/M-02877/pi-decapod-gate.ts`, test `scripts/test-pi-decapod-gate.mjs`).
   In a project whose nearest ancestor root has `.decapod/`, the extension runs

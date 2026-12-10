@@ -118,8 +118,26 @@ if changed:
 EOF
 }
 
+normalize_manifests() {
+  local manifest committed
+  for manifest in .decapod/managed/.manifest.json .decapod/managed/specs/.manifest.json; do
+    if git cat-file -e "HEAD:${manifest}" 2>/dev/null && [[ -f "$manifest" ]]; then
+      committed="$(git show "HEAD:${manifest}" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)"
+      if [[ -n "$committed" ]]; then
+        sed -i.bak "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"${committed}\"/" "$manifest"
+        rm -f "$manifest.bak"
+      fi
+    fi
+  done
+}
+
 if [[ "${1:-}" == "--bump-tags-only" ]]; then
   bump_release_tags "${2:-flake.nix}"
+  exit 0
+fi
+
+if [[ "${1:-}" == "--normalize-manifests-only" ]]; then
+  normalize_manifests
   exit 0
 fi
 
@@ -253,29 +271,21 @@ validate() {
   GITHUB_ACTIONS=true CI=true DECAPOD_VALIDATE_SKIP_GIT_GATES=1 CHANGE_EVENT=pull_request \
     CHANGE_BASE="$base" CHANGE_HEAD="$(git rev-parse HEAD)" decapod validate --refresh-specs
 }
-# Each refresh writes its time into the manifest (Decapod <= 0.164). Later
-# releases may remove .manifest.json altogether, so normalize it only when
-# present in both HEAD and the working tree, as decapod-validate.yml and
-# scripts/decapod-validate-ci.sh do.
-manifest=".decapod/managed/specs/.manifest.json"
+# Normalize generated_at when a manifest exists in both HEAD and the working
+# tree (Decapod 0.183+ uses .decapod/managed/.manifest.json; older releases
+# used .decapod/managed/specs/.manifest.json).
 no_drift() {
-  if git cat-file -e "HEAD:${manifest}" 2>/dev/null && [[ -f "$manifest" ]]; then
-    local committed
-    committed="$(git show "HEAD:${manifest}" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)"
-    if [[ -n "$committed" ]]; then
-      sed -i.bak "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"${committed}\"/" "$manifest"
-      rm -f "$manifest.bak"
-    fi
-  fi
+  normalize_manifests
   git diff --quiet -- . ':!.decapod/governance/' ':!.decapod/governance.json'
 }
 validate
 # validate refreshes the specs. After a new Decapod, the entrypoints from init
-# (.gitignore, README.md, AGENTS/CLAUDE/CODEX/GEMINI.md) and Dockerfile.decapod
-# may also change, and files under .decapod/managed may be added or removed.
+# (.gitignore, README.md, AGENTS/CLAUDE/CODEX/GEMINI.md) may also change, and
+# files under .decapod/managed (including Dockerfile.decapod and .manifest.json)
+# may be added or removed.
 if ! no_drift; then
   git add -A -- .decapod/managed
-  for f in AGENTS.md CLAUDE.md CODEX.md GEMINI.md .gitignore README.md Dockerfile.decapod; do
+  for f in AGENTS.md CLAUDE.md CODEX.md GEMINI.md .gitignore README.md; do
     [[ -e "$f" ]] && git add -- "$f"
   done
   git commit -q --amend --no-edit

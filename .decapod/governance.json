@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "8d3b0677673ad938e7e9f86730e4aa8f46769eb4",
+    "accepted_commit": "2a28671a9bd70c6734faf1be3028ea48fb5fa404",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,39 +97,49 @@
     }
   },
   "change": {
-    "id": "change_01M9G6E4CEVYHMDHHY46JYQZS5",
-    "base_commit": "8d3b0677673ad938e7e9f86730e4aa8f46769eb4",
+    "id": "change_01M9GE3S8G7ZTG155XA7GQKEDQ",
+    "base_commit": "2a28671a9bd70c6734faf1be3028ea48fb5fa404",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "bump-v183-topgrade-ci",
-      "summary": "Guard .manifest.json and stage Decapod init outputs in bump-flake-inputs.sh; add M-02877 topgrade bash -n and GIT_CONFIG_* sanitization tests",
-      "input_digest": "sha256:a901d9d8b7ee597740f36461b3e47cb31d59cbf168d09884328a24c798bf5ca3"
+      "id": "cp-simplify-topgrade-manifest",
+      "summary": "Unify M-02877 skills updater onto topgrade-agent-skills.mjs --allow-unchecked and update Decapod v0.183 manifest normalization",
+      "input_digest": "sha256:39812670c96aee79831124315a3ca4a2630422590f42dd8398db9053889afecf"
     },
     {
-      "id": "bump-v183-topgrade-ci-governed",
-      "summary": "Approved plan and recorded living spec reviews",
-      "input_digest": "sha256:5f07c4bfa60745c3ecfc252efe921591a782abfdfce8f8a16dd249c691c6b079"
+      "id": "cp-simplify-topgrade-manifest-3",
+      "summary": "Unify M-02877 skills updater onto topgrade-agent-skills.mjs --allow-unchecked and update Decapod v0.183 manifest normalization with refreshed specs",
+      "input_digest": "sha256:de4b8ed212b87a91eab39a9718e69ca629bd85fb4101087c63bd39ec3dd4c97e"
     },
     {
-      "id": "bump-v183-topgrade-ci-approved",
-      "summary": "Approved plan state",
-      "input_digest": "sha256:7ed38e98b5e5303a79810bba184248483fb9ae295eba4ce14c9deb0e3ec194bc"
+      "id": "cp-simplify-topgrade-manifest-4",
+      "summary": "Record spec reviews for ARCHITECTURE.md and INTERFACES.md",
+      "input_digest": "sha256:b454d01e471af485518479e7fbb4f534f26fb3cad92fdde65df7cf3274f2780f"
     },
     {
-      "id": "bump-v183-topgrade-ci-reconciled",
-      "summary": "Reconciled reviewed_sources_digest",
-      "input_digest": "sha256:31ca5002347c08446d520e8c53925312f2cc47c839dfbb6a23072972c85e2959"
+      "id": "cp-simplify-topgrade-manifest-5",
+      "summary": "Record spec reviews for ARCHITECTURE, INTERFACES, SECURITY, and OPERATIONS",
+      "input_digest": "sha256:cf2b340eba5ccb128e15d928bd62311b3bfa7f6e3af002a8f977cd86eba549e5"
     },
     {
-      "id": "chk-manifest",
-      "summary": "Commit refreshed .manifest.json with updated config_input_hash",
-      "input_digest": "sha256:e18f968f3b31ad989d93d9594eb115c8aca96c6359850b8976f80cb03737a7f0"
+      "id": "cp-simplify-topgrade-manifest-6",
+      "summary": "Update OPERATIONS.md for Decapod 0.183 manifest normalization and M-02877 skills unification",
+      "input_digest": "sha256:48c4bf3d9878e2c2e3f614e9334029116fbea4f29a0af6ecf676dd0b4d18378e"
+    },
+    {
+      "id": "cp-simplify-topgrade-manifest-7",
+      "summary": "Update reviewed_sources_digest and refreshed manifest for workflow update",
+      "input_digest": "sha256:fd434af2cf09c5af2efd414345ad537c8c15fa989a206997246fbbe3eb777cf5"
+    },
+    {
+      "id": "cp-simplify-topgrade-manifest-8",
+      "summary": "Re-record all 4 canonical spec reviews against final commit bytes",
+      "input_digest": "sha256:530e50cb45ed8f5fc4b86ad0c145fbe997627eff2a5ac19720ee6f913263256d"
     }
   ],
   "intents": {
-    "intent:change_01M9G6E4CEVYHMDHHY46JYQZS5": {
+    "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -139,14 +149,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9G6E4CEVYHMDHHY46JYQZS5",
+      "id": "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Fix bump-flake-inputs for Decapod v0.183+ and add M-02877 topgrade command CI tests",
-      "refined_intent": "Fix bump-flake-inputs for Decapod v0.183+ and add M-02877 topgrade command CI tests",
+      "raw_intent": "Unify M-02877 topgrade skills onto topgrade-agent-skills.mjs, test bump-flake-inputs manifest handling, and update Decapod v0.183 manifest path",
+      "refined_intent": "Unify M-02877 topgrade skills onto topgrade-agent-skills.mjs, test bump-flake-inputs manifest handling, and update Decapod v0.183 manifest path",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -159,63 +169,74 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Fix bump-flake-inputs for Decapod v0.183+ and add M-02877 topgrade command CI tests",
+      "intent": "Add --allow-unchecked to scripts/topgrade-agent-skills.mjs so M-02877 shares the guarded skills updater with workstation.nix, and update manifest normalization and tests for Decapod v0.183+",
       "phases": [],
       "proof_hooks": [
-        "decapod validate"
+        "python3 -m unittest scripts/test_topgrade_agent_skills.py scripts/test_topgrade_config.py scripts/test_bump_flake_inputs.py"
       ],
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "No architectural boundary changes; fixes bump script drift handling and adds CI syntax/env tests for existing topgrade config.",
-          "reviewed_code_fingerprint": "242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269",
-          "spec_material_hash": "950fd82f733b55998b548da5fb42713c27a2fa85b6ba51900317da5efeadcfeb"
+          "reason": "Updated M-02877 topgrade Skills section and topgrade-agent-skills.mjs --allow-unchecked behavior",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "a091fea757c56bfc824a4b407ca5fc814c9f3d0feaa69c1fe9c71d81919daf41",
+          "spec_material_hash": "41608fa243d9cb5c750c3a5343072756266f209fccfd2db962d26f1ba842b6a0"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "No external CLI, IPC, or module interface changes.",
-          "reviewed_code_fingerprint": "242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269",
-          "spec_material_hash": "82281109101b46a0f5a6be22deeafdc40c2d8d316122af2d9a8093a961a36b2f"
+          "reason": "Updated Nightly bump section for Decapod 0.183 manifest normalization and test coverage",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "a091fea757c56bfc824a4b407ca5fc814c9f3d0feaa69c1fe9c71d81919daf41",
+          "spec_material_hash": "0423a135ef6402605048116b9cdc6c77e1fe05b471bf57b8708aa9990f2579b2"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Updated manifest normalization paths for Decapod 0.183+ across bump-flake-inputs.sh, decapod-validate-ci.sh, and decapod-validate.yml, and updated M-02877 Skills updater description",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "a091fea757c56bfc824a4b407ca5fc814c9f3d0feaa69c1fe9c71d81919daf41",
+          "spec_material_hash": "c9b819063b9d85d00446289986bc2b76d4332e118627a44469d5b0ea3d36020a"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "No secrets, permissions, or trust boundary changes.",
-          "reviewed_code_fingerprint": "242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269",
+          "reason": "Reviewed against PR changes; topgrade skills unification and Decapod 0.183 manifest normalization do not alter SECURITY.md invariants",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "a091fea757c56bfc824a4b407ca5fc814c9f3d0feaa69c1fe9c71d81919daf41",
           "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Fix bump-flake-inputs for Decapod v0.183+ and add M-02877 topgrade command CI tests",
+      "title": "Unify M-02877 topgrade skills and update Decapod v0.183 manifest handling",
       "todo_ids": [
-        "feat_01m9g6dcrmab1g0v"
+        "test_01m9ge0ne5g73zt6"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796914682Z"
+      "updated_at": "1796924672Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:c422b5fee2303f484ca2b46b3a95b508410adf7c961db087a37bd710284d2206",
+      "artifact_hash": "sha256:d5360ce1a7269a032210bf788ab4edebd0a4ae275e9b06b4d5e8ac8d4d7b1582",
       "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9G6E4CEVYHMDHHY46JYQZS5",
+            "intent_id": "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9G6E4CEVYHMDHHY46JYQZS5",
+            "intent_id": "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ",
             "kind": "refined",
             "sequence": 3
           }
@@ -229,7 +250,7 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [],
-      "intent_id": "intent:change_01M9G6E4CEVYHMDHHY46JYQZS5",
+      "intent_id": "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -237,10 +258,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9G6E4FAE043NF6D1M3TFD9M",
+      "run_id": "branch_01M9GE3SAWS86BC38AEHFCN95E",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "feat_01m9g6dcrmab1g0v",
+      "task_id": "test_01m9ge0ne5g73zt6",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

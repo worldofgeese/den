@@ -428,13 +428,10 @@
               # Sparkle in the app installs Tailscale updates. The step also
               # asks for the sudo password, which an unattended run cannot give.
               "tailscale"
-              # Replaced by the custom "Skills" command below so ambient
-              # GIT_CONFIG_COUNT/KEY_*/VALUE_* overrides (such as
-              # core.fsmonitor=false injected by agent shells) are cleared
-              # before Vercel's skills CLI runs simple-git. M-02877 keeps the
-              # direct CLI rather than scripts/topgrade-agent-skills.mjs
-              # because it hosts user-authored local skills (sourceType:
-              # "local") that the guarded updater treats as uncheckable errors.
+              # Replaced by the guarded updater below so M-02877 shares backup,
+              # loud failure detection, and ambient GIT_CONFIG_* sanitization
+              # with workstation.nix. --allow-unchecked permits user-authored
+              # local skills (sourceType: "local") without failing the run.
               "skills"
             ];
             set_title = true;
@@ -447,7 +444,7 @@
             # topgrade deploys only commits that CI checked (den#60).
             "Den pull" = "cd ~/.config/home-manager && git pull --ff-only origin main";
             "Nix-Darwin via Justfile" = "cd ~/.config/home-manager && just deploy-darwin";
-            "Skills" = "bash -c 'unset GIT_CONFIG_COUNT; for v in \${!GIT_CONFIG_KEY_*} \${!GIT_CONFIG_VALUE_*}; do unset \"$v\"; done; exec npx --yes skills update --global --yes'";
+            "Skills" = "node ${../../scripts/topgrade-agent-skills.mjs} --allow-unchecked";
           };
         };
       };

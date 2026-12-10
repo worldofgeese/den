@@ -25,17 +25,19 @@ GITHUB_ACTIONS=true CI=true DECAPOD_VALIDATE_SKIP_GIT_GATES=1 \
   CHANGE_EVENT=push CHANGE_BASE="$base" CHANGE_HEAD="$head" \
   decapod validate --refresh-specs
 
-# The refresh writes a new generated_at. Put the committed value back, as the
-# workflow does, so that the time stamp alone is not drift.
-manifest=.decapod/managed/specs/.manifest.json
-if git cat-file -e "HEAD:$manifest" 2>/dev/null && [[ -f "$manifest" ]]; then
-  old=$(git show "HEAD:$manifest" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)
-  if [[ -n "$old" ]]; then
-    # -i.bak works with GNU and BSD sed.
-    sed -i.bak "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"$old\"/" "$manifest"
-    rm -f "$manifest.bak"
+# Put the committed generated_at back when a manifest exists in both HEAD and
+# the working tree, as the workflow does, so that the time stamp alone is not
+# drift (Decapod 0.183+ uses .decapod/managed/.manifest.json).
+for manifest in .decapod/managed/.manifest.json .decapod/managed/specs/.manifest.json; do
+  if git cat-file -e "HEAD:$manifest" 2>/dev/null && [[ -f "$manifest" ]]; then
+    old=$(git show "HEAD:$manifest" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)
+    if [[ -n "$old" ]]; then
+      # -i.bak works with GNU and BSD sed.
+      sed -i.bak "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"$old\"/" "$manifest"
+      rm -f "$manifest.bak"
+    fi
   fi
-fi
+done
 
 if ! git diff --exit-code -- . ':!.decapod/governance/' ':!.decapod/governance.json'; then
   echo "decapod-validate: spec or entrypoint drift after validate --refresh-specs." >&2

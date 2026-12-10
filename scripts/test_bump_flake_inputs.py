@@ -132,5 +132,45 @@ class BumpReleaseTagsTest(unittest.TestCase):
         self.assertIn("could not fetch latest release for org/fail", proc.stderr)
 
 
+class NormalizeManifestsTest(unittest.TestCase):
+    def _init_repo(self, root: Path, manifest_rel: str | None) -> None:
+        subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+        subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=root, check=True)
+        if manifest_rel is not None:
+            manifest = root / manifest_rel
+            manifest.parent.mkdir(parents=True, exist_ok=True)
+            manifest.write_text('{"generated_at": "1000Z", "decapod_release": "0.183.0"}\n')
+        else:
+            (root / "README.md").write_text("empty\n")
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "base"], cwd=root, check=True)
+
+    def test_normalizes_v0183_and_legacy_manifest_paths_and_tolerates_missing(self) -> None:
+        for manifest_rel in (
+            ".decapod/managed/.manifest.json",
+            ".decapod/managed/specs/.manifest.json",
+            None,
+        ):
+            with self.subTest(manifest_rel=manifest_rel):
+                with tempfile.TemporaryDirectory(prefix="bump-manifest-test-") as tmp:
+                    root = Path(tmp)
+                    self._init_repo(root, manifest_rel)
+                    if manifest_rel is not None:
+                        (root / manifest_rel).write_text(
+                            '{"generated_at": "2000Z", "decapod_release": "0.183.0"}\n'
+                        )
+                    proc = subprocess.run(
+                        ["bash", str(SCRIPT), "--normalize-manifests-only"],
+                        cwd=root,
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    if manifest_rel is not None:
+                        self.assertIn('"generated_at": "1000Z"', (root / manifest_rel).read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

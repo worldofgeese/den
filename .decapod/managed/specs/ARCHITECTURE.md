@@ -334,8 +334,11 @@ The private backups preserve nested symlinks as links, not their targets.
 The updater may still replace live local edits; the snapshots make them
 recoverable. Inventory, backup, or overlapping backup-path failures stop the
 update. The guard rejects invalid or obsolete locks and flags entries that the
-updater cannot check, while still attempting checkable entries. It detects
-unchecked entries from the snapshot; a concurrent lock edit may not be reflected.
+updater cannot check, while still attempting checkable entries. By default it
+fails when unchecked entries exist; passing `--allow-unchecked` logs those
+entries as warnings without failing the run, while still rejecting real error
+(`✗ `) and `Warning:` markers from the updater. It detects unchecked entries
+from the snapshot; a concurrent lock edit may not be reflected.
 The guard also rejects the updater's current failure and warning markers even
 when it exits successfully; a message in an unrecognized format may escape that
 check. It prefers an installed `skills` executable and otherwise uses `npx`.
@@ -542,14 +545,11 @@ OS updates), `microsoft_office` (Intune-managed AutoUpdate), the VS Code,
 Insiders and Cursor extension steps (the editors self-update), `tailscale`,
 and `skills`.
 
-The built-in `skills` step is replaced by a custom `Skills` command that unsets
-`GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_*`, and `GIT_CONFIG_VALUE_*` (preserving
-other `GIT_CONFIG_*` variables) before calling
-`npx --yes skills update --global --yes`, so ambient `core.fsmonitor` overrides
-from agent shells do not break `simple-git`. M-02877 uses the direct CLI rather
-than `scripts/topgrade-agent-skills.mjs` because it keeps user-authored local
-skills (`sourceType: "local"`) that the guarded updater treats as uncheckable
-errors.
+The built-in `skills` step is replaced by a custom `Skills` command that runs
+`node scripts/topgrade-agent-skills.mjs --allow-unchecked`. M-02877 shares the
+same backup, loud failure detection, and `GIT_CONFIG_*` sanitization module as
+`modules/workstation.nix`, while `--allow-unchecked` allows user-authored local
+skills (`sourceType: "local"`) without failing the run.
 
 topgrade 17.15.0 adds the `tailscale` step, which runs `sudo tailscale update`.
 M-02877 uses the standalone Tailscale app (`io.tailscale.ipn.macsys`). On that
@@ -822,7 +822,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `a905118e2979af4953d4b913826f68b729f323440c437ba908af7d3fe148b5f2`
+- Repository signal fingerprint: `037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

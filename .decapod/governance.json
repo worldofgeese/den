@@ -106,6 +106,11 @@
       "id": "bump-v183-topgrade-ci",
       "summary": "Guard .manifest.json and stage Decapod init outputs in bump-flake-inputs.sh; add M-02877 topgrade bash -n and GIT_CONFIG_* sanitization tests",
       "input_digest": "sha256:a901d9d8b7ee597740f36461b3e47cb31d59cbf168d09884328a24c798bf5ca3"
+    },
+    {
+      "id": "bump-v183-topgrade-ci-governed",
+      "summary": "Approved plan and recorded living spec reviews",
+      "input_digest": "sha256:5f07c4bfa60745c3ecfc252efe921591a782abfdfce8f8a16dd249c691c6b079"
     }
   ],
   "intents": {
@@ -133,18 +138,50 @@
   },
   "sections": {
     "plan": {
-      "constraints": {},
+      "constraints": {
+        "file_touch_budget": null,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
       "intent": "Fix bump-flake-inputs for Decapod v0.183+ and add M-02877 topgrade command CI tests",
+      "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "No architectural boundary changes; fixes bump script drift handling and adds CI syntax/env tests for existing topgrade config.",
+          "reviewed_code_fingerprint": "242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269",
+          "spec_material_hash": "950fd82f733b55998b548da5fb42713c27a2fa85b6ba51900317da5efeadcfeb"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "No external CLI, IPC, or module interface changes.",
+          "reviewed_code_fingerprint": "242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269",
+          "spec_material_hash": "82281109101b46a0f5a6be22deeafdc40c2d8d316122af2d9a8093a961a36b2f"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "No secrets, permissions, or trust boundary changes.",
+          "reviewed_code_fingerprint": "242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269",
+          "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
+        }
+      ],
       "state": "DRAFT",
+      "stop_conditions": [],
       "title": "Fix bump-flake-inputs for Decapod v0.183+ and add M-02877 topgrade command CI tests",
       "todo_ids": [
         "feat_01m9g6dcrmab1g0v"
       ],
-      "updated_at": "1796913697Z"
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1796914385Z"
     },
     "trajectory": {
       "active_boundaries": [

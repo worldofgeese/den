@@ -504,17 +504,25 @@ were reverted, and the module is again the one of 040a18b.
   most one pull request in each run. No function sends a review event or
   writes a status.
 - **Nightly bump** (plan P6). `.github/workflows/bump.yml` runs
-  `scripts/bump-flake-inputs.sh` at 01:17 UTC with `DEN_SHEPHERD_TOKEN`. It
-  writes only the branch `bump/flake-inputs` and its pull request: the
-  updated `flake.lock`, the renewed `reviewed_sources_digest`, the section
-  "Flake Input Updates" of OPERATIONS.md and the spec refresh of
-  `decapod validate`. When the update moves the Decapod of `flake.lock` to a
-  new release, the bump installs it. Then it writes `AGENTS.md`, `CLAUDE.md`,
-  `CODEX.md` and `GEMINI.md` again with `decapod init with --all --force
-  --no-specs --no-ci`, as `just decapod-refresh` does, and it keeps
-  `.decapod/config.toml`. Then validate writes the release into
-  `.decapod/managed/Dockerfile.decapod` and the manifest. Since Decapod
-  0.125.0, validate does not overwrite the entrypoints of an older release.
+  `scripts/bump-flake-inputs.sh` at 01:17 UTC with `DEN_SHEPHERD_TOKEN`.
+  Before `nix flake update`, `bump_release_tags` scans `flake.nix` for
+  non-comment GitHub URLs pinned to a numeric release tag (`v?X.Y(.Z)*`) and
+  queries `repos/<owner>/<repo>/releases/latest` through `gh api`. If a
+  repository publishes a newer release tag, the script advances that URL in
+  `flake.nix` and never downgrades. Branch pins, commit SHA pins, and
+  non-GitHub URLs stay untouched. The script writes only the branch
+  `bump/flake-inputs` and its pull request: the updated `flake.nix` and
+  `flake.lock`, the renewed `reviewed_sources_digest`, the section "Flake
+  Input Updates" of OPERATIONS.md, and the spec refresh of `decapod validate`.
+  `scripts/test_bump_flake_inputs.py` tests `scripts/bump-flake-inputs.sh
+  --bump-tags-only` with a stubbed `gh` binary. When the update moves the
+  Decapod of `flake.lock` to a new release, the bump installs it. Then it
+  writes `AGENTS.md`, `CLAUDE.md`, `CODEX.md` and `GEMINI.md` again with
+  `decapod init with --all --force --no-specs --no-ci`, as
+  `just decapod-refresh` does, and it keeps `.decapod/config.toml`. Then
+  validate writes the release into `.decapod/managed/Dockerfile.decapod` and
+  the manifest. Since Decapod 0.125.0, validate does not overwrite the
+  entrypoints of an older release.
   So the bumps of 2026-11-04 (0.125.0) and 2026-11-05 (0.126.3) kept the old
   header, and the entrypoint check failed. CI installs the
   release in the header of `AGENTS.md`, so CI and the hosts run the same
@@ -618,7 +626,7 @@ ownership that is easy to break:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `e0300efd7f0af56081cba9a544ec9d214e4db79f87ee6bc7a1d6fd62294f1326`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (19 files), `terraform/` (1 files)
+- Repository signal fingerprint: `6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

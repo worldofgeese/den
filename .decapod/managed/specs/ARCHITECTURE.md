@@ -39,11 +39,12 @@ This project's architecture consists of the following key layers/directories:
   rules for each pull request and, with `--merge`, merges at most one
   accepted pull request in each run. `.github/workflows/shepherd.yml`
   runs it with `--merge` and the token of the environment `shepherd`.
-  `.github/workflows/bump.yml` runs `scripts/bump-flake-inputs.sh` each night,
-  and the PR that it opens moves each flake input that changed upstream
-  (plan P6). The bump is one path for flake inputs, not the only one (owner
-  decision, 2026-11-05). A normal PR can also add or move a flake input when
-  it is ready.
+  `.github/workflows/bump.yml` runs `scripts/bump-flake-inputs.sh` each night.
+  The script advances release-tag-pinned GitHub flake inputs in `flake.nix` to
+  their latest published GitHub release, then runs `nix flake update`. The PR
+  that it opens moves each flake input that changed upstream (plan P6). The
+  bump is one path for flake inputs, not the only one (owner decision,
+  2026-11-05). A normal PR can also add or move a flake input when it is ready.
   The fixer of the Dagger plan comes in a later phase. The module has only
   the settings that this repository uses: the settings for other
   repositories (den PRs #100, #102, #103, #104 and #106) were reverted on
@@ -798,7 +799,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `e0300efd7f0af56081cba9a544ec9d214e4db79f87ee6bc7a1d6fd62294f1326`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (19 files), `terraform/` (1 files)
+- Repository signal fingerprint: `6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

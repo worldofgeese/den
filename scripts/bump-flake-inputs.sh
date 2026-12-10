@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Run each night by .github/workflows/bump.yml (Dagger plan P6). Updates each
-# input of flake.lock, and opens or updates one pull request from the branch
+# Run each night by .github/workflows/bump.yml (Dagger plan P6). Advances each
+# release-tag-pinned GitHub flake input in flake.nix, updates each input of
+# flake.lock, and opens or updates one pull request from the branch
 # bump/flake-inputs. That pull request passes the same gates as any other:
 # - The readiness inventory includes flake.lock, so the script renews
 #   reviewed_sources_digest in .decapod/config.toml.
@@ -11,6 +12,86 @@
 #
 # It needs GH_TOKEN (contents and pull request write) and GITHUB_REPOSITORY.
 set -euo pipefail
+
+bump_release_tags() {
+  local flake_file="${1:-flake.nix}"
+  python3 - "$flake_file" <<'EOF'
+import re
+import subprocess
+import sys
+
+flake_path = sys.argv[1]
+tag_re = re.compile(r"^v?\d+\.\d+(?:\.\d+)*$")
+line_re = re.compile(
+    r'^([^#\n]*"github:([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/)'
+    r'(v?\d+\.\d+(?:\.\d+)*)(")'
+)
+
+
+def version_key(tag):
+    return tuple(int(part) for part in tag.lstrip("v").split("."))
+
+
+cache = {}
+
+
+def latest_release_tag(owner, repo):
+    key = (owner, repo)
+    if key in cache:
+        return cache[key]
+    proc = subprocess.run(
+        ["gh", "api", f"repos/{owner}/{repo}/releases/latest", "--jq", ".tag_name"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        err = proc.stderr.strip().splitlines()[:1]
+        detail = err[0] if err else f"exit {proc.returncode}"
+        print(
+            f"::warning::bump: could not fetch latest release for {owner}/{repo}: {detail}",
+            file=sys.stderr,
+        )
+        cache[key] = None
+        return None
+    tag = proc.stdout.strip()
+    if not tag_re.match(tag):
+        print(
+            f"::warning::bump: ignoring non-version release tag '{tag}' for {owner}/{repo}",
+            file=sys.stderr,
+        )
+        cache[key] = None
+        return None
+    cache[key] = tag
+    return tag
+
+
+original = open(flake_path).read()
+changed = False
+out_lines = []
+
+for line in original.splitlines(keepends=True):
+    match = line_re.match(line)
+    if not match:
+        out_lines.append(line)
+        continue
+    prefix, owner, repo, current, suffix = match.groups()
+    latest = latest_release_tag(owner, repo)
+    if latest and version_key(latest) > version_key(current):
+        line = prefix + latest + suffix + line[match.end():]
+        changed = True
+        print(f"bump: {owner}/{repo} {current} -> {latest}")
+    out_lines.append(line)
+
+if changed:
+    open(flake_path, "w").write("".join(out_lines))
+EOF
+}
+
+if [[ "${1:-}" == "--bump-tags-only" ]]; then
+  bump_release_tags "${2:-flake.nix}"
+  exit 0
+fi
 
 branch="bump/flake-inputs"
 repo="${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is not set}"
@@ -25,19 +106,22 @@ export NIX_CONFIG
 
 before="$(mktemp)"
 cp flake.lock "$before"
+bump_release_tags flake.nix
 nix flake update --no-warn-dirty
-if git diff --quiet -- flake.lock; then
+if git diff --quiet -- flake.nix flake.lock; then
   echo "bump: each input of flake.lock is current"
   exit 0
 fi
 
 python3 - "$before" flake.lock "$ops" <<'EOF'
 import json
+import re
 import sys
 import time
 
 old = json.load(open(sys.argv[1]))["nodes"]
 new = json.load(open(sys.argv[2]))["nodes"]
+tag_re = re.compile(r"^v?\d+\.\d+(?:\.\d+)*$")
 
 
 def show(node):
@@ -45,6 +129,9 @@ def show(node):
     rev = locked.get("rev", "")[:7] or "-"
     stamp = locked.get("lastModified")
     day = time.strftime("%Y-%m-%d", time.gmtime(stamp)) if stamp else "-"
+    ref = node.get("original", {}).get("ref", "")
+    if ref and tag_re.match(ref):
+        return f"{ref} ({rev}, {day})"
     return f"{rev} ({day})"
 
 
@@ -128,7 +215,7 @@ git config user.name "$login"
 git config user.email "$(gh api user --jq .id)+${login}@users.noreply.github.com"
 base="$(git rev-parse HEAD)"
 git checkout -q -B "$branch"
-git add flake.lock .decapod/config.toml "$ops"
+git add flake.nix flake.lock .decapod/config.toml "$ops"
 git commit -q -m "chore(flake): update the flake inputs" \
   -m "The nightly bump (.github/workflows/bump.yml). OPERATIONS.md, section Flake Input Updates, lists the nodes that changed."
 
@@ -167,7 +254,7 @@ git checkout -q -- .
 
 gh auth setup-git
 git push -q --force origin "HEAD:refs/heads/$branch"
-body="The nightly bump updated \`flake.lock\` (.github/workflows/bump.yml). OPERATIONS.md, section Flake Input Updates, lists each node that changed. This pull request passes the same gates as any other: den/dagger-check, validate, the Codex review and the merge rules."
+body="The nightly bump updated release tags in \`flake.nix\` and locked inputs in \`flake.lock\` (.github/workflows/bump.yml). OPERATIONS.md, section Flake Input Updates, lists each node that changed. This pull request passes the same gates as any other: den/dagger-check, validate, the Codex review and the merge rules."
 open_pr="$(gh pr list -R "$repo" --head "$branch" --state open --json number --jq '.[0].number // empty')"
 if [[ -n "$open_pr" ]]; then
   gh pr edit "$open_pr" -R "$repo" --body "$body" >/dev/null

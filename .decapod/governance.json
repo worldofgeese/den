@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "5d20c2af302befad0ad34774e69d476603fad2ce",
+    "accepted_commit": "9d512edb205075b42932434925b0b42b5051ed5c",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,24 +97,44 @@
     }
   },
   "change": {
-    "id": "change_01M9BQP58DMSRSVG85N5NEXR9F",
-    "base_commit": "5d20c2af302befad0ad34774e69d476603fad2ce",
+    "id": "change_01M9FEGVHEPW6DRWC7VRMH0SWM",
+    "base_commit": "9d512edb205075b42932434925b0b42b5051ed5c",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "chk_m02877_battery",
-      "summary": "Remove Signet LaunchAgents, disable unmanaged Podman and btsbox LaunchAgents, and set pmset -b battery defaults on M-02877",
-      "input_digest": "sha256:3f8c98efdc9cb45e4d1236651eefc3cf9b83e5c5c9a030bbffab96cb74709634"
+      "id": "bump-release-tags",
+      "summary": "Advance release-tag-pinned GitHub flake inputs in scripts/bump-flake-inputs.sh with unit tests and spec updates",
+      "input_digest": "sha256:c7b53df3ecc7cd7205653c7f35c75cde3c9bd4b7aeddce26d30671e2a91b9150"
     },
     {
-      "id": "chk_m02877_battery_final",
-      "summary": "Disable Signet/Podman/btsbox auto-start and set pmset -b battery defaults on M-02877",
-      "input_digest": "sha256:185584d5f41614ab2eaf4cb2704c867075c1d43d8b28632faac9f3a9004af0b7"
+      "id": "bump-release-tags-approved",
+      "summary": "Advance release-tag-pinned GitHub flake inputs in scripts/bump-flake-inputs.sh (plan approved)",
+      "input_digest": "sha256:a932e102cb7812512542c11734925f2b500da8b4d719a86fc6456e110ce19071"
+    },
+    {
+      "id": "bump-release-tags-reviewed",
+      "summary": "Reviewed INTERFACES.md and ARCHITECTURE.md against scripts/bump-flake-inputs.sh",
+      "input_digest": "sha256:a63c968b6610c1bbee310dc4f78395b3eb28b8485cee88b181c388cc8041f5ef"
+    },
+    {
+      "id": "bump-release-tags-sec-reviewed",
+      "summary": "Recorded SECURITY.md spec review for release-tag auto-bump",
+      "input_digest": "sha256:09971666d1ceb389180e931b7ad9f102a92358d184c3aaec17bdd99b00a55e65"
+    },
+    {
+      "id": "bump-release-tags-reconciled",
+      "summary": "Reconciled reviewed_sources_digest in .decapod/config.toml",
+      "input_digest": "sha256:0e26d10ece95fc93994ca8271b121299e5863162b21ac44102592da627f9d314"
+    },
+    {
+      "id": "bump-release-tags-manifest-synced",
+      "summary": "Synced .manifest.json config_input_hash after config.toml digest update",
+      "input_digest": "sha256:badd7c30f9cf6abc8039c07b7072766a68ce943a36b48009fdfb35cd0b14197b"
     }
   ],
   "intents": {
-    "intent:change_01M9BQP58DMSRSVG85N5NEXR9F": {
+    "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -124,14 +144,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
+      "id": "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Disable Signet, Podman, and btsbox auto-start and set battery pmset defaults on M-02877",
-      "refined_intent": "Disable Signet, Podman, and btsbox auto-start and set battery pmset defaults on M-02877",
+      "raw_intent": "Auto-bump tag-pinned GitHub release flake inputs in scripts/bump-flake-inputs.sh",
+      "refined_intent": "Auto-bump tag-pinned GitHub release flake inputs in scripts/bump-flake-inputs.sh",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -144,120 +164,88 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Disable Signet, Podman, and btsbox auto-start and set battery pmset defaults on M-02877",
+      "intent": "Auto-bump tag-pinned GitHub release flake inputs in scripts/bump-flake-inputs.sh",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Updated Nightly bump overview to document release-tag bumping before nix flake update",
+          "reviewed_code_fingerprint": "6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082",
+          "spec_material_hash": "640a50f27b19a0182b39a96670592feb28d8601652edf752f653b03a20780704"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Updated Nightly bump write boundary to document release-tag bumping in flake.nix and scripts/test_bump_flake_inputs.py",
+          "reviewed_code_fingerprint": "6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082",
+          "spec_material_hash": "25e35d1a00cf3378d95b90c2dafeabb3ec74246242f3fdf01e7a88604d45eed0"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "bump_release_tags uses read-only gh api release lookups with existing DEN_SHEPHERD_TOKEN already documented in SECURITY.md; no new secrets, permissions, or credential paths added",
+          "reviewed_code_fingerprint": "6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082",
+          "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
+        }
+      ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Disable Signet, Podman, and btsbox auto-start and set battery pmset defaults on M-02877",
+      "title": "Auto-bump tag-pinned GitHub release flake inputs in scripts/bump-flake-inputs.sh",
       "todo_ids": [
-        "code_01m9bqmnjj2szdk4"
+        "code_01m9fefv8xk8p8ba"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796764599Z"
+      "updated_at": "1796890615Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:0dae49e177a554b0b80de8d94f5e1b7d29360d819ee21c5fefe27884bff77876",
-      "checks": [
-        {
-          "name": "alejandra",
-          "status": "passed"
-        },
-        {
-          "name": "nix-eval-M-02877",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:4d1d9fc608679b7cd5d1cd1a7f3320f6b649e70f719e34d51e6e6b2f5b08fea4",
+      "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
+            "intent_id": "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
+            "intent_id": "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01M9BQP5AKJYWQQYK1G2MEP670",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01M9BQP5AKJYWQQYK1G2MEP670": {
-            "evidence_only": true,
-            "id": "branch_01M9BQP5AKJYWQQYK1G2MEP670",
-            "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "modules/M-02877/darwin.nix",
-                  "modules/M-02877/agent-integrations.nix",
-                  "modules/M-02877/darwin.nix",
-                  "modules/M-02877/agent-integrations.nix",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/INTERFACES.md"
-                ],
-                "proof_refs": [
-                  "alejandra",
-                  "nix-eval-M-02877"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [
-        "modules/M-02877/agent-integrations.nix",
-        "modules/M-02877/darwin.nix"
-      ],
-      "intent_id": "intent:change_01M9BQP58DMSRSVG85N5NEXR9F",
-      "modified_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        "modules/M-02877/agent-integrations.nix",
-        "modules/M-02877/darwin.nix"
-      ],
+      "inspected_files": [],
+      "intent_id": "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9BQP5AKJYWQQYK1G2MEP670",
+      "run_id": "branch_01M9FEGVM94K2HK94D4X46V651",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m9bqmnjj2szdk4",
+      "task_id": "code_01m9fefv8xk8p8ba",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

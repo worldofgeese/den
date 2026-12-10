@@ -121,6 +121,11 @@
       "id": "cp-4",
       "summary": "Reconcile reviewed_sources_digest in config.toml and refresh specs",
       "input_digest": "sha256:2673d58dcf9a9a3d1c8df01888bc39f77d2eb40e85c7def6e6b130914bc06cc6"
+    },
+    {
+      "id": "review-fixes",
+      "summary": "Narrowed M-02877 Skills env stripping to GIT_CONFIG_COUNT/KEY_*/VALUE_*, asserted GIT_CONFIG_GLOBAL preservation in tests, and moved M-02877 Skills note to the M-02877 section of ARCHITECTURE.md",
+      "input_digest": "sha256:cae46d43faa202e5e21c4a6e7838cbae58678d5894fd772932aa551a9be33dfb"
     }
   ],
   "intents": {

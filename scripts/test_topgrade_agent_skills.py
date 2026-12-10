@@ -333,12 +333,17 @@ class AgentSkillsTest(unittest.TestCase):
             "GIT_CONFIG_COUNT": "1",
             "GIT_CONFIG_KEY_0": "core.fsmonitor",
             "GIT_CONFIG_VALUE_0": "false",
+            "GIT_CONFIG_GLOBAL": "/tmp/custom-gitconfig",
+            "GIT_CONFIG_NOSYSTEM": "1",
         }
         for use_npx in (False, True):
             with self.subTest(use_npx=use_npx):
                 outcome = self.run_update(use_npx=use_npx, extra_env=ambient)
                 self.assertEqual(outcome["result"].returncode, 0, outcome["result"].stderr)
-                self.assertEqual(outcome["git_config_env"], [])
+                self.assertEqual(
+                    outcome["git_config_env"],
+                    ["GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM"],
+                )
 
 
 if __name__ == "__main__":

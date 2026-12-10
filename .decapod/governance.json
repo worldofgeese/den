@@ -126,6 +126,11 @@
       "id": "review-fixes",
       "summary": "Narrowed M-02877 Skills env stripping to GIT_CONFIG_COUNT/KEY_*/VALUE_*, asserted GIT_CONFIG_GLOBAL preservation in tests, and moved M-02877 Skills note to the M-02877 section of ARCHITECTURE.md",
       "input_digest": "sha256:cae46d43faa202e5e21c4a6e7838cbae58678d5894fd772932aa551a9be33dfb"
+    },
+    {
+      "id": "reconcile-digest-2",
+      "summary": "Reconcile reviewed_sources_digest in .decapod/config.toml after test_topgrade_agent_skills.py update",
+      "input_digest": "sha256:920a2fc8a240c6faa58fed7317bc797bb61e40d4cfc7f6df59863f28e5c91f04"
     }
   ],
   "intents": {

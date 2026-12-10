@@ -30,7 +30,17 @@ Since plan P6 three parts stop this:
 - The flake inputs change only through the nightly bump PR
   (`.github/workflows/bump.yml`, "Flake Input Updates" below). `just
   update-darwin` stays for a manual update in a workspace; its lock goes into
-  a PR like any other change.
+  a PR like any other change. When a bump upgrades `decapod` across releases
+  (for example `v0.164.0` to `v0.183.0+`), `scripts/bump-flake-inputs.sh`
+  guards `.decapod/managed/specs/.manifest.json` normalization so removed
+  manifests do not fail the drift check, and stages all Decapod-managed
+  entrypoint/scaffold files (`.decapod/managed`, `AGENTS.md`, `CLAUDE.md`,
+  `CODEX.md`, `GEMINI.md`, `.gitignore`, `README.md`, `Dockerfile.decapod`).
+  `scripts/test_topgrade_config.py` also evaluates M-02877's rendered
+  `programs.topgrade.settings` via `nix eval`, checks every custom command
+  with `bash -n`, and verifies M-02877's `Skills` command strips only indexed
+  `GIT_CONFIG_COUNT`/`KEY_*`/`VALUE_*` overrides while preserving
+  `GIT_CONFIG_GLOBAL` and `GIT_CONFIG_NOSYSTEM`.
 
 The checkout must also contain `origin/main`. Agents merge through PRs from
 workspaces, and nobody pulls the main checkout, so it falls behind. On
@@ -2296,7 +2306,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `9c2a69123f8d7f60c9bb852d4da64abbb1ce903052af03f4e8130daf62afd67b`
+- Repository signal fingerprint: `242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

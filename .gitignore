@@ -28,7 +28,6 @@ node_modules/
 !.decapod/managed/Dockerfile.decapod
 !.decapod/managed/specs/
 !.decapod/managed/specs/*.md
-!.decapod/managed/specs/.manifest.json
 
 # RPI workflow
 .opencode/
@@ -84,3 +83,4 @@ result/
 *.gate.lock*
 # bd doctor per-run artifacts
 .doctor/
+!.decapod/managed/.manifest.json

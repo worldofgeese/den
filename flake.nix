@@ -34,12 +34,12 @@
     # nixpkgs pin is a second nixpkgs tree in the lock. When upstream moves
     # that pin, M-02877 fetches the new tree once to evaluate the package
     # (about 8.5 minutes under Defender; ARCHITECTURE.md).
-    decapod.url = "github:DecapodLabs/decapod/v0.164.0";
+    decapod.url = "github:DecapodLabs/decapod/v0.183.0";
     # The daemon that reviews our pull requests; its flake exposes
     # packages.default. The URL pins a release tag, so den keeps pinning
     # releases and flake.lock pins the revision and every hash.
     pr-reviewer = {
-      url = "github:worldofgeese/pr-reviewer/v0.2.8";
+      url = "github:worldofgeese/pr-reviewer/v0.2.9";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # One rust-overlay for every input that wants one. A transitive pin only
@@ -104,7 +104,7 @@
     # are what eval-exec.cachix.org and nix-wpe-webkit.cachix.org hold (the
     # cache is published per release tag only, so pin a tag), and a
     # cache miss means building WPE WebKit and the Rust tree locally.
-    neomacs.url = "github:eval-exec/neomacs/v0.0.21";
+    neomacs.url = "github:eval-exec/neomacs/v0.0.22";
     # Omarchy vendored for Nix. Only homeManagerModules.nixarchy is used:
     # nixosModules.nixarchy is unusable on Guix System, which has no
     # services.displayManager, security.pam.services or programs.hyprland --

@@ -1,5 +1,5 @@
-<!-- decapod-release: 0.164.0 -->
-<!-- decapod-fingerprint: 2e94a98967580ff369718071893192ff6704aa26429b1b47ebe96d4c8c2c9783 -->
+<!-- decapod-release: 0.183.0 -->
+<!-- decapod-fingerprint: b7321af0570a872f83c5250eb6a2d4a469e303f5cbd720c8c3d93ce8b23308e2 -->
 # GEMINI.md - Agent Entrypoint
 
 You are working in a Decapod-managed repository.
@@ -9,7 +9,7 @@ See `AGENTS.md` for the universal contract.
 - **Run `decapod docs ingest` before using Decapod beyond help/version checks.**
 - Use `decapod docs` command output instead of guessing command arguments.
 - Treat Decapod errors as recovery instructions. Once source and required governance material are ready, checkpoint and commit the candidate, then run plain `decapod validate`. Validation owns configured build prerequisites and tests; do not run a separate manual build or shadow preflight. Do not ask again before an already-authorized configured validation push or a supported, safely replayable retry to the same repository and workspace branch. Recheck the exact source and accepted target; stop on explicit cancellation, access or authorization denial, or a change that requires new authority. For supported remote source-CI contracts, validation uses the accepted target’s independently verified executor to build and test the candidate, even when candidate helper bytes change. The controller keeps the required graph and final verdict; candidate output cannot authorize itself. `CONTROLLER_CONTRACT_UNSUPPORTED` identifies an unsupported carrier, protocol or accepted executor. Rerunning the same controller, repinning configuration or running a manual build cannot resolve that blocker; use an independently supported controller for this exact contract, and preserve the blocker if none is available.
-- Respect repo-local config policy and workspace boundaries.
+- Respect repo-local config policy and workspace boundaries. When accepted `[security]` policy enforces `host_mediated` or `oci_confined`, inspect `decapod action status` and apply authored changes via `decapod action write` / `decapod action exec` (or `action.admit` -> `action.execute_confined` -> `action.reconcile`) so causal witnesses satisfy `decapod validate`; unmediated edits and policy downgrades fail readiness.
 - Do not bypass Decapod boundaries to appear productive. Workspace creation and every validation call refresh release-bound entrypoints, the managed Dockerfile pin, and supported spec projections when the installed Decapod release changes. Each publishable commit must carry those generated surfaces plus governance artifacts and a material authored spec update. Publication is fast-forward-only: never force-push; reconcile a non-fast-forward rejection, validate again, and retry, stopping for human judgment if shared history would be rewritten.
 ## Mandatory Prompt Safety Gate
 

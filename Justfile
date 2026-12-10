@@ -358,6 +358,7 @@ check: install-hooks
     just check-headroom-storage
     just check-container-updater
     just check-decapod-deploy-backup
+    just check-bump-flake-inputs
     just check-topgrade
 
 # Prove the project overrides in .decapod/OVERRIDE.md are actually loaded.
@@ -393,6 +394,9 @@ check-headroom-storage:
 # Run the Guix container updater against stub podman/herd; touches nothing live.
 check-container-updater:
     bash scripts/test-container-updater.sh
+
+check-bump-flake-inputs:
+    nix shell --inputs-from . nixpkgs#bash nixpkgs#python3 --command python3 -B -m unittest scripts/test_bump_flake_inputs.py
 
 check-topgrade:
     nix shell --inputs-from . nixpkgs#bash nixpkgs#coreutils nixpkgs#python3 nixpkgs#jq nixpkgs#nodejs --command python3 -B -m unittest discover -s scripts -p 'test_topgrade_*.py'

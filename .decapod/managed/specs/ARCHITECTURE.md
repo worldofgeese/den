@@ -326,6 +326,12 @@ It reports a skipped source check or update as a failure.
 `scripts/topgrade-agent-skills.mjs` replaces the built-in agent skills step.
 It inventories global skill roots through the installed skills package and
 backs up each existing resolved root and the active global lock before updating.
+It also strips ambient `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_*`, and
+`GIT_CONFIG_VALUE_*` environment variables before spawning `npx` or `skills` so
+`simple-git` does not reject injected `core.fsmonitor` overrides from agent
+shells; `modules/M-02877/dktaohan.nix` disables the built-in `skills` step and
+runs a custom `Skills` command that clears `GIT_CONFIG_*` the same way before
+calling `npx --yes skills update --global --yes`.
 The private backups preserve nested symlinks as links, not their targets.
 The updater may still replace live local edits; the snapshots make them
 recoverable. Inventory, backup, or overlapping backup-path failures stop the
@@ -799,7 +805,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4`
+- Repository signal fingerprint: `a7b01edee721dabf640dd5e6f518b759c255bd66f4162ea97299c36df41e1ad4`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

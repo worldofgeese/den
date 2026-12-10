@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "9d512edb205075b42932434925b0b42b5051ed5c",
+    "accepted_commit": "3764d6191409f62c41a89ddeababa065a0011eae",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,54 +97,19 @@
     }
   },
   "change": {
-    "id": "change_01M9FEGVHEPW6DRWC7VRMH0SWM",
-    "base_commit": "9d512edb205075b42932434925b0b42b5051ed5c",
+    "id": "change_01M9FQ1ADE4W1GH94YGN00Y2DB",
+    "base_commit": "3764d6191409f62c41a89ddeababa065a0011eae",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "bump-release-tags",
-      "summary": "Advance release-tag-pinned GitHub flake inputs in scripts/bump-flake-inputs.sh with unit tests and spec updates",
-      "input_digest": "sha256:c7b53df3ecc7cd7205653c7f35c75cde3c9bd4b7aeddce26d30671e2a91b9150"
-    },
-    {
-      "id": "bump-release-tags-approved",
-      "summary": "Advance release-tag-pinned GitHub flake inputs in scripts/bump-flake-inputs.sh (plan approved)",
-      "input_digest": "sha256:a932e102cb7812512542c11734925f2b500da8b4d719a86fc6456e110ce19071"
-    },
-    {
-      "id": "bump-release-tags-reviewed",
-      "summary": "Reviewed INTERFACES.md and ARCHITECTURE.md against scripts/bump-flake-inputs.sh",
-      "input_digest": "sha256:a63c968b6610c1bbee310dc4f78395b3eb28b8485cee88b181c388cc8041f5ef"
-    },
-    {
-      "id": "bump-release-tags-sec-reviewed",
-      "summary": "Recorded SECURITY.md spec review for release-tag auto-bump",
-      "input_digest": "sha256:09971666d1ceb389180e931b7ad9f102a92358d184c3aaec17bdd99b00a55e65"
-    },
-    {
-      "id": "bump-release-tags-reconciled",
-      "summary": "Reconciled reviewed_sources_digest in .decapod/config.toml",
-      "input_digest": "sha256:0e26d10ece95fc93994ca8271b121299e5863162b21ac44102592da627f9d314"
-    },
-    {
-      "id": "bump-release-tags-manifest-synced",
-      "summary": "Synced .manifest.json config_input_hash after config.toml digest update",
-      "input_digest": "sha256:badd7c30f9cf6abc8039c07b7072766a68ce943a36b48009fdfb35cd0b14197b"
-    },
-    {
-      "id": "bump-release-tags-review-fixes",
-      "summary": "Addressed PR #236 review feedback: padded version compare, tags fallback, just check wiring, spec drift fix",
-      "input_digest": "sha256:a128eae3819b4b9d37bd057034222b59f4abd81b213256c3c987e60abbed79e5"
-    },
-    {
-      "id": "bump-release-tags-review-fixes-specs-reviewed",
-      "summary": "Recorded fresh spec reviews after PR #236 review fixes",
-      "input_digest": "sha256:90a387a20a98fb659636d506bea4ce952032a09fb59f1ac89cc14de3cc8aa121"
+      "id": "cp-1",
+      "summary": "Strip GIT_CONFIG_* env vars in topgrade skills updaters and add regression test",
+      "input_digest": "sha256:e455db3f52f4bf0fc3645728ae5dda2e53e00f9282047d242c4c10902133b11b"
     }
   ],
   "intents": {
-    "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM": {
+    "intent:change_01M9FQ1ADE4W1GH94YGN00Y2DB": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -154,97 +119,113 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM",
+      "id": "intent:change_01M9FQ1ADE4W1GH94YGN00Y2DB",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Auto-bump tag-pinned GitHub release flake inputs in scripts/bump-flake-inputs.sh",
-      "refined_intent": "Auto-bump tag-pinned GitHub release flake inputs in scripts/bump-flake-inputs.sh",
+      "raw_intent": "Strip GIT_CONFIG_* env vars in topgrade skills updaters",
+      "refined_intent": "Strip GIT_CONFIG_* env vars in topgrade skills updaters",
       "status": "refined",
       "updated_sequence": 3
     }
   },
   "sections": {
     "plan": {
-      "constraints": {
-        "file_touch_budget": null,
-        "forbidden_paths": []
-      },
-      "deferred_questions": [],
-      "human_questions": [],
-      "intent": "Auto-bump tag-pinned GitHub release flake inputs in scripts/bump-flake-inputs.sh",
-      "phases": [],
+      "constraints": {},
+      "intent": "Strip GIT_CONFIG_* env vars in topgrade skills updaters",
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "spec_reviews": [
-        {
-          "disposition": "updated",
-          "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Replaced hard-coded Neomacs v0.0.20 pin with nightly release-tag wording.",
-          "reviewed_code_fingerprint": "b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4",
-          "spec_material_hash": "9674b30ed9d7d8cf55fb22ea2b8f9a13c4745c5078611a86b4f8d5f301d53bbb"
-        },
-        {
-          "disposition": "updated",
-          "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Documented tag-only fallback in bump_release_tags.",
-          "reviewed_code_fingerprint": "b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4",
-          "spec_material_hash": "82281109101b46a0f5a6be22deeafdc40c2d8d316122af2d9a8093a961a36b2f"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Review fixes add only local test wiring, padded version comparison, and read-only GitHub tags API fallback using existing GH_TOKEN.",
-          "reviewed_code_fingerprint": "b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4",
-          "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
-        }
-      ],
-      "state": "APPROVED",
-      "stop_conditions": [],
-      "title": "Auto-bump tag-pinned GitHub release flake inputs in scripts/bump-flake-inputs.sh",
+      "state": "DRAFT",
+      "title": "Strip GIT_CONFIG_* env vars in topgrade skills updaters",
       "todo_ids": [
-        "code_01m9fefv8xk8p8ba"
+        "code_01m9fq03d1wkzhzr"
       ],
-      "unknowns": [],
-      "unresolved_contradictions": [],
-      "updated_at": "1796894124Z"
+      "updated_at": "1796897548Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:4d1d9fc608679b7cd5d1cd1a7f3320f6b649e70f719e34d51e6e6b2f5b08fea4",
-      "checks": [],
+      "artifact_hash": "sha256:38e7979e3b980e6c99bfe70c70a04ef6422afe78e1910c11274175d39b9b25c7",
+      "checks": [
+        {
+          "name": "nix_eval_M-02877_skills_cmd",
+          "status": "passed"
+        },
+        {
+          "name": "test_topgrade_agent_skills",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM",
+            "intent_id": "intent:change_01M9FQ1ADE4W1GH94YGN00Y2DB",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM",
+            "intent_id": "intent:change_01M9FQ1ADE4W1GH94YGN00Y2DB",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9FQ1AGK0VBT900KH9H4CVAG",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9FQ1ADE4W1GH94YGN00Y2DB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M9FQ1AGK0VBT900KH9H4CVAG": {
+            "evidence_only": true,
+            "id": "branch_01M9FQ1AGK0VBT900KH9H4CVAG",
+            "intent_id": "intent:change_01M9FQ1ADE4W1GH94YGN00Y2DB",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "scripts/topgrade-agent-skills.mjs",
+                  "scripts/test_topgrade_agent_skills.py",
+                  "modules/M-02877/dktaohan.nix",
+                  ".decapod/managed/specs/ARCHITECTURE.md"
+                ],
+                "proof_refs": [
+                  "test_topgrade_agent_skills",
+                  "nix_eval_M-02877_skills_cmd"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M9FEGVHEPW6DRWC7VRMH0SWM",
+      "inspected_files": [
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "modules/M-02877/dktaohan.nix",
+        "scripts/test_topgrade_agent_skills.py",
+        "scripts/topgrade-agent-skills.mjs"
+      ],
+      "intent_id": "intent:change_01M9FQ1ADE4W1GH94YGN00Y2DB",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -252,10 +233,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9FEGVM94K2HK94D4X46V651",
+      "run_id": "branch_01M9FQ1AGK0VBT900KH9H4CVAG",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m9fefv8xk8p8ba",
+      "task_id": "code_01m9fq03d1wkzhzr",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

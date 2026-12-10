@@ -428,6 +428,11 @@
               # Sparkle in the app installs Tailscale updates. The step also
               # asks for the sudo password, which an unattended run cannot give.
               "tailscale"
+              # Replaced by the custom "Skills" command below so ambient
+              # GIT_CONFIG_* overrides (such as core.fsmonitor=false injected by
+              # agent shells) are cleared before Vercel's skills CLI runs
+              # simple-git.
+              "skills"
             ];
             set_title = true;
           };
@@ -439,6 +444,7 @@
             # topgrade deploys only commits that CI checked (den#60).
             "Den pull" = "cd ~/.config/home-manager && git pull --ff-only origin main";
             "Nix-Darwin via Justfile" = "cd ~/.config/home-manager && just deploy-darwin";
+            "Skills" = "bash -c 'for v in \${!GIT_CONFIG_*}; do unset \"$v\"; done; exec npx --yes skills update --global --yes'";
           };
         };
       };

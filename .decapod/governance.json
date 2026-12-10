@@ -111,6 +111,11 @@
       "id": "cp-2",
       "summary": "Approve plan state for validation",
       "input_digest": "sha256:1625cdf272ab28129711d10ca6c0d6c3588b1280779580951383d2c4ed3a435c"
+    },
+    {
+      "id": "cp-3",
+      "summary": "Record spec reviews for ARCHITECTURE, INTERFACES, and SECURITY",
+      "input_digest": "sha256:e73df2d014367176110c924265b68c3f33255f53880aa6937b24de31f76de97c"
     }
   ],
   "intents": {
@@ -150,6 +155,29 @@
         "decapod validate"
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Documented GIT_CONFIG_* sanitization in scripts/topgrade-agent-skills.mjs and M-02877 custom Skills command.",
+          "reviewed_code_fingerprint": "a7b01edee721dabf640dd5e6f518b759c255bd66f4162ea97299c36df41e1ad4",
+          "spec_material_hash": "e50d446d5596264bcba776ed93654f38fb320758da97339cd343deee4404382b"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "No CLI, flake output, or host interface signatures changed; skills updater keeps the same topgrade entrypoints.",
+          "reviewed_code_fingerprint": "a7b01edee721dabf640dd5e6f518b759c255bd66f4162ea97299c36df41e1ad4",
+          "spec_material_hash": "82281109101b46a0f5a6be22deeafdc40c2d8d316122af2d9a8093a961a36b2f"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Stripping ambient GIT_CONFIG_* variables narrows child process env and does not weaken trust boundaries or credentials.",
+          "reviewed_code_fingerprint": "a7b01edee721dabf640dd5e6f518b759c255bd66f4162ea97299c36df41e1ad4",
+          "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
+        }
+      ],
       "state": "APPROVED",
       "stop_conditions": [],
       "title": "Strip GIT_CONFIG_* env vars in topgrade skills updaters",
@@ -158,7 +186,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796898058Z"
+      "updated_at": "1796898168Z"
     },
     "trajectory": {
       "active_boundaries": [

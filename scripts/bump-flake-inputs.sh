@@ -32,7 +32,33 @@ def version_key(tag):
     return tuple(int(part) for part in tag.lstrip("v").split("."))
 
 
+def is_newer_version(candidate, current):
+    a = version_key(candidate)
+    b = version_key(current)
+    width = max(len(a), len(b))
+    return a + (0,) * (width - len(a)) > b + (0,) * (width - len(b))
+
+
 cache = {}
+
+
+def latest_tag_fallback(owner, repo):
+    proc = subprocess.run(
+        ["gh", "api", f"repos/{owner}/{repo}/tags", "--jq", ".[].name"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    best = None
+    for raw in proc.stdout.splitlines():
+        tag = raw.strip()
+        if not tag_re.match(tag):
+            continue
+        if best is None or is_newer_version(tag, best):
+            best = tag
+    return best
 
 
 def latest_release_tag(owner, repo):
@@ -46,6 +72,10 @@ def latest_release_tag(owner, repo):
         check=False,
     )
     if proc.returncode != 0:
+        fallback = latest_tag_fallback(owner, repo)
+        if fallback is not None:
+            cache[key] = fallback
+            return fallback
         err = proc.stderr.strip().splitlines()[:1]
         detail = err[0] if err else f"exit {proc.returncode}"
         print(
@@ -77,7 +107,7 @@ for line in original.splitlines(keepends=True):
         continue
     prefix, owner, repo, current, suffix = match.groups()
     latest = latest_release_tag(owner, repo)
-    if latest and version_key(latest) > version_key(current):
+    if latest and is_newer_version(latest, current):
         line = prefix + latest + suffix + line[match.end():]
         changed = True
         print(f"bump: {owner}/{repo} {current} -> {latest}")

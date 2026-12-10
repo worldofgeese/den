@@ -131,6 +131,16 @@
       "id": "bump-release-tags-manifest-synced",
       "summary": "Synced .manifest.json config_input_hash after config.toml digest update",
       "input_digest": "sha256:badd7c30f9cf6abc8039c07b7072766a68ce943a36b48009fdfb35cd0b14197b"
+    },
+    {
+      "id": "bump-release-tags-review-fixes",
+      "summary": "Addressed PR #236 review feedback: padded version compare, tags fallback, just check wiring, spec drift fix",
+      "input_digest": "sha256:a128eae3819b4b9d37bd057034222b59f4abd81b213256c3c987e60abbed79e5"
+    },
+    {
+      "id": "bump-release-tags-review-fixes-specs-reviewed",
+      "summary": "Recorded fresh spec reviews after PR #236 review fixes",
+      "input_digest": "sha256:90a387a20a98fb659636d506bea4ce952032a09fb59f1ac89cc14de3cc8aa121"
     }
   ],
   "intents": {
@@ -174,22 +184,22 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Updated Nightly bump overview to document release-tag bumping before nix flake update",
-          "reviewed_code_fingerprint": "6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082",
-          "spec_material_hash": "640a50f27b19a0182b39a96670592feb28d8601652edf752f653b03a20780704"
+          "reason": "Replaced hard-coded Neomacs v0.0.20 pin with nightly release-tag wording.",
+          "reviewed_code_fingerprint": "b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4",
+          "spec_material_hash": "9674b30ed9d7d8cf55fb22ea2b8f9a13c4745c5078611a86b4f8d5f301d53bbb"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Updated Nightly bump write boundary to document release-tag bumping in flake.nix and scripts/test_bump_flake_inputs.py",
-          "reviewed_code_fingerprint": "6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082",
-          "spec_material_hash": "25e35d1a00cf3378d95b90c2dafeabb3ec74246242f3fdf01e7a88604d45eed0"
+          "reason": "Documented tag-only fallback in bump_release_tags.",
+          "reviewed_code_fingerprint": "b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4",
+          "spec_material_hash": "82281109101b46a0f5a6be22deeafdc40c2d8d316122af2d9a8093a961a36b2f"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "bump_release_tags uses read-only gh api release lookups with existing DEN_SHEPHERD_TOKEN already documented in SECURITY.md; no new secrets, permissions, or credential paths added",
-          "reviewed_code_fingerprint": "6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082",
+          "reason": "Review fixes add only local test wiring, padded version comparison, and read-only GitHub tags API fallback using existing GH_TOKEN.",
+          "reviewed_code_fingerprint": "b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4",
           "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
         }
       ],
@@ -201,7 +211,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796890615Z"
+      "updated_at": "1796894124Z"
     },
     "trajectory": {
       "active_boundaries": [

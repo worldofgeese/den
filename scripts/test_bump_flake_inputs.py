@@ -68,12 +68,13 @@ class BumpReleaseTagsTest(unittest.TestCase):
 {
   inputs = {
     # Commented URL must stay untouched: "github:DecapodLabs/decapod/v0.164.0"
-    decapod.url = "github:DecapodLabs/decapod/v0.164.0";
+    decapod.url = "github:DecapodLabs/decapod/v0.164.0"; # trailing comment
     pr-reviewer = {
       url = "github:worldofgeese/pr-reviewer/v0.2.8";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     neomacs.url = "github:eval-exec/neomacs/v0.0.21";
+    tag-only.url = "github:org/tag-only/1.2.0";
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixpkgs-nod.url = "github:NixOS/nixpkgs/5d874ac46894c896119bce68e758e9e80bdb28f1";
     nix-on-droid.url = "github:nix-community/nix-on-droid/release-24.05";
@@ -85,18 +86,22 @@ class BumpReleaseTagsTest(unittest.TestCase):
             "repos/DecapodLabs/decapod/releases/latest": (0, "v0.182.9\n", ""),
             "repos/worldofgeese/pr-reviewer/releases/latest": (0, "v0.2.9\n", ""),
             "repos/eval-exec/neomacs/releases/latest": (0, "v0.0.22\n", ""),
+            "repos/org/tag-only/releases/latest": (1, "", "gh: Not Found (HTTP 404)\n"),
+            "repos/org/tag-only/tags": (0, "nightly\nv1.3.0\n1.2.5\n", ""),
         }
         proc, flake_out = self.run_bump_tags(flake_in, responses)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn('# Commented URL must stay untouched: "github:DecapodLabs/decapod/v0.164.0"', flake_out)
-        self.assertIn('decapod.url = "github:DecapodLabs/decapod/v0.182.9";', flake_out)
+        self.assertIn('decapod.url = "github:DecapodLabs/decapod/v0.182.9"; # trailing comment', flake_out)
         self.assertIn('url = "github:worldofgeese/pr-reviewer/v0.2.9";', flake_out)
         self.assertIn('neomacs.url = "github:eval-exec/neomacs/v0.0.22";', flake_out)
+        self.assertIn('tag-only.url = "github:org/tag-only/v1.3.0";', flake_out)
         self.assertIn('nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";', flake_out)
         self.assertIn('nixpkgs-nod.url = "github:NixOS/nixpkgs/5d874ac46894c896119bce68e758e9e80bdb28f1";', flake_out)
         self.assertIn('nix-on-droid.url = "github:nix-community/nix-on-droid/release-24.05";', flake_out)
         self.assertIn('rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";', flake_out)
         self.assertIn("bump: worldofgeese/pr-reviewer v0.2.8 -> v0.2.9", proc.stdout)
+        self.assertIn("bump: org/tag-only 1.2.0 -> v1.3.0", proc.stdout)
 
     def test_never_downgrades_or_applies_invalid_or_failed_tags(self) -> None:
         flake_in = """\
@@ -106,6 +111,8 @@ class BumpReleaseTagsTest(unittest.TestCase):
     bad-tag.url = "github:org/bad/v1.0.0";
     api-fail.url = "github:org/fail/v1.0.0";
     same.url = "github:org/same/v1.2.3";
+    padded-same.url = "github:org/padded/v0.164";
+    mixed-prefix-same.url = "github:org/mixed/1.2.3";
   };
 }
 """
@@ -113,7 +120,10 @@ class BumpReleaseTagsTest(unittest.TestCase):
             "repos/org/newer/releases/latest": (0, "v1.9.9\n", ""),
             "repos/org/bad/releases/latest": (0, "nightly-2026\n", ""),
             "repos/org/fail/releases/latest": (1, "", "gh: Not Found (HTTP 404)\n"),
+            "repos/org/fail/tags": (1, "", "gh: Not Found (HTTP 404)\n"),
             "repos/org/same/releases/latest": (0, "v1.2.3\n", ""),
+            "repos/org/padded/releases/latest": (0, "v0.164.0\n", ""),
+            "repos/org/mixed/releases/latest": (0, "v1.2.3\n", ""),
         }
         proc, flake_out = self.run_bump_tags(flake_in, responses)
         self.assertEqual(proc.returncode, 0, proc.stderr)

@@ -507,7 +507,8 @@ were reverted, and the module is again the one of 040a18b.
   `scripts/bump-flake-inputs.sh` at 01:17 UTC with `DEN_SHEPHERD_TOKEN`.
   Before `nix flake update`, `bump_release_tags` scans `flake.nix` for
   non-comment GitHub URLs pinned to a numeric release tag (`v?X.Y(.Z)*`) and
-  queries `repos/<owner>/<repo>/releases/latest` through `gh api`. If a
+  queries `repos/<owner>/<repo>/releases/latest` through `gh api` (with a
+  fallback to `repos/<owner>/<repo>/tags` for tag-only repositories). If a
   repository publishes a newer release tag, the script advances that URL in
   `flake.nix` and never downgrades. Branch pins, commit SHA pins, and
   non-GitHub URLs stay untouched. The script writes only the branch
@@ -626,7 +627,7 @@ ownership that is easy to break:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `6979abf97820bcf0136a9e2e0fb7d3a7e53b948cef3063f1453aedd9b5c0f082`
+- Repository signal fingerprint: `b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

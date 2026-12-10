@@ -116,6 +116,11 @@
       "id": "bump-v183-topgrade-ci-approved",
       "summary": "Approved plan state",
       "input_digest": "sha256:7ed38e98b5e5303a79810bba184248483fb9ae295eba4ce14c9deb0e3ec194bc"
+    },
+    {
+      "id": "bump-v183-topgrade-ci-reconciled",
+      "summary": "Reconciled reviewed_sources_digest",
+      "input_digest": "sha256:31ca5002347c08446d520e8c53925312f2cc47c839dfbb6a23072972c85e2959"
     }
   ],
   "intents": {

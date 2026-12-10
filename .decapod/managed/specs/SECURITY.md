@@ -213,7 +213,7 @@ Describe the security primitives and security controls implemented in this repos
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `9c2a69123f8d7f60c9bb852d4da64abbb1ce903052af03f4e8130daf62afd67b`
+- Repository signal fingerprint: `242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -253,24 +253,31 @@ validate() {
   GITHUB_ACTIONS=true CI=true DECAPOD_VALIDATE_SKIP_GIT_GATES=1 CHANGE_EVENT=pull_request \
     CHANGE_BASE="$base" CHANGE_HEAD="$(git rev-parse HEAD)" decapod validate --refresh-specs
 }
-# Each refresh writes its time into the manifest. The drift check compares
-# without that time and without the governance records, as
-# decapod-validate.yml and scripts/decapod-validate-ci.sh do.
+# Each refresh writes its time into the manifest (Decapod <= 0.164). Later
+# releases may remove .manifest.json altogether, so normalize it only when
+# present in both HEAD and the working tree, as decapod-validate.yml and
+# scripts/decapod-validate-ci.sh do.
 manifest=".decapod/managed/specs/.manifest.json"
 no_drift() {
-  local committed
-  committed="$(git show "HEAD:${manifest}" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)"
-  if [[ -n "$committed" ]]; then
-    sed -i.bak "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"${committed}\"/" "$manifest"
-    rm -f "$manifest.bak"
+  if git cat-file -e "HEAD:${manifest}" 2>/dev/null && [[ -f "$manifest" ]]; then
+    local committed
+    committed="$(git show "HEAD:${manifest}" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)"
+    if [[ -n "$committed" ]]; then
+      sed -i.bak "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"${committed}\"/" "$manifest"
+      rm -f "$manifest.bak"
+    fi
   fi
   git diff --quiet -- . ':!.decapod/governance/' ':!.decapod/governance.json'
 }
 validate
 # validate refreshes the specs. After a new Decapod, the entrypoints from init
-# and the Dockerfile.decapod from validate also change. The bump commits them.
+# (.gitignore, README.md, AGENTS/CLAUDE/CODEX/GEMINI.md) and Dockerfile.decapod
+# may also change, and files under .decapod/managed may be added or removed.
 if ! no_drift; then
-  git add .decapod/managed AGENTS.md CLAUDE.md CODEX.md GEMINI.md
+  git add -A -- .decapod/managed
+  for f in AGENTS.md CLAUDE.md CODEX.md GEMINI.md .gitignore README.md Dockerfile.decapod; do
+    [[ -e "$f" ]] && git add -- "$f"
+  done
   git commit -q --amend --no-edit
   validate
   if ! no_drift; then

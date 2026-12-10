@@ -111,6 +111,11 @@
       "id": "bump-v183-topgrade-ci-governed",
       "summary": "Approved plan and recorded living spec reviews",
       "input_digest": "sha256:5f07c4bfa60745c3ecfc252efe921591a782abfdfce8f8a16dd249c691c6b079"
+    },
+    {
+      "id": "bump-v183-topgrade-ci-approved",
+      "summary": "Approved plan state",
+      "input_digest": "sha256:7ed38e98b5e5303a79810bba184248483fb9ae295eba4ce14c9deb0e3ec194bc"
     }
   ],
   "intents": {
@@ -173,7 +178,7 @@
           "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
         }
       ],
-      "state": "DRAFT",
+      "state": "APPROVED",
       "stop_conditions": [],
       "title": "Fix bump-flake-inputs for Decapod v0.183+ and add M-02877 topgrade command CI tests",
       "todo_ids": [
@@ -181,7 +186,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796914385Z"
+      "updated_at": "1796914682Z"
     },
     "trajectory": {
       "active_boundaries": [

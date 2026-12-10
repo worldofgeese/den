@@ -121,6 +121,11 @@
       "id": "bump-v183-topgrade-ci-reconciled",
       "summary": "Reconciled reviewed_sources_digest",
       "input_digest": "sha256:31ca5002347c08446d520e8c53925312f2cc47c839dfbb6a23072972c85e2959"
+    },
+    {
+      "id": "chk-manifest",
+      "summary": "Commit refreshed .manifest.json with updated config_input_hash",
+      "input_digest": "sha256:e18f968f3b31ad989d93d9594eb115c8aca96c6359850b8976f80cb03737a7f0"
     }
   ],
   "intents": {

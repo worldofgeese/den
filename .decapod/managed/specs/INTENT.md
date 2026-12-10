@@ -223,11 +223,19 @@ These declarations select authoring and proof obligations; they do not attest im
 
 <!-- decapod:declared-capabilities:end -->
 
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Tracked significant codebase files: 44 across `.beads/` (1), `.dagger/` (12), `.github/` (5), `README.md/` (1), `docs/` (2), `modules/` (2), `scripts/` (20), `terraform/` (1)
+- Core modules: 0 | Workflows: 5 | Integration targets: 0
+<!-- decapod:codebase-contract:end -->
+
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269`
+- Repository signal fingerprint: `a905118e2979af4953d4b913826f68b729f323440c437ba908af7d3fe148b5f2`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

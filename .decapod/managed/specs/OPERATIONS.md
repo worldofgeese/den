@@ -2140,17 +2140,63 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-11-13 it changed 7 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-10 it changed 53 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `decapod` | fc1e2b9 (2026-11-12) | 6f1d2a3 (2026-11-13) |
-| `den` | a66a778 (2026-11-11) | cbe76f2 (2026-11-12) |
-| `devenv` | 215e857 (2026-11-11) | 9eaaab8 (2026-11-12) |
-| `llm-agents` | 1156328 (2026-11-12) | 860075d (2026-11-13) |
-| `nixarchy` | a4757e4 (2026-11-12) | b08ff2f (2026-11-13) |
-| `nixpkgs_7` | 9397dcb (2026-11-11) | 2074cc6 (2026-11-12) |
-| `rust-overlay_3` | d1e30fd (2026-11-12) | 8bbfc85 (2026-11-12) |
+| `ai-mirror` | 4d108e3 (2026-11-03) | 3a514e1 (2026-12-03) |
+| `ai-mirror_2` | 4d108e3 (2026-11-03) | 3a514e1 (2026-12-03) |
+| `bun2nix` | b8243c1 (2026-11-20) | 3dd3c33 (2026-12-01) |
+| `darwin` | 594c680 (2026-11-27) | 6aeca6d (2026-12-10) |
+| `decapod` | v0.164.0 (2c631de, 2026-11-23) | v0.183.0 (2417fee, 2026-12-10) |
+| `den` | e52998a (2026-11-30) | 69269f9 (2026-12-10) |
+| `devenv` | 20c3e81 (2026-11-30) | a5351a4 (2026-12-10) |
+| `doomemacs` | 6d98984 (2026-11-26) | 412f6a9 (2026-12-09) |
+| `doomemacs-modules` | f054be8 (2026-11-04) | e32ae69 (2026-12-09) |
+| `emacs-overlay` | e13c4a6 (2026-11-30) | 2fa5417 (2026-12-09) |
+| `ewm` | 3e836e8 (2026-11-29) | 42898be (2026-12-10) |
+| `flake-parts_2` | ea2630b (2026-11-01) | 63bf28d (2026-12-01) |
+| `flake-parts_3` | ea2630b (2026-11-01) | 63bf28d (2026-12-01) |
+| `ghostty` | 22d1317 (2026-08-06) | 108cacb (2026-11-11) |
+| `gliff` | v0.4.3 (9d93732, 2026-11-12) | v0.5.0 (64fd0fe, 2026-12-07) |
+| `gliff_2` | v0.4.3 (9d93732, 2026-11-12) | v0.5.0 (64fd0fe, 2026-12-07) |
+| `helium` | e78a6de (2026-11-26) | 8d7d83c (2026-12-10) |
+| `home-manager` | 8773bc1 (2026-11-30) | 24e60be (2026-12-09) |
+| `home-manager_10` | a1293da (2026-11-15) | 84b10ba (2026-11-30) |
+| `home-manager_3` | c5bd0dc (2026-11-29) | 84b10ba (2026-11-30) |
+| `home-manager_6` | a1293da (2026-11-15) | 84b10ba (2026-11-30) |
+| `home-manager_7` | c5bd0dc (2026-11-29) | 84b10ba (2026-11-30) |
+| `llm-agents` | e9bd839 (2026-11-30) | e641f80 (2026-12-10) |
+| `mcp-servers-nix` | 1e66869 (2026-11-29) | ef44673 (2026-12-09) |
+| `mcp-servers-nix_2` | 1e66869 (2026-11-29) | ef44673 (2026-12-09) |
+| `microvm` | 430a46d (2026-11-21) | b3d2fae (2026-12-01) |
+| `microvm_2` | 430a46d (2026-11-21) | b3d2fae (2026-12-01) |
+| `neomacs` | v0.0.21 (7b3fa9d, 2026-11-22) | v0.0.22 (7bde082, 2026-12-06) |
+| `nix-doom-emacs-unstraightened` | a33914c (2026-11-30) | 16ff405 (2026-12-09) |
+| `nixarchy` | bd2fcbb (2026-11-30) | 9b130d2 (2026-12-10) |
+| `nixarchy-folio` | bd2fcbb (2026-11-30) | 9b130d2 (2026-12-10) |
+| `nixarchy-herdr` | c16db87 (2026-11-17) | 7963182 (2026-12-10) |
+| `nixarchy-herdr_2` | c16db87 (2026-11-17) | 7963182 (2026-12-10) |
+| `nixarchy-microvm` | 61610c6 (2026-11-17) | d6cf20d (2026-12-10) |
+| `nixarchy-microvm_2` | 61610c6 (2026-11-17) | d6cf20d (2026-12-10) |
+| `nixarchy-omatheme` | 51fb129 (2026-10-20) | b584e28 (2026-12-05) |
+| `nixarchy-omatheme_2` | 51fb129 (2026-10-20) | b584e28 (2026-12-05) |
+| `nixarchy-voice` | 2bcba43 (2026-11-03) | d303804 (2026-12-09) |
+| `nixarchy-voice_2` | 2bcba43 (2026-11-03) | d303804 (2026-12-09) |
+| `nixpkgs-lib` | 7851ba6 (2026-11-01) | 052e13f (2026-11-29) |
+| `nixpkgs-python315` | d947996 (2026-11-29) | 9215894 (2026-12-08) |
+| `nixpkgs_2` | d947996 (2026-11-29) | 81aaf40 (2026-12-05) |
+| `nixpkgs_6` | e713fda (2026-11-29) | f13cc22 (2026-12-06) |
+| `nixpkgs_8` | d947996 (2026-11-29) | 9215894 (2026-12-08) |
+| `omarchroma` | 7048180 (2026-09-28) | 195269b (2026-12-01) |
+| `omarchroma_2` | 7048180 (2026-09-28) | 195269b (2026-12-01) |
+| `omarchy` | 745271c (2026-11-26) | v4.6.0 (1b37ae9, 2026-12-04) |
+| `omarchy_2` | 745271c (2026-11-26) | v4.6.0 (1b37ae9, 2026-12-04) |
+| `pr-reviewer` | v0.2.8 (9fdf91b, 2026-11-13) | v0.2.9 (dbbe942, 2026-12-09) |
+| `rust-overlay_3` | b444040 (2026-11-30) | 0e754f1 (2026-12-09) |
+| `treefmt-nix_2` | 36bb248 (2026-11-28) | (removed) |
+| `zen-browser` | 6c4d107 (2026-11-25) | 07fce4a (2026-12-08) |
+| `zen-browser_2` | 6c4d107 (2026-11-25) | 07fce4a (2026-12-08) |
 
 ## Limited NAS Recovery Evidence
 
@@ -2302,11 +2348,18 @@ To verify after a system deploy or USB replug:
   `env -i PATH=/bin:/usr/bin "$(dirname "$(dirname "$(readlink -f /etc/udev/rules.d/85-tlp.rules)")")/tlp-usb-udev" usb /devices/pci0000:00/0000:00:14.0/usb1/1-5`
   (expect zero `command not found` errors).
 
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Operational/deployment/workflow surfaces (6): `.github/workflows/bump.yml`, `.github/workflows/dagger.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/eval-targets.yml`, `.github/workflows/shepherd.yml`, `flake.nix`
+<!-- decapod:codebase-contract:end -->
+
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269`
+- Repository signal fingerprint: `a905118e2979af4953d4b913826f68b729f323440c437ba908af7d3fe148b5f2`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

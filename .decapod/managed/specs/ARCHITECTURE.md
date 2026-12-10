@@ -809,11 +809,20 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 `scripts/fleet-maintenance/mother_checkpoint.py` is the caller for the limited checkpoint. It holds a local lock and keeps a private journal. It compares the approved Zerobyte binding before a backup request. The binding hash covers the disabled Zerobyte job's cron, so openclaw-config `marble/city/assets/zerobyte-schedules.json` pins that cron (`"pinnedCron": "0 3 * * *"`) and the schedule stagger does not move it. On 2026-11-30 the stagger moved it and the next checkpoint failed. It requires a new snapshot and an independent native restore before cleanup. Its failure path preserves the incomplete state for review instead of replaying an uncertain request. A systemd user timer on loving-kypris starts the caller through a Swamp workflow at 00:30 UTC each day. Swamp records each run. The design does not use `swamp serve`, because that server can run shell behaviors for any local client. After each verified run, loving-kypris refreshes a heartbeat file on paphos through a restricted key. `paphos-health-check` alerts when the heartbeat is absent or older than 36 hours.
 
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Core modules (0): none detected
+- Plugin/extension modules (0): none detected
+- Build manifests (2): `.dagger/modules/ci/go.mod`, `flake.nix`
+<!-- decapod:codebase-contract:end -->
+
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `242df2b7cf533e09be68e472c86aab24a1fd18f3b59111518ffd18d59adb7269`
+- Repository signal fingerprint: `a905118e2979af4953d4b913826f68b729f323440c437ba908af7d3fe148b5f2`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

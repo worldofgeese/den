@@ -41,6 +41,10 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 writeFileSync(process.env.TRACE, JSON.stringify(process.argv.slice(2)));
+if (process.env.ENV_TRACE) {
+  const gitConfig = Object.keys(process.env).filter((k) => k.startsWith('GIT_CONFIG_')).sort();
+  writeFileSync(process.env.ENV_TRACE, JSON.stringify(gitConfig));
+}
 for (const root of JSON.parse(process.env.MUTATE_ROOTS)) {
   const skill = join(root, 'fixture');
   rmSync(skill, { recursive: true, force: true });
@@ -82,7 +86,7 @@ class AgentSkillsTest(unittest.TestCase):
     def run_update(self, *, use_npx=False, invalid_inventory=False,
                    blocked_backup=False, update_exit=0, use_xdg=True,
                    overlap_backup=False, relative_state=False, update_report="",
-                   lock_content=DEFAULT_LOCK):
+                   lock_content=DEFAULT_LOCK, extra_env=None):
         self.assertTrue(self.settings["command"], "Topgrade must use a guarded Agent skills step")
         with tempfile.TemporaryDirectory(prefix="agent-skills-test-") as work:
             root = Path(work)
@@ -143,11 +147,13 @@ class AgentSkillsTest(unittest.TestCase):
             npx.chmod(0o755)
 
             trace = root / "trace"
+            env_trace = root / "env-trace"
             npx_trace = root / "npx-trace"
             env = os.environ | {
                 "HOME": str(home),
                 "PATH": str(bin_dir),
                 "TRACE": str(trace),
+                "ENV_TRACE": str(env_trace),
                 "NPX_TRACE": str(npx_trace),
                 "PACKAGE_BIN": str(package / "bin"),
                 "AGENT_ROOTS": json.dumps([str(canonical), str(agent), str(real_agent), str(root / "absent")]),
@@ -156,6 +162,8 @@ class AgentSkillsTest(unittest.TestCase):
                 "UPDATE_EXIT": str(update_exit),
                 "UPDATE_REPORT": update_report,
             }
+            if extra_env:
+                env.update(extra_env)
             if use_xdg:
                 env["XDG_STATE_HOME"] = "relative-state" if relative_state else str(state)
             else:
@@ -189,6 +197,7 @@ class AgentSkillsTest(unittest.TestCase):
             return {
                 "result": result,
                 "trace": json.loads(trace.read_text()) if trace.exists() else None,
+                "git_config_env": json.loads(env_trace.read_text()) if env_trace.exists() else None,
                 "npx": npx_trace.read_text() if npx_trace.exists() else None,
                 "saved": saved,
                 "saved_lock": saved_lock,
@@ -318,6 +327,23 @@ class AgentSkillsTest(unittest.TestCase):
         outcome = self.run_update(update_report="current")
         self.assertEqual(outcome["result"].returncode, 0, outcome["result"].stderr)
         self.assertIn("All global skills are up to date", outcome["result"].stdout)
+
+    def test_ambient_git_config_overrides_are_stripped(self):
+        ambient = {
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.fsmonitor",
+            "GIT_CONFIG_VALUE_0": "false",
+            "GIT_CONFIG_GLOBAL": "/tmp/custom-gitconfig",
+            "GIT_CONFIG_NOSYSTEM": "1",
+        }
+        for use_npx in (False, True):
+            with self.subTest(use_npx=use_npx):
+                outcome = self.run_update(use_npx=use_npx, extra_env=ambient)
+                self.assertEqual(outcome["result"].returncode, 0, outcome["result"].stderr)
+                self.assertEqual(
+                    outcome["git_config_env"],
+                    ["GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM"],
+                )
 
 
 if __name__ == "__main__":

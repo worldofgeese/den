@@ -23,8 +23,21 @@ async function findExecutable(name) {
   return null;
 }
 
+function sanitizedEnv(env = process.env) {
+  const clean = {};
+  for (const [key, value] of Object.entries(env)) {
+    if (key === 'GIT_CONFIG_COUNT' ||
+        key.startsWith('GIT_CONFIG_KEY_') ||
+        key.startsWith('GIT_CONFIG_VALUE_')) {
+      continue;
+    }
+    clean[key] = value;
+  }
+  return clean;
+}
+
 function run(command, args) {
-  const result = spawnSync(command, args, { stdio: 'inherit' });
+  const result = spawnSync(command, args, { stdio: 'inherit', env: sanitizedEnv() });
   if (result.error) throw result.error;
   if (result.signal) {
     console.error(`Agent skills updater stopped by ${result.signal}.`);
@@ -39,6 +52,7 @@ async function updateSkills(executable, unchecked) {
   }
   const child = spawn(executable, ['update', '--global', '--yes'], {
     stdio: ['inherit', 'pipe', 'pipe'],
+    env: sanitizedEnv(),
   });
   let reportedFailure = unchecked.length > 0;
   const deferredSuccess = [];

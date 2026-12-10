@@ -326,6 +326,10 @@ It reports a skipped source check or update as a failure.
 `scripts/topgrade-agent-skills.mjs` replaces the built-in agent skills step.
 It inventories global skill roots through the installed skills package and
 backs up each existing resolved root and the active global lock before updating.
+It also strips ambient `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_*`, and
+`GIT_CONFIG_VALUE_*` environment variables before spawning `npx` or `skills` so
+`simple-git` does not reject injected `core.fsmonitor` overrides from agent
+shells, while preserving other git config variables such as `GIT_CONFIG_GLOBAL`.
 The private backups preserve nested symlinks as links, not their targets.
 The updater may still replace live local edits; the snapshots make them
 recoverable. Inventory, backup, or overlapping backup-path failures stop the
@@ -535,7 +539,17 @@ topgrade must finish without input. Steps that would ask for a password or
 duplicate a managed updater are disabled in `modules/M-02877/dktaohan.nix`:
 `system` (macOS `softwareupdate` needs an admin password; Jamf and Nudge own
 OS updates), `microsoft_office` (Intune-managed AutoUpdate), the VS Code,
-Insiders and Cursor extension steps (the editors self-update), and `tailscale`.
+Insiders and Cursor extension steps (the editors self-update), `tailscale`,
+and `skills`.
+
+The built-in `skills` step is replaced by a custom `Skills` command that unsets
+`GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_*`, and `GIT_CONFIG_VALUE_*` (preserving
+other `GIT_CONFIG_*` variables) before calling
+`npx --yes skills update --global --yes`, so ambient `core.fsmonitor` overrides
+from agent shells do not break `simple-git`. M-02877 uses the direct CLI rather
+than `scripts/topgrade-agent-skills.mjs` because it keeps user-authored local
+skills (`sourceType: "local"`) that the guarded updater treats as uncheckable
+errors.
 
 topgrade 17.15.0 adds the `tailscale` step, which runs `sudo tailscale update`.
 M-02877 uses the standalone Tailscale app (`io.tailscale.ipn.macsys`). On that
@@ -799,7 +813,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `b8fd32ceb6b30785fea61590da9ad5fd08c2661b479bd20bd375752643bb23e4`
+- Repository signal fingerprint: `9c2a69123f8d7f60c9bb852d4da64abbb1ce903052af03f4e8130daf62afd67b`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

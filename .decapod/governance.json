@@ -131,6 +131,11 @@
       "id": "reconcile-digest-2",
       "summary": "Reconcile reviewed_sources_digest in .decapod/config.toml after test_topgrade_agent_skills.py update",
       "input_digest": "sha256:920a2fc8a240c6faa58fed7317bc797bb61e40d4cfc7f6df59863f28e5c91f04"
+    },
+    {
+      "id": "spec-reviews-2",
+      "summary": "Re-record living spec reviews for ARCHITECTURE.md, INTERFACES.md, and SECURITY.md after pr-reviewer fixes",
+      "input_digest": "sha256:da8082a3b051776ced6a441f5fd3273e771c6df16311afb280235f82bb11971e"
     }
   ],
   "intents": {
@@ -174,9 +179,9 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documented GIT_CONFIG_* sanitization in scripts/topgrade-agent-skills.mjs and M-02877 custom Skills command.",
-          "reviewed_code_fingerprint": "a7b01edee721dabf640dd5e6f518b759c255bd66f4162ea97299c36df41e1ad4",
-          "spec_material_hash": "e50d446d5596264bcba776ed93654f38fb320758da97339cd343deee4404382b"
+          "reason": "Moved M-02877 Skills documentation to the M-02877 section and matched narrowed GIT_CONFIG_COUNT/KEY_*/VALUE_* stripping semantics.",
+          "reviewed_code_fingerprint": "9c2a69123f8d7f60c9bb852d4da64abbb1ce903052af03f4e8130daf62afd67b",
+          "spec_material_hash": "950fd82f733b55998b548da5fb42713c27a2fa85b6ba51900317da5efeadcfeb"
         },
         {
           "disposition": "unchanged_with_reason",
@@ -201,7 +206,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796898168Z"
+      "updated_at": "1796909710Z"
     },
     "trajectory": {
       "active_boundaries": [

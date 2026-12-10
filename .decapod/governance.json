@@ -116,6 +116,11 @@
       "id": "cp-3",
       "summary": "Record spec reviews for ARCHITECTURE, INTERFACES, and SECURITY",
       "input_digest": "sha256:e73df2d014367176110c924265b68c3f33255f53880aa6937b24de31f76de97c"
+    },
+    {
+      "id": "cp-4",
+      "summary": "Reconcile reviewed_sources_digest in config.toml and refresh specs",
+      "input_digest": "sha256:2673d58dcf9a9a3d1c8df01888bc39f77d2eb40e85c7def6e6b130914bc06cc6"
     }
   ],
   "intents": {

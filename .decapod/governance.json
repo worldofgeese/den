@@ -136,6 +136,11 @@
       "id": "spec-reviews-2",
       "summary": "Re-record living spec reviews for ARCHITECTURE.md, INTERFACES.md, and SECURITY.md after pr-reviewer fixes",
       "input_digest": "sha256:da8082a3b051776ced6a441f5fd3273e771c6df16311afb280235f82bb11971e"
+    },
+    {
+      "id": "spec-reviews-3",
+      "summary": "Record INTERFACES.md and SECURITY.md spec reviews after pr-reviewer fixes",
+      "input_digest": "sha256:3533ae5a166e272a7dbc5dc040a7314bc6e1e701d5b20854c872dc48292a7187"
     }
   ],
   "intents": {
@@ -186,15 +191,15 @@
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "No CLI, flake output, or host interface signatures changed; skills updater keeps the same topgrade entrypoints.",
-          "reviewed_code_fingerprint": "a7b01edee721dabf640dd5e6f518b759c255bd66f4162ea97299c36df41e1ad4",
+          "reason": "No CLI, flake output, or host interface signatures changed; narrowing M-02877 env stripping preserves existing entrypoints.",
+          "reviewed_code_fingerprint": "9c2a69123f8d7f60c9bb852d4da64abbb1ce903052af03f4e8130daf62afd67b",
           "spec_material_hash": "82281109101b46a0f5a6be22deeafdc40c2d8d316122af2d9a8093a961a36b2f"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Stripping ambient GIT_CONFIG_* variables narrows child process env and does not weaken trust boundaries or credentials.",
-          "reviewed_code_fingerprint": "a7b01edee721dabf640dd5e6f518b759c255bd66f4162ea97299c36df41e1ad4",
+          "reason": "Narrowing env stripping to GIT_CONFIG_COUNT/KEY_*/VALUE_* preserves GIT_CONFIG_GLOBAL/NOSYSTEM without weakening trust boundaries.",
+          "reviewed_code_fingerprint": "9c2a69123f8d7f60c9bb852d4da64abbb1ce903052af03f4e8130daf62afd67b",
           "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
         }
       ],
@@ -206,7 +211,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796909710Z"
+      "updated_at": "1796910040Z"
     },
     "trajectory": {
       "active_boundaries": [

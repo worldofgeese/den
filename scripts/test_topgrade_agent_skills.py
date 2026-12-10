@@ -86,7 +86,7 @@ class AgentSkillsTest(unittest.TestCase):
     def run_update(self, *, use_npx=False, invalid_inventory=False,
                    blocked_backup=False, update_exit=0, use_xdg=True,
                    overlap_backup=False, relative_state=False, update_report="",
-                   lock_content=DEFAULT_LOCK, extra_env=None):
+                   lock_content=DEFAULT_LOCK, extra_env=None, extra_args=()):
         self.assertTrue(self.settings["command"], "Topgrade must use a guarded Agent skills step")
         with tempfile.TemporaryDirectory(prefix="agent-skills-test-") as work:
             root = Path(work)
@@ -171,7 +171,7 @@ class AgentSkillsTest(unittest.TestCase):
             if invalid_inventory:
                 env["INVALID_INVENTORY"] = str(invalid_inventory)
             result = subprocess.run(
-                shlex.split(self.settings["command"]),
+                shlex.split(self.settings["command"]) + list(extra_args),
                 capture_output=True,
                 text=True,
                 env=env,
@@ -344,6 +344,40 @@ class AgentSkillsTest(unittest.TestCase):
                     outcome["git_config_env"],
                     ["GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM"],
                 )
+
+    def test_allow_unchecked_permits_local_skills_but_still_fails_real_errors(self):
+        lock = json.dumps({"version": 3, "skills": {
+            "checked": {"sourceType": "github", "skillPath": "SKILL.md", "skillFolderHash": "abc"},
+            "local-only": {"sourceType": "local", "source": "/tmp/local-only"},
+        }})
+        for use_npx in (False, True):
+            with self.subTest(use_npx=use_npx):
+                outcome = self.run_update(
+                    use_npx=use_npx,
+                    lock_content=lock,
+                    update_report="uncheckable",
+                    extra_args=("--allow-unchecked",),
+                )
+                self.assertEqual(outcome["result"].returncode, 0, outcome["result"].stderr)
+                self.assertIn("local-only", outcome["result"].stderr)
+                self.assertEqual(outcome["saved_lock"], lock)
+                self.assertEqual(outcome["current"], "updated")
+
+        for report in ("source", "target", "warning"):
+            with self.subTest(report=report):
+                outcome = self.run_update(
+                    lock_content=lock,
+                    update_report=report,
+                    extra_args=("--allow-unchecked",),
+                )
+                self.assertNotEqual(outcome["result"].returncode, 0)
+                self.assertIn("reported failure", outcome["result"].stderr)
+
+    def test_unknown_flag_fails_before_updating(self):
+        outcome = self.run_update(extra_args=("--unknown-flag",))
+        self.assertNotEqual(outcome["result"].returncode, 0)
+        self.assertIn("Unknown argument", outcome["result"].stderr)
+        self.assertIsNone(outcome["trace"])
 
 
 if __name__ == "__main__":

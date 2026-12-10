@@ -516,13 +516,16 @@ were reverted, and the module is again the one of 040a18b.
   `flake.lock`, the renewed `reviewed_sources_digest`, the section "Flake
   Input Updates" of OPERATIONS.md, and the spec refresh of `decapod validate`.
   `scripts/test_bump_flake_inputs.py` tests `scripts/bump-flake-inputs.sh
-  --bump-tags-only` with a stubbed `gh` binary. When the update moves the
-  Decapod of `flake.lock` to a new release, the bump installs it. Then it
-  writes `AGENTS.md`, `CLAUDE.md`, `CODEX.md` and `GEMINI.md` again with
+  --bump-tags-only` with a stubbed `gh` binary and `--normalize-manifests-only`
+  across both `.decapod/managed/.manifest.json` (Decapod 0.183+), legacy
+  `.decapod/managed/specs/.manifest.json`, and absent manifest paths. When the
+  update moves the Decapod of `flake.lock` to a new release, the bump installs
+  it. Then it writes `AGENTS.md`, `CLAUDE.md`, `CODEX.md`, `GEMINI.md`,
+  `.gitignore`, and `README.md` again with
   `decapod init with --all --force --no-specs --no-ci`, as
   `just decapod-refresh` does, and it keeps `.decapod/config.toml`. Then
-  validate writes the release into `.decapod/managed/Dockerfile.decapod` and
-  the manifest. Since Decapod 0.125.0, validate does not overwrite the
+  validate refreshes `.decapod/managed/` (including `Dockerfile.decapod` and
+  `.manifest.json`). Since Decapod 0.125.0, validate does not overwrite the
   entrypoints of an older release.
   So the bumps of 2026-11-04 (0.125.0) and 2026-11-05 (0.126.3) kept the old
   header, and the entrypoint check failed. CI installs the
@@ -635,7 +638,7 @@ ownership that is easy to break:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `a905118e2979af4953d4b913826f68b729f323440c437ba908af7d3fe148b5f2`
+- Repository signal fingerprint: `037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -150,58 +150,17 @@ class M02877TopgradeConfigTest(unittest.TestCase):
         )
         cls.settings = json.loads(result.stdout)
 
-    def test_skills_step_is_disabled_and_replaced_by_custom_command(self):
+    def test_skills_step_is_disabled_and_replaced_by_guarded_updater(self):
         self.assertIn("skills", self.settings["disabled"])
-        self.assertIn("skills update --global --yes", self.settings["skillsCommand"])
+        tokens = shlex.split(self.settings["skillsCommand"])
+        self.assertEqual(tokens[0], "node")
+        self.assertTrue(tokens[1].endswith("topgrade-agent-skills.mjs"), tokens)
+        self.assertEqual(tokens[2:], ["--allow-unchecked"])
 
     def test_all_m02877_commands_pass_bash_syntax_check(self):
         for cmd in self.settings["allCommands"]:
             result = subprocess.run(["bash", "-n", "-c", cmd], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, f"bash -n failed for {cmd!r}: {result.stderr}")
-
-    def test_m02877_skills_command_strips_only_indexed_git_config_overrides(self):
-        import stat
-        import tempfile
-
-        with tempfile.TemporaryDirectory(prefix="m02877-skills-cmd-") as tmp:
-            bin_dir = Path(tmp) / "bin"
-            bin_dir.mkdir()
-            npx_stub = bin_dir / "npx"
-            npx_stub.write_text(
-                "#!/usr/bin/env python3\n"
-                "import json, os, sys\n"
-                "print(json.dumps({\n"
-                "    'argv': sys.argv[1:],\n"
-                "    'git_config': {k: v for k, v in os.environ.items() if k.startswith('GIT_CONFIG')},\n"
-                "}))\n"
-            )
-            npx_stub.chmod(npx_stub.stat().st_mode | stat.S_IXUSR)
-            env = {
-                "PATH": f"{bin_dir}:{os.environ.get('PATH', '')}",
-                "GIT_CONFIG_COUNT": "2",
-                "GIT_CONFIG_KEY_0": "core.fsmonitor",
-                "GIT_CONFIG_VALUE_0": "false",
-                "GIT_CONFIG_KEY_1": "safe.bareRepository",
-                "GIT_CONFIG_VALUE_1": "explicit",
-                "GIT_CONFIG_GLOBAL": "/tmp/custom-gitconfig",
-                "GIT_CONFIG_NOSYSTEM": "1",
-            }
-            proc = subprocess.run(
-                ["bash", "-c", self.settings["skillsCommand"]],
-                env=env,
-                capture_output=True,
-                text=True,
-                check=True,
-            )
-            payload = json.loads(proc.stdout)
-            self.assertEqual(payload["argv"], ["--yes", "skills", "update", "--global", "--yes"])
-            self.assertEqual(
-                payload["git_config"],
-                {
-                    "GIT_CONFIG_GLOBAL": "/tmp/custom-gitconfig",
-                    "GIT_CONFIG_NOSYSTEM": "1",
-                },
-            )
 
 
 if __name__ == "__main__":

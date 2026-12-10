@@ -46,7 +46,7 @@ function run(command, args) {
   return result.status ?? 1;
 }
 
-async function updateSkills(executable, unchecked) {
+async function updateSkills(executable, unchecked, { allowUnchecked = false } = {}) {
   if (unchecked.length) {
     console.error(`Agent skills cannot be checked automatically: ${unchecked.map((name) => JSON.stringify(name)).join(', ')}`);
   }
@@ -54,7 +54,7 @@ async function updateSkills(executable, unchecked) {
     stdio: ['inherit', 'pipe', 'pipe'],
     env: sanitizedEnv(),
   });
-  let reportedFailure = unchecked.length > 0;
+  let reportedFailure = !allowUnchecked && unchecked.length > 0;
   const deferredSuccess = [];
   function relay(input, output) {
     let pending = '';
@@ -62,8 +62,9 @@ async function updateSkills(executable, unchecked) {
     let scanner;
     function forward(line) {
       const plain = stripVTControlCharacters(line).trim();
+      const uncheckableLine = /^\d+ skill\(s\) cannot be checked automatically:$/.test(plain);
       if (plain.startsWith('\u2717 ') || plain.startsWith('Warning:') ||
-          /^\d+ skill\(s\) cannot be checked automatically:$/.test(plain)) {
+          (!allowUnchecked && uncheckableLine)) {
         reportedFailure = true;
       }
       if (plain === '\u2713 All global skills are up to date') {
@@ -227,19 +228,35 @@ async function backupSkills(executable) {
   return manifest.lock ? uncheckedSkills(join(backup, manifest.lock.snapshot)) : [];
 }
 
+function parseArgs(argv) {
+  let allowUnchecked = false;
+  let fromNpx = false;
+  for (const arg of argv) {
+    if (arg === '--allow-unchecked') {
+      allowUnchecked = true;
+    } else if (arg === '--npx') {
+      fromNpx = true;
+    } else {
+      throw new Error(`Unknown argument: ${arg}`);
+    }
+  }
+  return { allowUnchecked, fromNpx };
+}
+
 async function main() {
+  const { allowUnchecked, fromNpx } = parseArgs(process.argv.slice(2));
   const executable = await findExecutable('skills');
   if (!executable) {
-    if (process.argv[2] === '--npx') throw new Error('The package runner did not provide skills.');
+    if (fromNpx) throw new Error('The package runner did not provide skills.');
     const npx = await findExecutable('npx');
     if (!npx) throw new Error('Neither skills nor npx is available.');
-    process.exitCode = run(npx, [
-      '--yes', '--package=skills', '--', process.execPath, fileURLToPath(import.meta.url), '--npx',
-    ]);
+    const forward = ['--yes', '--package=skills', '--', process.execPath, fileURLToPath(import.meta.url), '--npx'];
+    if (allowUnchecked) forward.push('--allow-unchecked');
+    process.exitCode = run(npx, forward);
     return;
   }
   const unchecked = await backupSkills(executable);
-  process.exitCode = await updateSkills(executable, unchecked);
+  process.exitCode = await updateSkills(executable, unchecked, { allowUnchecked });
 }
 
 main().catch((error) => {

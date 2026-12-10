@@ -30,17 +30,17 @@ Since plan P6 three parts stop this:
 - The flake inputs change only through the nightly bump PR
   (`.github/workflows/bump.yml`, "Flake Input Updates" below). `just
   update-darwin` stays for a manual update in a workspace; its lock goes into
-  a PR like any other change. When a bump upgrades `decapod` across releases
-  (for example `v0.164.0` to `v0.183.0+`), `scripts/bump-flake-inputs.sh`
-  guards `.decapod/managed/specs/.manifest.json` normalization so removed
-  manifests do not fail the drift check, and stages all Decapod-managed
-  entrypoint/scaffold files (`.decapod/managed`, `AGENTS.md`, `CLAUDE.md`,
-  `CODEX.md`, `GEMINI.md`, `.gitignore`, `README.md`, `Dockerfile.decapod`).
-  `scripts/test_topgrade_config.py` also evaluates M-02877's rendered
+  a PR like any other change. When a bump or CI run validates `decapod`
+  (`scripts/bump-flake-inputs.sh`, `scripts/decapod-validate-ci.sh`, and
+  `.github/workflows/decapod-validate.yml`), manifest `generated_at`
+  normalization checks both `.decapod/managed/.manifest.json` (Decapod 0.183+)
+  and legacy `.decapod/managed/specs/.manifest.json` when present, and
+  `scripts/bump-flake-inputs.sh` stages `.decapod/managed` alongside
+  `AGENTS.md`, `CLAUDE.md`, `CODEX.md`, `GEMINI.md`, `.gitignore`, and
+  `README.md`. `scripts/test_topgrade_config.py` evaluates M-02877's rendered
   `programs.topgrade.settings` via `nix eval`, checks every custom command
-  with `bash -n`, and verifies M-02877's `Skills` command strips only indexed
-  `GIT_CONFIG_COUNT`/`KEY_*`/`VALUE_*` overrides while preserving
-  `GIT_CONFIG_GLOBAL` and `GIT_CONFIG_NOSYSTEM`.
+  with `bash -n`, and verifies M-02877's `Skills` command invokes
+  `scripts/topgrade-agent-skills.mjs --allow-unchecked`.
 
 The checkout must also contain `origin/main`. Agents merge through PRs from
 workspaces, and nobody pulls the main checkout, so it falls behind. On
@@ -2359,7 +2359,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `a905118e2979af4953d4b913826f68b729f323440c437ba908af7d3fe148b5f2`
+- Repository signal fingerprint: `037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

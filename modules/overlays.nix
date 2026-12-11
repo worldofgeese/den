@@ -73,28 +73,17 @@
         };
       })
       (final: prev: {
-        # atuin 18.23.0's PTY end-to-end suites (tests/e2e_capture.rs,
-        # tests/e2e_pty.rs) time out in the Darwin build sandbox: the shell
-        # never draws the expected screen ("captured: []", "waiting for
-        # \": exit\" on screen"). Many cases fail, not one, so skip checks on
-        # Darwin. Linux still runs them. Drop this once nixpkgs fixes it.
-        # atuin 18.26.0's stats tests load America/Santiago and panic with
-        # "failed to find time zone" in the Linux sandbox, which has no tz
-        # database, so mahakala's Home Manager switch failed (2026-12-11).
-        # Give the Linux check phase tzdata; Darwin skips checks anyway, so
-        # its derivation is unchanged.
-        atuin = prev.atuin.overrideAttrs (o:
-          {
-            doCheck = !final.stdenv.hostPlatform.isDarwin;
-          }
-          // final.lib.optionalAttrs final.stdenv.hostPlatform.isLinux {
-            nativeCheckInputs = (o.nativeCheckInputs or []) ++ [final.tzdata];
-            preCheck =
-              (o.preCheck or "")
-              + ''
-                export TZDIR=${final.tzdata}/share/zoneinfo
-              '';
-          });
+        # atuin's checks fail in the Nix build sandbox on both platforms, so
+        # skip them. On Darwin, 18.23.0's PTY end-to-end suites
+        # (tests/e2e_capture.rs, tests/e2e_pty.rs) time out: the shell never
+        # draws the expected screen ("captured: []"). On Linux, 18.26.0's
+        # tests/e2e_ai_resume_picker.rs fails 2 of 25 bash-preexec cases, and
+        # its stats tests need a tz database (`failed to find time zone
+        # America/Santiago`). That broke mahakala's Home Manager switch on
+        # 2026-12-11. Drop this once nixpkgs builds atuin with checks again.
+        atuin = prev.atuin.overrideAttrs {
+          doCheck = false;
+        };
       })
       (final: prev: {
         # Go's cmd/go rejects cgo archives that carry LTO bitcode sections, and

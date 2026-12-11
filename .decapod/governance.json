@@ -106,6 +106,11 @@
       "id": "cp-argos-1",
       "summary": "Add LEGO/argos-panoptes-v2 to pr-reviewer repos and OPERATIONS.md",
       "input_digest": "sha256:809dec25a880bb3b45f1f42d409b3cc71749c0b6121dd72b2ea4e64bddd4936c"
+    },
+    {
+      "id": "cp-argos-2",
+      "summary": "Approve plan and record spec reviews",
+      "input_digest": "sha256:618ab95c24b1c2f9085fa15e25792d47d0cab562558b72b0555a803a558d0707"
     }
   ],
   "intents": {
@@ -133,25 +138,73 @@
   },
   "sections": {
     "plan": {
-      "constraints": {},
+      "constraints": {
+        "file_touch_budget": null,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
       "intent": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
+      "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "state": "DRAFT",
+      "spec_reviews": [
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
+          "spec_material_hash": "41608fa243d9cb5c750c3a5343072756266f209fccfd2db962d26f1ba842b6a0"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
+          "spec_material_hash": "0423a135ef6402605048116b9cdc6c77e1fe05b471bf57b8708aa9990f2579b2"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Declared repo list now includes LEGO/argos-panoptes-v2; notes automerge consequence",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
+          "spec_material_hash": "c29ffa1c8800b3e9c964e58509ee5e686ea155bd8d9255fcbf3a1ee45ce473e0"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
+          "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
+        }
+      ],
+      "state": "APPROVED",
+      "stop_conditions": [],
       "title": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
       "todo_ids": [
         "feat_01m9j9m1bc7atygp"
       ],
-      "updated_at": "1796984188Z"
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1796984521Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:836845102d4f2650d6d5717b094a6c4985f68166c890a6fa323b89afc954b9c4",
-      "checks": [],
+      "artifact_hash": "sha256:63874fe9fcdbfd4f4d677b7c389128211f8c8e65d8df9b2fc6a0822f7671eb32",
+      "checks": [
+        {
+          "name": "darwin-toplevel-build",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
@@ -166,17 +219,49 @@
             "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9J9NC08R19CA9NWTQAR7P1T",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M9J9NC08R19CA9NWTQAR7P1T": {
+            "evidence_only": true,
+            "id": "branch_01M9J9NC08R19CA9NWTQAR7P1T",
+            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/M-02877/pr-reviewer.nix"
+                ],
+                "proof_refs": [
+                  "darwin-toplevel-build"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
+      "inspected_files": [
+        "modules/M-02877/pr-reviewer.nix"
+      ],
       "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
       "modified_files": [],
       "next_transitions": [

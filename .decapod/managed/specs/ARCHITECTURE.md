@@ -258,7 +258,7 @@ An adapter that fails its own installation tests remains uninstalled rather than
 
 The system configuration is `guix/system.scm`. The home configuration is `guix/home-configuration.scm`. System deploy and kernel recipes use `justfile_directory()` so an isolated worktree supplies its own source files.
 
-Home Manager takes the shared user tools from `modules/shared-devtools.nix`. It imports `inputs.rex.homeManagerModules.default` and sets `programs.rex.enable = true` (from the `rex` flake input at `https://pkgs.superlogical.com/rex/nix/stable.tar.gz`), replacing `herdr` and `herdr-core` with Superlogical's Rex CLI (`rex`, `rex-open`), `xterm-rex` terminfo, and SSH fallback guard across workstations (`M-02877` and `mahakala`). On macOS (`modules/M-02877/darwin.nix`), Homebrew also installs the `rex-app` cask for the native GUI app and server; on NixOS servers (`modules/server.nix`, covering `paphos` and `oracle`), `environment.systemPackages` includes `inputs.rex.packages.<system>.rex` so personal Rex sessions attach over SSH without opening new firewall ports.
+Home Manager takes the shared user tools from `modules/shared-devtools.nix`. It imports `inputs.rex.homeManagerModules.default` and sets `programs.rex.enable = true` (from the `rex` flake input at `https://pkgs.superlogical.com/rex/nix/stable.tar.gz`), replacing `herdr` and `herdr-core` with Superlogical's Rex CLI (`rex`, `rex-open`), `xterm-rex` terminfo, and SSH fallback guard across workstations (the guard is a copy; see "The Rex SSH Guard Is a Copy") (`M-02877` and `mahakala`). On macOS (`modules/M-02877/darwin.nix`), Homebrew also installs the `rex-app` cask for the native GUI app and server; on NixOS servers (`modules/server.nix`, covering `paphos` and `oracle`), `environment.systemPackages` includes `inputs.rex.packages.<system>.rex` so personal Rex sessions attach over SSH without opening new firewall ports.
 
 `just deploy-mahakala-system` reconfigures only the Guix System generation from this checkout. Unlike the composite `just deploy-mahakala` recipe, it does not pull channels, update the shared Nix flake, or invoke M-02877. Repository-wide publication proof remains a separate contract.
 
@@ -611,6 +611,25 @@ which runs `mkdir -p -m 700 "$HOME/.ssh/cm"` after `writeBoundary` on every
 Home Manager host. Without it every connection failed with "unix_listener:
 cannot bind to path" (M-02877, 2026-12-11). `mkdir -p` leaves the mode of an
 existing directory unchanged.
+
+### The Rex SSH Guard Is a Copy
+Rex's ssh guard is a `Match exec` block. It sets `SetEnv TERM=xterm-256color`
+when `TERM` is `xterm-rex`. The guard must come before any Host block, because
+ssh keeps the first value that it sees. The Rex module option
+`programs.rex.sshGuard` includes the packaged guard from `/nix/store`. OpenSSH
+10.5p1 from Guix then stops every connection with "bad ownership or modes for
+directory /nix/store" (mahakala, 2026-12-11, bead home-manager-0ig9).
+`/nix/store` is `1775 root:nixbld`, and ssh refuses a group-writable directory.
+
+`modules/shared-devtools.nix` therefore sets `programs.rex.sshGuard = false`.
+`modules/ssh.nix` sets `programs.ssh.includes` to `~/.config/rex/ssh_config`
+and `~/.ssh/rex-guard.conf`. Home Manager writes them as the first Include
+line. The account's own guard comes first, and `rex terminfo setup` writes it.
+ssh skips an included file that does not exist.
+`home.activation.installRexGuard` copies the packaged
+`share/rex/ssh_config.d/50-rex.conf` to `~/.ssh/rex-guard.conf` with mode
+`0600` after `writeBoundary`. Both settings apply only when the home enables
+`programs.rex` with a package. A home without the Rex module still evaluates.
 
 The identity that `Host *` offers is a per-host file, not a shared key. M-02877
 never had an `id_bulk_ed25519`, so every tailnet ssh failed with "no such

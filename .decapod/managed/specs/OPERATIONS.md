@@ -369,7 +369,8 @@ behavior below are v0.2.2's and unchanged since.
   configured but undeclared repo is logged, not removed. The declared repos
   are LEGO/conference-dashboard, LEGO/devrel-infra,
   LEGO/agentic-engineering-community, LEGO/ai-daily-assistant,
-  LEGO/team-friendship-hour, worldofgeese/pr-reviewer and worldofgeese/den.
+  LEGO/team-friendship-hour, LEGO/argos-panoptes-v2, worldofgeese/pr-reviewer
+  and worldofgeese/den.
   worldofgeese/pr-reviewer is the daemon's own repository (dogfooding): it is
   reviewed and automerged under the same policy as the others, and the machine
   runs the pinned release of that repository, so a fix merged there reaches
@@ -378,6 +379,9 @@ behavior below are v0.2.2's and unchanged since.
   are reviewed and automerged under the same policy, and den's Codex shepherd
   labels a PR `needs-human` when its quota runs out, which the automerge
   skips.
+  LEGO/argos-panoptes-v2 was added on 2026-12-11 at Tao's request. Like the
+  others it is reviewed and automerged: a PR by worldofgeese, github-actions
+  or dependabot merges once reviewed, green and free of open threads.
 - **Peer daemon.** sethpjacobs runs a standby pr-reviewer on his Mac for five
   of the declared repos (`standby_delay_secs` 600, the same model, auto-fix
   off), so reviews go on while this Mac is off. This daemon is the primary:

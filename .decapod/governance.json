@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "2a28671a9bd70c6734faf1be3028ea48fb5fa404",
+    "accepted_commit": "ddba8d8af3cc7a7f74016a54ef47315acc0a4fc0",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,49 +97,24 @@
     }
   },
   "change": {
-    "id": "change_01M9GE3S8G7ZTG155XA7GQKEDQ",
-    "base_commit": "2a28671a9bd70c6734faf1be3028ea48fb5fa404",
+    "id": "change_01M9J9NBXF37S928375Y1JXPD4",
+    "base_commit": "ddba8d8af3cc7a7f74016a54ef47315acc0a4fc0",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "cp-simplify-topgrade-manifest",
-      "summary": "Unify M-02877 skills updater onto topgrade-agent-skills.mjs --allow-unchecked and update Decapod v0.183 manifest normalization",
-      "input_digest": "sha256:39812670c96aee79831124315a3ca4a2630422590f42dd8398db9053889afecf"
+      "id": "cp-argos-1",
+      "summary": "Add LEGO/argos-panoptes-v2 to pr-reviewer repos and OPERATIONS.md",
+      "input_digest": "sha256:809dec25a880bb3b45f1f42d409b3cc71749c0b6121dd72b2ea4e64bddd4936c"
     },
     {
-      "id": "cp-simplify-topgrade-manifest-3",
-      "summary": "Unify M-02877 skills updater onto topgrade-agent-skills.mjs --allow-unchecked and update Decapod v0.183 manifest normalization with refreshed specs",
-      "input_digest": "sha256:de4b8ed212b87a91eab39a9718e69ca629bd85fb4101087c63bd39ec3dd4c97e"
-    },
-    {
-      "id": "cp-simplify-topgrade-manifest-4",
-      "summary": "Record spec reviews for ARCHITECTURE.md and INTERFACES.md",
-      "input_digest": "sha256:b454d01e471af485518479e7fbb4f534f26fb3cad92fdde65df7cf3274f2780f"
-    },
-    {
-      "id": "cp-simplify-topgrade-manifest-5",
-      "summary": "Record spec reviews for ARCHITECTURE, INTERFACES, SECURITY, and OPERATIONS",
-      "input_digest": "sha256:cf2b340eba5ccb128e15d928bd62311b3bfa7f6e3af002a8f977cd86eba549e5"
-    },
-    {
-      "id": "cp-simplify-topgrade-manifest-6",
-      "summary": "Update OPERATIONS.md for Decapod 0.183 manifest normalization and M-02877 skills unification",
-      "input_digest": "sha256:48c4bf3d9878e2c2e3f614e9334029116fbea4f29a0af6ecf676dd0b4d18378e"
-    },
-    {
-      "id": "cp-simplify-topgrade-manifest-7",
-      "summary": "Update reviewed_sources_digest and refreshed manifest for workflow update",
-      "input_digest": "sha256:fd434af2cf09c5af2efd414345ad537c8c15fa989a206997246fbbe3eb777cf5"
-    },
-    {
-      "id": "cp-simplify-topgrade-manifest-8",
-      "summary": "Re-record all 4 canonical spec reviews against final commit bytes",
-      "input_digest": "sha256:530e50cb45ed8f5fc4b86ad0c145fbe997627eff2a5ac19720ee6f913263256d"
+      "id": "cp-argos-2",
+      "summary": "Approve plan and record spec reviews",
+      "input_digest": "sha256:618ab95c24b1c2f9085fa15e25792d47d0cab562558b72b0555a803a558d0707"
     }
   ],
   "intents": {
-    "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ": {
+    "intent:change_01M9J9NBXF37S928375Y1JXPD4": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -149,14 +124,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ",
+      "id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Unify M-02877 topgrade skills onto topgrade-agent-skills.mjs, test bump-flake-inputs manifest handling, and update Decapod v0.183 manifest path",
-      "refined_intent": "Unify M-02877 topgrade skills onto topgrade-agent-skills.mjs, test bump-flake-inputs manifest handling, and update Decapod v0.183 manifest path",
+      "raw_intent": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
+      "refined_intent": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -169,88 +144,125 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Add --allow-unchecked to scripts/topgrade-agent-skills.mjs so M-02877 shares the guarded skills updater with workstation.nix, and update manifest normalization and tests for Decapod v0.183+",
+      "intent": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
       "phases": [],
       "proof_hooks": [
-        "python3 -m unittest scripts/test_topgrade_agent_skills.py scripts/test_topgrade_config.py scripts/test_bump_flake_inputs.py"
+        "decapod validate"
       ],
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Updated M-02877 topgrade Skills section and topgrade-agent-skills.mjs --allow-unchecked behavior",
+          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "a091fea757c56bfc824a4b407ca5fc814c9f3d0feaa69c1fe9c71d81919daf41",
+          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
           "spec_material_hash": "41608fa243d9cb5c750c3a5343072756266f209fccfd2db962d26f1ba842b6a0"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Updated Nightly bump section for Decapod 0.183 manifest normalization and test coverage",
+          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "a091fea757c56bfc824a4b407ca5fc814c9f3d0feaa69c1fe9c71d81919daf41",
+          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
           "spec_material_hash": "0423a135ef6402605048116b9cdc6c77e1fe05b471bf57b8708aa9990f2579b2"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Updated manifest normalization paths for Decapod 0.183+ across bump-flake-inputs.sh, decapod-validate-ci.sh, and decapod-validate.yml, and updated M-02877 Skills updater description",
+          "reason": "Declared repo list now includes LEGO/argos-panoptes-v2; notes automerge consequence",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "a091fea757c56bfc824a4b407ca5fc814c9f3d0feaa69c1fe9c71d81919daf41",
-          "spec_material_hash": "c9b819063b9d85d00446289986bc2b76d4332e118627a44469d5b0ea3d36020a"
+          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
+          "spec_material_hash": "c29ffa1c8800b3e9c964e58509ee5e686ea155bd8d9255fcbf3a1ee45ce473e0"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed against PR changes; topgrade skills unification and Decapod 0.183 manifest normalization do not alter SECURITY.md invariants",
+          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "a091fea757c56bfc824a4b407ca5fc814c9f3d0feaa69c1fe9c71d81919daf41",
+          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
           "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Unify M-02877 topgrade skills and update Decapod v0.183 manifest handling",
+      "title": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
       "todo_ids": [
-        "test_01m9ge0ne5g73zt6"
+        "feat_01m9j9m1bc7atygp"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796924672Z"
+      "updated_at": "1796984521Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:d5360ce1a7269a032210bf788ab4edebd0a4ae275e9b06b4d5e8ac8d4d7b1582",
-      "checks": [],
+      "artifact_hash": "sha256:63874fe9fcdbfd4f4d677b7c389128211f8c8e65d8df9b2fc6a0822f7671eb32",
+      "checks": [
+        {
+          "name": "darwin-toplevel-build",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ",
+            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ",
+            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9J9NC08R19CA9NWTQAR7P1T",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M9J9NC08R19CA9NWTQAR7P1T": {
+            "evidence_only": true,
+            "id": "branch_01M9J9NC08R19CA9NWTQAR7P1T",
+            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/M-02877/pr-reviewer.nix"
+                ],
+                "proof_refs": [
+                  "darwin-toplevel-build"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M9GE3S8G7ZTG155XA7GQKEDQ",
+      "inspected_files": [
+        "modules/M-02877/pr-reviewer.nix"
+      ],
+      "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
       "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -258,10 +270,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9GE3SAWS86BC38AEHFCN95E",
+      "run_id": "branch_01M9J9NC08R19CA9NWTQAR7P1T",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "test_01m9ge0ne5g73zt6",
+      "task_id": "feat_01m9j9m1bc7atygp",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

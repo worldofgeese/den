@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "ddba8d8af3cc7a7f74016a54ef47315acc0a4fc0",
+    "accepted_commit": "ceb86a7dddfd5a772ad750c3198e5ee78fc07933",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -97,41 +97,41 @@
     }
   },
   "change": {
-    "id": "change_01M9J9NBXF37S928375Y1JXPD4",
-    "base_commit": "ddba8d8af3cc7a7f74016a54ef47315acc0a4fc0",
-    "target_base": "origin/main"
+    "id": "atuin-sync-241",
+    "base_commit": "ceb86a7dddfd5a772ad750c3198e5ee78fc07933",
+    "target_base": "main"
   },
   "checkpoints": [
     {
-      "id": "cp-argos-1",
-      "summary": "Add LEGO/argos-panoptes-v2 to pr-reviewer repos and OPERATIONS.md",
-      "input_digest": "sha256:809dec25a880bb3b45f1f42d409b3cc71749c0b6121dd72b2ea4e64bddd4936c"
+      "id": "atuin-sync-241",
+      "summary": "Enable Atuin auto sync on M-02877; document shared-account join and data boundary",
+      "input_digest": "sha256:ac8ad951cfe9d93cf6f5e3966a021fb8f6c8a6ca2cb47f716083849f4d23dc21"
     },
     {
-      "id": "cp-argos-2",
-      "summary": "Approve plan and record spec reviews",
-      "input_digest": "sha256:618ab95c24b1c2f9085fa15e25792d47d0cab562558b72b0555a803a558d0707"
+      "id": "atuin-sync-241b",
+      "summary": "Bind trajectory to task fend_01m9j6mn4xcza3y1",
+      "input_digest": "sha256:74a0516a10b22aeb7953f8f4ce9b57ebc9e370b5beaa7aae8f4d3cde75118fe3"
     }
   ],
   "intents": {
-    "intent:change_01M9J9NBXF37S928375Y1JXPD4": {
+    "intent:atuin-sync-241": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
-        "Current claimed task and isolated work branch"
+        "home-manager config; login state outside Nix"
       ],
       "constraints": [
-        "root"
+        "modules/M-02877/dktaohan.nix, .decapod/managed/specs/INTERFACES.md"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+      "id": "intent:atuin-sync-241",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
-      "refined_intent": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
+      "raw_intent": "Do we have Atuin Threads running across mahakala and this machine? yes please, set up everything; auto sync on both sides; shepherd to main",
+      "refined_intent": "Enable auto_sync and sync_address on M-02877; join Mac to mahakala's atuin.sh account",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -144,112 +144,114 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
+      "intent": "Owner wants Atuin Threads syncing with auto sync on both mahakala and the Mac",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "spec_reviews": [
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
-          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
-          "spec_material_hash": "41608fa243d9cb5c750c3a5343072756266f209fccfd2db962d26f1ba842b6a0"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
-          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
-          "spec_material_hash": "0423a135ef6402605048116b9cdc6c77e1fe05b471bf57b8708aa9990f2579b2"
-        },
-        {
-          "disposition": "updated",
-          "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Declared repo list now includes LEGO/argos-panoptes-v2; notes automerge consequence",
-          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
-          "spec_material_hash": "c29ffa1c8800b3e9c964e58509ee5e686ea155bd8d9255fcbf3a1ee45ce473e0"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Adding one repo to the pr-reviewer repos list changes no architecture, interface or security invariant",
-          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "3aec3120c9f03edff728d2bf70e53b6f2b114585f140052d4d61244122fa88af",
-          "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
-        }
-      ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Add LEGO/argos-panoptes-v2 to pr-reviewer coverage",
+      "title": "Enable Atuin sync on M-02877 so threads sync with mahakala",
       "todo_ids": [
-        "feat_01m9j9m1bc7atygp"
+        "fend_01m9j6mn4xcza3y1"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796984521Z"
+      "updated_at": "1796987497Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "Current claimed task and isolated work branch"
+        "home-manager config; login state outside Nix"
       ],
-      "artifact_hash": "sha256:63874fe9fcdbfd4f4d677b7c389128211f8c8e65d8df9b2fc6a0822f7671eb32",
+      "artifact_hash": "sha256:c3ec1569eb37773fbc6ede0a2dee271af9541adf990715aa8afb3b8070a18054",
       "checks": [
         {
-          "name": "darwin-toplevel-build",
+          "name": "darwin-rebuild-build",
+          "status": "passed"
+        },
+        {
+          "name": "decapod-validate-prepublish",
+          "status": "passed"
+        },
+        {
+          "name": "pr-ci-241",
+          "status": "passed"
+        },
+        {
+          "name": "threads-cross-host-visible",
           "status": "passed"
         }
       ],
-      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+            "intent_id": "intent:atuin-sync-241",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+            "intent_id": "intent:atuin-sync-241",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9J9NC08R19CA9NWTQAR7P1T",
+            "detail": "trajectory:atuin-sync-241",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+            "intent_id": "intent:atuin-sync-241",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:atuin-sync-241",
+            "event_id": "event:5",
+            "intent_id": "intent:atuin-sync-241",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9J9NC08R19CA9NWTQAR7P1T": {
+          "atuin-sync-241": {
             "evidence_only": true,
-            "id": "branch_01M9J9NC08R19CA9NWTQAR7P1T",
-            "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
+            "id": "atuin-sync-241",
+            "intent_id": "intent:atuin-sync-241",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "modules/M-02877/pr-reviewer.nix"
+                  "modules/M-02877/dktaohan.nix",
+                  "modules/shared-devtools.nix",
+                  "modules/M-02877/dktaohan.nix",
+                  ".decapod/managed/specs/INTERFACES.md"
                 ],
                 "proof_refs": [
-                  "darwin-toplevel-build"
+                  "darwin-rebuild-build",
+                  "threads-cross-host-visible",
+                  "pr-ci-241"
                 ],
                 "scope": [
-                  "root"
+                  "modules/M-02877/dktaohan.nix, .decapod/managed/specs/INTERFACES.md"
                 ],
                 "sequence": 4,
+                "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:5",
+                "observations": [],
+                "proof_refs": [
+                  "decapod-validate-prepublish"
+                ],
+                "scope": [
+                  "modules/M-02877/dktaohan.nix, .decapod/managed/specs/INTERFACES.md"
+                ],
+                "sequence": 5,
                 "validation_findings": []
               }
             ]
@@ -257,23 +259,23 @@
         }
       },
       "declared_commands": [],
-      "destination": "pull request",
       "evidence": [],
       "inspected_files": [
-        "modules/M-02877/pr-reviewer.nix"
+        "modules/M-02877/dktaohan.nix",
+        "modules/shared-devtools.nix"
       ],
-      "intent_id": "intent:change_01M9J9NBXF37S928375Y1JXPD4",
-      "modified_files": [],
-      "next_transitions": [
-        "Refine plan and declare falsifiable checks"
+      "intent_id": "intent:atuin-sync-241",
+      "modified_files": [
+        ".decapod/managed/specs/INTERFACES.md",
+        "modules/M-02877/dktaohan.nix"
       ],
       "repo_scope": [
-        "root"
+        "modules/M-02877/dktaohan.nix, .decapod/managed/specs/INTERFACES.md"
       ],
-      "run_id": "branch_01M9J9NC08R19CA9NWTQAR7P1T",
+      "run_id": "atuin-sync-241",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "feat_01m9j9m1bc7atygp",
+      "task_id": "fend_01m9j6mn4xcza3y1",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

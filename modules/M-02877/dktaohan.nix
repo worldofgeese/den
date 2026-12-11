@@ -169,7 +169,9 @@
       programs.atuin = {
         enable = true;
         settings = {
-          auto_sync = false;
+          # Sync history and Atuin Threads with mahakala (same atuin.sh account).
+          auto_sync = true;
+          sync_address = "https://api.atuin.sh";
           search_mode = "fuzzy";
           filter_mode = "global";
           style = "compact";

@@ -180,6 +180,14 @@
       "proof_refs": [
         "shellcheck modules/tincan-upgrade.sh"
       ]
+    },
+    {
+      "id": "tincan-merge-main",
+      "summary": "Merge origin/main (argos pr-reviewer coverage) into the branch; keep this change's governance state.",
+      "input_digest": "sha256:f7f086f779bbb1c53c1f8394f5bb8dfcd44d735518a77bc6db40b649930440c3",
+      "proof_refs": [
+        "git merge origin/main"
+      ]
     }
   ],
   "intents": {

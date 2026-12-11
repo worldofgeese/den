@@ -73,13 +73,16 @@
         };
       })
       (final: prev: {
-        # atuin 18.23.0's PTY end-to-end suites (tests/e2e_capture.rs,
-        # tests/e2e_pty.rs) time out in the Darwin build sandbox: the shell
-        # never draws the expected screen ("captured: []", "waiting for
-        # \": exit\" on screen"). Many cases fail, not one, so skip checks on
-        # Darwin. Linux still runs them. Drop this once nixpkgs fixes it.
+        # atuin's checks fail in the Nix build sandbox on both platforms, so
+        # skip them. On Darwin, 18.23.0's PTY end-to-end suites
+        # (tests/e2e_capture.rs, tests/e2e_pty.rs) time out: the shell never
+        # draws the expected screen ("captured: []"). On Linux, 18.26.0's
+        # tests/e2e_ai_resume_picker.rs fails 2 of 25 bash-preexec cases, and
+        # its stats tests need a tz database (`failed to find time zone
+        # America/Santiago`). That broke mahakala's Home Manager switch on
+        # 2026-12-11. Drop this once nixpkgs builds atuin with checks again.
         atuin = prev.atuin.overrideAttrs {
-          doCheck = !final.stdenv.hostPlatform.isDarwin;
+          doCheck = false;
         };
       })
       (final: prev: {

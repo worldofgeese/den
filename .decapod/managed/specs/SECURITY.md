@@ -85,6 +85,13 @@ owning a fork does not make its content personal.
   Signing). M-02877 signs with SSH and mahakala with OpenPGP. GitHub shows a
   commit as Verified when its key is a signing key of the account of the
   committer. paphos, oracle and pixel-fold hold no signing key and do not sign.
+- The Agent Tincan client, `~/.local/bin/tincan` on M-02877 and mahakala, is
+  replaced outside Nix and Guix every 6 hours by `modules/tincan-upgrade.sh`.
+  `tincan upgrade` installs the relay's build only after its sha256 matches the
+  relay's manifest, so trust rests on the tailnet-only relay
+  (`tincan-relay.hound-celsius.ts.net`), not on a signature. A missing binary
+  is bootstrapped from the agenttincan.com installer pinned to the latest
+  `mvanhorn/agent-tincan` GitHub release tag.
 
 ## Secrets Management
 | Secret | Source | Rotation | Consumer |

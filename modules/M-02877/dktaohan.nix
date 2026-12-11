@@ -447,7 +447,31 @@
             "Den pull" = "cd ~/.config/home-manager && git pull --ff-only origin main";
             "Nix-Darwin via Justfile" = "cd ~/.config/home-manager && just deploy-darwin";
             "Skills" = "node ${../../scripts/topgrade-agent-skills.mjs} --allow-unchecked";
+            # The tincan-upgrade launchd agent below runs the same script
+            # every 6h; this step only makes a manual topgrade current too.
+            "Agent Tincan" = "bash ${../tincan-upgrade.sh}";
           };
+        };
+      };
+
+      # Keeps ~/.local/bin/tincan at the relay's release (`tincan upgrade`)
+      # and restarts any com.agenttincan.listen.* agent afterwards, so pi-mac
+      # never lags the relay. Topgrade alone ran only when started by hand.
+      launchd.agents.tincan-upgrade = {
+        enable = true;
+        config = {
+          Label = "com.dktaohan.tincan-upgrade";
+          ProgramArguments = ["/bin/bash" "${../tincan-upgrade.sh}"];
+          EnvironmentVariables = {
+            HOME = config.home.homeDirectory;
+            # gh and curl for the bootstrap; launchd's PATH has neither.
+            PATH = "${config.home.homeDirectory}/.local/bin:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin:/opt/homebrew/bin:/usr/bin:/bin";
+          };
+          RunAtLoad = true;
+          StartInterval = 21600;
+          ProcessType = "Background";
+          StandardOutPath = "${config.home.homeDirectory}/.local/state/tincan-upgrade.log";
+          StandardErrorPath = "${config.home.homeDirectory}/.local/state/tincan-upgrade.log";
         };
       };
 
@@ -456,6 +480,19 @@
       programs.ssh.settings = {
         "github.com".IdentityFile = githubKey;
       };
+
+      # `Host *` offers ~/.ssh/id_bulk_ed25519 only. This Mac has no transfer
+      # key of its own: its passphrase-less key is my_ssh_key, which every
+      # fleet host already authorizes. Without the link, every tailnet ssh
+      # failed with "no such identity" and "Permission denied" (2026-12-11).
+      # An existing file is left alone, so a real transfer key wins.
+      home.activation.sshBulkKey = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        for f in id_bulk_ed25519 id_bulk_ed25519.pub; do
+          if [ ! -e "$HOME/.ssh/$f" ] && [ ! -L "$HOME/.ssh/$f" ]; then
+            run ln -s "''${f/id_bulk_ed25519/my_ssh_key}" "$HOME/.ssh/$f"
+          fi
+        done
+      '';
 
       programs.zsh.dotDir = "${config.xdg.configHome}/zsh";
       programs.zsh.profileExtra = ''

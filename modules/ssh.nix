@@ -89,6 +89,13 @@
     # Replace the symlink with a copy after link generation.
     home.file.".ssh/config".force = true;
 
+    # ssh does not create the ControlPath directory. Without it every
+    # connection fails with "unix_listener: cannot bind to path" (seen on
+    # M-02877 on 2026-12-11).
+    home.activation.sshControlDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      run mkdir -p -m 700 "$HOME/.ssh/cm"
+    '';
+
     # The pinned keys, for the names that the aliases above connect to. On
     # 2026-10-30 `ssh oracle` failed with "Host key verification failed":
     # known_hosts had oracle's key only under its tailnet address. A pinned

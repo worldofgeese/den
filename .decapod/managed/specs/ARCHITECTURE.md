@@ -282,6 +282,12 @@ The LUKS root `cryptroot` is mapped with `(arguments '(#:allow-discards? #t))` o
 
 `avahi-service-type` is deleted from `%desktop-services`. Nothing resolves mDNS here (nsswitch hosts is `files dns`, there is no cups), and the daemon used about 32 CPU-minutes in 30 hours while restarting often.
 
+Agent Tincan wake listeners run as Guix Home Shepherd services. `tincan listen install` writes systemd user units, which never run on mahakala, so the `tincan-listeners` simple-service in `guix/home-configuration.scm` (next to `howm-sync`) maps a list of `(agent wake-script)` pairs to one `tincan-listen-<agent>` service each. Each runs `~/.local/bin/tincan listen --exec '<~/.config/tincan/<agent>.listen/<script>>'` with `TINCAN_CONFIG=~/.config/tincan/<agent>.json`, `TINCAN_BIN`, `HOME` and a PATH of the Nix profile, `~/.local/bin`, the Guix Home profile and the system profile, logs to `~/.local/state/tincan-listen-<agent>.log`, and respawns. Like the other home services, it resolves `HOME` with `getenv` at Shepherd run time. The list holds `("codex-main" "codex-wake.sh")` and `("copilot-cli" "copilot-wake.sh")`. copilot-cli's wake home (`COPILOT_HOME=~/.config/tincan/copilot-cli.wake/.copilot`) needs no login of its own: a headless `copilot -p` there authenticated through the gh keyring login on 2026-12-11 (the account's monthly quota was exhausted, a billing limit, not a login failure). cursor-cli is left out until `cursor-agent login` has been run on mahakala, since every wake would otherwise fail authentication. Before this, codex-main's listener was loaded by hand with `herd load root ~/.config/tincan/shepherd/tincan-listen.scm` and did not survive a reboot; that file is deleted once the reconfigured service runs. `guix home build` of this file succeeded on mahakala on 2026-12-11.
+
+`cursor-agent` and `opencode` (the cursor-cli and opencode-local agents) come from llm-agents in the non-Darwin `home.packages` list of `modules/shared-devtools.nix`, so they install on mahakala only; M-02877 runs neither.
+
+All agents on a host share one tincan binary, `~/.local/bin/tincan`, and `modules/tincan-upgrade.sh` keeps it at the relay's release. It runs `tincan upgrade` once against any agent config in `~/.config/tincan` (the relay serves the builds with `--dist` and a sha256 manifest, so no GitHub is needed), and only when the binary is missing does it bootstrap with the agenttincan.com installer, pinning `TINCAN_VERSION` from `gh release view -R mvanhorn/agent-tincan` because the installer's unauthenticated GitHub API lookup is rate-limited. When `tincan version` changed, it restarts every running `tincan-listen-*` Shepherd service (`herd restart`) and every loaded `com.agenttincan.listen.*` launchd agent (`launchctl kickstart -k`), since listeners keep running the old build. `tincan mcp` servers belong to their apps and are not restarted. Three callers run it: an "Agent Tincan" topgrade command in both `modules/workstation.nix` (mahakala) and `modules/M-02877/dktaohan.nix`; the `tincan-upgrader` Guix Home service in `guix/home-configuration.scm`, a sleep loop like `howm-sync` that runs it every 6 hours and logs to `~/.local/state/tincan-upgrader.log`; and the `tincan-upgrade` Home Manager launchd agent on M-02877 (`com.dktaohan.tincan-upgrade`, `RunAtLoad` plus `StartInterval = 21600`, log `~/.local/state/tincan-upgrade.log`). Topgrade on either host runs only when started by hand, so the timers are what keep the client current.
+
 The Guix Home container signet tracks `:latest` through `signet-image` in `guix/home-configuration.scm`. Headroom left that list on 2026-12-01; only its `headroom-data` volume stays declared. The containers come from one `oci-containers` list of `(shepherd-service container-name image)` entries, which feeds the boot-time `oci-images` pull and the daily `container-updater` service (`guix/container-updater.sh`). The tradeoff is deliberate: no digest pin means no reproducible image and no rollback by editing a pin. The updater snapshots `~/.agents/memory` before every signet restart instead; see OPERATIONS.md.
 
 Guix Home no longer declares the two phone-backup transfer monitors, `transfer-monitor` and `transfer-agent-monitor`. Commit `54b628b2` added both services to watch the transfers under `~/phone-backup-20261128`. The next reconfigure removes both services from the startup configuration, but it does not unload a live registration from a running Shepherd. To remove the live registrations, first stop each running service with `herd stop <service>`, then unload it by name with `herd unload root <service>`. Their scripts, logs, backup data, and bookmarks are outside this configuration and were retained.
@@ -598,6 +604,25 @@ no merge function, and evaluation fails with "conflicting definition values".
 `darwinConfigurations.M-02877` until it was deleted on 2026-12-02. A host
 aspect may add host-specific keys, such as `github.com.IdentityFile` on
 M-02877, but must not restate a shared one.
+
+`Host *` sets `ControlPath ~/.ssh/cm/%r@%h:%p`, and ssh does not create that
+directory. `modules/ssh.nix` therefore owns `home.activation.sshControlDir`,
+which runs `mkdir -p -m 700 "$HOME/.ssh/cm"` after `writeBoundary` on every
+Home Manager host. Without it every connection failed with "unix_listener:
+cannot bind to path" (M-02877, 2026-12-11). `mkdir -p` leaves the mode of an
+existing directory unchanged.
+
+The identity that `Host *` offers is a per-host file, not a shared key. M-02877
+never had an `id_bulk_ed25519`, so every tailnet ssh failed with "no such
+identity" and "Permission denied (publickey)" (2026-12-11). Its
+passphrase-less `my_ssh_key` is already authorized on every fleet host, so
+`modules/M-02877/dktaohan.nix` adds `home.activation.sshBulkKey`: after
+`writeBoundary` it symlinks `~/.ssh/id_bulk_ed25519{,.pub}` to
+`my_ssh_key{,.pub}`, only when neither a file nor a link exists there. A real
+transfer key created later wins and is never replaced. This is host-specific
+activation, not a restated `settings."*"` key, so the rule above still holds.
+Both activations are idempotent; on M-02877 the directory and links were first
+made by hand, so the first activation after this change does nothing there.
 
 ### Homebrew Cask Upgrade Guard
 Activation's `brew bundle` upgrades casks, including self-updating ones. The

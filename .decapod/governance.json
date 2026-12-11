@@ -127,6 +127,14 @@
       "proof_refs": [
         "decapod govern plan review-spec x4 unchanged-with-reason"
       ]
+    },
+    {
+      "id": "atuin-tzdata-merge",
+      "summary": "merge origin/main; document atuin overlay in INTERFACES",
+      "input_digest": "sha256:a57072dde517eb99142d52217aa386bab0b4de9c024425ae3fc4306877e6bcfc",
+      "proof_refs": [
+        "review-spec INTERFACES updated"
+      ]
     }
   ],
   "intents": {
@@ -170,33 +178,33 @@
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Build-only fix: the atuin overlay adds tzdata and TZDIR to atuin's Linux check phase so its America/Santiago stats tests pass in the sandbox; runtime behaviour, interfaces, architecture, operations and security posture of ARCHITECTURE.md are unchanged.",
+          "reason": "Build-only fix in the atuin overlay (tzdata for Linux checks) after merging origin/main #244 lease docs; ARCHITECTURE.md describes nothing this changes.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "61b6057c6af331fa65792e9f285b0b82d39238f519d1828110808ad1c434a315",
+          "reviewed_diff_fingerprint": "247ee659936d3a79bcb0fbf21c0dd8dda0b6e8b987c9fda824016923d6773913",
           "spec_material_hash": "172cad9e242d74c0551fd0d8fd39fa07723004e7f1e874426c8f5d7d424f939e"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Build-only fix: the atuin overlay adds tzdata and TZDIR to atuin's Linux check phase so its America/Santiago stats tests pass in the sandbox; runtime behaviour, interfaces, architecture, operations and security posture of INTERFACES.md are unchanged.",
+          "reason": "Atuin Threads section now records the atuin overlay: Darwin skips checks, Linux check phase gets tzdata and TZDIR because 18.26 stats tests need America/Santiago.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "61b6057c6af331fa65792e9f285b0b82d39238f519d1828110808ad1c434a315",
-          "spec_material_hash": "2aff66a7ea456561aaa5cb03f3e1dc6d0b258a531b314629b37c2a368011cf56"
+          "reviewed_diff_fingerprint": "247ee659936d3a79bcb0fbf21c0dd8dda0b6e8b987c9fda824016923d6773913",
+          "spec_material_hash": "33ea8d0d5e7e65ae14f1d8e9cb8779c9ca6baf4aafdd243da6380d47c028c214"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Build-only fix: the atuin overlay adds tzdata and TZDIR to atuin's Linux check phase so its America/Santiago stats tests pass in the sandbox; runtime behaviour, interfaces, architecture, operations and security posture of OPERATIONS.md are unchanged.",
+          "reason": "Build-only fix in the atuin overlay (tzdata for Linux checks) after merging origin/main #244 lease docs; OPERATIONS.md describes nothing this changes.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "61b6057c6af331fa65792e9f285b0b82d39238f519d1828110808ad1c434a315",
-          "spec_material_hash": "959140654b7eb5dd60f2cadddc7b625603aca37f294ae185acb03acb80c41e2b"
+          "reviewed_diff_fingerprint": "247ee659936d3a79bcb0fbf21c0dd8dda0b6e8b987c9fda824016923d6773913",
+          "spec_material_hash": "50a6b90814fc37406f131f5233dc555284dc09e51c1ba77b422b0e0972f86447"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Build-only fix: the atuin overlay adds tzdata and TZDIR to atuin's Linux check phase so its America/Santiago stats tests pass in the sandbox; runtime behaviour, interfaces, architecture, operations and security posture of SECURITY.md are unchanged.",
+          "reason": "Build-only fix in the atuin overlay (tzdata for Linux checks) after merging origin/main #244 lease docs; SECURITY.md describes nothing this changes.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "61b6057c6af331fa65792e9f285b0b82d39238f519d1828110808ad1c434a315",
+          "reviewed_diff_fingerprint": "247ee659936d3a79bcb0fbf21c0dd8dda0b6e8b987c9fda824016923d6773913",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
@@ -208,7 +216,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797004392Z"
+      "updated_at": "1797005349Z"
     },
     "trajectory": {
       "active_boundaries": [

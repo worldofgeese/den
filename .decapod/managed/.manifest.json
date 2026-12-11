@@ -1,15 +1,15 @@
 {
   "schema_version": "1.1.0",
   "template_version": "scaffold-v4",
-  "generated_at": "1796984827Z",
+  "generated_at": "1796985356Z",
   "repo_signal_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
   "declared_capabilities": [
     "infrastructure-management",
     "secrets-handling"
   ],
   "capability_definition_version": "1.0.0",
-  "config_input_hash": "5c8e8ee4790043cbcf9b3e5964839926ee5842ffe7d5f3ebf54e68056d8238a0",
-  "spec_input_hash": "848c4de3ef56750948039d2ad6fc01b1d209f7f6931728ca4bda1c24e48142a2",
+  "config_input_hash": "5d107a29e7bf4f24e64038d42ba99e4affb9eb395f2eab0a64caae8b5c63d46a",
+  "spec_input_hash": "74b762a178e6220387d292ddd80f272bc52bac4df50f2f1ebd3c8882a60d68bd",
   "decapod_release": "0.183.0",
   "entrypoints": [
     {
@@ -53,13 +53,13 @@
     {
       "path": ".decapod/managed/specs/ARCHITECTURE.md",
       "template_hash": "d3d1b35e1d66160f552a8d0140475756b33d4f33ec80bb2001f7d8e921a19539",
-      "content_hash": "fbdee8cb87753393543221ba557d637740203c577f0d4ab7a89df03f4ee3cadf",
+      "content_hash": "effaee86062848a07d539a36f67968476dbcc52386a1baddf89323da37e3e6cc",
       "fingerprint": ""
     },
     {
       "path": ".decapod/managed/specs/INTERFACES.md",
       "template_hash": "6dd3c2a4490dc32996dbf9dc1510d8b11aa01ac518f0a0c553100aff7c19a19d",
-      "content_hash": "c3377577998caff3a73561e599ac8892ccb62ba9ed6ab24006234b6c06e2edef",
+      "content_hash": "023f1b837d7731247455bf88e888c42606a79d9d896f0d1245595d09abd2301f",
       "fingerprint": ""
     },
     {
@@ -77,13 +77,13 @@
     {
       "path": ".decapod/managed/specs/OPERATIONS.md",
       "template_hash": "0636ac7163dd3a9369fbe46b80df87ecfd43f3f6215c0b761876d9e57236956c",
-      "content_hash": "9ea09989bf1a90ed6013eecdc192e389335d0d21b9a29c21f046795fd5b585a6",
+      "content_hash": "982a0af371d75c10222f286f1bd17c2bdb72f73f736308f4bc2bff39936529f8",
       "fingerprint": ""
     },
     {
       "path": ".decapod/managed/specs/SECURITY.md",
       "template_hash": "8fb631ecae9f794c52d9e2360461d40fd83eec40476ce293d1f423d1135de681",
-      "content_hash": "6814074e7e6fb7efe58b97e3a97119e0ece30a5b2335f939905027384e888d05",
+      "content_hash": "84f922c8f8141be79ae89638f569bbabc77e8c6031b08f426a8228c49b4bbf6e",
       "fingerprint": ""
     }
   ]

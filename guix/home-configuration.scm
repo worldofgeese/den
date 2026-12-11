@@ -683,7 +683,7 @@ mv \"$tmp\" \"$target\""))
 
     ;; Keeps ~/.local/bin/tincan, shared by every agent above, at the relay's
     ;; release and restarts the tincan-listen-* services after an upgrade
-    ;; (scripts/tincan-upgrade.sh). A sleep loop for the same reason as
+    ;; (modules/tincan-upgrade.sh). A sleep loop for the same reason as
     ;; howm-sync; 6h because `tincan upgrade` is one manifest fetch when
     ;; nothing changed.
     (simple-service
@@ -699,7 +699,7 @@ mv \"$tmp\" \"$target\""))
                        (string-append
                         "while :; do "
                         #$(file-append (specification->package "bash") "/bin/bash")
-                        " " #$(local-file "../scripts/tincan-upgrade.sh"
+                        " " #$(local-file "../modules/tincan-upgrade.sh"
                                           "tincan-upgrade.sh")
                         "; sleep 21600; done"))
                  #:environment-variables

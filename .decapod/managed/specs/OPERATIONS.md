@@ -2083,7 +2083,7 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
   session list.
 
 ### Agent Tincan client upgrades
-- `scripts/tincan-upgrade.sh` runs every 6 hours: mahakala's `tincan-upgrader`
+- `modules/tincan-upgrade.sh` runs every 6 hours: mahakala's `tincan-upgrader`
   Shepherd service (log `~/.local/state/tincan-upgrader.log`) and M-02877's
   `com.dktaohan.tincan-upgrade` launchd agent (log
   `~/.local/state/tincan-upgrade.log`), plus topgrade's "Agent Tincan" step.

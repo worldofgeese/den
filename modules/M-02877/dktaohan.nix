@@ -447,7 +447,7 @@
             "Skills" = "node ${../../scripts/topgrade-agent-skills.mjs} --allow-unchecked";
             # The tincan-upgrade launchd agent below runs the same script
             # every 6h; this step only makes a manual topgrade current too.
-            "Agent Tincan" = "bash ${../../scripts/tincan-upgrade.sh}";
+            "Agent Tincan" = "bash ${../tincan-upgrade.sh}";
           };
         };
       };
@@ -459,7 +459,7 @@
         enable = true;
         config = {
           Label = "com.dktaohan.tincan-upgrade";
-          ProgramArguments = ["/bin/bash" "${../../scripts/tincan-upgrade.sh}"];
+          ProgramArguments = ["/bin/bash" "${../tincan-upgrade.sh}"];
           EnvironmentVariables = {
             HOME = config.home.homeDirectory;
             # gh and curl for the bootstrap; launchd's PATH has neither.

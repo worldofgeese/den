@@ -666,7 +666,7 @@ in {
             "Claude Code plugins" = "bash ${../scripts/topgrade-claude-plugins.sh}";
             # The tincan-upgrader shepherd service (guix/home-configuration.scm)
             # runs the same script every 6h; this makes a manual run current too.
-            "Agent Tincan" = "bash ${../scripts/tincan-upgrade.sh}";
+            "Agent Tincan" = "bash ${./tincan-upgrade.sh}";
           };
           post_commands = {
             # Retain 2w of system generations, not 1d: a same-day kernel needs a

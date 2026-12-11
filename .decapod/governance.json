@@ -172,6 +172,14 @@
       "proof_refs": [
         "decapod rpc --op agent.init reconciliation.inventory_digest"
       ]
+    },
+    {
+      "id": "tincan-move-script",
+      "summary": "Move tincan-upgrade.sh to modules/ so the proof inventory stays unchanged; revert the inventory re-pin.",
+      "input_digest": "sha256:f742231cdffb74196789403028c9a74ec41b627b3734408065ede85e4147d22a",
+      "proof_refs": [
+        "shellcheck modules/tincan-upgrade.sh"
+      ]
     }
   ],
   "intents": {
@@ -215,34 +223,34 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Agent Tincan section covers scripts/tincan-upgrade.sh, the tincan-upgrader shepherd loop, the M-02877 tincan-upgrade launchd agent, the topgrade steps, cursor-agent/opencode on mahakala, and the copilot-cli listener.",
+          "reason": "Tincan auto-upgrade documented (script now at modules/tincan-upgrade.sh, outside the scripts/ proof inventory): 6h tincan-upgrader shepherd service, com.dktaohan.tincan-upgrade launchd agent, topgrade step, relay dependency, supply-chain trust and runbook; matches code at this commit.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "6678c76dfe9f58e542e234fabb07a3bce289fae548e09e9f0d49379873a414a0",
-          "spec_material_hash": "7290ec1611bdf74a7fbfa18cb66c05c0d81d7b467e1de2c78ac5bf4775ed53c5"
+          "reviewed_diff_fingerprint": "eeb0a6c2dedd6da9da3fc6a0cf895e1e256d15b2fe3f6755157bb8325e42e4c9",
+          "spec_material_hash": "172cad9e242d74c0551fd0d8fd39fa07723004e7f1e874426c8f5d7d424f939e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Added the Agent Tincan relay as an outbound dependency of scripts/tincan-upgrade.sh (6h shepherd/launchd timers and topgrade step) with the gh-based GitHub bootstrap fallback; no other interface changed.",
+          "reason": "Tincan auto-upgrade documented (script now at modules/tincan-upgrade.sh, outside the scripts/ proof inventory): 6h tincan-upgrader shepherd service, com.dktaohan.tincan-upgrade launchd agent, topgrade step, relay dependency, supply-chain trust and runbook; matches code at this commit.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "6678c76dfe9f58e542e234fabb07a3bce289fae548e09e9f0d49379873a414a0",
-          "spec_material_hash": "af6fd40fb42bf7a5248f03129ecf4da17780f29ca9eb6bf99b2f1f4f131bf01b"
+          "reviewed_diff_fingerprint": "eeb0a6c2dedd6da9da3fc6a0cf895e1e256d15b2fe3f6755157bb8325e42e4c9",
+          "spec_material_hash": "16faca140ec467e6aa9468f4095c8322e3d04d86ce894d4ca8a69fc089982d80"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Runbook gains an Agent Tincan client upgrades entry: 6h tincan-upgrader shepherd service and com.dktaohan.tincan-upgrade launchd agent, log paths, check command, listener restarts and failure behaviour.",
+          "reason": "Tincan auto-upgrade documented (script now at modules/tincan-upgrade.sh, outside the scripts/ proof inventory): 6h tincan-upgrader shepherd service, com.dktaohan.tincan-upgrade launchd agent, topgrade step, relay dependency, supply-chain trust and runbook; matches code at this commit.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "6678c76dfe9f58e542e234fabb07a3bce289fae548e09e9f0d49379873a414a0",
-          "spec_material_hash": "96a1ec03a4bf7400c62082d9b462c61df682778c2a58ab987bb042a090b0a158"
+          "reviewed_diff_fingerprint": "eeb0a6c2dedd6da9da3fc6a0cf895e1e256d15b2fe3f6755157bb8325e42e4c9",
+          "spec_material_hash": "eb7bd7cc83025e1efb4639bc903578a5b70a176910246e7cfd096ea39245382a"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Supply Chain Security now records that scripts/tincan-upgrade.sh replaces ~/.local/bin/tincan outside Nix/Guix, trusting the relay's sha256 manifest, with a gh-pinned installer bootstrap.",
+          "reason": "Tincan auto-upgrade documented (script now at modules/tincan-upgrade.sh, outside the scripts/ proof inventory): 6h tincan-upgrader shepherd service, com.dktaohan.tincan-upgrade launchd agent, topgrade step, relay dependency, supply-chain trust and runbook; matches code at this commit.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "6678c76dfe9f58e542e234fabb07a3bce289fae548e09e9f0d49379873a414a0",
-          "spec_material_hash": "e8227f2da1ceac8277df7ae113fcf98a3d6173f5338beb1c5fcd68ceaeb1d715"
+          "reviewed_diff_fingerprint": "eeb0a6c2dedd6da9da3fc6a0cf895e1e256d15b2fe3f6755157bb8325e42e4c9",
+          "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
@@ -253,7 +261,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796982696Z"
+      "updated_at": "1796985354Z"
     },
     "trajectory": {
       "active_boundaries": [

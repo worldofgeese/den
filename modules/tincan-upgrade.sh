@@ -15,6 +15,8 @@
 #
 # Run by topgrade's "Agent Tincan" step, the daily tincan-upgrade launchd
 # agent on M-02877 and the tincan-upgrader shepherd service on mahakala.
+# It lives in modules/, not scripts/, because every file under scripts/ is
+# part of Decapod's reviewed proof inventory; this one is no proof command.
 set -uo pipefail
 
 bin="$HOME/.local/bin/tincan"

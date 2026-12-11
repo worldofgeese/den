@@ -231,33 +231,33 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Tincan auto-upgrade documented (script now at modules/tincan-upgrade.sh, outside the scripts/ proof inventory): 6h tincan-upgrader shepherd service, com.dktaohan.tincan-upgrade launchd agent, topgrade step, relay dependency, supply-chain trust and runbook; matches code at this commit.",
+          "reason": "Re-reviewed after merging origin/main and documenting the shepherd listener handover (herd restart tincan-listen-codex-main after reconfigure); ARCHITECTURE.md tincan entries still match the code.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "eeb0a6c2dedd6da9da3fc6a0cf895e1e256d15b2fe3f6755157bb8325e42e4c9",
+          "reviewed_diff_fingerprint": "33190f9737386dcaf6a165ba112882c0082fa3185fbfcc865c5fdbcedd31ff19",
           "spec_material_hash": "172cad9e242d74c0551fd0d8fd39fa07723004e7f1e874426c8f5d7d424f939e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Tincan auto-upgrade documented (script now at modules/tincan-upgrade.sh, outside the scripts/ proof inventory): 6h tincan-upgrader shepherd service, com.dktaohan.tincan-upgrade launchd agent, topgrade step, relay dependency, supply-chain trust and runbook; matches code at this commit.",
+          "reason": "Re-reviewed after merging origin/main and documenting the shepherd listener handover (herd restart tincan-listen-codex-main after reconfigure); INTERFACES.md tincan entries still match the code.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "eeb0a6c2dedd6da9da3fc6a0cf895e1e256d15b2fe3f6755157bb8325e42e4c9",
+          "reviewed_diff_fingerprint": "33190f9737386dcaf6a165ba112882c0082fa3185fbfcc865c5fdbcedd31ff19",
           "spec_material_hash": "16faca140ec467e6aa9468f4095c8322e3d04d86ce894d4ca8a69fc089982d80"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Tincan auto-upgrade documented (script now at modules/tincan-upgrade.sh, outside the scripts/ proof inventory): 6h tincan-upgrader shepherd service, com.dktaohan.tincan-upgrade launchd agent, topgrade step, relay dependency, supply-chain trust and runbook; matches code at this commit.",
+          "reason": "Re-reviewed after merging origin/main and documenting the shepherd listener handover (herd restart tincan-listen-codex-main after reconfigure); OPERATIONS.md tincan entries still match the code.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "eeb0a6c2dedd6da9da3fc6a0cf895e1e256d15b2fe3f6755157bb8325e42e4c9",
-          "spec_material_hash": "eb7bd7cc83025e1efb4639bc903578a5b70a176910246e7cfd096ea39245382a"
+          "reviewed_diff_fingerprint": "33190f9737386dcaf6a165ba112882c0082fa3185fbfcc865c5fdbcedd31ff19",
+          "spec_material_hash": "959140654b7eb5dd60f2cadddc7b625603aca37f294ae185acb03acb80c41e2b"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Tincan auto-upgrade documented (script now at modules/tincan-upgrade.sh, outside the scripts/ proof inventory): 6h tincan-upgrader shepherd service, com.dktaohan.tincan-upgrade launchd agent, topgrade step, relay dependency, supply-chain trust and runbook; matches code at this commit.",
+          "reason": "Re-reviewed after merging origin/main and documenting the shepherd listener handover (herd restart tincan-listen-codex-main after reconfigure); SECURITY.md tincan entries still match the code.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "eeb0a6c2dedd6da9da3fc6a0cf895e1e256d15b2fe3f6755157bb8325e42e4c9",
+          "reviewed_diff_fingerprint": "33190f9737386dcaf6a165ba112882c0082fa3185fbfcc865c5fdbcedd31ff19",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
@@ -269,7 +269,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796985354Z"
+      "updated_at": "1796989300Z"
     },
     "trajectory": {
       "active_boundaries": [

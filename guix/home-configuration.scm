@@ -636,8 +636,11 @@ mv \"$tmp\" \"$target\""))
     ;; `tincan listen install` writes systemd user units, which never run
     ;; here, so these run the same command under shepherd and survive a
     ;; reboot. Before this, codex-main's listener was loaded by hand with
-    ;; `herd load root ~/.config/tincan/shepherd/tincan-listen.scm`; delete
-    ;; that file after the next `guix home reconfigure`. --exec runs through
+    ;; `herd load root ~/.config/tincan/shepherd/tincan-listen.scm`. Shepherd
+    ;; keeps a running service's old definition until it stops, so after the
+    ;; next `guix home reconfigure` run `herd restart tincan-listen-codex-main`
+    ;; (the restart starts this definition) and then delete that file.
+    ;; --exec runs through
     ;; `sh -c`, hence the quoted script path.
     ;; copilot-cli's wake home (~/.config/tincan/copilot-cli.wake/.copilot)
     ;; needs no login of its own: Copilot falls back to the gh keyring login.

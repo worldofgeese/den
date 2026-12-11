@@ -2287,7 +2287,7 @@ publication.
 
 ## Guix containers and the Shepherd PID handshake
 
-`guix/home-configuration.scm` starts Signet through `home-oci-service-type`.
+`guix/home-configuration.scm` declares Signet through `home-oci-service-type`.
 It also started Headroom until 2026-12-01. That service runs `podman run --rm --replace` and then
 waits for the container's PID, which Shepherd reads through
 `make-forkexec-constructor … #:pid-file`. The generated entrypoint never passes
@@ -2308,12 +2308,28 @@ stays down until someone starts it. The signet container therefore passes
 milliseconds, before the daemon has to do anything. Verify with
 `ls -l ~/.local/state/*.pid` and `herd status <name>`.
 
-Signet is `(auto-start? #t)` again. Between 2026-11-12 and 2026-11-27 it was `#f`
-as a second workaround, while the daemon was restarting in a ~2 s loop — 18 840
+Signet is `(auto-start? #f)` since 2026-12-11 (bead `home-manager-4dei`).
+Signet 1.0.1 holds about half a core while mahakala is idle. The second
+`/app/bin/signet` process used 193 min of CPU in 6 h 06 min of uptime: about
+53 % of one core on average, with top samples of 75-82 %. Nearly all of it ran
+on the main thread, not in GC. We reported it upstream in
+[Signet-AI/signetai#2311](https://github.com/Signet-AI/signetai/issues/2311).
+The user Shepherd does not start Signet at login or after a Guix Home
+reconfigure. `just deploy-mahakala-hm-only` still runs `herd enable signet`.
+That only allows a manual start; it does not start the service.
+To start Signet by hand, run `herd enable signet && herd start signet`.
+`respawn? #t` stays, so a manual start still respawns after a crash. While
+Signet is off, the `~/.local/bin/signet` shim and the Claude Code hooks that
+call it fail fast. Turn `auto-start?` on again only after an image newer than
+1.0.1 measures close to 0 % CPU while idle. The `container-updater` keeps
+pulling `:latest`, so a manual start uses the newest image.
+
+History: between 2026-11-12 and 2026-11-27 Signet was also `#f`, as a second
+workaround, while the daemon was restarting in a ~2 s loop — 18 840
 *successful* starts in `~/.local/state/shepherd/shepherd.log` — because a stale
 PID 1 lock made the container exit immediately. `signet-lock-clean` fixes that at
-the root, and with auto-start off the Claude Code session-start and session-end
-hooks that call the `signet` shim failed for 15 days.
+the root. Auto-start went back on because the Claude Code session-start and
+session-end hooks that call the `signet` shim failed for 15 days.
 
 ### Guix containers track :latest
 

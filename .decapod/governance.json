@@ -107,22 +107,39 @@
     }
   },
   "change": {
-    "id": "change_01M9KGHSRWAYBSBNBMC34QTFEW",
+    "id": "change_01M9KHPZVT1KB4SDZA8WDZEYW7",
     "base_commit": "8bdd63d4a6aed354783d0ee95582725e8d494957",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "rex-ssh-guard-copy",
-      "summary": "Install the Rex ssh guard as a copy in ~/.ssh/rex-guard.conf and include it from there, not from /nix/store.",
-      "input_digest": "sha256:b22f97a725daafb2a8d79f20bff9576c78379c6ee1b3dc391bf49aafaeeb1e48",
-      "proof_refs": [
-        "trajectory:branch_01M9KGHSSZ3PNN0BG8A3RK0FJP"
-      ]
+      "id": "4dei-signet-off",
+      "summary": "Set signet auto-start? #f and delete the herd enable signet loop from deploy-mahakala-hm-only",
+      "input_digest": "sha256:bb0a0aa5a1f98ff09a471c4768f7148eb493afdb23994e3dc9682b46cf8d7dab"
+    },
+    {
+      "id": "4dei-plan-approved",
+      "summary": "Approve the orchestrator-specified plan for bead home-manager-4dei",
+      "input_digest": "sha256:9b792ee13535047ae7c6127136263bc0c392c83076cf5d646de3fa6588aef8dc"
+    },
+    {
+      "id": "4dei-reconcile",
+      "summary": "Reconcile reviewed_sources_digest after the Justfile change",
+      "input_digest": "sha256:c80f4b1e9afbaed1d565a1265211e969bdcd39487daabfc07106e747f72148cb"
+    },
+    {
+      "id": "4dei-keep-justfile",
+      "summary": "Keep the Justfile unchanged per orchestrator decision; document that herd enable signet does not start the service",
+      "input_digest": "sha256:be6b3504bf6427d69f249b263ccc3bbc8d7a43a8e83d00fcd3964238912b710b"
+    },
+    {
+      "id": "4dei-rebase",
+      "summary": "Rebase onto origin/main after #248 and refresh the specs manifest",
+      "input_digest": "sha256:8e09ca7d8dd775aafb05de1e46cddf4bc231dd83e345c9b6e7902d0bad26af26"
     }
   ],
   "intents": {
-    "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW": {
+    "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -132,14 +149,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
+      "id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Install Rex ssh guard as a copy, not a /nix/store Include",
-      "refined_intent": "Install Rex ssh guard as a copy, not a /nix/store Include",
+      "raw_intent": "Disable Signet auto-start on mahakala (bead home-manager-4dei)",
+      "refined_intent": "Disable Signet auto-start on mahakala (bead home-manager-4dei)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -152,174 +169,179 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "fix(ssh): install the Rex ssh guard as a copy, not a /nix/store Include",
+      "intent": "Disable Signet auto-start on mahakala (bead home-manager-4dei)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "spec_reviews": [
-        {
-          "disposition": "updated",
-          "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Adds the section 'The Rex SSH Guard Is a Copy': why the /nix/store Include fails with OpenSSH 10.5p1, the Include order, and the installRexGuard activation.",
-          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "4f7cdc68c56559f0f21269115b19e62f6fe9c8cbc13069fc91f493f5f481ce9b",
-          "spec_material_hash": "d7babb5d65a89bff10b21d291daf008777e350592786872037461ce7144f7c53"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Rex ssh guard copy in modules/ssh.nix and programs.rex.sshGuard = false in modules/shared-devtools.nix; INTERFACES.md describes nothing this changes. ARCHITECTURE.md carries the ssh aspect description.",
-          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "4f7cdc68c56559f0f21269115b19e62f6fe9c8cbc13069fc91f493f5f481ce9b",
-          "spec_material_hash": "8f07d3e3448aa1f2c5788c3d1766a0cf23471e4bc5702651a2da20dd4e859ba3"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Rex ssh guard copy in modules/ssh.nix and programs.rex.sshGuard = false in modules/shared-devtools.nix; OPERATIONS.md describes nothing this changes. ARCHITECTURE.md carries the ssh aspect description.",
-          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "4f7cdc68c56559f0f21269115b19e62f6fe9c8cbc13069fc91f493f5f481ce9b",
-          "spec_material_hash": "4d65c6a0c84691fc6568cdea3fe642eef8dc60ac9a4fac8d8da5a1eae3c08515"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Rex ssh guard copy in modules/ssh.nix and programs.rex.sshGuard = false in modules/shared-devtools.nix; SECURITY.md describes nothing this changes. ARCHITECTURE.md carries the ssh aspect description.",
-          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "4f7cdc68c56559f0f21269115b19e62f6fe9c8cbc13069fc91f493f5f481ce9b",
-          "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
-        }
-      ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "fix(ssh): install the Rex ssh guard as a copy, not a /nix/store Include",
+      "title": "Disable Signet auto-start on mahakala (bead home-manager-4dei)",
       "todo_ids": [
-        "code_01m9kggtna4371wx"
+        "code_01m9khphfwk16m0m"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797025347Z"
+      "updated_at": "1797026498Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:8fb4cd805bbdc56d03bcf1b70a0e2bdabce75fb82dc0d338c600c85670e94936",
+      "artifact_hash": "sha256:b2aa75aaa0aef3ae0e307821e84853a5baa61e2c79e19d46a9ba12f4101d8574",
       "checks": [
         {
-          "name": "check-drvpaths",
+          "name": "guix-repl-signet-auto-start",
           "status": "passed"
         },
         {
-          "name": "darwin-M-02877-eval",
+          "name": "just-check",
           "status": "passed"
         },
         {
-          "name": "guix-openssh-10.5p1-ssh-G",
+          "name": "justfile-herd-grep",
           "status": "passed"
         },
         {
-          "name": "hm-activation-eval",
+          "name": "justfile-restored-to-origin-main",
           "status": "passed"
         },
         {
-          "name": "hm-ssh-config-eval",
+          "name": "no-service-requires-signet",
           "status": "passed"
         },
         {
-          "name": "just-check-fmt",
+          "name": "reviewed-sources-digest-reconciled",
           "status": "passed"
         }
       ],
-      "current_phase": "proof",
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
+            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
+            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9KGHSSZ3PNN0BG8A3RK0FJP",
+            "detail": "trajectory:branch_01M9KHPZWEY4XQHWR9NXYP7G47",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
+            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01M9KHPZWEY4XQHWR9NXYP7G47",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01M9KHPZWEY4XQHWR9NXYP7G47",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9KGHSSZ3PNN0BG8A3RK0FJP": {
+          "branch_01M9KHPZWEY4XQHWR9NXYP7G47": {
             "evidence_only": true,
-            "id": "branch_01M9KGHSSZ3PNN0BG8A3RK0FJP",
-            "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
+            "id": "branch_01M9KHPZWEY4XQHWR9NXYP7G47",
+            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
             "steps": [
               {
-                "action": "proof",
-                "command": "nix eval --raw .#homeConfigurations.worldofgeese.config.home.file.\".ssh/config\".text",
+                "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "modules/ssh.nix",
-                  "modules/shared-devtools.nix",
-                  "<external-path>",
-                  "modules/ssh.nix",
-                  "modules/shared-devtools.nix",
+                  "guix/home-configuration.scm",
+                  "Justfile",
+                  ".decapod/managed/specs/OPERATIONS.md",
                   ".decapod/managed/specs/ARCHITECTURE.md",
-                  "Rendered ~/.ssh/config starts with 'Include ~/.config/rex/ssh_config ~/.ssh/rex-guard.conf' and contains no /nix/store path",
-                  "ssh -G exit 0; TERM=xterm-rex gives 'setenv TERM=xterm-256color'; TERM=xterm-256color gives no setenv; old store Include fails 'bad ownership or modes for directory /nix/store' exit 255",
-                  "darwinConfigurations.M-02877 dktaohan programs.ssh.includes = [~/.config/rex/ssh_config ~/.ssh/rex-guard.conf], sshGuard=false",
-                  "scripts/check-drvpaths.sh exit 0; skipped aarch64-darwin.M-02877 drvPath (no remote builder)"
+                  "guix/home-configuration.scm",
+                  "Justfile",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md"
                 ],
                 "proof_refs": [
-                  "hm-ssh-config-eval",
-                  "hm-activation-eval",
-                  "guix-openssh-10.5p1-ssh-G",
-                  "darwin-M-02877-eval",
-                  "just-check-fmt",
-                  "check-drvpaths"
+                  "guix-repl-signet-auto-start",
+                  "just-check",
+                  "justfile-herd-grep"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:5",
+                "observations": [
+                  ".decapod/config.toml"
+                ],
+                "proof_refs": [
+                  "reviewed-sources-digest-reconciled"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  "Justfile",
+                  ".decapod/config.toml",
+                  "guix/home-configuration.scm",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md"
+                ],
+                "proof_refs": [
+                  "justfile-restored-to-origin-main",
+                  "no-service-requires-signet",
+                  "guix-repl-signet-auto-start"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
         }
       },
-      "declared_commands": [
-        "nix eval --raw .#homeConfigurations.worldofgeese.config.home.file.\".ssh/config\".text",
-        "~/.guix-home/profile/bin/ssh -G -F <scratch> loving-kypris"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "Rendered ~/.ssh/config starts with 'Include ~/.config/rex/ssh_config ~/.ssh/rex-guard.conf' and contains no /nix/store path",
-        "darwinConfigurations.M-02877 dktaohan programs.ssh.includes = [~/.config/rex/ssh_config ~/.ssh/rex-guard.conf], sshGuard=false",
-        "scripts/check-drvpaths.sh exit 0; skipped aarch64-darwin.M-02877 drvPath (no remote builder)",
-        "ssh -G exit 0; TERM=xterm-rex gives 'setenv TERM=xterm-256color'; TERM=xterm-256color gives no setenv; old store Include fails 'bad ownership or modes for directory /nix/store' exit 255"
-      ],
+      "evidence": [],
       "inspected_files": [
-        "<external-path>",
-        "modules/shared-devtools.nix",
-        "modules/ssh.nix"
-      ],
-      "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
-      "modified_files": [
         ".decapod/managed/specs/ARCHITECTURE.md",
-        "modules/shared-devtools.nix",
-        "modules/ssh.nix"
+        ".decapod/managed/specs/OPERATIONS.md",
+        "Justfile",
+        "guix/home-configuration.scm"
+      ],
+      "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        "Justfile",
+        "guix/home-configuration.scm"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -327,10 +349,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9KGHSSZ3PNN0BG8A3RK0FJP",
+      "run_id": "branch_01M9KHPZWEY4XQHWR9NXYP7G47",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m9kggtna4371wx",
+      "task_id": "code_01m9khphfwk16m0m",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

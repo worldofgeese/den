@@ -267,6 +267,11 @@
       # Superlogical Rex terminal multiplexer (CLI, xterm-rex terminfo, and SSH
       # fallback guard). Replaces herdr and herdr-core across workstations.
       programs.rex.enable = true;
+      # The ssh aspect (modules/ssh.nix) installs Rex's guard as a copy. With
+      # sshGuard, the config includes the guard from /nix/store. OpenSSH 10.5p1
+      # then stops every connection with "bad ownership or modes for directory
+      # /nix/store" (mahakala, 2026-12-11, bead home-manager-0ig9).
+      programs.rex.sshGuard = false;
 
       programs.atuin = {
         enable = true;

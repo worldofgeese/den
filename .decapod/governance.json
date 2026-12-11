@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "44e90b54094373cf1d7ba90c44eead1752cb7c52",
+    "accepted_commit": "8bdd63d4a6aed354783d0ee95582725e8d494957",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -107,22 +107,22 @@
     }
   },
   "change": {
-    "id": "change_01M9K2MATA5PM4V9XHFE7TPZTD",
-    "base_commit": "44e90b54094373cf1d7ba90c44eead1752cb7c52",
+    "id": "change_01M9KGHSRWAYBSBNBMC34QTFEW",
+    "base_commit": "8bdd63d4a6aed354783d0ee95582725e8d494957",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "omarchy-uwsm-p",
-      "summary": "fix(omarchy): rewrite uwsm-app -p callers",
-      "input_digest": "sha256:9f78f55adbe69a3084417b2d1e3026f012b61bb1dbe8bc61810aadf70e321e66",
+      "id": "rex-ssh-guard-copy",
+      "summary": "Install the Rex ssh guard as a copy in ~/.ssh/rex-guard.conf and include it from there, not from /nix/store.",
+      "input_digest": "sha256:b22f97a725daafb2a8d79f20bff9576c78379c6ee1b3dc391bf49aafaeeb1e48",
       "proof_refs": [
-        "mahakala nix build homeConfigurations.worldofgeese.activationPackage"
+        "trajectory:branch_01M9KGHSSZ3PNN0BG8A3RK0FJP"
       ]
     }
   ],
   "intents": {
-    "intent:change_01M9K2MATA5PM4V9XHFE7TPZTD": {
+    "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -132,14 +132,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9K2MATA5PM4V9XHFE7TPZTD",
+      "id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "fix(omarchy): rewrite Omarchy 4.6's uwsm-app -p callers for Guix",
-      "refined_intent": "fix(omarchy): rewrite Omarchy 4.6's uwsm-app -p callers for Guix",
+      "raw_intent": "Install Rex ssh guard as a copy, not a /nix/store Include",
+      "refined_intent": "Install Rex ssh guard as a copy, not a /nix/store Include",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -152,7 +152,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "fix(omarchy): rewrite Omarchy 4.6's uwsm-app -p callers for Guix",
+      "intent": "fix(ssh): install the Rex ssh guard as a copy, not a /nix/store Include",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -160,91 +160,177 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Build-time rewrite fix in modules/omarchy.nix for Omarchy 4.6 uwsm-app -p callers; ARCHITECTURE.md describes nothing this changes.",
+          "reason": "Adds the section 'The Rex SSH Guard Is a Copy': why the /nix/store Include fails with OpenSSH 10.5p1, the Include order, and the installRexGuard activation.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "ed927bc455e3f27e1e5695d6a1afeafb79e15600d2f8b703f68cface00475215",
-          "spec_material_hash": "172cad9e242d74c0551fd0d8fd39fa07723004e7f1e874426c8f5d7d424f939e"
+          "reviewed_diff_fingerprint": "4f7cdc68c56559f0f21269115b19e62f6fe9c8cbc13069fc91f493f5f481ce9b",
+          "spec_material_hash": "d7babb5d65a89bff10b21d291daf008777e350592786872037461ce7144f7c53"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Build-time rewrite fix in modules/omarchy.nix for Omarchy 4.6 uwsm-app -p callers; INTERFACES.md describes nothing this changes.",
+          "reason": "Rex ssh guard copy in modules/ssh.nix and programs.rex.sshGuard = false in modules/shared-devtools.nix; INTERFACES.md describes nothing this changes. ARCHITECTURE.md carries the ssh aspect description.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "ed927bc455e3f27e1e5695d6a1afeafb79e15600d2f8b703f68cface00475215",
+          "reviewed_diff_fingerprint": "4f7cdc68c56559f0f21269115b19e62f6fe9c8cbc13069fc91f493f5f481ce9b",
           "spec_material_hash": "8f07d3e3448aa1f2c5788c3d1766a0cf23471e4bc5702651a2da20dd4e859ba3"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Documents the omarchy uwsm-app rewrite to omarchy-guix-app, the new handling of Omarchy 4.6 -p OOMPolicy callers, and the uwsm-app-daemon FIFO probe exception in the build guard.",
+          "reason": "Rex ssh guard copy in modules/ssh.nix and programs.rex.sshGuard = false in modules/shared-devtools.nix; OPERATIONS.md describes nothing this changes. ARCHITECTURE.md carries the ssh aspect description.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "ed927bc455e3f27e1e5695d6a1afeafb79e15600d2f8b703f68cface00475215",
+          "reviewed_diff_fingerprint": "4f7cdc68c56559f0f21269115b19e62f6fe9c8cbc13069fc91f493f5f481ce9b",
           "spec_material_hash": "4d65c6a0c84691fc6568cdea3fe642eef8dc60ac9a4fac8d8da5a1eae3c08515"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Build-time rewrite fix in modules/omarchy.nix for Omarchy 4.6 uwsm-app -p callers; SECURITY.md describes nothing this changes.",
+          "reason": "Rex ssh guard copy in modules/ssh.nix and programs.rex.sshGuard = false in modules/shared-devtools.nix; SECURITY.md describes nothing this changes. ARCHITECTURE.md carries the ssh aspect description.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "ed927bc455e3f27e1e5695d6a1afeafb79e15600d2f8b703f68cface00475215",
+          "reviewed_diff_fingerprint": "4f7cdc68c56559f0f21269115b19e62f6fe9c8cbc13069fc91f493f5f481ce9b",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "fix(omarchy): rewrite Omarchy 4.6's uwsm-app -p callers for Guix",
+      "title": "fix(ssh): install the Rex ssh guard as a copy, not a /nix/store Include",
       "todo_ids": [
-        "bugs_01m9k2knwfagpdj8"
+        "code_01m9kggtna4371wx"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797010781Z"
+      "updated_at": "1797025347Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:dff6f3924e5050ddc707a27be4b8dd2b72865c1b85f767a91d7bf99f1409c95c",
-      "checks": [],
-      "current_phase": "intent",
+      "artifact_hash": "sha256:8fb4cd805bbdc56d03bcf1b70a0e2bdabce75fb82dc0d338c600c85670e94936",
+      "checks": [
+        {
+          "name": "check-drvpaths",
+          "status": "passed"
+        },
+        {
+          "name": "darwin-M-02877-eval",
+          "status": "passed"
+        },
+        {
+          "name": "guix-openssh-10.5p1-ssh-G",
+          "status": "passed"
+        },
+        {
+          "name": "hm-activation-eval",
+          "status": "passed"
+        },
+        {
+          "name": "hm-ssh-config-eval",
+          "status": "passed"
+        },
+        {
+          "name": "just-check-fmt",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "proof",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9K2MATA5PM4V9XHFE7TPZTD",
+            "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9K2MATA5PM4V9XHFE7TPZTD",
+            "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9KGHSSZ3PNN0BG8A3RK0FJP",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M9KGHSSZ3PNN0BG8A3RK0FJP": {
+            "evidence_only": true,
+            "id": "branch_01M9KGHSSZ3PNN0BG8A3RK0FJP",
+            "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
+            "steps": [
+              {
+                "action": "proof",
+                "command": "nix eval --raw .#homeConfigurations.worldofgeese.config.home.file.\".ssh/config\".text",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/ssh.nix",
+                  "modules/shared-devtools.nix",
+                  "<external-path>",
+                  "modules/ssh.nix",
+                  "modules/shared-devtools.nix",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  "Rendered ~/.ssh/config starts with 'Include ~/.config/rex/ssh_config ~/.ssh/rex-guard.conf' and contains no /nix/store path",
+                  "ssh -G exit 0; TERM=xterm-rex gives 'setenv TERM=xterm-256color'; TERM=xterm-256color gives no setenv; old store Include fails 'bad ownership or modes for directory /nix/store' exit 255",
+                  "darwinConfigurations.M-02877 dktaohan programs.ssh.includes = [~/.config/rex/ssh_config ~/.ssh/rex-guard.conf], sshGuard=false",
+                  "scripts/check-drvpaths.sh exit 0; skipped aarch64-darwin.M-02877 drvPath (no remote builder)"
+                ],
+                "proof_refs": [
+                  "hm-ssh-config-eval",
+                  "hm-activation-eval",
+                  "guix-openssh-10.5p1-ssh-G",
+                  "darwin-M-02877-eval",
+                  "just-check-fmt",
+                  "check-drvpaths"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "nix eval --raw .#homeConfigurations.worldofgeese.config.home.file.\".ssh/config\".text",
+        "~/.guix-home/profile/bin/ssh -G -F <scratch> loving-kypris"
+      ],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M9K2MATA5PM4V9XHFE7TPZTD",
-      "modified_files": [],
+      "evidence": [
+        "Rendered ~/.ssh/config starts with 'Include ~/.config/rex/ssh_config ~/.ssh/rex-guard.conf' and contains no /nix/store path",
+        "darwinConfigurations.M-02877 dktaohan programs.ssh.includes = [~/.config/rex/ssh_config ~/.ssh/rex-guard.conf], sshGuard=false",
+        "scripts/check-drvpaths.sh exit 0; skipped aarch64-darwin.M-02877 drvPath (no remote builder)",
+        "ssh -G exit 0; TERM=xterm-rex gives 'setenv TERM=xterm-256color'; TERM=xterm-256color gives no setenv; old store Include fails 'bad ownership or modes for directory /nix/store' exit 255"
+      ],
+      "inspected_files": [
+        "<external-path>",
+        "modules/shared-devtools.nix",
+        "modules/ssh.nix"
+      ],
+      "intent_id": "intent:change_01M9KGHSRWAYBSBNBMC34QTFEW",
+      "modified_files": [
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        "modules/shared-devtools.nix",
+        "modules/ssh.nix"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9K2MAWAYTPCYEP2P3RCA73B",
+      "run_id": "branch_01M9KGHSSZ3PNN0BG8A3RK0FJP",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "bugs_01m9k2knwfagpdj8",
+      "task_id": "code_01m9kggtna4371wx",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

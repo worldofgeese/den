@@ -10,10 +10,19 @@
   }: let
     # The pinned host keys. paphos's operations use the same file.
     hostKeys = import ./_host-keys.nix;
+    # The ssh aspect must also evaluate for a home without the Rex module.
+    rex = config.programs.rex or null;
+    rexGuard = rex != null && rex.enable && rex.package != null;
   in {
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
+      # The Rex guard must come before any Host block, so an Include carries
+      # it. The account's own guard (written by `rex terminfo setup`) comes
+      # first. ssh skips an included file that does not exist. The packaged
+      # guard is a copy, because OpenSSH 10.5p1 refuses an Include under
+      # /nix/store (bead home-manager-0ig9).
+      includes = lib.mkIf rexGuard ["~/.config/rex/ssh_config" "~/.ssh/rex-guard.conf"];
       settings = {
         "*" = {
           ControlMaster = "auto";
@@ -106,6 +115,12 @@
       paphos.hound-celsius.ts.net ${hostKeys.paphos}
       oracle.hound-celsius.ts.net,${oracleHost.publicIp} ${hostKeys.oracle}
     '';
+
+    # The copy of the packaged Rex guard that the Include above reads.
+    home.activation.installRexGuard = lib.mkIf rexGuard (lib.hm.dag.entryAfter ["writeBoundary"] ''
+      run install -d -m 0700 "$HOME/.ssh"
+      run install -m 0600 ${rex.package}/share/rex/ssh_config.d/50-rex.conf "$HOME/.ssh/rex-guard.conf"
+    '');
 
     home.activation.installSSHConfig = lib.hm.dag.entryAfter ["linkGeneration"] ''
       run install -d -m 0700 "$HOME/.ssh"

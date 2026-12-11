@@ -78,8 +78,10 @@ than quietly substituting #f into a container's environment."
               (loop value (cdr path)))))))
 
 ;; :latest on purpose, like headroom's image in gateway.json. The
-;; container-updater service below pulls it daily and restarts signet when the
-;; image changed. There is no digest pin and no rollback; the updater snapshots
+;; container-updater service below pulls it daily. It restarts signet only if
+;; signet runs and the image changed. Signet is off by default since 2026-12-11
+;; (see the signet-daemon service), so a manual start uses the newest image.
+;; There is no digest pin and no rollback; the updater snapshots
 ;; ~/.agents/memory before each signet restart instead.
 (define signet-image "ghcr.io/signet-ai/signet:latest")
 
@@ -548,15 +550,43 @@ mv \"$tmp\" \"$target\""))
                         ;; the fan hot and prompted `auto-start? #f` on 2026-11-12
                         ;; for battery while travelling.
                         ;;
-                        ;; auto-start? is back on because the loop's cause is
-                        ;; fixed and the daemon is load-bearing: Claude Code's
-                        ;; session-start/end and prompt hooks call the `signet`
-                        ;; shim, which podman-execs into this container, and every
-                        ;; one of them failed for the 15 days it was left stopped.
-                        ;; It can still be taken down with `herd stop signet` and
-                        ;; brought back with `herd start signet`.
+                        ;; Later, auto-start? went back on. The loop's cause was
+                        ;; fixed, and Claude Code's session-start/end and prompt
+                        ;; hooks call the `signet` shim, which podman-execs into
+                        ;; this container. Every hook call failed for the 15 days
+                        ;; that signet stayed stopped.
+                        ;;
+                        ;; On 2026-12-11 auto-start? went off again (bead
+                        ;; home-manager-4dei). Signet 1.0.1 holds about half a
+                        ;; core while the host is idle. The second /app/bin/signet
+                        ;; process used 193 min of CPU in 6 h 06 min of uptime:
+                        ;; about 53 % of one core on average, with top samples of
+                        ;; 75-82 %. Nearly all of it ran on the main thread, not
+                        ;; in GC. We reported it upstream in
+                        ;; https://github.com/Signet-AI/signetai/issues/2311.
+                        ;;
+                        ;; Signet now starts only by hand:
+                        ;;   herd enable signet && herd start signet
+                        ;; The deploy recipe deploy-mahakala-hm-only still runs
+                        ;; `herd enable signet`. That only allows a manual start;
+                        ;; it does not start the service.
+                        ;; respawn? stays #t, so a manual start still respawns
+                        ;; after a crash. Turn auto-start? on again only after an
+                        ;; image newer than 1.0.1 measures close to 0 % CPU while
+                        ;; idle.
+                        ;;
+                        ;; A `guix home reconfigure` does not stop a signet that
+                        ;; runs. Stop it by hand with `herd stop signet`. If
+                        ;; Shepherd cannot stop it (on 2026-12-11 `herd stop` failed
+                        ;; with "In procedure setsid: Operation not permitted"),
+                        ;; run `podman stop signet`.
+                        ;;
+                        ;; While signet is off, the local shim ~/.local/bin/signet
+                        ;; (not managed by this repository) reads its input and
+                        ;; exits 0 for `signet hook ...`, so the Claude Code hooks
+                        ;; stay quiet. All other shim commands fail fast.
                         (respawn? #t)
-                        (auto-start? #t)
+                        (auto-start? #f)
                         (log-file
                          (string-append (getenv "HOME")
                                         "/.local/state/signet.log")))))))

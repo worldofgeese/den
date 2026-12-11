@@ -164,6 +164,14 @@
       "proof_refs": [
         "decapod govern plan review-spec OPERATIONS.md updated"
       ]
+    },
+    {
+      "id": "tincan-repin-inventory",
+      "summary": "Re-pin reviewed_sources_digest: inventory adds scripts/tincan-upgrade.sh, covered by the shellcheck proof (scripts/*.sh).",
+      "input_digest": "sha256:133703a2eb43589737e5e0b3b830ef63f067b719b11bc7244a7601a35c9e38e7",
+      "proof_refs": [
+        "decapod rpc --op agent.init reconciliation.inventory_digest"
+      ]
     }
   ],
   "intents": {

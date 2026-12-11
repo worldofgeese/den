@@ -97,41 +97,51 @@
     }
   },
   "change": {
-    "id": "atuin-sync-241",
+    "id": "change_01M9JEKJ46057RB14QNW378FNF",
     "base_commit": "ceb86a7dddfd5a772ad750c3198e5ee78fc07933",
-    "target_base": "main"
+    "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "atuin-sync-241",
-      "summary": "Enable Atuin auto sync on M-02877; document shared-account join and data boundary",
-      "input_digest": "sha256:ac8ad951cfe9d93cf6f5e3966a021fb8f6c8a6ca2cb47f716083849f4d23dc21"
+      "id": "cp-lease-1",
+      "summary": "Document Decapod lease-expiry trap; recover feat_01m9j9m1bc7atygp",
+      "input_digest": "sha256:8103b8fecfb02a108f30b274694f63cda553cebd83c78513a7ca3b90b4441537"
     },
     {
-      "id": "atuin-sync-241b",
-      "summary": "Bind trajectory to task fend_01m9j6mn4xcza3y1",
-      "input_digest": "sha256:74a0516a10b22aeb7953f8f4ce9b57ebc9e370b5beaa7aae8f4d3cde75118fe3"
+      "id": "cp-lease-2",
+      "summary": "Rebase onto main after #241",
+      "input_digest": "sha256:21e88512629854114df79dffe3145478acd3ff73e9cebba123ef53d476a1020e"
+    },
+    {
+      "id": "cp-lease-3",
+      "summary": "Checkpoint rebased candidate before recover",
+      "input_digest": "sha256:21e88512629854114df79dffe3145478acd3ff73e9cebba123ef53d476a1020e"
+    },
+    {
+      "id": "cp-lease-4",
+      "summary": "Document Decapod lease-expiry trap; recover feat_01m9j9m1bc7atygp (rebased on #241)",
+      "input_digest": "sha256:21e88512629854114df79dffe3145478acd3ff73e9cebba123ef53d476a1020e"
     }
   ],
   "intents": {
-    "intent:atuin-sync-241": {
+    "intent:change_01M9JEKJ46057RB14QNW378FNF": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
-        "home-manager config; login state outside Nix"
+        "Current claimed task and isolated work branch"
       ],
       "constraints": [
-        "modules/M-02877/dktaohan.nix, .decapod/managed/specs/INTERFACES.md"
+        "root"
       ],
       "created_sequence": 1,
-      "id": "intent:atuin-sync-241",
+      "id": "intent:change_01M9JEKJ46057RB14QNW378FNF",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Do we have Atuin Threads running across mahakala and this machine? yes please, set up everything; auto sync on both sides; shepherd to main",
-      "refined_intent": "Enable auto_sync and sync_address on M-02877; join Mac to mahakala's atuin.sh account",
+      "raw_intent": "Recover proof for feat_01m9j9m1bc7atygp and document lease-expiry trap",
+      "refined_intent": "Recover proof for feat_01m9j9m1bc7atygp and document lease-expiry trap",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -144,138 +154,99 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Owner wants Atuin Threads syncing with auto sync on both mahakala and the Mac",
+      "intent": "Recover proof for feat_01m9j9m1bc7atygp and document lease-expiry trap",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Operations note only; no architecture, interface or security change",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "b4d52b63c04d50000cd5d4e896bc27fc8a83b7bd8430efb407b7a0d845a7d1d8",
+          "spec_material_hash": "41608fa243d9cb5c750c3a5343072756266f209fccfd2db962d26f1ba842b6a0"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Operations note only; no architecture, interface or security change",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "b4d52b63c04d50000cd5d4e896bc27fc8a83b7bd8430efb407b7a0d845a7d1d8",
+          "spec_material_hash": "33e7ecc0648e1b0475834538a860b4ec480106589e3b4b4308e90babd463b90b"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Documents Decapod claim-lease expiry trap and recovery for merged todos",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "b4d52b63c04d50000cd5d4e896bc27fc8a83b7bd8430efb407b7a0d845a7d1d8",
+          "spec_material_hash": "812f45c6f95caa59a70fd0967ca93ee8c32e45ea4375aa9d77fedd954ab52da6"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Operations note only; no architecture, interface or security change",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "b4d52b63c04d50000cd5d4e896bc27fc8a83b7bd8430efb407b7a0d845a7d1d8",
+          "spec_material_hash": "c591ef33e60741828299beede8365ad8381418f8b6b0b724e72a4e8a0d42dee2"
+        }
+      ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Enable Atuin sync on M-02877 so threads sync with mahakala",
+      "title": "Recover proof for feat_01m9j9m1bc7atygp and document lease-expiry trap",
       "todo_ids": [
-        "fend_01m9j6mn4xcza3y1"
+        "docs_01m9jej9y8h66kaw"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796987497Z"
+      "updated_at": "1796990030Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "home-manager config; login state outside Nix"
+        "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:c3ec1569eb37773fbc6ede0a2dee271af9541adf990715aa8afb3b8070a18054",
-      "checks": [
-        {
-          "name": "darwin-rebuild-build",
-          "status": "passed"
-        },
-        {
-          "name": "decapod-validate-prepublish",
-          "status": "passed"
-        },
-        {
-          "name": "pr-ci-241",
-          "status": "passed"
-        },
-        {
-          "name": "threads-cross-host-visible",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:af068ff7dbf711e5e03b38cd0a40ff820794206910f7fb70ceac9eecadd631af",
+      "checks": [],
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:atuin-sync-241",
+            "intent_id": "intent:change_01M9JEKJ46057RB14QNW378FNF",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:atuin-sync-241",
+            "intent_id": "intent:change_01M9JEKJ46057RB14QNW378FNF",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:atuin-sync-241",
-            "event_id": "event:4",
-            "intent_id": "intent:atuin-sync-241",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
-          },
-          {
-            "detail": "trajectory:atuin-sync-241",
-            "event_id": "event:5",
-            "intent_id": "intent:atuin-sync-241",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "atuin-sync-241": {
-            "evidence_only": true,
-            "id": "atuin-sync-241",
-            "intent_id": "intent:atuin-sync-241",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "modules/M-02877/dktaohan.nix",
-                  "modules/shared-devtools.nix",
-                  "modules/M-02877/dktaohan.nix",
-                  ".decapod/managed/specs/INTERFACES.md"
-                ],
-                "proof_refs": [
-                  "darwin-rebuild-build",
-                  "threads-cross-host-visible",
-                  "pr-ci-241"
-                ],
-                "scope": [
-                  "modules/M-02877/dktaohan.nix, .decapod/managed/specs/INTERFACES.md"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:5",
-                "observations": [],
-                "proof_refs": [
-                  "decapod-validate-prepublish"
-                ],
-                "scope": [
-                  "modules/M-02877/dktaohan.nix, .decapod/managed/specs/INTERFACES.md"
-                ],
-                "sequence": 5,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
+      "destination": "pull request",
       "evidence": [],
-      "inspected_files": [
-        "modules/M-02877/dktaohan.nix",
-        "modules/shared-devtools.nix"
-      ],
-      "intent_id": "intent:atuin-sync-241",
-      "modified_files": [
-        ".decapod/managed/specs/INTERFACES.md",
-        "modules/M-02877/dktaohan.nix"
+      "inspected_files": [],
+      "intent_id": "intent:change_01M9JEKJ46057RB14QNW378FNF",
+      "modified_files": [],
+      "next_transitions": [
+        "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
-        "modules/M-02877/dktaohan.nix, .decapod/managed/specs/INTERFACES.md"
+        "root"
       ],
-      "run_id": "atuin-sync-241",
+      "run_id": "branch_01M9JEKJ7FJF6B23QR0W5MJP81",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01m9j6mn4xcza3y1",
+      "task_id": "docs_01m9jej9y8h66kaw",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

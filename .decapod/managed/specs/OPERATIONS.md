@@ -213,6 +213,17 @@ To prevent this, run `decapod todo done --validated` in the workspace before
 the PR merges. That is before `gh pr merge`, or before you mark the PR ready
 for the shepherd.
 
+A claim lease lasts 1,800 seconds by default. CI on den takes about 30
+minutes, so the lease can run out before the merge. Run `decapod todo renew
+--id <todo> --lease-seconds 7500` right after the claim, before you validate.
+Do not renew or re-claim after validation: a new lease generation cancels
+the passing record. If the lease ran out and the PR merged, run `decapod todo
+done --id <todo> --validated --commit <full-candidate-sha>` first, without
+claiming again. The `AUTHORING_CUSTODY_STALE` hint tells you to re-claim.
+On 2026-12-11 that re-claim made todo `feat_01m9j9m1bc7atygp` (PR #242)
+fail every completion route with `TASK_LIFECYCLE_CUSTODY_CHANGED`
+(DecapodLabs/decapod#2390). It closed through the open-todo steps above.
+
 Recover runs a child `decapod validate`, and it does not show the child
 output. Two causes blocked recover on mahakala on 2026-11-28:
 - The Guix shell exports `GIT_EXEC_PATH`. Historical proof refuses ambient

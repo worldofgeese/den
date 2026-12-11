@@ -2082,6 +2082,18 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
   `{"ready":true,"coreReady":true,"failing":[]}` and the Control UI renders the
   session list.
 
+### Agent Tincan client upgrades
+- `scripts/tincan-upgrade.sh` runs every 6 hours: mahakala's `tincan-upgrader`
+  Shepherd service (log `~/.local/state/tincan-upgrader.log`) and M-02877's
+  `com.dktaohan.tincan-upgrade` launchd agent (log
+  `~/.local/state/tincan-upgrade.log`), plus topgrade's "Agent Tincan" step.
+- Check: `tincan upgrade --check` names the installed and the relay's version.
+  After a version change the script restarts `tincan-listen-*` Shepherd
+  services and `com.agenttincan.listen.*` launchd agents; `tincan mcp` servers
+  pick up the new build only when their app reloads them.
+- Failure: a failed upgrade keeps the installed binary and exits 1; the next
+  run retries. Run the script by hand to see the relay error.
+
 ## Release and Migration Readiness
 - [ ] Release artifact and schema versions are identified.
 - [ ] A breaking change has an explicit migration trigger and agent instruction.

@@ -156,6 +156,14 @@
       "proof_refs": [
         "decapod govern plan review-spec SECURITY.md updated"
       ]
+    },
+    {
+      "id": "tincan-ops-runbook",
+      "summary": "docs(specs): runbook for tincan client upgrades",
+      "input_digest": "sha256:ab9b54b031b5fca00ae6ab024281cfc8fb26b3c1200840b0af1b88cf519e49ae",
+      "proof_refs": [
+        "decapod govern plan review-spec OPERATIONS.md updated"
+      ]
     }
   ],
   "intents": {
@@ -214,6 +222,14 @@
         },
         {
           "disposition": "updated",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Runbook gains an Agent Tincan client upgrades entry: 6h tincan-upgrader shepherd service and com.dktaohan.tincan-upgrade launchd agent, log paths, check command, listener restarts and failure behaviour.",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "6678c76dfe9f58e542e234fabb07a3bce289fae548e09e9f0d49379873a414a0",
+          "spec_material_hash": "96a1ec03a4bf7400c62082d9b462c61df682778c2a58ab987bb042a090b0a158"
+        },
+        {
+          "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
           "reason": "Supply Chain Security now records that scripts/tincan-upgrade.sh replaces ~/.local/bin/tincan outside Nix/Guix, trusting the relay's sha256 manifest, with a gh-pinned installer bootstrap.",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
@@ -229,7 +245,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796982435Z"
+      "updated_at": "1796982696Z"
     },
     "trajectory": {
       "active_boundaries": [

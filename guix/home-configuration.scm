@@ -632,6 +632,51 @@ mv \"$tmp\" \"$target\""))
        (respawn? #t)
        (auto-start? #t))))
 
+    ;; Agent Tincan wake listeners, one per (agent wake-script) pair.
+    ;; `tincan listen install` writes systemd user units, which never run
+    ;; here, so these run the same command under shepherd and survive a
+    ;; reboot. Before this, codex-main's listener was loaded by hand with
+    ;; `herd load root ~/.config/tincan/shepherd/tincan-listen.scm`; delete
+    ;; that file after the next `guix home reconfigure`. --exec runs through
+    ;; `sh -c`, hence the quoted script path.
+    ;; Add ("copilot-cli" "copilot-wake.sh") after the wake-home Copilot login.
+    (simple-service
+     'tincan-listeners
+     home-shepherd-service-type
+     (map (lambda (spec)
+            (let ((agent (car spec))
+                  (script (cadr spec)))
+              (shepherd-service
+               (provision (list (string->symbol
+                                 (string-append "tincan-listen-" agent))))
+               (documentation
+                (string-append "Agent Tincan wake listener for " agent))
+               (start #~(make-forkexec-constructor
+                         (list (string-append (getenv "HOME") "/.local/bin/tincan")
+                               "listen" "--exec"
+                               (string-append "'" (getenv "HOME")
+                                              "/.config/tincan/" #$agent
+                                              ".listen/" #$script "'"))
+                         #:environment-variables
+                         (append (default-environment-variables)
+                                 (list (string-append "HOME=" (getenv "HOME"))
+                                       (string-append "TINCAN_CONFIG=" (getenv "HOME")
+                                                      "/.config/tincan/" #$agent ".json")
+                                       (string-append "TINCAN_BIN=" (getenv "HOME")
+                                                      "/.local/bin/tincan")
+                                       (string-append "PATH="
+                                                      (getenv "HOME") "/.nix-profile/bin:"
+                                                      (getenv "HOME") "/.local/bin:"
+                                                      (getenv "HOME") "/.guix-home/profile/bin:"
+                                                      "/run/current-system/profile/bin")))
+                         #:log-file (string-append (getenv "HOME")
+                                                   "/.local/state/tincan-listen-"
+                                                   #$agent ".log")))
+               (stop #~(make-kill-destructor))
+               (respawn? #t)
+               (auto-start? #t))))
+          '(("codex-main" "codex-wake.sh"))))
+
     ;; Daily pull of every image in oci-containers; restarts a running
     ;; container's service when its image changed, snapshotting signet's memory
     ;; first. A sleep loop for the same reason as howm-sync above; the script

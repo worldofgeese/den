@@ -455,6 +455,19 @@
         "github.com".IdentityFile = githubKey;
       };
 
+      # `Host *` offers ~/.ssh/id_bulk_ed25519 only. This Mac has no transfer
+      # key of its own: its passphrase-less key is my_ssh_key, which every
+      # fleet host already authorizes. Without the link, every tailnet ssh
+      # failed with "no such identity" and "Permission denied" (2026-12-11).
+      # An existing file is left alone, so a real transfer key wins.
+      home.activation.sshBulkKey = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        for f in id_bulk_ed25519 id_bulk_ed25519.pub; do
+          if [ ! -e "$HOME/.ssh/$f" ] && [ ! -L "$HOME/.ssh/$f" ]; then
+            run ln -s "''${f/id_bulk_ed25519/my_ssh_key}" "$HOME/.ssh/$f"
+          fi
+        done
+      '';
+
       programs.zsh.dotDir = "${config.xdg.configHome}/zsh";
       programs.zsh.profileExtra = ''
         [ -r ~/.nix-profile/etc/profile.d/nix.sh ] && source  ~/.nix-profile/etc/profile.d/nix.sh

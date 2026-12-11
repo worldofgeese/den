@@ -34,6 +34,7 @@
       "LEGO/agentic-engineering-community"
       "LEGO/ai-daily-assistant"
       "LEGO/team-friendship-hour"
+      "LEGO/argos-panoptes-v2"
       "worldofgeese/pr-reviewer"
       "worldofgeese/den"
     ];

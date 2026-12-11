@@ -136,6 +136,16 @@
       "id": "4dei-rebase",
       "summary": "Rebase onto origin/main after #248 and refresh the specs manifest",
       "input_digest": "sha256:8e09ca7d8dd775aafb05de1e46cddf4bc231dd83e345c9b6e7902d0bad26af26"
+    },
+    {
+      "id": "4dei-review-fixes",
+      "summary": "Address PR 249 review: document how to stop a running signet and the quiet hook shim. Correction: checkpoint 4dei-signet-off and the Justfile and .decapod/config.toml entries in modified_files describe an earlier candidate; the final diff does not change the Justfile or .decapod/config.toml.",
+      "input_digest": "sha256:6fae9cd9776dd580f4546db6b8e1f52e6907b793836421278ff7fdcc24f6b866"
+    },
+    {
+      "id": "4dei-review-manifest",
+      "summary": "Refresh the specs manifest after the review fixes",
+      "input_digest": "sha256:09d63297ce56fb5b52680a8445d366be5e24303b0d276c640c637f75c50773bd"
     }
   ],
   "intents": {
@@ -189,7 +199,7 @@
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b2aa75aaa0aef3ae0e307821e84853a5baa61e2c79e19d46a9ba12f4101d8574",
+      "artifact_hash": "sha256:fca4b62c57a7f3b22b034b44fd3464ac21a2ebc8e71d2975d985640ae041947b",
       "checks": [
         {
           "name": "guix-repl-signet-auto-start",
@@ -251,10 +261,17 @@
             "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
             "kind": "trajectory_step_recorded",
             "sequence": 6
+          },
+          {
+            "detail": "trajectory:branch_01M9KHPZWEY4XQHWR9NXYP7G47",
+            "event_id": "event:7",
+            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "kind": "trajectory_step_recorded",
+            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 7,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01M9KHPZWEY4XQHWR9NXYP7G47": {
@@ -321,6 +338,23 @@
                 ],
                 "sequence": 6,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:7",
+                "observations": [
+                  "guix/home-configuration.scm",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "Correction: checkpoint 4dei-signet-off and the Justfile and .decapod/config.toml entries in modified_files record an earlier candidate. The final diff changes neither file; the Justfile and .decapod/config.toml match origin/main (see checkpoint 4dei-keep-justfile). The CLI rejects a rewrite of an old checkpoint (GOVERNANCE_CHECKPOINT_ID_CONFLICT) and has no option to remove a modified_files entry."
+                ],
+                "proof_refs": [
+                  "guix-repl-signet-auto-start"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 7,
+                "validation_findings": []
               }
             ]
           }
@@ -328,7 +362,9 @@
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [],
+      "evidence": [
+        "Correction: checkpoint 4dei-signet-off and the Justfile and .decapod/config.toml entries in modified_files record an earlier candidate. The final diff changes neither file; the Justfile and .decapod/config.toml match origin/main (see checkpoint 4dei-keep-justfile). The CLI rejects a rewrite of an old checkpoint (GOVERNANCE_CHECKPOINT_ID_CONFLICT) and has no option to remove a modified_files entry."
+      ],
       "inspected_files": [
         ".decapod/managed/specs/ARCHITECTURE.md",
         ".decapod/managed/specs/OPERATIONS.md",

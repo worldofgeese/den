@@ -2318,9 +2318,13 @@ The user Shepherd does not start Signet at login or after a Guix Home
 reconfigure. `just deploy-mahakala-hm-only` still runs `herd enable signet`.
 That only allows a manual start; it does not start the service.
 To start Signet by hand, run `herd enable signet && herd start signet`.
-`respawn? #t` stays, so a manual start still respawns after a crash. While
-Signet is off, the `~/.local/bin/signet` shim and the Claude Code hooks that
-call it fail fast. Turn `auto-start?` on again only after an image newer than
+`respawn? #t` stays, so a manual start still respawns after a crash. A
+`guix home reconfigure` does not stop a Signet that runs. Stop it by hand with
+`herd stop signet`. If Shepherd cannot stop it (on 2026-12-11 `herd stop` failed
+with `In procedure setsid: Operation not permitted`), run `podman stop signet`.
+While Signet is off, the local shim `~/.local/bin/signet` (not managed by this
+repository) reads its input and exits 0 for `signet hook ...`, so the Claude
+Code hooks stay quiet. All other shim commands fail fast. Turn `auto-start?` on again only after an image newer than
 1.0.1 measures close to 0 % CPU while idle. The `container-updater` keeps
 pulling `:latest`, so a manual start uses the newest image.
 

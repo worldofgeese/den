@@ -573,8 +573,18 @@ mv \"$tmp\" \"$target\""))
                         ;; respawn? stays #t, so a manual start still respawns
                         ;; after a crash. Turn auto-start? on again only after an
                         ;; image newer than 1.0.1 measures close to 0 % CPU while
-                        ;; idle. While signet is off, the ~/.local/bin/signet shim
-                        ;; and the Claude Code hooks fail fast.
+                        ;; idle.
+                        ;;
+                        ;; A `guix home reconfigure` does not stop a signet that
+                        ;; runs. Stop it by hand with `herd stop signet`. If
+                        ;; Shepherd cannot stop it (on 2026-12-11 `herd stop` failed
+                        ;; with "In procedure setsid: Operation not permitted"),
+                        ;; run `podman stop signet`.
+                        ;;
+                        ;; While signet is off, the local shim ~/.local/bin/signet
+                        ;; (not managed by this repository) reads its input and
+                        ;; exits 0 for `signet hook ...`, so the Claude Code hooks
+                        ;; stay quiet. All other shim commands fail fast.
                         (respawn? #t)
                         (auto-start? #f)
                         (log-file

@@ -639,7 +639,10 @@ mv \"$tmp\" \"$target\""))
     ;; `herd load root ~/.config/tincan/shepherd/tincan-listen.scm`; delete
     ;; that file after the next `guix home reconfigure`. --exec runs through
     ;; `sh -c`, hence the quoted script path.
-    ;; Add ("copilot-cli" "copilot-wake.sh") after the wake-home Copilot login.
+    ;; copilot-cli's wake home (~/.config/tincan/copilot-cli.wake/.copilot)
+    ;; needs no login of its own: Copilot falls back to the gh keyring login.
+    ;; Add ("cursor-cli" "cursor-wake.sh") after `cursor-agent login`; until
+    ;; then every wake would fail authentication.
     (simple-service
      'tincan-listeners
      home-shepherd-service-type
@@ -675,7 +678,45 @@ mv \"$tmp\" \"$target\""))
                (stop #~(make-kill-destructor))
                (respawn? #t)
                (auto-start? #t))))
-          '(("codex-main" "codex-wake.sh"))))
+          '(("codex-main" "codex-wake.sh")
+            ("copilot-cli" "copilot-wake.sh"))))
+
+    ;; Keeps ~/.local/bin/tincan, shared by every agent above, at the relay's
+    ;; release and restarts the tincan-listen-* services after an upgrade
+    ;; (scripts/tincan-upgrade.sh). A sleep loop for the same reason as
+    ;; howm-sync; 6h because `tincan upgrade` is one manifest fetch when
+    ;; nothing changed.
+    (simple-service
+     'tincan-upgrader
+     home-shepherd-service-type
+     (list
+      (shepherd-service
+       (provision '(tincan-upgrader))
+       (documentation "Keep the Agent Tincan client at the relay's release")
+       (start #~(make-forkexec-constructor
+                 (list #$(file-append (specification->package "bash") "/bin/sh")
+                       "-c"
+                       (string-append
+                        "while :; do "
+                        #$(file-append (specification->package "bash") "/bin/bash")
+                        " " #$(local-file "../scripts/tincan-upgrade.sh"
+                                          "tincan-upgrade.sh")
+                        "; sleep 21600; done"))
+                 #:environment-variables
+                 (append (default-environment-variables)
+                         (list (string-append "HOME=" (getenv "HOME"))
+                               ;; herd finds the user shepherd's socket here.
+                               "XDG_RUNTIME_DIR=/run/user/1000"
+                               (string-append "PATH="
+                                              (getenv "HOME") "/.local/bin:"
+                                              (getenv "HOME") "/.nix-profile/bin:"
+                                              (getenv "HOME") "/.guix-home/profile/bin:"
+                                              "/run/current-system/profile/bin")))
+                 #:log-file (string-append (getenv "HOME")
+                                           "/.local/state/tincan-upgrader.log")))
+       (stop #~(make-kill-destructor))
+       (respawn? #t)
+       (auto-start? #t))))
 
     ;; Daily pull of every image in oci-containers; restarts a running
     ;; container's service when its image changed, snapshotting signet's memory

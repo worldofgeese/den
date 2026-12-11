@@ -97,6 +97,11 @@
           beads
           dolt
           rtk
+          # The Agent Tincan agents cursor-cli (woken by the tincan-listeners
+          # shepherd service in guix/home-configuration.scm) and
+          # opencode-local run on mahakala. M-02877 runs neither.
+          agents.cursor-agent
+          agents.opencode
           # Darwin installs crucible-llm with uv instead; see programs.uv.
           crucible
         ];

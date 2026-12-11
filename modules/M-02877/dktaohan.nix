@@ -445,7 +445,31 @@
             "Den pull" = "cd ~/.config/home-manager && git pull --ff-only origin main";
             "Nix-Darwin via Justfile" = "cd ~/.config/home-manager && just deploy-darwin";
             "Skills" = "node ${../../scripts/topgrade-agent-skills.mjs} --allow-unchecked";
+            # The tincan-upgrade launchd agent below runs the same script
+            # every 6h; this step only makes a manual topgrade current too.
+            "Agent Tincan" = "bash ${../../scripts/tincan-upgrade.sh}";
           };
+        };
+      };
+
+      # Keeps ~/.local/bin/tincan at the relay's release (`tincan upgrade`)
+      # and restarts any com.agenttincan.listen.* agent afterwards, so pi-mac
+      # never lags the relay. Topgrade alone ran only when started by hand.
+      launchd.agents.tincan-upgrade = {
+        enable = true;
+        config = {
+          Label = "com.dktaohan.tincan-upgrade";
+          ProgramArguments = ["/bin/bash" "${../../scripts/tincan-upgrade.sh}"];
+          EnvironmentVariables = {
+            HOME = config.home.homeDirectory;
+            # gh and curl for the bootstrap; launchd's PATH has neither.
+            PATH = "${config.home.homeDirectory}/.local/bin:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin:/opt/homebrew/bin:/usr/bin:/bin";
+          };
+          RunAtLoad = true;
+          StartInterval = 21600;
+          ProcessType = "Background";
+          StandardOutPath = "${config.home.homeDirectory}/.local/state/tincan-upgrade.log";
+          StandardErrorPath = "${config.home.homeDirectory}/.local/state/tincan-upgrade.log";
         };
       };
 

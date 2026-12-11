@@ -78,9 +78,23 @@
         # never draws the expected screen ("captured: []", "waiting for
         # \": exit\" on screen"). Many cases fail, not one, so skip checks on
         # Darwin. Linux still runs them. Drop this once nixpkgs fixes it.
-        atuin = prev.atuin.overrideAttrs {
-          doCheck = !final.stdenv.hostPlatform.isDarwin;
-        };
+        # atuin 18.26.0's stats tests load America/Santiago and panic with
+        # "failed to find time zone" in the Linux sandbox, which has no tz
+        # database, so mahakala's Home Manager switch failed (2026-12-11).
+        # Give the Linux check phase tzdata; Darwin skips checks anyway, so
+        # its derivation is unchanged.
+        atuin = prev.atuin.overrideAttrs (o:
+          {
+            doCheck = !final.stdenv.hostPlatform.isDarwin;
+          }
+          // final.lib.optionalAttrs final.stdenv.hostPlatform.isLinux {
+            nativeCheckInputs = (o.nativeCheckInputs or []) ++ [final.tzdata];
+            preCheck =
+              (o.preCheck or "")
+              + ''
+                export TZDIR=${final.tzdata}/share/zoneinfo
+              '';
+          });
       })
       (final: prev: {
         # Go's cmd/go rejects cgo archives that carry LTO bitcode sections, and

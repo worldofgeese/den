@@ -217,14 +217,20 @@ A claim lease lasts 1,800 seconds by default. CI on den takes about 30
 minutes, so the lease can run out before the merge. Run `decapod todo renew
 --id <todo> --lease-seconds 7500` right after the claim, before you validate.
 7500 is the validation budget that `decapod validate` checks the lease
-against (its `VALIDATION_LEASE_TTL_LOW` warning names it), and it leaves
-about two hours for CI queueing and retries. `todo renew --help` documents
+against (its `VALIDATION_LEASE_TTL_LOW` warning names it). The 7500
+seconds (about 2 hours 5 minutes) start at the renew, so they must cover
+validation, `todo done --validated` and CI, with a margin for queueing and
+retries. The margin after validation is less than two hours. `todo renew --help` documents
 `--lease-seconds` with a default of 1800 and a maximum of 86400.
 
 Do not renew or re-claim after validation: a new lease generation cancels
-the passing record. If the lease ran out and the PR merged, run `decapod todo
-done --id <todo> --validated --commit <full-candidate-sha>` first, without
-claiming again. The `AUTHORING_CUSTODY_STALE` hint tells you to re-claim.
+the passing record. The safest order is to run `decapod todo done --id
+<todo> --validated` before you push, so that the lease cannot run out before
+the todo completes. PRs #243 and #244 used this order. If the lease ran out
+and the PR merged, `decapod todo done --id <todo> --validated --commit
+<full-candidate-sha>` without claiming again is the documented route. That
+route is expected to work but has not been verified on den. The
+`AUTHORING_CUSTODY_STALE` hint tells you to re-claim instead.
 On 2026-12-11 that re-claim made todo `feat_01m9j9m1bc7atygp` (PR #242)
 fail every completion route with `TASK_LIFECYCLE_CUSTODY_CHANGED`
 (DecapodLabs/decapod#2390). If `--commit` fails with that error, do this:

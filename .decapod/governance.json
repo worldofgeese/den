@@ -116,6 +116,11 @@
       "id": "cp-lease-docs-1",
       "summary": "Decapod lease-expiry trap and recovery docs",
       "input_digest": "sha256:e04a6b5447f7f2d9305eae5f322ecc15bcd69952fe41b54a62cb1a4ce4235fa4"
+    },
+    {
+      "id": "cp-244-2",
+      "summary": "Address den#244 review",
+      "input_digest": "sha256:9351b3e33d300f7cbdff2e0c6503e5b8f699a70307a1eac3f27eb45cfeaafc50"
     }
   ],
   "intents": {
@@ -159,7 +164,7 @@
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Operations note only; no architecture, interface or security change",
+          "reason": "Operations note only",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
           "reviewed_diff_fingerprint": "842fd48bcde600d79a70e6f83e90b57c1edf064cd3367368fe1b7f2f778a708d",
           "spec_material_hash": "172cad9e242d74c0551fd0d8fd39fa07723004e7f1e874426c8f5d7d424f939e"
@@ -167,7 +172,7 @@
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Operations note only; no architecture, interface or security change",
+          "reason": "Operations note only",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
           "reviewed_diff_fingerprint": "842fd48bcde600d79a70e6f83e90b57c1edf064cd3367368fe1b7f2f778a708d",
           "spec_material_hash": "2aff66a7ea456561aaa5cb03f3e1dc6d0b258a531b314629b37c2a368011cf56"
@@ -175,15 +180,15 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Documents Decapod lease-expiry trap and full recovery after TASK_LIFECYCLE_CUSTODY_CHANGED",
+          "reason": "Clarify lease margin; mark --commit route unverified; done before push",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
           "reviewed_diff_fingerprint": "842fd48bcde600d79a70e6f83e90b57c1edf064cd3367368fe1b7f2f778a708d",
-          "spec_material_hash": "1dfac5d60b476f8b989d965393b15a206666c0276a5ab102821a39d6a68a835b"
+          "spec_material_hash": "50a6b90814fc37406f131f5233dc555284dc09e51c1ba77b422b0e0972f86447"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Operations note only; no architecture, interface or security change",
+          "reason": "Operations note only",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
           "reviewed_diff_fingerprint": "842fd48bcde600d79a70e6f83e90b57c1edf064cd3367368fe1b7f2f778a708d",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
@@ -197,7 +202,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797000788Z"
+      "updated_at": "1797002526Z"
     },
     "trajectory": {
       "active_boundaries": [

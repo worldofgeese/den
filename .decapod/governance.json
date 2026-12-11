@@ -140,6 +140,14 @@
       "proof_refs": [
         "guix home build on mahakala: /gnu/store/lwn85gr01km6f29pscm0f60hi2rx84g3-home"
       ]
+    },
+    {
+      "id": "tincan-relay-interface",
+      "summary": "docs(specs): record the tincan relay as an outbound dependency",
+      "input_digest": "sha256:3e7993fa29b85345e528c02a0338ed656ce3bff18b416a6fb314d5a730a834fb",
+      "proof_refs": [
+        "decapod govern plan review-spec INTERFACES.md updated"
+      ]
     }
   ],
   "intents": {
@@ -179,6 +187,16 @@
         "decapod validate"
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Added the Agent Tincan relay as an outbound dependency of scripts/tincan-upgrade.sh (6h shepherd/launchd timers and topgrade step) with the gh-based GitHub bootstrap fallback; no other interface changed.",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "6678c76dfe9f58e542e234fabb07a3bce289fae548e09e9f0d49379873a414a0",
+          "spec_material_hash": "af6fd40fb42bf7a5248f03129ecf4da17780f29ca9eb6bf99b2f1f4f131bf01b"
+        }
+      ],
       "state": "APPROVED",
       "stop_conditions": [],
       "title": "Bootstrap SSH control dir + bulk key on M-02877; Guix shepherd service for tincan listeners on mahakala",
@@ -187,7 +205,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796979806Z"
+      "updated_at": "1796982143Z"
     },
     "trajectory": {
       "active_boundaries": [

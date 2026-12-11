@@ -27,6 +27,7 @@ Generated interface specs should include:
 |---|---|---|---|---|
 | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
 | OpenClaw Gateway `https://loving-kypris.hound-celsius.ts.net` | Control UI and device pairing for the OpenClaw agent gateway (loving-kypris) | tailnet-only, no public SLA | browser default; websocket reconnect is client-driven | none; the Control UI surfaces "Couldn't connect" and the desktop entry opens a browser without a runtime dependency |
+| Agent Tincan relay `http://tincan-relay.hound-celsius.ts.net` (`tincan relay --dist`) | `scripts/tincan-upgrade.sh` runs `tincan upgrade` against it every 6h (mahakala `tincan-upgrader` Shepherd service, M-02877 `com.dktaohan.tincan-upgrade` launchd agent) and from topgrade's "Agent Tincan" step; the GitHub release `mvanhorn/agent-tincan`, read through `gh`, is used only to bootstrap a missing `~/.local/bin/tincan` | tailnet-only, no public SLA | tincan's own HTTP timeouts | none; a failed upgrade exits 1, keeps the installed binary and is retried at the next run |
 
 ## OpenClaw Client Interface
 

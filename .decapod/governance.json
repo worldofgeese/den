@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "ddba8d8af3cc7a7f74016a54ef47315acc0a4fc0",
+    "accepted_commit": "acc6ccd2a531f8f5abda1b9601bae31f35a693a0",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -15,6 +15,14 @@
       "claim:cross-platform-local-proof": {
         "falsifier": "Either required check loses coverage, selects an executable for the wrong platform, or cannot be measured in native readiness.",
         "statement": "The same required Alejandra and ShellCheck checks select explicit native binaries on Linux x86-64 and macOS arm64.",
+        "status": "open"
+      },
+      "claim:guix-tincan-listeners": {
+        "falsifier": "guile cannot read the file to EOF, or guix home reconfigure on mahakala rejects the service / herd status shows no tincan-listen-codex-main",
+        "proof_refs": [
+          "trajectory check guile-read-home-configuration=passed"
+        ],
+        "statement": "guix/home-configuration.scm declares a tincan-listeners home shepherd service that starts tincan-listen-codex-main at boot with respawn",
         "status": "open"
       },
       "claim:paphos-firmware-cycle": {
@@ -68,6 +76,8 @@
       "trajectory:10eccbd015927b8c": "Merge gate as for den#70: pre-commit just check, CI validate and the deploy proof; the PROOF_HOOK blocker for feat_01m66jjt2vm7nkwx stays open until #1470 is fixed or verification runs on Linux.",
       "trajectory:10f2e4dc2df4608f": "decapod validate fails only on DecapodLabs/decapod#1474 (sections/validation is never written in native mode). The owner approved opening the PR with only that failure.",
       "trajectory:14b51c6be2f62f9b": "sudo tailscale update gives the same unsupported result as the unprivileged call; not run, because sudo needs user authentication",
+      "trajectory:161b3373a23fc39a": "tincan-listeners service not run on mahakala: guix home reconfigure deliberately not run (owner instruction); semantic Guix evaluation unverified on this Mac",
+      "trajectory:1bc4ac7e54a9514f": "The tincan listen exec value is single-quoted because tincan listen runs it through sh -c",
       "trajectory:1df243fb5dea8cf5": "loving-kypris was unreachable at 06:00 UTC on 2026-11-02, so the first scheduled 00:30 run is unverified until the host is back.",
       "trajectory:2c0bfa5e68ae91a1": "The underlying resume fault remains unknown; a manual touchpad rebind restored scrolling.",
       "trajectory:2e73ace6f8b455ed": "Local readiness cannot pass on macOS (DecapodLabs/decapod#1470); the merge gate is CI validate, the pre-commit just check and the deploy proof (VALIDATION.md).",
@@ -97,118 +107,41 @@
     }
   },
   "change": {
-    "id": "change_01M9J5BA6JRAFDQ9V9E51PAQPY",
-    "base_commit": "ddba8d8af3cc7a7f74016a54ef47315acc0a4fc0",
+    "id": "change_01M9JSF6P81R700WHCJW6CCTX2",
+    "base_commit": "acc6ccd2a531f8f5abda1b9601bae31f35a693a0",
     "target_base": "origin/main"
-  },
-  "claims": {
-    "guix-tincan-listeners": {
-      "statement": "guix/home-configuration.scm declares a tincan-listeners home shepherd service that starts tincan-listen-codex-main at boot with respawn",
-      "falsifier": "guile cannot read the file to EOF, or guix home reconfigure on mahakala rejects the service / herd status shows no tincan-listen-codex-main",
-      "status": "open",
-      "proof_refs": [
-        "trajectory check guile-read-home-configuration=passed"
-      ]
-    },
-    "ssh-bulk-key-link": {
-      "statement": "M-02877 activation links ~/.ssh/id_bulk_ed25519{,.pub} to my_ssh_key{,.pub} only when no file or link exists",
-      "falsifier": "nix eval of home.activation.sshBulkKey.data lacks the [ ! -e ] && [ ! -L ] guard or links a different target",
-      "status": "supported",
-      "proof_refs": [
-        "trajectory check nix-eval-sshBulkKey=passed"
-      ]
-    },
-    "ssh-control-dir": {
-      "statement": "Every Home Manager host importing modules/ssh.nix creates ~/.ssh/cm (mode 700 on creation) during activation via home.activation.sshControlDir",
-      "falsifier": "nix eval of .#darwinConfigurations.M-02877.config.home-manager.users.dktaohan.home.activation.sshControlDir.data does not contain mkdir -p -m 700 \"$HOME/.ssh/cm\"",
-      "status": "supported",
-      "proof_refs": [
-        "trajectory check nix-eval-sshControlDir=passed"
-      ]
-    }
   },
   "checkpoints": [
     {
-      "id": "ssh-bootstrap-tincan-shepherd",
-      "summary": "Create ~/.ssh/cm and link the M-02877 bulk key during activation; add Guix Home shepherd tincan-listeners service; document both in ARCHITECTURE.md",
-      "input_digest": "sha256:9abb4d4bf5bc1c6a8476a8d66a144c442202b729b87804f43fde79981368c91e"
+      "id": "cp-lease-docs-1",
+      "summary": "Decapod lease-expiry trap and recovery docs",
+      "input_digest": "sha256:e04a6b5447f7f2d9305eae5f322ecc15bcd69952fe41b54a62cb1a4ce4235fa4"
     },
     {
-      "id": "tincan-auto-upgrade",
-      "summary": "feat(tincan): auto-upgrade tincan on M-02877 and mahakala; cursor-agent+opencode on mahakala; copilot-cli listener",
-      "input_digest": "sha256:c7757a7213c41aa2310707be20396a9b145e2df503eb557751e60d41b716c64d",
-      "proof_refs": [
-        "guix home build on mahakala: /gnu/store/lwn85gr01km6f29pscm0f60hi2rx84g3-home"
-      ]
-    },
-    {
-      "id": "tincan-relay-interface",
-      "summary": "docs(specs): record the tincan relay as an outbound dependency",
-      "input_digest": "sha256:3e7993fa29b85345e528c02a0338ed656ce3bff18b416a6fb314d5a730a834fb",
-      "proof_refs": [
-        "decapod govern plan review-spec INTERFACES.md updated"
-      ]
-    },
-    {
-      "id": "tincan-supply-chain",
-      "summary": "docs(specs): note tincan auto-upgrade in supply chain security",
-      "input_digest": "sha256:e664cec2d50ac90115a38200e04963090023d015e4c15d579e3c2bad3ac030d9",
-      "proof_refs": [
-        "decapod govern plan review-spec SECURITY.md updated"
-      ]
-    },
-    {
-      "id": "tincan-ops-runbook",
-      "summary": "docs(specs): runbook for tincan client upgrades",
-      "input_digest": "sha256:ab9b54b031b5fca00ae6ab024281cfc8fb26b3c1200840b0af1b88cf519e49ae",
-      "proof_refs": [
-        "decapod govern plan review-spec OPERATIONS.md updated"
-      ]
-    },
-    {
-      "id": "tincan-repin-inventory",
-      "summary": "Re-pin reviewed_sources_digest: inventory adds scripts/tincan-upgrade.sh, covered by the shellcheck proof (scripts/*.sh).",
-      "input_digest": "sha256:133703a2eb43589737e5e0b3b830ef63f067b719b11bc7244a7601a35c9e38e7",
-      "proof_refs": [
-        "decapod rpc --op agent.init reconciliation.inventory_digest"
-      ]
-    },
-    {
-      "id": "tincan-move-script",
-      "summary": "Move tincan-upgrade.sh to modules/ so the proof inventory stays unchanged; revert the inventory re-pin.",
-      "input_digest": "sha256:f742231cdffb74196789403028c9a74ec41b627b3734408065ede85e4147d22a",
-      "proof_refs": [
-        "shellcheck modules/tincan-upgrade.sh"
-      ]
-    },
-    {
-      "id": "tincan-merge-main",
-      "summary": "Merge origin/main (argos pr-reviewer coverage) into the branch; keep this change's governance state.",
-      "input_digest": "sha256:f7f086f779bbb1c53c1f8394f5bb8dfcd44d735518a77bc6db40b649930440c3",
-      "proof_refs": [
-        "git merge origin/main"
-      ]
+      "id": "cp-244-2",
+      "summary": "Address den#244 review",
+      "input_digest": "sha256:9351b3e33d300f7cbdff2e0c6503e5b8f699a70307a1eac3f27eb45cfeaafc50"
     }
   ],
   "intents": {
-    "intent:change_01M9J5BA6JRAFDQ9V9E51PAQPY": {
+    "intent:change_01M9JSF6P81R700WHCJW6CCTX2": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
         "Current claimed task and isolated work branch"
       ],
       "constraints": [
-        "ssh"
+        "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9J5BA6JRAFDQ9V9E51PAQPY",
+      "id": "intent:change_01M9JSF6P81R700WHCJW6CCTX2",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Bootstrap SSH control dir + bulk key on M-02877; Guix shepherd service for tincan listeners on mahakala\n\nApply den-ssh-bootstrap.patch (modules/ssh.nix sshControlDir activation, modules/M-02877/dktaohan.nix sshBulkKey activation) and add tincan-listen home shepherd service to guix/home-configuration.scm next to howm-sync.",
-      "refined_intent": "Bootstrap SSH control dir + bulk key on M-02877; Guix shepherd service for tincan listeners on mahakala\n\nApply den-ssh-bootstrap.patch (modules/ssh.nix sshControlDir activation, modules/M-02877/dktaohan.nix sshBulkKey activation) and add tincan-listen home shepherd service to guix/home-configuration.scm next to howm-sync.",
+      "raw_intent": "Address den#243 review: recovery steps, lease value, trajectory",
+      "refined_intent": "Address den#243 review: recovery steps, lease value, trajectory",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -221,7 +154,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Bootstrap SSH control dir + bulk key on M-02877; Guix shepherd service for tincan listeners on mahakala\n\nApply den-ssh-bootstrap.patch (modules/ssh.nix sshControlDir activation, modules/M-02877/dktaohan.nix sshBulkKey activation) and add tincan-listen home shepherd service to guix/home-configuration.scm next to howm-sync.",
+      "intent": "Address den#243 review: recovery steps, lease value, trajectory",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -229,92 +162,64 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Re-reviewed after merging origin/main #241 (atuin sync); ARCHITECTURE.md tincan entries still match the code.",
+          "reason": "Operations note only",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "0808b8b513aec7a94b006b9fe5cbc5b740705b81fcd0b667a28a27c4411cf636",
+          "reviewed_diff_fingerprint": "842fd48bcde600d79a70e6f83e90b57c1edf064cd3367368fe1b7f2f778a708d",
           "spec_material_hash": "172cad9e242d74c0551fd0d8fd39fa07723004e7f1e874426c8f5d7d424f939e"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Re-reviewed after merging origin/main #241 (atuin sync); INTERFACES.md tincan entries still match the code.",
+          "reason": "Operations note only",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "0808b8b513aec7a94b006b9fe5cbc5b740705b81fcd0b667a28a27c4411cf636",
+          "reviewed_diff_fingerprint": "842fd48bcde600d79a70e6f83e90b57c1edf064cd3367368fe1b7f2f778a708d",
           "spec_material_hash": "2aff66a7ea456561aaa5cb03f3e1dc6d0b258a531b314629b37c2a368011cf56"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Re-reviewed after merging origin/main #241 (atuin sync); OPERATIONS.md tincan entries still match the code.",
+          "reason": "Clarify lease margin; mark --commit route unverified; done before push",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "0808b8b513aec7a94b006b9fe5cbc5b740705b81fcd0b667a28a27c4411cf636",
-          "spec_material_hash": "959140654b7eb5dd60f2cadddc7b625603aca37f294ae185acb03acb80c41e2b"
+          "reviewed_diff_fingerprint": "842fd48bcde600d79a70e6f83e90b57c1edf064cd3367368fe1b7f2f778a708d",
+          "spec_material_hash": "50a6b90814fc37406f131f5233dc555284dc09e51c1ba77b422b0e0972f86447"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Re-reviewed after merging origin/main #241 (atuin sync); SECURITY.md tincan entries still match the code.",
+          "reason": "Operations note only",
           "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
-          "reviewed_diff_fingerprint": "0808b8b513aec7a94b006b9fe5cbc5b740705b81fcd0b667a28a27c4411cf636",
+          "reviewed_diff_fingerprint": "842fd48bcde600d79a70e6f83e90b57c1edf064cd3367368fe1b7f2f778a708d",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Bootstrap SSH control dir + bulk key on M-02877; Guix shepherd service for tincan listeners on mahakala",
+      "title": "Address den#243 review: recovery steps, lease value, trajectory",
       "todo_ids": [
-        "fend_01m9j5aafq4z48sg"
+        "feat_01m9jk09b3yrejhh"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796991255Z"
+      "updated_at": "1797002526Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:043959e4cd79d2758045005ac6a5f94e718f22e5708df003717d8a34974f8ca9",
+      "artifact_hash": "sha256:15acdc1698a58dcd3945f9f41170e7049168f56094225f9ccac4dc72f6f59a7e",
       "checks": [
         {
-          "name": "alejandra-check",
+          "name": "qa-verify-recover",
           "status": "passed"
         },
         {
-          "name": "alejandra-touched-nix",
+          "name": "qa-verify-recover-stale-empty",
           "status": "passed"
         },
         {
-          "name": "guile-read-home-configuration",
-          "status": "passed"
-        },
-        {
-          "name": "guix-home-build-mahakala",
-          "status": "passed"
-        },
-        {
-          "name": "guix-home-reconfigure",
-          "status": "unavailable"
-        },
-        {
-          "name": "nix-eval-sshBulkKey",
-          "status": "passed"
-        },
-        {
-          "name": "nix-eval-sshControlDir",
-          "status": "passed"
-        },
-        {
-          "name": "shellcheck-tincan-upgrade",
-          "status": "passed"
-        },
-        {
-          "name": "test_topgrade_config",
-          "status": "passed"
-        },
-        {
-          "name": "tincan-upgrade-run-mac-and-mahakala",
+          "name": "verify-checkpoints",
           "status": "passed"
         }
       ],
@@ -323,105 +228,55 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9J5BA6JRAFDQ9V9E51PAQPY",
+            "intent_id": "intent:change_01M9JSF6P81R700WHCJW6CCTX2",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9J5BA6JRAFDQ9V9E51PAQPY",
+            "intent_id": "intent:change_01M9JSF6P81R700WHCJW6CCTX2",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9J5BA9FNNNZSCGHK2Y5KGFB",
+            "detail": "trajectory:branch_01M9JSF6S2AADMZW6V8FMF2VQ9",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9J5BA6JRAFDQ9V9E51PAQPY",
+            "intent_id": "intent:change_01M9JSF6P81R700WHCJW6CCTX2",
             "kind": "trajectory_step_recorded",
             "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01M9J5BA9FNNNZSCGHK2Y5KGFB",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01M9J5BA6JRAFDQ9V9E51PAQPY",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9J5BA9FNNNZSCGHK2Y5KGFB": {
+          "branch_01M9JSF6S2AADMZW6V8FMF2VQ9": {
             "evidence_only": true,
-            "id": "branch_01M9J5BA9FNNNZSCGHK2Y5KGFB",
-            "intent_id": "intent:change_01M9J5BA6JRAFDQ9V9E51PAQPY",
+            "id": "branch_01M9JSF6S2AADMZW6V8FMF2VQ9",
+            "intent_id": "intent:change_01M9JSF6P81R700WHCJW6CCTX2",
             "steps": [
               {
                 "action": "work",
-                "command": "git apply /Users/dktaohan/den-ssh-bootstrap.patch",
+                "command": "decapod todo claim/yield/done --id feat_01m9j9m1bc7atygp",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "AGENTS.md",
-                  ".decapod/config.toml",
-                  ".decapod/OVERRIDE.md",
-                  "guix/home-configuration.scm",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  "modules/ssh.nix",
-                  "modules/M-02877/dktaohan.nix",
-                  "guix/home-configuration.scm",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  "nix eval of home.activation.sshBulkKey.data prints the for-loop that links id_bulk_ed25519{,.pub} -> my_ssh_key{,.pub} only when absent",
-                  "nix eval of home.activation.sshControlDir.data prints: run mkdir -p -m 700 \"$HOME/.ssh/cm\"",
-                  "guile 3.0.11 reads guix/home-configuration.scm to EOF: 11 top-level forms, same as HEAD; parens balanced"
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "modules/M-02877/pr-reviewer.nix",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "qa verify recover returned recovered=1 status ok; recover --stale lists nothing; feat_01m9j9m1bc7atygp status done",
+                  "todo renew --help: --lease-seconds default 1800, max 86400",
+                  "Supersedes den#243, whose branch was bound to the already-done todo docs_01m9jej9y8h66kaw; addresses its three review threads",
+                  "Upstream bug: DecapodLabs/decapod#2390"
                 ],
                 "proof_refs": [
-                  "alejandra-touched-nix",
-                  "nix-eval-sshBulkKey",
-                  "nix-eval-sshControlDir",
-                  "guile-read-home-configuration",
-                  "guix-home-reconfigure"
+                  "qa-verify-recover",
+                  "qa-verify-recover-stale-empty",
+                  "verify-checkpoints"
                 ],
                 "scope": [
-                  "ssh"
+                  "root"
                 ],
                 "sequence": 4,
-                "validation_findings": [
-                  "tincan-listeners service not run on mahakala: guix home reconfigure deliberately not run (owner instruction); semantic Guix evaluation unverified on this Mac",
-                  "The tincan listen exec value is single-quoted because tincan listen runs it through sh -c"
-                ]
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:5",
-                "observations": [
-                  "guix/home-configuration.scm",
-                  "modules/workstation.nix",
-                  "modules/M-02877/dktaohan.nix",
-                  "modules/shared-devtools.nix",
-                  "scripts/test_topgrade_config.py",
-                  "scripts/tincan-upgrade.sh",
-                  "guix/home-configuration.scm",
-                  "modules/workstation.nix",
-                  "modules/M-02877/dktaohan.nix",
-                  "modules/shared-devtools.nix",
-                  ".decapod/managed/specs/ARCHITECTURE.md"
-                ],
-                "proof_refs": [
-                  "shellcheck-tincan-upgrade",
-                  "alejandra-check",
-                  "test_topgrade_config",
-                  "guix-home-build-mahakala",
-                  "tincan-upgrade-run-mac-and-mahakala"
-                ],
-                "scope": [
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  "guix/home-configuration.scm",
-                  "modules/M-02877/dktaohan.nix",
-                  "modules/ssh.nix",
-                  "ssh"
-                ],
-                "sequence": 5,
                 "validation_findings": []
               }
             ]
@@ -429,58 +284,37 @@
         }
       },
       "declared_commands": [
-        "alejandra --check modules/ssh.nix modules/M-02877/dktaohan.nix",
-        "git apply /Users/dktaohan/den-ssh-bootstrap.patch",
-        "guile --no-auto-compile /tmp/den_parse.scm guix/home-configuration.scm (reader with gexp hash extensions)",
-        "nix eval --raw .#darwinConfigurations.M-02877.config.home-manager.users.dktaohan.home.activation.sshBulkKey.data",
-        "nix eval --raw .#darwinConfigurations.M-02877.config.home-manager.users.dktaohan.home.activation.sshControlDir.data"
+        "decapod qa verify recover --json --artifact feat_01m9j9m1bc7atygp=modules/M-02877/pr-reviewer.nix",
+        "decapod todo claim/yield/done --id feat_01m9j9m1bc7atygp",
+        "decapod todo renew --help"
       ],
       "destination": "pull request",
       "evidence": [
-        "guile 3.0.11 reads guix/home-configuration.scm to EOF: 11 top-level forms, same as HEAD; parens balanced",
-        "nix eval of home.activation.sshBulkKey.data prints the for-loop that links id_bulk_ed25519{,.pub} -> my_ssh_key{,.pub} only when absent",
-        "nix eval of home.activation.sshControlDir.data prints: run mkdir -p -m 700 \"$HOME/.ssh/cm\""
+        "Supersedes den#243, whose branch was bound to the already-done todo docs_01m9jej9y8h66kaw; addresses its three review threads",
+        "Upstream bug: DecapodLabs/decapod#2390",
+        "qa verify recover returned recovered=1 status ok; recover --stale lists nothing; feat_01m9j9m1bc7atygp status done",
+        "todo renew --help: --lease-seconds default 1800, max 86400"
       ],
       "inspected_files": [
-        ".decapod/OVERRIDE.md",
-        ".decapod/config.toml",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "AGENTS.md",
-        "guix/home-configuration.scm",
-        "modules/M-02877/dktaohan.nix",
-        "modules/shared-devtools.nix",
-        "modules/workstation.nix",
-        "scripts/test_topgrade_config.py"
+        ".decapod/managed/specs/OPERATIONS.md",
+        "modules/M-02877/pr-reviewer.nix"
       ],
-      "intent_id": "intent:change_01M9J5BA6JRAFDQ9V9E51PAQPY",
+      "intent_id": "intent:change_01M9JSF6P81R700WHCJW6CCTX2",
       "modified_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "guix/home-configuration.scm",
-        "modules/M-02877/dktaohan.nix",
-        "modules/shared-devtools.nix",
-        "modules/ssh.nix",
-        "modules/workstation.nix",
-        "scripts/tincan-upgrade.sh"
+        ".decapod/managed/specs/OPERATIONS.md"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        "guix/home-configuration.scm",
-        "modules/M-02877/dktaohan.nix",
-        "modules/ssh.nix",
-        "ssh"
+        "root"
       ],
-      "run_id": "branch_01M9J5BA9FNNNZSCGHK2Y5KGFB",
+      "run_id": "branch_01M9JSF6S2AADMZW6V8FMF2VQ9",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01m9j5aafq4z48sg",
+      "task_id": "feat_01m9jk09b3yrejhh",
       "tool_calls": [],
-      "unresolved_assumptions": [
-        "The tincan listen exec value is single-quoted because tincan listen runs it through sh -c",
-        "tincan-listeners service not run on mahakala: guix home reconfigure deliberately not run (owner instruction); semantic Guix evaluation unverified on this Mac"
-      ]
+      "unresolved_assumptions": []
     }
   },
   "legacy_digests": {

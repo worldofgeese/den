@@ -213,6 +213,43 @@ To prevent this, run `decapod todo done --validated` in the workspace before
 the PR merges. That is before `gh pr merge`, or before you mark the PR ready
 for the shepherd.
 
+A claim lease lasts 1,800 seconds by default. CI on den takes about 30
+minutes, so the lease can run out before the merge. Run `decapod todo renew
+--id <todo> --lease-seconds 7500` right after the claim, before you validate.
+7500 is the validation budget that `decapod validate` checks the lease
+against (its `VALIDATION_LEASE_TTL_LOW` warning names it). The 7500
+seconds (about 2 hours 5 minutes) start at the renew, so they must cover
+validation, `todo done --validated` and CI, with a margin for queueing and
+retries. The margin after validation is less than two hours. `todo renew --help` documents
+`--lease-seconds` with a default of 1800 and a maximum of 86400.
+
+Do not renew or re-claim after validation: a new lease generation cancels
+the passing record. The safest order is to run `decapod todo done --id
+<todo> --validated` before you push, so that the lease cannot run out before
+the todo completes. PRs #243 and #244 used this order. If the lease ran out
+and the PR merged, `decapod todo done --id <todo> --validated --commit
+<full-candidate-sha>` without claiming again is the documented route. That
+route is expected to work but has not been verified on den. The
+`AUTHORING_CUSTODY_STALE` hint tells you to re-claim instead.
+On 2026-12-11 that re-claim made todo `feat_01m9j9m1bc7atygp` (PR #242)
+fail every completion route with `TASK_LIFECYCLE_CUSTODY_CHANGED`
+(DecapodLabs/decapod#2390). If `--commit` fails with that error, do this:
+1. Add, claim and renew a fresh todo, run `decapod workspace ensure`, and
+   commit a material spec change there, as in the PROOF_HOOK_FAILED steps
+   above. Recover needs a candidate that passes validation.
+2. In the stuck todo's worktree, run `decapod todo claim --id <todo>`, then
+   `decapod todo yield --id <todo>`, then a plain `decapod todo done --id
+   <todo>`. The todo is now `done` with proof status CLAIMED, and validate
+   reports PROOF_HOOK_FAILED in every workspace until step 3 runs.
+3. In the fresh workspace, run `decapod qa verify recover --json --artifact
+   <todo>=<file>`, with a file that the merged PR changed.
+   `decapod qa verify recover --stale --json` must then list nothing.
+
+If `main` moves before the fresh PR merges, rebase it and squash it into one
+commit with a new checkpoint. A rebased commit keeps its old checkpoint
+digest and fails with `GOVERNANCE_CHECKPOINT_MISSING`. Then run recover
+again, because the validation epoch changed.
+
 Recover runs a child `decapod validate`, and it does not show the child
 output. Two causes blocked recover on mahakala on 2026-11-28:
 - The Guix shell exports `GIT_EXEC_PATH`. Historical proof refuses ambient

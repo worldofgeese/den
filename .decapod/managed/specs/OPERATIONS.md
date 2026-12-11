@@ -1503,6 +1503,14 @@ uncommented systemd call remains. Omarchy 4.5.0-rc2 merged the old
 nixarchy replaces `enable-user-units.sh` with a no-op. The guard patches that
 script only while it still calls `systemctl`.
 
+The same override rewrites every `uwsm-app -- CMD` caller to
+`omarchy-guix-app -- CMD`, a shim that runs the command without a systemd
+scope. Omarchy 4.6 callers that pass scope properties
+(`uwsm-app -p OOMPolicy=continue -- CMD`) lose the properties first. The build
+fails if any uncommented `uwsm-app` call remains, apart from
+`omarchy-agent-resume`'s probe for the `uwsm-app-daemon-*` FIFOs, which never
+exist under Guix.
+
 Hyprland's Lua configuration does not accept `hyprctl dispatch exit`.
 It interprets that argument as `hl.dispatch(exit)`, but the global `exit`
 does not exist. The launcher then reports `Logout failed`. Use the Lua

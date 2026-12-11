@@ -813,6 +813,18 @@ in {
                 # count assertion so that "it silently matched nothing" -- the
                 # failure mode this whole file is built to avoid -- is a build
                 # error instead.
+                # Omarchy 4.6 also passes systemd scope properties, as in
+                # `uwsm-app -p OOMPolicy=continue -- CMD` (omarchy-launch-terminal,
+                # omarchy-launch-floating-terminal-with-presentation). With no
+                # systemd scope the properties mean nothing, so drop them and
+                # let the plain rewrite below match.
+                grep -rlE 'uwsm-app (-p [^ ]+ )+-- ' \
+                  $out/share/omarchy/bin $out/share/omarchy/shell \
+                  $out/share/omarchy/default 2>/dev/null \
+                  | while read -r caller; do
+                      sed -E -i 's/uwsm-app (-p [^ ]+ )+-- /uwsm-app -- /g' "$caller"
+                    done
+
                 mapfile -t uwsm_callers < <(grep -rl 'uwsm-app -- ' \
                   $out/share/omarchy/bin $out/share/omarchy/shell \
                   $out/share/omarchy/default 2>/dev/null || true)
@@ -889,12 +901,16 @@ in {
                     'timeout 25s systemctl --user start pipewire.service pipewire-pulse.service wireplumber.service' \
                     'timeout 25s herd start pipewire && timeout 25s herd start pipewire-pulse && timeout 25s herd start wireplumber'
 
-                # Nothing may still name uwsm-app in executable code.
+                # Nothing may still name uwsm-app in executable code. The
+                # exception is omarchy-agent-resume's probe for uwsm's
+                # `uwsm-app-daemon-in`/`-out` FIFOs: under Guix they never
+                # exist, so the probe stays false, the script spends its 10 s
+                # wait and then resumes the agent anyway.
                 if grep -rn 'uwsm-app' $out/share/omarchy/bin $out/share/omarchy/shell \
-                     | grep -vE '^\S+:[0-9]+:\s*#' | grep -q .; then
+                     | grep -vE '^\S+:[0-9]+:\s*#' | grep -v 'uwsm-app-daemon-' | grep -q .; then
                   echo "uwsm-app still referenced in executable code after rewrite:" >&2
                   grep -rn 'uwsm-app' $out/share/omarchy/bin $out/share/omarchy/shell \
-                    | grep -vE '^\S+:[0-9]+:\s*#' >&2
+                    | grep -vE '^\S+:[0-9]+:\s*#' | grep -v 'uwsm-app-daemon-' >&2
                   exit 1
                 fi
 

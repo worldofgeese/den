@@ -119,6 +119,14 @@
       "proof_refs": [
         "mahakala nix build .#homeConfigurations.worldofgeese.pkgs.atuin"
       ]
+    },
+    {
+      "id": "atuin-tzdata-specs",
+      "summary": "chore(decapod): spec reviews for atuin tzdata fix",
+      "input_digest": "sha256:f2fd8c44ba22cfce5afc82f6200523e59584d86e80184b4afafa6e1b73077bf8",
+      "proof_refs": [
+        "decapod govern plan review-spec x4 unchanged-with-reason"
+      ]
     }
   ],
   "intents": {
@@ -146,18 +154,61 @@
   },
   "sections": {
     "plan": {
-      "constraints": {},
+      "constraints": {
+        "file_touch_budget": null,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
       "intent": "fix(atuin): give atuin's Linux tests a tz database",
+      "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "state": "DRAFT",
+      "spec_reviews": [
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Build-only fix: the atuin overlay adds tzdata and TZDIR to atuin's Linux check phase so its America/Santiago stats tests pass in the sandbox; runtime behaviour, interfaces, architecture, operations and security posture of ARCHITECTURE.md are unchanged.",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "61b6057c6af331fa65792e9f285b0b82d39238f519d1828110808ad1c434a315",
+          "spec_material_hash": "172cad9e242d74c0551fd0d8fd39fa07723004e7f1e874426c8f5d7d424f939e"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Build-only fix: the atuin overlay adds tzdata and TZDIR to atuin's Linux check phase so its America/Santiago stats tests pass in the sandbox; runtime behaviour, interfaces, architecture, operations and security posture of INTERFACES.md are unchanged.",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "61b6057c6af331fa65792e9f285b0b82d39238f519d1828110808ad1c434a315",
+          "spec_material_hash": "2aff66a7ea456561aaa5cb03f3e1dc6d0b258a531b314629b37c2a368011cf56"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Build-only fix: the atuin overlay adds tzdata and TZDIR to atuin's Linux check phase so its America/Santiago stats tests pass in the sandbox; runtime behaviour, interfaces, architecture, operations and security posture of OPERATIONS.md are unchanged.",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "61b6057c6af331fa65792e9f285b0b82d39238f519d1828110808ad1c434a315",
+          "spec_material_hash": "959140654b7eb5dd60f2cadddc7b625603aca37f294ae185acb03acb80c41e2b"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Build-only fix: the atuin overlay adds tzdata and TZDIR to atuin's Linux check phase so its America/Santiago stats tests pass in the sandbox; runtime behaviour, interfaces, architecture, operations and security posture of SECURITY.md are unchanged.",
+          "reviewed_code_fingerprint": "037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756",
+          "reviewed_diff_fingerprint": "61b6057c6af331fa65792e9f285b0b82d39238f519d1828110808ad1c434a315",
+          "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
+        }
+      ],
+      "state": "APPROVED",
+      "stop_conditions": [],
       "title": "fix(atuin): give atuin's Linux tests a tz database",
       "todo_ids": [
         "bugs_01m9jw5ckb3g4nma"
       ],
-      "updated_at": "1797003609Z"
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1797004392Z"
     },
     "trajectory": {
       "active_boundaries": [

@@ -39,10 +39,10 @@
 (define %omarchy-dir "/pkgbuilds/linux-omarchy")
 
 ;; makepkg applies the patches in source=() order with `patch -Np1 --fuzz=0`.
-;; In the pinned PKGBUILD that order is exactly the sorted NNNN-*.patch file
-;; names, so apply the sorted directory listing. prepare() skips the ipu7-*,
-;; nvidia-* and nvidia580-* patches, because they patch out-of-tree modules.
-;; The NNNN- pattern skips them too.
+;; In the pinned PKGBUILD that order is exactly the sorted *.patch file names,
+;; so apply the sorted directory listing. prepare() skips the ipu7-*, nvidia-*
+;; and nvidia580-* patches, because they patch out-of-tree modules. Skip the
+;; same three prefixes here. A new patch with a new prefix then fails loudly.
 (define %omarchy-source
   (origin
     (method url-fetch)
@@ -56,8 +56,14 @@
         (lambda (p)
           (format #t "Applying patch ~a...~%" (basename p))
           (invoke #+(file-append patch "/bin/patch") "-Np1" "--fuzz=0" "-i" p))
-        (sort (find-files #$(file-append %omarchy-pkgs %omarchy-dir)
-                          "^[0-9]{4}-.*\\.patch$")
+        (sort (filter
+               (lambda (p)
+                 (let ((name (basename p)))
+                   (not (or (string-prefix? "ipu7-" name)
+                            (string-prefix? "nvidia-" name)
+                            (string-prefix? "nvidia580-" name)))))
+               (find-files #$(file-append %omarchy-pkgs %omarchy-dir)
+                           "\\.patch$"))
               string<?)))))
 
 ;; Omarchy's config.x86_64 is a full .config, and Guix's verify-config phase

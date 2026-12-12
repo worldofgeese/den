@@ -8,8 +8,8 @@
     "secrets-handling"
   ],
   "capability_definition_version": "1.0.0",
-  "config_input_hash": "2b62d54dc7a38649f6a5f887372e0441d714ffd31e047e28612fa475cdc8282f",
-  "spec_input_hash": "94231a71dccf22118e40a73d82e514ab08ae2e3ea4af425fc88aa5646973e860",
+  "config_input_hash": "f3a4895d53d385e55926bcd9f71cc81ff2214987080a9902f7b044b3eee6bad6",
+  "spec_input_hash": "f1c86601869252304cb2b50886a0d682d88aa9956bbe32fd0bc9613383c5780b",
   "decapod_release": "0.186.0",
   "entrypoints": [
     {
@@ -77,7 +77,7 @@
     {
       "path": ".decapod/managed/specs/OPERATIONS.md",
       "template_hash": "0636ac7163dd3a9369fbe46b80df87ecfd43f3f6215c0b761876d9e57236956c",
-      "content_hash": "fb9071edf95c06f857a67001a7d8be5be5578c9f3e48b70316040a092386908a",
+      "content_hash": "fcacbed736956f4d3532f1dc335ed75d5a38f9f285ab7b5a9315a168fb0a9d36",
       "fingerprint": ""
     },
     {

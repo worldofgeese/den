@@ -141,6 +141,11 @@
       "id": "nod-pins-digest",
       "summary": "Record the new reviewed source digest, as scripts/bump-flake-inputs.sh does.",
       "input_digest": "sha256:c891ff4ab678df72bd8dcca9aac9b377ef0d79624a3b7dec7558a0495924e202"
+    },
+    {
+      "id": "nod-pins-manifest",
+      "summary": "Refresh the spec manifest.",
+      "input_digest": "sha256:4f3d96f3663bdd6d11aa521690760ba5cb78f3c079af6aef2ac38d4cd32ebcd5"
     }
   ],
   "intents": {

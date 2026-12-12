@@ -1,6 +1,6 @@
 # Den
 
-[![🦀 Decapod](https://img.shields.io/badge/🦀%20Decapod-v0.183.0-dc2626)](https://github.com/DecapodLabs/decapod)
+[![🦀 Decapod](https://img.shields.io/badge/🦀%20Decapod-v0.186.0-dc2626)](https://github.com/DecapodLabs/decapod)
 
 Unified Nix infrastructure for all my machines. Built on [Den](https://github.com/vic/den) (aspect-oriented flake-parts framework) with [import-tree](https://github.com/vic/import-tree) for automatic module discovery.
 

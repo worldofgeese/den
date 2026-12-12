@@ -121,6 +121,11 @@
       "id": "adr-0002-plan",
       "summary": "Approve the plan for ADR 0002",
       "input_digest": "sha256:4fe0b76e1f781ff59a7a2c7ae0f8f6ee3360837052fc9bd856197f4df96debe2"
+    },
+    {
+      "id": "adr-0002-review",
+      "summary": "Address pr-reviewer review: host scoping, supply-chain risk, real pin list, symbol citations",
+      "input_digest": "sha256:36b29111d670e1304694d0c0b5b73a816b6aed2e900a62d89dd733582f4bab01"
     }
   ],
   "intents": {
@@ -176,7 +181,7 @@
         "Current claimed task and isolated work branch",
         "existing pins are documented, not changed (follow-up home-manager-832c.32)"
       ],
-      "artifact_hash": "sha256:aa0e719f1b98228a51a31a64f71e197926ddfe51c7f593133341168a5234b477",
+      "artifact_hash": "sha256:50e3c3839d3e98bcc2989de357f2310c6c250f027c49092536bb37cc1b4e6867",
       "checks": [
         {
           "name": "just check",
@@ -211,10 +216,17 @@
             "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01M9MFJYE6PZMFGGB4WVJQ6D96": {
@@ -258,6 +270,25 @@
                 ],
                 "sequence": 5,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  "scripts/bump-flake-inputs.sh",
+                  ".github/workflows/bump.yml",
+                  "scripts/deploy-freshness.sh",
+                  "guix-packages/linux-omarchy.scm",
+                  "pr-reviewer review on ef0e298e: 4 inline comments addressed"
+                ],
+                "proof_refs": [],
+                "scope": [
+                  ".decapod/managed/specs/INTENT.md",
+                  "docs/adr/0002-always-run-the-latest.md",
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
@@ -266,17 +297,22 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Justfile:31-33,124-126,132-133,581-582; guix/home-configuration.scm:86,96-99,758-783; gateway.json:51"
+        "Justfile:31-33,124-126,132-133,581-582; guix/home-configuration.scm:86,96-99,758-783; gateway.json:51",
+        "pr-reviewer review on ef0e298e: 4 inline comments addressed"
       ],
       "inspected_files": [
+        ".github/workflows/bump.yml",
         "Justfile",
         "flake.nix",
         "gateway.json",
         "guix-packages/linux-cachyos.scm",
+        "guix-packages/linux-omarchy.scm",
         "guix/channels.scm",
         "guix/container-updater.sh",
         "guix/home-configuration.scm",
-        "modules/M-02877/darwin.nix"
+        "modules/M-02877/darwin.nix",
+        "scripts/bump-flake-inputs.sh",
+        "scripts/deploy-freshness.sh"
       ],
       "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
       "modified_files": [

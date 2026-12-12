@@ -25,7 +25,8 @@ but no pin has a date, an owner, or a lift condition in a fixed form.
 Every flake input, Guix channel, package, tool, container image and base
 image in den follows its newest release or its moving tag.
 
-- A flake input follows a branch. `just update` moves `flake.lock` to the
+- A flake input follows a branch, or a release tag that the nightly bump
+  moves to the newest release. `nix flake update` moves `flake.lock` to the
   newest revision of each input.
 - A Guix channel follows a branch, with no `(commit ...)` field.
 - A container image or a base image uses a moving tag such as `:latest`. Do
@@ -47,43 +48,53 @@ hold.
 
 ## How den already does this
 
-We read each point below in the code on 2026-12-12.
+We read each point below in the code on 2026-12-12. The citations name the
+recipe, the script or the symbol, because line numbers change with each edit.
 
-- `just deploy-mahakala-hm` runs `just update` before it switches Home
-  Manager (`Justfile:31-33`). `just update` runs `nix flake update`
-  (`Justfile:581-582`). `just deploy-mahakala` and `just deploy-paphos` also
-  run `just update` (`Justfile:23-28`, `Justfile:247-249`).
-- `just deploy-mahakala-guix` runs `just guix-pull-home` before it
-  reconfigures Guix Home (`Justfile:124-126`). That recipe runs `guix pull`
-  with the repository `guix/channels.scm` (`Justfile:132-133`).
+- On mahakala and paphos, the deploy updates the flake inputs first.
+  The `deploy-mahakala-hm` recipe in `Justfile` runs `just update` before it
+  switches Home Manager. The `update` recipe runs `nix flake update`. The
+  `deploy-mahakala` and `deploy-paphos` recipes also run `just update`.
+- On M-02877, the deploy does not update the flake inputs. The `deploy-darwin`
+  recipe builds the checkout as it is, after `scripts/deploy-freshness.sh`
+  makes sure that the checkout contains `origin/main`. The inputs move through
+  the nightly bump pull request: `.github/workflows/bump.yml` runs
+  `scripts/bump-flake-inputs.sh` each night. So M-02877 also gets the latest
+  inputs, at most one day late, and only after CI checked them. This is the
+  "Pull Requests Merge Only Within Fixed Rules" rule in
+  `.decapod/managed/specs/INTENT.md` (plan P6).
+- `scripts/bump-flake-inputs.sh` also moves each release-tag input in
+  `flake.nix` to the newest release of its repository (`bump_release_tags`).
+  So `decapod`, `pr-reviewer` and `neomacs` follow the newest release. They
+  stay on tags because their binary caches hold release builds only.
+- The `deploy-mahakala-guix` recipe runs `just guix-pull-home` before it
+  reconfigures Guix Home. The `guix-pull-home` recipe runs `guix pull` with
+  the repository `guix/channels.scm`.
 - `guix/channels.scm` follows the `master` branch of guix and nonguix, the
   `trunk` branch of rosenthal, and the default branch of rde. The `(commit
-  ...)` line for guix is a comment (`guix/channels.scm:6`).
+  ...)` line for guix is a comment.
 - `guix/container-updater.sh` runs as the `container-updater` Shepherd
-  service (`guix/home-configuration.scm:758-783`). Once a day it pulls each
-  image. If the image changed and the service runs, it restarts the
-  container.
-- The images use `:latest`. Signet uses
-  `ghcr.io/signet-ai/signet:latest` (`guix/home-configuration.scm:86`).
-  Headroom uses `ghcr.io/headroomlabs-ai/headroom:latest` (`gateway.json:51`).
-  On M-02877, the headroom agent pulls that image at each start
-  (`modules/M-02877/darwin.nix:27-35`). Since 2026-12-01, mahakala runs no
-  headroom, so signet is the only container that `container-updater` watches
-  (`guix/home-configuration.scm:96-99`).
+  service in `guix/home-configuration.scm`. Once a day it pulls each image.
+  If the image changed and the service runs, it restarts the container.
+- The images use `:latest`. Signet uses `ghcr.io/signet-ai/signet:latest`
+  (`signet-image` in `guix/home-configuration.scm`). Headroom uses
+  `ghcr.io/headroomlabs-ai/headroom:latest` (`headroom.image` in
+  `gateway.json`). On M-02877, the headroom agent pulls that image at each
+  start (`pullOrCached` in `modules/M-02877/darwin.nix`). Since 2026-12-01,
+  mahakala runs no headroom. So signet is the only entry in `oci-containers`,
+  the list that `container-updater` watches.
 
 ## Pins that exist on 2026-12-12
 
-These pins were in den before this decision. Each has a reason in a comment.
-None has all four parts of a hold yet. Bead `home-manager-832c.32` tracks the
-work to give each pin its four parts or to delete it.
+These pins were in den before this decision. None has all four parts of a
+hold yet. Bead `home-manager-832c.32` tracks the work to give each pin its
+four parts or to delete it.
 
-| pin | where | reason in the comment |
+| pin | where | what the comment says |
 |---|---|---|
-| `decapod` on tag `v0.183.0` | `flake.nix:37` | the binary cache holds release builds only |
-| `pr-reviewer` on tag `v0.2.9` | `flake.nix:42` | den pins its releases |
-| `neomacs` on tag `v0.0.22` | `flake.nix:107` | the binary cache holds release builds only |
-| `nixpkgs-nod`, `home-manager-nod`, `nix-on-droid` on fixed revisions and `release-24.05` | `flake.nix:88-98` | lift when nix-on-droid merges PR #529 |
-| CachyOS kernel `7.1.5` | `guix-packages/linux-cachyos.scm:20` | a Guix package needs a source hash; `just upgrade-kernel` moves it |
+| `nixpkgs-nod` and `home-manager-nod` on fixed revisions, `nix-on-droid` on the `release-24.05` branch | `flake.nix` | "Remove these pins once nix-on-droid merges PR #529". No date and no owner. The nightly bump does not move fixed revisions. |
+| CachyOS kernel `7.1.5` | `%cachyos-version` in `guix-packages/linux-cachyos.scm` | "To upgrade: just upgrade-kernel". It gives no reason to stay on this version. No deploy recipe runs `just upgrade-kernel`. |
+| omarchy kernel `7.2.15` at a fixed omarchy-pkgs commit | `%omarchy-version` and `%omarchy-pkgs-commit` in `guix-packages/linux-omarchy.scm` | how to bump by hand. It gives no reason to stay on this version. |
 
 ## Alternatives rejected
 
@@ -97,9 +108,11 @@ openclaw-config policy also forbids it.
 
 ## Consequences
 
-- An upstream break can arrive on any deploy, because each deploy takes the
-  newest inputs. A `just deploy-mahakala-hm` after a bad nixpkgs commit will
-  fail or deploy the bad change.
+- An upstream break can arrive on any deploy of mahakala or paphos, because
+  each of those deploys takes the newest inputs. A `just deploy-mahakala-hm`
+  after a bad nixpkgs commit will fail or deploy the bad change. On M-02877,
+  the same break arrives one day later, unless CI on the bump pull request
+  stops it.
 - The answer to an upstream break is a hold with a lift condition. It is never
   a silent pin.
 - Rollback comes from the previous profile generation, not from an older pin.
@@ -107,4 +120,10 @@ openclaw-config policy also forbids it.
 - Images have no digest pin, so an image change has no rollback by an edit.
   `container-updater` snapshots `~/.agents/memory` before it restarts signet
   for this reason.
+- We accept the supply-chain risk on purpose. `container-updater` pulls
+  third-party images each day and restarts them with no digest check and no
+  review. Signet holds `~/.agents/memory`. If an upstream image or release is
+  compromised, the change reaches that service with no person in the path.
+  The same is true for each flake input that a mahakala or paphos deploy
+  updates.
 - A reviewer can reject any new pin that has no hold record.

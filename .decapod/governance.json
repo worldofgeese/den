@@ -136,6 +136,11 @@
       "id": "nod-pins-refresh",
       "summary": "Refresh the spec attestations.",
       "input_digest": "sha256:55823523724d3d3c37c76be450a2222f80758d3fb2f6294fdd610e04d0562187"
+    },
+    {
+      "id": "nod-pins-digest",
+      "summary": "Record the new reviewed source digest, as scripts/bump-flake-inputs.sh does.",
+      "input_digest": "sha256:c891ff4ab678df72bd8dcca9aac9b377ef0d79624a3b7dec7558a0495924e202"
     }
   ],
   "intents": {

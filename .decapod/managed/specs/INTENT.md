@@ -134,6 +134,17 @@ The decryption key must not be exportable from the machine. The user accepts
 that any process running as them on that Mac can decrypt without a dialog.
 A backup key held only in a password manager is the recovery path.
 
+## Always Run the Latest
+Every flake input, Guix channel, package, tool, container image and base image
+follows its newest release or its moving tag. This is the owner policy of
+2026-12-11, recorded in `docs/adr/0002-always-run-the-latest.md`. Before you add
+or keep a pin, read that ADR. A pin is a hold, and a hold needs a reason, a lift
+condition, a start date and an owner. If an upstream release breaks a deploy,
+record a hold. Do not pin silently. On mahakala and paphos, each deploy updates
+the flake inputs first. On M-02877, the deploy does not update them. The nightly
+bump pull request brings the latest inputs after CI checks them; see "Pull
+Requests Merge Only Within Fixed Rules".
+
 ## Deploys Must Not Damage Apps
 A failed Homebrew cask upgrade during `just deploy-darwin` must stop before it
 can touch the app. It must not leave an app half-deleted, as happened to

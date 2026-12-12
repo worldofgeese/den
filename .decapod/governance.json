@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "8bdd63d4a6aed354783d0ee95582725e8d494957",
+    "accepted_commit": "3f3a8e8855ad81b9d3ba6d7c959ee8a4a2d6e171",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -107,49 +107,29 @@
     }
   },
   "change": {
-    "id": "change_01M9KHPZVT1KB4SDZA8WDZEYW7",
-    "base_commit": "8bdd63d4a6aed354783d0ee95582725e8d494957",
+    "id": "change_01M9MFJYDET78G52M7M5C2QG3N",
+    "base_commit": "3f3a8e8855ad81b9d3ba6d7c959ee8a4a2d6e171",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "4dei-signet-off",
-      "summary": "Set signet auto-start? #f and delete the herd enable signet loop from deploy-mahakala-hm-only",
-      "input_digest": "sha256:bb0a0aa5a1f98ff09a471c4768f7148eb493afdb23994e3dc9682b46cf8d7dab"
+      "id": "adr-0002",
+      "summary": "ADR 0002: always run the latest; INTENT.md points at it",
+      "input_digest": "sha256:941e222a6013510234aa86e5ff88936793ffe3d5e2deae17d1cb13ecd9c3d0d9"
     },
     {
-      "id": "4dei-plan-approved",
-      "summary": "Approve the orchestrator-specified plan for bead home-manager-4dei",
-      "input_digest": "sha256:9b792ee13535047ae7c6127136263bc0c392c83076cf5d646de3fa6588aef8dc"
+      "id": "adr-0002-plan",
+      "summary": "Approve the plan for ADR 0002",
+      "input_digest": "sha256:4fe0b76e1f781ff59a7a2c7ae0f8f6ee3360837052fc9bd856197f4df96debe2"
     },
     {
-      "id": "4dei-reconcile",
-      "summary": "Reconcile reviewed_sources_digest after the Justfile change",
-      "input_digest": "sha256:c80f4b1e9afbaed1d565a1265211e969bdcd39487daabfc07106e747f72148cb"
-    },
-    {
-      "id": "4dei-keep-justfile",
-      "summary": "Keep the Justfile unchanged per orchestrator decision; document that herd enable signet does not start the service",
-      "input_digest": "sha256:be6b3504bf6427d69f249b263ccc3bbc8d7a43a8e83d00fcd3964238912b710b"
-    },
-    {
-      "id": "4dei-rebase",
-      "summary": "Rebase onto origin/main after #248 and refresh the specs manifest",
-      "input_digest": "sha256:8e09ca7d8dd775aafb05de1e46cddf4bc231dd83e345c9b6e7902d0bad26af26"
-    },
-    {
-      "id": "4dei-review-fixes",
-      "summary": "Address PR 249 review: document how to stop a running signet and the quiet hook shim. Correction: checkpoint 4dei-signet-off and the Justfile and .decapod/config.toml entries in modified_files describe an earlier candidate; the final diff does not change the Justfile or .decapod/config.toml.",
-      "input_digest": "sha256:6fae9cd9776dd580f4546db6b8e1f52e6907b793836421278ff7fdcc24f6b866"
-    },
-    {
-      "id": "4dei-review-manifest",
-      "summary": "Refresh the specs manifest after the review fixes",
-      "input_digest": "sha256:09d63297ce56fb5b52680a8445d366be5e24303b0d276c640c637f75c50773bd"
+      "id": "adr-0002-review",
+      "summary": "Address pr-reviewer review: host scoping, supply-chain risk, real pin list, symbol citations",
+      "input_digest": "sha256:36b29111d670e1304694d0c0b5b73a816b6aed2e900a62d89dd733582f4bab01"
     }
   ],
   "intents": {
-    "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7": {
+    "intent:change_01M9MFJYDET78G52M7M5C2QG3N": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -159,14 +139,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+      "id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Disable Signet auto-start on mahakala (bead home-manager-4dei)",
-      "refined_intent": "Disable Signet auto-start on mahakala (bead home-manager-4dei)",
+      "raw_intent": "Record the always-latest owner policy as a den ADR",
+      "refined_intent": "Record the always-latest owner policy as a den ADR",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -179,7 +159,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Disable Signet auto-start on mahakala (bead home-manager-4dei)",
+      "intent": "Record the always-latest owner policy as a den ADR",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -187,42 +167,24 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Disable Signet auto-start on mahakala (bead home-manager-4dei)",
+      "title": "Record the always-latest owner policy as a den ADR",
       "todo_ids": [
-        "code_01m9khphfwk16m0m"
+        "test_01m9mfj7dwk33wp1"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797026498Z"
+      "updated_at": "1797057939Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "Current claimed task and isolated work branch"
+        "AGENTS.md is a generated entrypoint projection; not edited",
+        "Current claimed task and isolated work branch",
+        "existing pins are documented, not changed (follow-up home-manager-832c.32)"
       ],
-      "artifact_hash": "sha256:fca4b62c57a7f3b22b034b44fd3464ac21a2ebc8e71d2975d985640ae041947b",
+      "artifact_hash": "sha256:50e3c3839d3e98bcc2989de357f2310c6c250f027c49092536bb37cc1b4e6867",
       "checks": [
         {
-          "name": "guix-repl-signet-auto-start",
-          "status": "passed"
-        },
-        {
-          "name": "just-check",
-          "status": "passed"
-        },
-        {
-          "name": "justfile-herd-grep",
-          "status": "passed"
-        },
-        {
-          "name": "justfile-restored-to-origin-main",
-          "status": "passed"
-        },
-        {
-          "name": "no-service-requires-signet",
-          "status": "passed"
-        },
-        {
-          "name": "reviewed-sources-digest-reconciled",
+          "name": "just check",
           "status": "passed"
         }
       ],
@@ -231,71 +193,64 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9KHPZWEY4XQHWR9NXYP7G47",
+            "detail": "trajectory:branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           },
           {
-            "detail": "trajectory:branch_01M9KHPZWEY4XQHWR9NXYP7G47",
+            "detail": "trajectory:branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
             "event_id": "event:5",
-            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
             "kind": "trajectory_step_recorded",
             "sequence": 5
           },
           {
-            "detail": "trajectory:branch_01M9KHPZWEY4XQHWR9NXYP7G47",
+            "detail": "trajectory:branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
             "event_id": "event:6",
-            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
             "kind": "trajectory_step_recorded",
             "sequence": 6
-          },
-          {
-            "detail": "trajectory:branch_01M9KHPZWEY4XQHWR9NXYP7G47",
-            "event_id": "event:7",
-            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
-            "kind": "trajectory_step_recorded",
-            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 7,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9KHPZWEY4XQHWR9NXYP7G47": {
+          "branch_01M9MFJYE6PZMFGGB4WVJQ6D96": {
             "evidence_only": true,
-            "id": "branch_01M9KHPZWEY4XQHWR9NXYP7G47",
-            "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+            "id": "branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
+            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "guix/home-configuration.scm",
                   "Justfile",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  "guix/channels.scm",
+                  "guix/container-updater.sh",
                   "guix/home-configuration.scm",
-                  "Justfile",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md"
+                  "gateway.json",
+                  "flake.nix",
+                  "guix-packages/linux-cachyos.scm",
+                  "modules/M-02877/darwin.nix",
+                  "docs/adr/0002-always-run-the-latest.md",
+                  ".decapod/managed/specs/INTENT.md"
                 ],
                 "proof_refs": [
-                  "guix-repl-signet-auto-start",
-                  "just-check",
-                  "justfile-herd-grep"
+                  "just check"
                 ],
                 "scope": [
                   "root"
@@ -307,11 +262,9 @@
                 "action": "trajectory.record",
                 "custody_event_id": "event:5",
                 "observations": [
-                  ".decapod/config.toml"
+                  "Justfile:31-33,124-126,132-133,581-582; guix/home-configuration.scm:86,96-99,758-783; gateway.json:51"
                 ],
-                "proof_refs": [
-                  "reviewed-sources-digest-reconciled"
-                ],
+                "proof_refs": [],
                 "scope": [
                   "root"
                 ],
@@ -322,38 +275,19 @@
                 "action": "trajectory.record",
                 "custody_event_id": "event:6",
                 "observations": [
-                  "Justfile",
-                  ".decapod/config.toml",
-                  "guix/home-configuration.scm",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md"
+                  "scripts/bump-flake-inputs.sh",
+                  ".github/workflows/bump.yml",
+                  "scripts/deploy-freshness.sh",
+                  "guix-packages/linux-omarchy.scm",
+                  "pr-reviewer review on ef0e298e: 4 inline comments addressed"
                 ],
-                "proof_refs": [
-                  "justfile-restored-to-origin-main",
-                  "no-service-requires-signet",
-                  "guix-repl-signet-auto-start"
-                ],
+                "proof_refs": [],
                 "scope": [
+                  ".decapod/managed/specs/INTENT.md",
+                  "docs/adr/0002-always-run-the-latest.md",
                   "root"
                 ],
                 "sequence": 6,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:7",
-                "observations": [
-                  "guix/home-configuration.scm",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  "Correction: checkpoint 4dei-signet-off and the Justfile and .decapod/config.toml entries in modified_files record an earlier candidate. The final diff changes neither file; the Justfile and .decapod/config.toml match origin/main (see checkpoint 4dei-keep-justfile). The CLI rejects a rewrite of an old checkpoint (GOVERNANCE_CHECKPOINT_ID_CONFLICT) and has no option to remove a modified_files entry."
-                ],
-                "proof_refs": [
-                  "guix-repl-signet-auto-start"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 7,
                 "validation_findings": []
               }
             ]
@@ -363,32 +297,40 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Correction: checkpoint 4dei-signet-off and the Justfile and .decapod/config.toml entries in modified_files record an earlier candidate. The final diff changes neither file; the Justfile and .decapod/config.toml match origin/main (see checkpoint 4dei-keep-justfile). The CLI rejects a rewrite of an old checkpoint (GOVERNANCE_CHECKPOINT_ID_CONFLICT) and has no option to remove a modified_files entry."
+        "Justfile:31-33,124-126,132-133,581-582; guix/home-configuration.scm:86,96-99,758-783; gateway.json:51",
+        "pr-reviewer review on ef0e298e: 4 inline comments addressed"
       ],
       "inspected_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/OPERATIONS.md",
+        ".github/workflows/bump.yml",
         "Justfile",
-        "guix/home-configuration.scm"
+        "flake.nix",
+        "gateway.json",
+        "guix-packages/linux-cachyos.scm",
+        "guix-packages/linux-omarchy.scm",
+        "guix/channels.scm",
+        "guix/container-updater.sh",
+        "guix/home-configuration.scm",
+        "modules/M-02877/darwin.nix",
+        "scripts/bump-flake-inputs.sh",
+        "scripts/deploy-freshness.sh"
       ],
-      "intent_id": "intent:change_01M9KHPZVT1KB4SDZA8WDZEYW7",
+      "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
       "modified_files": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        "Justfile",
-        "guix/home-configuration.scm"
+        ".decapod/managed/specs/INTENT.md",
+        "docs/adr/0002-always-run-the-latest.md"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
+        ".decapod/managed/specs/INTENT.md",
+        "docs/adr/0002-always-run-the-latest.md",
         "root"
       ],
-      "run_id": "branch_01M9KHPZWEY4XQHWR9NXYP7G47",
+      "run_id": "branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m9khphfwk16m0m",
+      "task_id": "test_01m9mfj7dwk33wp1",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

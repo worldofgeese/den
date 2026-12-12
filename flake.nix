@@ -83,18 +83,14 @@
       url = "github:ezemtsov/ewm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Use nix-on-droid's own tested nixpkgs + home-manager versions.
-    # See: https://github.com/nix-community/nix-on-droid/issues/495
-    # Remove these pins once nix-on-droid merges PR #529 (proot-termux update)
-    nixpkgs-nod.url = "github:NixOS/nixpkgs/5d874ac46894c896119bce68e758e9e80bdb28f1";
-    home-manager-nod = {
-      url = "github:nix-community/home-manager/4de84265d7ec7634a69ba75028696d74de9a44a7";
-      inputs.nixpkgs.follows = "nixpkgs-nod";
-    };
+    # nix-on-droid follows its master branch, where upstream develops. Master
+    # supports nixpkgs-unstable and the home-manager default branch, so it
+    # follows the root nixpkgs and home-manager. Master has the proot-termux
+    # update (PR #529) that fixes the pty bug of issue #495.
     nix-on-droid = {
-      url = "github:nix-community/nix-on-droid/release-24.05";
-      inputs.nixpkgs.follows = "nixpkgs-nod";
-      inputs.home-manager.follows = "home-manager-nod";
+      url = "github:nix-community/nix-on-droid";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
     nix-doom-emacs-unstraightened = {
       url = "github:marienz/nix-doom-emacs-unstraightened";

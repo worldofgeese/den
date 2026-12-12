@@ -253,7 +253,7 @@ modules/
 │   ├── _configuration.nix # OCI guest: ssh, cloud-init, firewall 22 (import-tree skipped)
 │   └── image.nix        # packages.aarch64-linux.oracle-image + nixosConfigurations.oracle
 └── pixel-fold/
-    ├── system.nix       # nix-on-droid config (custom flake output, pinned inputs)
+    ├── system.nix       # nix-on-droid config (custom flake output)
     └── _home.nix        # Home Manager config (skipped by import-tree, loaded by system.nix)
 ```
 
@@ -309,11 +309,11 @@ Nix Home Manager manages: shell development tools, overlays, direnv, starship, a
 
 The two coexist via `~/.nix-profile` being sourced in the Guix shell profile.
 
-## nix-on-droid pinning
+## nix-on-droid inputs
 
-The pixel-fold configuration uses pinned versions of nixpkgs and home-manager (`nixpkgs-nod` and `home-manager-nod` inputs) rather than following the main nixpkgs-unstable. This works around a [proot pty bug](https://github.com/nix-community/nix-on-droid/issues/495) where glibc 2.42's `TCGETS2` ioctl causes "getting pseudoterminal attributes: Permission denied" during activation.
+The pixel-fold configuration follows the `master` branch of nix-on-droid, where upstream develops. nix-on-droid follows the root `nixpkgs` (nixpkgs-unstable) and `home-manager` inputs, so the phone gets the same versions as the other hosts. ADR 0002 (`docs/adr/0002-always-run-the-latest.md`) records this policy.
 
-The pins match nix-on-droid release-24.05's tested versions. Remove them once [PR #529](https://github.com/nix-community/nix-on-droid/pull/529) (proot-termux update) is merged and you can reinstall from a new bootstrap zip.
+Before 2026-12-12, the phone used fixed `nixpkgs-nod` and `home-manager-nod` inputs and the `release-24.05` branch. Those pins prevented a [proot pty bug](https://github.com/nix-community/nix-on-droid/issues/495): the `TCGETS2` ioctl of glibc 2.42 caused "getting pseudoterminal attributes: Permission denied" during activation. [PR #529](https://github.com/nix-community/nix-on-droid/pull/529) updated proot-termux on `master` on 2026-08-21, and that update fixes the bug.
 
 **Important:** `nix-on-droid switch` must be run on-device (from the Nix-on-Droid app), not over SSH — the activation step requires a proper terminal.
 
@@ -358,11 +358,7 @@ This happens when Home Manager's `programs.ssh` creates symlinks in `~/.ssh/` th
 
 ### nix-on-droid "getting pseudoterminal attributes: Permission denied"
 
-This is the proot pty bug. Ensure you're using the pinned inputs (`nixpkgs-nod` / `home-manager-nod`). If you've accidentally updated the lock, restore the pins:
-
-```bash
-nix flake update nixpkgs-nod home-manager-nod nix-on-droid
-```
+This is the proot pty bug. The proot-termux on nix-on-droid `master` fixes it. If the phone still shows the error, the app runs an old proot from its first bootstrap zip. Reinstall the app from a new bootstrap zip, then run `nix-on-droid switch` again.
 
 If you see this after a Nix-on-Droid app update, you may need to reinstall from a fresh bootstrap zip (wipes app data).
 

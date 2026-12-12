@@ -86,15 +86,15 @@ recipe, the script or the symbol, because line numbers change with each edit.
 
 ## Pins that exist on 2026-12-12
 
-These pins were in den before this decision. None has all four parts of a
-hold yet. Bead `home-manager-832c.32` tracks the work to give each pin its
-four parts or to delete it.
+These pins were in den before this decision. None had all four parts of a
+hold. Bead `home-manager-832c.32` tracks the work to give each pin its four
+parts or to delete it. The "status" column records the result.
 
-| pin | where | what the comment says |
-|---|---|---|
-| `nixpkgs-nod` and `home-manager-nod` on fixed revisions, `nix-on-droid` on the `release-24.05` branch | `flake.nix` | "Remove these pins once nix-on-droid merges PR #529". No date and no owner. The nightly bump does not move fixed revisions. |
-| CachyOS kernel `7.1.5` | `%cachyos-version` in `guix-packages/linux-cachyos.scm` | "To upgrade: just upgrade-kernel". It gives no reason to stay on this version. No deploy recipe runs `just upgrade-kernel`. |
-| omarchy kernel `7.2.15` at a fixed omarchy-pkgs commit | `%omarchy-version` and `%omarchy-pkgs-commit` in `guix-packages/linux-omarchy.scm` | how to bump by hand. It gives no reason to stay on this version. |
+| pin | where | what the comment said | status |
+|---|---|---|---|
+| `nixpkgs-nod` and `home-manager-nod` on fixed revisions, `nix-on-droid` on the `release-24.05` branch | `flake.nix` | "Remove these pins once nix-on-droid merges PR #529". No date and no owner. The nightly bump does not move fixed revisions. | Deleted on 2026-12-12. PR #529 merged on 2026-08-21. `nix-on-droid` now follows its `master` branch and the root `nixpkgs` and `home-manager` inputs. |
+| CachyOS kernel `7.1.5` | `%cachyos-version` in `guix-packages/linux-cachyos.scm` | "To upgrade: just upgrade-kernel". It gave no reason to stay on this version. No deploy recipe ran `just upgrade-kernel`. | Open. No host uses it, so we plan to delete it. A delete changes the Decapod proof contract, and the owner must approve that change first (bead `home-manager-832c.36`). |
+| omarchy kernel `7.2.15` at a fixed omarchy-pkgs commit | `%omarchy-version` and `%omarchy-pkgs-commit` in `guix-packages/linux-omarchy.scm` | how to bump by hand. It gives no reason to stay on this version. | Open. A separate pull request bumps it to the upstream HEAD. |
 
 ## Alternatives rejected
 

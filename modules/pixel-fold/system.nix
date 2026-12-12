@@ -1,6 +1,6 @@
 {inputs, ...}: {
   flake.nixOnDroidConfigurations.pixel-fold = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
-    pkgs = import inputs.nixpkgs-nod {
+    pkgs = import inputs.nixpkgs {
       system = "aarch64-linux";
       overlays = [inputs.nix-on-droid.overlays.default];
     };
@@ -39,6 +39,6 @@
         };
       })
     ];
-    home-manager-path = inputs.home-manager-nod.outPath;
+    home-manager-path = inputs.home-manager.outPath;
   };
 }

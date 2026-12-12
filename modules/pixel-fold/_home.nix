@@ -38,9 +38,11 @@
 
   programs.git = {
     enable = true;
-    userName = "Tao Hansen";
-    userEmail = "59834693+worldofgeese@users.noreply.github.com";
-    extraConfig.init.defaultBranch = "main";
+    settings = {
+      user.name = "Tao Hansen";
+      user.email = "59834693+worldofgeese@users.noreply.github.com";
+      init.defaultBranch = "main";
+    };
   };
 
   programs.bash = {

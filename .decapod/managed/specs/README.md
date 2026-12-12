@@ -73,7 +73,7 @@ These files are the project-local contract for humans and agents.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `037a7080201e1f5760eb17dbbff1b8e92ce9935cba52e5ae81050a35f9d84756`
+- Repository signal fingerprint: `9ac03be25c535c1df322e02a94b02272cf95ad1c9b601e00de31a11390a193d8`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "3f3a8e8855ad81b9d3ba6d7c959ee8a4a2d6e171",
+    "accepted_commit": "1c46549513e62454aed82de78c9d2e4d3edb2944",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -107,29 +107,34 @@
     }
   },
   "change": {
-    "id": "change_01M9MFJYDET78G52M7M5C2QG3N",
-    "base_commit": "3f3a8e8855ad81b9d3ba6d7c959ee8a4a2d6e171",
+    "id": "change_01M9MPSNCZYRWARNNR3RFH65H3",
+    "base_commit": "1c46549513e62454aed82de78c9d2e4d3edb2944",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "adr-0002",
-      "summary": "ADR 0002: always run the latest; INTENT.md points at it",
-      "input_digest": "sha256:941e222a6013510234aa86e5ff88936793ffe3d5e2deae17d1cb13ecd9c3d0d9"
+      "id": "nod-cachyos-pins",
+      "summary": "Lift the nix-on-droid pins, delete the CachyOS kernel package and recipe, and update the ADR 0002 pin table.",
+      "input_digest": "sha256:b5b7df50329f1fab61739510a73a68abfc60896997647df1212798412b580a63"
     },
     {
-      "id": "adr-0002-plan",
-      "summary": "Approve the plan for ADR 0002",
-      "input_digest": "sha256:4fe0b76e1f781ff59a7a2c7ae0f8f6ee3360837052fc9bd856197f4df96debe2"
+      "id": "nod-cachyos-pins-2",
+      "summary": "Lift the nix-on-droid pins, delete the CachyOS kernel package and recipe, update the ADR 0002 pin table and ARCHITECTURE.md.",
+      "input_digest": "sha256:1bbee3f9a94827b3dbd606b8a000f020a07fc4acad3a5156ef18e8ff14a7b9e1"
     },
     {
-      "id": "adr-0002-review",
-      "summary": "Address pr-reviewer review: host scoping, supply-chain risk, real pin list, symbol citations",
-      "input_digest": "sha256:36b29111d670e1304694d0c0b5b73a816b6aed2e900a62d89dd733582f4bab01"
+      "id": "nod-cachyos-pins-3",
+      "summary": "Refresh the spec manifest after the ARCHITECTURE.md update.",
+      "input_digest": "sha256:7d1b1d30c3e844c016c4f0da73ef801d653075621da1774d95f697c676a163a5"
+    },
+    {
+      "id": "nod-pins",
+      "summary": "Lift the nix-on-droid pins and update the ADR 0002 pin table. The CachyOS delete waits for owner approval (home-manager-832c.36).",
+      "input_digest": "sha256:5dab5a82b969284fb54ca564ece36ae185bc5d239885a6768428eacc7b876468"
     }
   ],
   "intents": {
-    "intent:change_01M9MFJYDET78G52M7M5C2QG3N": {
+    "intent:change_01M9MPSNCZYRWARNNR3RFH65H3": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -139,14 +144,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
+      "id": "intent:change_01M9MPSNCZYRWARNNR3RFH65H3",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Record the always-latest owner policy as a den ADR",
-      "refined_intent": "Record the always-latest owner policy as a den ADR",
+      "raw_intent": "Lift nix-on-droid pins and delete CachyOS kernel (ADR 0002)",
+      "refined_intent": "Lift nix-on-droid pins and delete CachyOS kernel (ADR 0002)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -159,7 +164,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Record the always-latest owner policy as a den ADR",
+      "intent": "Lift nix-on-droid pins and delete CachyOS kernel (ADR 0002)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -167,170 +172,57 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Record the always-latest owner policy as a den ADR",
+      "title": "Lift nix-on-droid pins and delete CachyOS kernel (ADR 0002)",
       "todo_ids": [
-        "test_01m9mfj7dwk33wp1"
+        "code_01m9mprnf3mnga0h"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797057939Z"
+      "updated_at": "1797065752Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "AGENTS.md is a generated entrypoint projection; not edited",
-        "Current claimed task and isolated work branch",
-        "existing pins are documented, not changed (follow-up home-manager-832c.32)"
+        "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:50e3c3839d3e98bcc2989de357f2310c6c250f027c49092536bb37cc1b4e6867",
-      "checks": [
-        {
-          "name": "just check",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:9a3d2e22b894a46ab79d50156a03259fa79b9b6df26d926ebf3bd2adc34f6c76",
+      "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
+            "intent_id": "intent:change_01M9MPSNCZYRWARNNR3RFH65H3",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
+            "intent_id": "intent:change_01M9MPSNCZYRWARNNR3RFH65H3",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
-          },
-          {
-            "detail": "trajectory:branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
-            "event_id": "event:6",
-            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
-            "kind": "trajectory_step_recorded",
-            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01M9MFJYE6PZMFGGB4WVJQ6D96": {
-            "evidence_only": true,
-            "id": "branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
-            "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "Justfile",
-                  "guix/channels.scm",
-                  "guix/container-updater.sh",
-                  "guix/home-configuration.scm",
-                  "gateway.json",
-                  "flake.nix",
-                  "guix-packages/linux-cachyos.scm",
-                  "modules/M-02877/darwin.nix",
-                  "docs/adr/0002-always-run-the-latest.md",
-                  ".decapod/managed/specs/INTENT.md"
-                ],
-                "proof_refs": [
-                  "just check"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:5",
-                "observations": [
-                  "Justfile:31-33,124-126,132-133,581-582; guix/home-configuration.scm:86,96-99,758-783; gateway.json:51"
-                ],
-                "proof_refs": [],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:6",
-                "observations": [
-                  "scripts/bump-flake-inputs.sh",
-                  ".github/workflows/bump.yml",
-                  "scripts/deploy-freshness.sh",
-                  "guix-packages/linux-omarchy.scm",
-                  "pr-reviewer review on ef0e298e: 4 inline comments addressed"
-                ],
-                "proof_refs": [],
-                "scope": [
-                  ".decapod/managed/specs/INTENT.md",
-                  "docs/adr/0002-always-run-the-latest.md",
-                  "root"
-                ],
-                "sequence": 6,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "Justfile:31-33,124-126,132-133,581-582; guix/home-configuration.scm:86,96-99,758-783; gateway.json:51",
-        "pr-reviewer review on ef0e298e: 4 inline comments addressed"
-      ],
-      "inspected_files": [
-        ".github/workflows/bump.yml",
-        "Justfile",
-        "flake.nix",
-        "gateway.json",
-        "guix-packages/linux-cachyos.scm",
-        "guix-packages/linux-omarchy.scm",
-        "guix/channels.scm",
-        "guix/container-updater.sh",
-        "guix/home-configuration.scm",
-        "modules/M-02877/darwin.nix",
-        "scripts/bump-flake-inputs.sh",
-        "scripts/deploy-freshness.sh"
-      ],
-      "intent_id": "intent:change_01M9MFJYDET78G52M7M5C2QG3N",
-      "modified_files": [
-        ".decapod/managed/specs/INTENT.md",
-        "docs/adr/0002-always-run-the-latest.md"
-      ],
+      "evidence": [],
+      "inspected_files": [],
+      "intent_id": "intent:change_01M9MPSNCZYRWARNNR3RFH65H3",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
-        ".decapod/managed/specs/INTENT.md",
-        "docs/adr/0002-always-run-the-latest.md",
         "root"
       ],
-      "run_id": "branch_01M9MFJYE6PZMFGGB4WVJQ6D96",
+      "run_id": "branch_01M9MPSNDP4DQGANC38ZYBPN6H",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "test_01m9mfj7dwk33wp1",
+      "task_id": "code_01m9mprnf3mnga0h",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

@@ -603,7 +603,7 @@ ghcr-login:
 # took 8.5 min to fetch). nixarchy alone brings a third nixpkgs plus ~15
 # inputs. mahakala's own `just update` still moves these. A new Linux-only
 # input left off this list only costs time here; it breaks nothing.
-darwin-skip-inputs := "nixarchy ewm nix-on-droid nixpkgs-nod home-manager-nod"
+darwin-skip-inputs := "nixarchy ewm nix-on-droid"
 
 # Update the flake inputs M-02877 uses (topgrade's "Flake inputs" step there)
 update-darwin:

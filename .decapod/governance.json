@@ -126,6 +126,11 @@
       "id": "omarchy-filter",
       "summary": "Skip only the ipu7-, nvidia- and nvidia580- patches, as prepare() does; verified with guix build -S.",
       "input_digest": "sha256:8106a3a6a20513ced72559e9b58e34d73760866b20c6b4202d4cb988965b3866"
+    },
+    {
+      "id": "omarchy-manifest-2",
+      "summary": "Refresh the spec manifest.",
+      "input_digest": "sha256:da9d81f8f3b57f915c03c0bc5475270c298fcf0d367427331b267a6e0091f6f2"
     }
   ],
   "intents": {

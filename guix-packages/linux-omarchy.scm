@@ -22,10 +22,10 @@
 ;; that commit's PKGBUILD, then refresh both hashes (`guix hash -rx` on a
 ;; checkout of the commit; `guix download` for the kernel tarball).
 
-(define %omarchy-pkgs-commit "6e9361b651309b49b5e9facad2f57dfef3e8062c")
-(define %omarchy-pkgs-hash "09myndprvhvl2pn9m8yjqn0n0vjfnvhix0dwwq92gxihyz8p4ny6")
-(define %omarchy-version "7.2.15")      ;pkgver in the pinned PKGBUILD
-(define %kernel-hash "1aq931l3mn0a3yix7qmkxnr1vxzw9c4afk2wxg57r4sc6bbv3xnh")
+(define %omarchy-pkgs-commit "382d2c495f1c0a3ca6684c9b09ea2c10d78d6f22")
+(define %omarchy-pkgs-hash "1a4zq3d3544xc58xbdy87flkbkvqy4c3bm8hdjgvp7mc6bsxdcm5")
+(define %omarchy-version "7.3.6")       ;pkgver in the pinned PKGBUILD
+(define %kernel-hash "08spsh8mx1xvc080y2ihs3gqkx91yh551kfnjbxay3valxsx90w1")
 
 (define %omarchy-pkgs
   (origin
@@ -39,8 +39,10 @@
 (define %omarchy-dir "/pkgbuilds/linux-omarchy")
 
 ;; makepkg applies the patches in source=() order with `patch -Np1 --fuzz=0`.
-;; In the pinned PKGBUILD that order is exactly the sorted *.patch file names
-;; (all are NNNN-prefixed), so apply the sorted directory listing.
+;; In the pinned PKGBUILD that order is exactly the sorted NNNN-*.patch file
+;; names, so apply the sorted directory listing. prepare() skips the ipu7-*,
+;; nvidia-* and nvidia580-* patches, because they patch out-of-tree modules.
+;; The NNNN- pattern skips them too.
 (define %omarchy-source
   (origin
     (method url-fetch)
@@ -55,7 +57,7 @@
           (format #t "Applying patch ~a...~%" (basename p))
           (invoke #+(file-append patch "/bin/patch") "-Np1" "--fuzz=0" "-i" p))
         (sort (find-files #$(file-append %omarchy-pkgs %omarchy-dir)
-                          "\\.patch$")
+                          "^[0-9]{4}-.*\\.patch$")
               string<?)))))
 
 ;; Omarchy's config.x86_64 is a full .config, and Guix's verify-config phase

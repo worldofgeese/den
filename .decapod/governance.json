@@ -116,6 +116,11 @@
       "id": "adr-0002",
       "summary": "ADR 0002: always run the latest; INTENT.md points at it",
       "input_digest": "sha256:941e222a6013510234aa86e5ff88936793ffe3d5e2deae17d1cb13ecd9c3d0d9"
+    },
+    {
+      "id": "adr-0002-plan",
+      "summary": "Approve the plan for ADR 0002",
+      "input_digest": "sha256:4fe0b76e1f781ff59a7a2c7ae0f8f6ee3360837052fc9bd856197f4df96debe2"
     }
   ],
   "intents": {
@@ -143,18 +148,27 @@
   },
   "sections": {
     "plan": {
-      "constraints": {},
+      "constraints": {
+        "file_touch_budget": null,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
       "intent": "Record the always-latest owner policy as a den ADR",
+      "phases": [],
       "proof_hooks": [
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "state": "DRAFT",
+      "state": "APPROVED",
+      "stop_conditions": [],
       "title": "Record the always-latest owner policy as a den ADR",
       "todo_ids": [
         "test_01m9mfj7dwk33wp1"
       ],
-      "updated_at": "1797057509Z"
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1797057939Z"
     },
     "trajectory": {
       "active_boundaries": [

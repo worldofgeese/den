@@ -131,6 +131,11 @@
       "id": "nod-pins",
       "summary": "Lift the nix-on-droid pins and update the ADR 0002 pin table. The CachyOS delete waits for owner approval (home-manager-832c.36).",
       "input_digest": "sha256:5dab5a82b969284fb54ca564ece36ae185bc5d239885a6768428eacc7b876468"
+    },
+    {
+      "id": "nod-pins-refresh",
+      "summary": "Refresh the spec attestations.",
+      "input_digest": "sha256:55823523724d3d3c37c76be450a2222f80758d3fb2f6294fdd610e04d0562187"
     }
   ],
   "intents": {

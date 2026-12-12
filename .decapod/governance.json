@@ -151,6 +151,11 @@
       "id": "nod-pins-adr-row",
       "summary": "Record the omarchy kernel bump (PR #251) in the ADR 0002 pin table; move the pixel-fold paragraph in ARCHITECTURE.md.",
       "input_digest": "sha256:09478dbbf64f77dec22ecee6b7568bbb9903f6f7e9045b759a356be1135dd156"
+    },
+    {
+      "id": "nod-pins-manifest-2",
+      "summary": "Refresh the spec manifest.",
+      "input_digest": "sha256:c16e3a25e0631600912074e0e01b83053284c1b27f5d1544cd82fe2d875921c5"
     }
   ],
   "intents": {

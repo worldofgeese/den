@@ -116,6 +116,11 @@
       "id": "omarchy-7.3.6",
       "summary": "Bump linux-omarchy to 7.3.6 at omarchy-pkgs 382d2c49, refresh both hashes, skip out-of-tree module patches.",
       "input_digest": "sha256:9f9cee3ccc41929ab25b9e0b577ee63bfbe8441ba20eebc0be1756a74228af84"
+    },
+    {
+      "id": "omarchy-manifest",
+      "summary": "Refresh the spec manifest.",
+      "input_digest": "sha256:d87c6d75c26f555467573e551ea094a445a0e26aa2ea181cadfd622de6f9a826"
     }
   ],
   "intents": {

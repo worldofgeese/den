@@ -2201,31 +2201,17 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-12 it changed 21 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-12 it changed 7 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `darwin` | 6aeca6d (2026-12-10) | 7204741 (2026-12-12) |
-| `decapod` | v0.183.0 (2417fee, 2026-12-10) | v0.186.0 (a4fbb5b, 2026-12-12) |
-| `den` | 69269f9 (2026-12-10) | 4b2873a (2026-12-12) |
-| `devenv` | a5351a4 (2026-12-10) | 228d422 (2026-12-11) |
-| `doomemacs` | 412f6a9 (2026-12-09) | c5b45bd (2026-12-11) |
-| `emacs-overlay` | 2fa5417 (2026-12-09) | fce2566 (2026-12-12) |
-| `ewm` | 42898be (2026-12-10) | 6843b67 (2026-12-11) |
-| `home-manager` | 24e60be (2026-12-09) | 0b24159 (2026-12-12) |
-| `llm-agents` | e641f80 (2026-12-10) | d667874 (2026-12-12) |
-| `nix` | fdd46da (2026-11-18) | a518f70 (2026-12-03) |
-| `nix-doom-emacs-unstraightened` | 16ff405 (2026-12-09) | 99888a9 (2026-12-12) |
-| `nixarchy` | 9b130d2 (2026-12-10) | 67a303d (2026-12-12) |
-| `nixarchy-folio` | 9b130d2 (2026-12-10) | 67a303d (2026-12-12) |
-| `nixarchy-herdr` | 7963182 (2026-12-10) | b2a7109 (2026-12-10) |
-| `nixarchy-herdr_2` | 7963182 (2026-12-10) | b2a7109 (2026-12-10) |
-| `nixpkgs-python315` | 9215894 (2026-12-08) | aa99475 (2026-12-10) |
-| `nixpkgs_6` | f13cc22 (2026-12-06) | a349d4b (2026-12-09) |
-| `nixpkgs_8` | 9215894 (2026-12-08) | aa99475 (2026-12-10) |
-| `omarchy` | v4.6.0 (1b37ae9, 2026-12-04) | v4.6.1 (9cf54d3, 2026-12-09) |
-| `omarchy_2` | v4.6.0 (1b37ae9, 2026-12-04) | v4.6.1 (9cf54d3, 2026-12-09) |
-| `rust-overlay_3` | 0e754f1 (2026-12-09) | 50e7fb5 (2026-12-11) |
+| `gliff` | v0.5.0 (64fd0fe, 2026-12-07) | v0.5.1 (fc8cb3b, 2026-12-11) |
+| `gliff_2` | v0.5.0 (64fd0fe, 2026-12-07) | v0.5.1 (fc8cb3b, 2026-12-11) |
+| `llm-agents` | d667874 (2026-12-12) | 58a16a3 (2026-12-12) |
+| `nixarchy` | 67a303d (2026-12-12) | 8db8117 (2026-12-12) |
+| `nixarchy-folio` | 67a303d (2026-12-12) | 8db8117 (2026-12-12) |
+| `sops-nix` | d5abe5e (2026-11-23) | c60841d (2026-12-05) |
+| `sops-nix_2` | d5abe5e (2026-11-23) | c60841d (2026-12-05) |
 
 ## Limited NAS Recovery Evidence
 

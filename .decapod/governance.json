@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "1c46549513e62454aed82de78c9d2e4d3edb2944",
+    "accepted_commit": "32a8405f46c292f37d8dfb7a0399c98b02a3fdf6",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -107,34 +107,29 @@
     }
   },
   "change": {
-    "id": "change_01M9MRMCM1EWHSY0B3NCV56B2F",
-    "base_commit": "1c46549513e62454aed82de78c9d2e4d3edb2944",
+    "id": "change_01MA96HV2GNEND3QVM7VQCE2GD",
+    "base_commit": "32a8405f46c292f37d8dfb7a0399c98b02a3fdf6",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "omarchy-7.3.6",
-      "summary": "Bump linux-omarchy to 7.3.6 at omarchy-pkgs 382d2c49, refresh both hashes, skip out-of-tree module patches.",
-      "input_digest": "sha256:9f9cee3ccc41929ab25b9e0b577ee63bfbe8441ba20eebc0be1756a74228af84"
+      "id": "forgejo-backup-tar",
+      "summary": "paphos-forgejo-backup excludes live Forgejo queue/tmp/log and tolerates tar exit 1; release-bound entrypoints refreshed",
+      "input_digest": "sha256:dc1851092104671fc7f757eee51922cb8f5a6e9600f4d6fddcd307e0b0a204cd"
     },
     {
-      "id": "omarchy-manifest",
-      "summary": "Refresh the spec manifest.",
-      "input_digest": "sha256:d87c6d75c26f555467573e551ea094a445a0e26aa2ea181cadfd622de6f9a826"
+      "id": "forgejo-backup-tar-final",
+      "summary": "manifest refreshed after plan approval",
+      "input_digest": "sha256:3914dacc7e85e367aa006b6edd89e857fb458c8c8b369ac0f3f1ce53372e50b4"
     },
     {
-      "id": "omarchy-filter",
-      "summary": "Skip only the ipu7-, nvidia- and nvidia580- patches, as prepare() does; verified with guix build -S.",
-      "input_digest": "sha256:8106a3a6a20513ced72559e9b58e34d73760866b20c6b4202d4cb988965b3866"
-    },
-    {
-      "id": "omarchy-manifest-2",
-      "summary": "Refresh the spec manifest.",
-      "input_digest": "sha256:da9d81f8f3b57f915c03c0bc5475270c298fcf0d367427331b267a6e0091f6f2"
+      "id": "forgejo-backup-tar-squashed",
+      "summary": "paphos-forgejo-backup excludes live Forgejo queue/tmp/log and tolerates tar exit 1",
+      "input_digest": "sha256:3914dacc7e85e367aa006b6edd89e857fb458c8c8b369ac0f3f1ce53372e50b4"
     }
   ],
   "intents": {
-    "intent:change_01M9MRMCM1EWHSY0B3NCV56B2F": {
+    "intent:change_01MA96HV2GNEND3QVM7VQCE2GD": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -144,14 +139,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9MRMCM1EWHSY0B3NCV56B2F",
+      "id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Bump linux-omarchy kernel to upstream HEAD (ADR 0002)",
-      "refined_intent": "Bump linux-omarchy kernel to upstream HEAD (ADR 0002)",
+      "raw_intent": "paphos-forgejo-backup: tolerate live Forgejo queue files in tar",
+      "refined_intent": "paphos-forgejo-backup: tolerate live Forgejo queue files in tar",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -164,7 +159,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Bump linux-omarchy kernel to upstream HEAD (ADR 0002)",
+      "intent": "paphos-forgejo-backup: tolerate live Forgejo queue files in tar",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -172,57 +167,104 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Bump linux-omarchy kernel to upstream HEAD (ADR 0002)",
+      "title": "paphos-forgejo-backup: tolerate live Forgejo queue files in tar",
       "todo_ids": [
-        "arch_01m9mprxh81jxfye"
+        "code_01ma96gp937mjmx8"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797067122Z"
+      "updated_at": "1797753734Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:486fc655578baac2258e0206344124493b780dafd5cfef054d4e03861b287532",
-      "checks": [],
+      "artifact_hash": "sha256:f1479b24cc362c32b9deea017f2a3167b59c15535cd81979386d2b249afae64e",
+      "checks": [
+        {
+          "name": "nix-eval-paphos-backup-unit",
+          "status": "passed"
+        },
+        {
+          "name": "paphos-live-tar-exit",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9MRMCM1EWHSY0B3NCV56B2F",
+            "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9MRMCM1EWHSY0B3NCV56B2F",
+            "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01MA96HV4Y16Z3BXNVMZ10M4AV",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01MA96HV4Y16Z3BXNVMZ10M4AV": {
+            "evidence_only": true,
+            "id": "branch_01MA96HV4Y16Z3BXNVMZ10M4AV",
+            "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/paphos/ops.nix",
+                  "modules/paphos/ops.nix",
+                  ".decapod/managed/specs/OPERATIONS.md"
+                ],
+                "proof_refs": [
+                  "paphos-live-tar-exit",
+                  "nix-eval-paphos-backup-unit"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M9MRMCM1EWHSY0B3NCV56B2F",
-      "modified_files": [],
+      "inspected_files": [
+        "modules/paphos/ops.nix"
+      ],
+      "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
+      "modified_files": [
+        ".decapod/managed/specs/OPERATIONS.md",
+        "modules/paphos/ops.nix"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9MRMCMQEQJEK2V61D1EVE50",
+      "run_id": "branch_01MA96HV4Y16Z3BXNVMZ10M4AV",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "arch_01m9mprxh81jxfye",
+      "task_id": "code_01ma96gp937mjmx8",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

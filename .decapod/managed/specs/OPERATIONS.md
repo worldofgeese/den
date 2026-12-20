@@ -1438,6 +1438,17 @@ rekey the agenix secrets for paphos. The same file pins mother's host key for
 `paphos-forgejo-backup`. If mother's SSH host key changes, the backup fails
 with "Host key verification failed" until its pin changes.
 
+The backup copies `/var/lib/forgejo` while Forgejo runs
+(`backupScript` in `modules/paphos/ops.nix`). Forgejo rewrites its queue
+store (`data/queues`, a LevelDB), `data/tmp` and `log` constantly, so tar
+leaves them out: Forgejo rebuilds them on start, and the database dump
+(`forgejo.sql`) holds the queued work that matters. Other files may still
+change during the copy, such as the bleve indexers. tar then exits 1 ("file
+changed as we read it"). The script logs that and goes on, because the
+archive is complete apart from that file. Exit 2 or more still fails the
+unit. Before 2026-12-20, exit 1 failed the backup, and that night no copy
+reached mother until Marble ran it again.
+
 ### Forgejo to GitHub mirroring (paphos)
 
 `services.forgesync.jobs.github` in `modules/paphos/forgejo.nix` runs

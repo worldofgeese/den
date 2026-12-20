@@ -354,7 +354,22 @@ in {
       ${util-linux}/bin/runuser -u postgres -- \
         ${postgresql}/bin/pg_dump forgejo > "$work_dir/forgejo.sql"
 
-      ${gnutar}/bin/tar -C /var/lib --use-compress-program ${gzip}/bin/gzip -cf "$work_dir/forgejo-data.tar.gz" forgejo
+      # Forgejo runs during the copy. Its queue store (data/queues, a LevelDB),
+      # tmp and log files change under tar, which then exits 1 ("file changed
+      # as we read it") and failed the 2026-12-20 backup. They are rebuilt on
+      # start, so they stay out. Exit 1 means only that a file changed; 2 or
+      # more is a real failure.
+      tar_rc=0
+      ${gnutar}/bin/tar -C /var/lib --use-compress-program ${gzip}/bin/gzip \
+        --exclude=forgejo/data/queues --exclude=forgejo/data/tmp --exclude=forgejo/log \
+        --warning=no-file-changed \
+        -cf "$work_dir/forgejo-data.tar.gz" forgejo || tar_rc=$?
+      if [ "$tar_rc" -gt 1 ]; then
+        echo "tar failed with exit $tar_rc" >&2
+        exit "$tar_rc"
+      elif [ "$tar_rc" -eq 1 ]; then
+        echo "tar: a file changed during the copy; the archive is complete otherwise" >&2
+      fi
 
       ${coreutils}/bin/install -d -m 0755 "$work_dir/$stamp"
       ${coreutils}/bin/mv "$work_dir/forgejo.sql" "$work_dir/forgejo-data.tar.gz" "$work_dir/$stamp/"

@@ -115,3 +115,58 @@ resource "fly_ip" "public_v6" {
   app  = fly_app.tuwunel.name
   type = "public_v6"
 }
+
+resource "fly_secret" "registration_token" {
+  app              = fly_app.tuwunel.name
+  name             = "TUWUNEL_REGISTRATION__TOKEN"
+  value_wo         = var.tuwunel_registration_token
+  value_wo_version = sha256(var.tuwunel_registration_token)
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "fly_secret" "registration_enable" {
+  app              = fly_app.tuwunel.name
+  name             = "TUWUNEL_REGISTRATION__ENABLE"
+  value_wo         = "true"
+  value_wo_version = "true"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "fly_secret" "registration_grant_admin_to_first_user" {
+  app              = fly_app.tuwunel.name
+  name             = "TUWUNEL_REGISTRATION__GRANT_ADMIN_TO_FIRST_USER"
+  value_wo         = "false"
+  value_wo_version = "false"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "fly_secret" "registration_guests_enable" {
+  app              = fly_app.tuwunel.name
+  name             = "TUWUNEL_REGISTRATION__GUESTS__ENABLE"
+  value_wo         = "false"
+  value_wo_version = "false"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "fly_secret" "registration_open_registration" {
+  app              = fly_app.tuwunel.name
+  name             = "TUWUNEL_REGISTRATION__YES_I_AM_VERY_VERY_SURE_I_WANT_AN_OPEN_REGISTRATION_SERVER_PRONE_TO_ABUSE"
+  value_wo         = "false"
+  value_wo_version = "false"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}

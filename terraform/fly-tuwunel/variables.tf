@@ -62,3 +62,9 @@ variable "cloudflare_record_comment" {
   type        = string
   default     = "Matrix homeserver on Fly.io (swans-matrix)"
 }
+
+variable "tuwunel_registration_token" {
+  description = "Registration token for Tuwunel (stored in gopass at services/matrix/swans-quest/registration-token; never commit it)"
+  type        = string
+  sensitive   = true
+}

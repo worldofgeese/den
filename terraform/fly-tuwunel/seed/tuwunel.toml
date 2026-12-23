@@ -1,0 +1,13 @@
+[global]
+server_name = "swans.quest"
+database_path = "/data/db-swans-quest"
+[global.http.listen]
+address = "0.0.0.0"
+port = 8008
+[global.registration]
+enable = false
+[global.federation]
+enable = true
+[global.well_known]
+client = "https://matrix.swans.quest"
+server = "matrix.swans.quest:443"

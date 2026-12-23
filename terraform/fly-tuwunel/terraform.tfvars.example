@@ -21,3 +21,7 @@ cloudflare_zone_id = "08558bc596193952839448573229ab61"
 # fly_machine_image        = "ghcr.io/matrix-construct/tuwunel:latest"
 # matrix_hostname          = "matrix.swans.quest"
 # cloudflare_record_comment = "Matrix homeserver on Fly.io (swans-matrix)"
+
+# Registration token: export it in your shell, never write it to a file:
+#
+#   export TF_VAR_tuwunel_registration_token="$(gopass show -o services/matrix/swans-quest/registration-token)"

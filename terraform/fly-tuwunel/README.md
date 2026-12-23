@@ -14,6 +14,38 @@ Cloudflare DNS records:
 - Cloudflare DNS records `matrix.swans.quest` A/AAAA in zone `swans.quest`
   (DNS only, not proxied)
 
+## Identity and database layout
+
+- Matrix `server_name`: `swans.quest` (root domain). Users are
+  `@name:swans.quest`; the client-server API remains at
+  `https://matrix.swans.quest`.
+- Canonical Tuwunel config: `terraform/fly-tuwunel/seed/tuwunel.toml`.
+- `terraform/fly-tuwunel/fly.toml` is a reference copy only; OpenTofu does
+  not apply it.
+- Live Tuwunel config on the volume: `/data/tuwunel.toml`. Keep it in sync
+  with the repo copy through the temporary BusyBox volume sync below. Do not
+  update it through an OpenTofu `fly_machine` update.
+- Active RocksDB database: `/data/db-swans-quest` (fresh database created for
+  the `swans.quest` server name).
+- Old database: `/data/db` is preserved untouched as an archive from the
+  previous `matrix.swans.quest` server name. Tuwunel cannot reuse that database
+  after a server-name change; do not delete or point `database_path` at it
+  unless deliberately restoring the old identity.
+- Previous live config backup:
+  `/data/tuwunel.toml.matrix-swans-quest.bak`.
+- Current accounts include `@tao:swans.quest` and `@nanna:swans.quest`
+  (passwords in Bitwarden items `Matrix — tao:swans.quest` and
+  `Matrix — nanna:swans.quest`).
+
+Root-domain Matrix discovery is required for federation and clients because
+the `server_name` is the root domain, while the API lives on the `matrix`
+hostname. The `basilisk-cave` Cloudflare Worker serves
+`https://swans.quest/.well-known/matrix/server` as
+`{"m.server":"matrix.swans.quest:443"}` and
+`https://swans.quest/.well-known/matrix/client` as
+`{"m.homeserver":{"base_url":"https://matrix.swans.quest"}}`. That Worker is
+not managed by this OpenTofu root.
+
 It deliberately does **not** manage the Cloudflare Tunnel ingress config for
 loving-kypris. That config has 14 ingress rules and the obsolete Matrix rule
 has already been removed.
@@ -30,7 +62,14 @@ Never put credentials in `terraform.tfvars`, and never print them.
 export FLY_API_TOKEN="$(~/.fly/bin/fly auth token)"
 export CLOUDFLARE_API_KEY="$(gopass show -o tokens/cloudflare/api-key)"
 export CLOUDFLARE_EMAIL="cloudflare@tao.mozmail.com"
+export TF_VAR_tuwunel_registration_token="$(gopass show -o services/matrix/swans-quest/registration-token)"
 ```
+
+`TF_VAR_tuwunel_registration_token` supplies the sensitive OpenTofu variable
+`tuwunel_registration_token`. Never write the token into `terraform.tfvars`,
+state, or any repository file. The `fly_secret.registration_token` resource
+uses `value_wo`, which OpenTofu never stores in plan or state. State stores only
+the `sha256` value in `value_wo_version` as the rotation trigger.
 
 The available Cloudflare credential in gopass is a legacy Global API Key for
 `cloudflare@tao.mozmail.com`, not a scoped API token. The provider therefore
@@ -79,42 +118,82 @@ with OpenTofu; they mutate the same app/machine/volume behind Terraform's back.
 If `flyctl` is used for a change, stop, let it finish, then re-run `tofu plan`
 and reconcile state/config before any further OpenTofu work.
 
+### Canonical Tuwunel config sync
+
+`terraform/fly-tuwunel/seed/tuwunel.toml` is the canonical Tuwunel config and
+`terraform/fly-tuwunel/fly.toml` is reference only. The live config is
+`/data/tuwunel.toml` on the `tuwunel_data` volume. After editing the repo copy,
+back up `/data/tuwunel.toml` and sync it with the temporary BusyBox volume
+sync: stop the Tuwunel machine, temporarily boot that machine with the BusyBox
+image and the same volume mount, write `/data/tuwunel.toml` with
+`fly ssh sftp put` and `fly machine exec`, restore the Tuwunel image and machine
+config, then start the machine. Verify the volume file hash matches the repo
+copy. Do not use an OpenTofu `fly_machine` update for this; provider 0.3.8 can
+drop unmodeled live fields.
+
 ## Registration and users
 
-Token-gated registration is enabled on the live service. The registration flow
-returns `{"flows":[{"stages":["m.login.registration_token"]}]}`. Users register
-at `https://matrix.swans.quest` with the token, for example from a Matrix
-client that supports `m.login.registration_token`, or through the Matrix
+Token-gated registration is enabled on the live service. The policy is
+token-only registration: guests are off, open registration is off, and the
+first user does not receive server admin. The registration flow returns
+`{"flows":[{"stages":["m.login.registration_token"]}]}`. Users register at
+`https://matrix.swans.quest` with the token, for example from a Matrix client
+that supports `m.login.registration_token`, or through the Matrix
 client-server API.
 
-These Fly app secrets on `swans-matrix` enable it:
+OpenTofu manages all five Fly app secrets on `swans-matrix` with `fly_secret`
+resources in `main.tf`:
 
 - `TUWUNEL_REGISTRATION__ENABLE=true`
 - `TUWUNEL_REGISTRATION__GRANT_ADMIN_TO_FIRST_USER=false`
-- `TUWUNEL_REGISTRATION__TOKEN=<secret>`
+- `TUWUNEL_REGISTRATION__GUESTS__ENABLE=false`
+- `TUWUNEL_REGISTRATION__YES_I_AM_VERY_VERY_SURE_I_WANT_AN_OPEN_REGISTRATION_SERVER_PRONE_TO_ABUSE=false`
+- `TUWUNEL_REGISTRATION__TOKEN` from `var.tuwunel_registration_token`
 
 The token value is stored in gopass at
 `services/matrix/swans-quest/registration-token`. Never print it.
 `TUWUNEL_REGISTRATION__GRANT_ADMIN_TO_FIRST_USER=false` is critical. Without
 it, Tuwunel grants server admin to the first ordinary registrant while the
-admin room has one member.
+admin room has one member. `TUWUNEL_REGISTRATION__GUESTS__ENABLE=false` and
+the open-registration switch keep guest and open signup disabled.
 
-Share the token only with people granted access. To rotate the token, generate
-a new value, store it in gopass, and update the Fly secret from stdin:
+Each `fly_secret` resource uses the write-only `value_wo` attribute. The value
+never appears in plan, state, or the repository. `value_wo_version` is the
+rotation trigger: the token uses `sha256(var.tuwunel_registration_token)`;
+the literal boolean secrets use their literal value. Set
+`TF_VAR_tuwunel_registration_token` in your shell before `tofu plan` or
+`tofu apply`:
 
 ```bash
-gopass show -o services/matrix/swans-quest/registration-token \
-  | ~/.fly/bin/fly secrets set TUWUNEL_REGISTRATION__TOKEN=- --stage
+export TF_VAR_tuwunel_registration_token="$(gopass show -o services/matrix/swans-quest/registration-token)"
+```
+
+Share the token only with people granted access. To rotate the token, store
+the new value in gopass, export the new value, and review `tofu plan`. A
+`fly_secret` create or update calls `POST /v1/apps/{app}/secrets`. Fly stages
+the new value as a new app secrets version and does not restart existing
+machines. This root does not set `fly_machine.min_secrets_version`, because
+any `fly_machine` update with provider 0.3.8 can drop live fields that the
+schema does not model. To activate a staged secret on the existing machine,
+deploy the staged secrets with `flyctl` after the OpenTofu operation:
+
+```bash
 ~/.fly/bin/fly secrets deploy -a swans-matrix
 ```
 
-Never echo the token. The provider ignores secret env drift and does not manage
-Fly app secrets. Keep this out-of-band `flyctl` workflow, and do not run it
-concurrently with OpenTofu.
+Do not run mutating `flyctl` commands concurrently with OpenTofu. After the
+`flyctl` operation completes, run `tofu plan` and reconcile state or config
+before further OpenTofu work. Do not change secrets only with `flyctl`: the
+provider cannot compare secret values and uses `value_wo_version` as the
+change trigger.
 
-Enablement does not change the existing `@basilisk:matrix.swans.quest` service
-account or the rooms for the swans.quest game. Federation with
-`@tao:beeper.com` is also unchanged.
+The server now runs on the fresh `/data/db-swans-quest` database under
+`server_name = "swans.quest"`. Accounts from the previous
+`matrix.swans.quest` database (for example `@basilisk:matrix.swans.quest` and
+its game rooms) remain recoverable in the preserved `/data/db` archive but are
+not active on the new database. Federation with `@tao:beeper.com` continues to
+use the `https://matrix.swans.quest` API endpoint and requires the root-domain
+well-known delegation above.
 
 ## Discovery (what is live and how it was found)
 
@@ -152,8 +231,8 @@ Notes discovered from the live API:
 
 ## Import procedure (already performed)
 
-All eight resources were imported into local state with `tofu import`; no
-`tofu apply` was run. Import IDs used:
+All eight original resources were imported into local state with `tofu import`;
+no `tofu apply` was run. Import IDs used:
 
 | Address | Import ID |
 | --- | --- |
@@ -180,6 +259,18 @@ tofu import cloudflare_dns_record.matrix_a 08558bc596193952839448573229ab61/2bbc
 tofu import cloudflare_dns_record.matrix_aaaa 08558bc596193952839448573229ab61/9bc77c9d980b9398b536422acf3be3fe
 ```
 
+The five `fly_secret` resources cannot use `tofu import`: provider 0.3.8
+does not implement `ImportState` for `fly_secret`, so `tofu import` fails with
+`Resource Import Not Implemented`. The resources were seeded into local state
+with `tofu state pull` and `tofu state push`. The seed used the provider's
+`id` shape `swans-matrix/<SECRET_NAME>`, the live digest from
+`GET /v1/apps/swans-matrix/secrets`, `value_wo = null`, the configured
+`value_wo_version`, and `version = 0`. The token value is not in state; only
+its `sha256` digest is in `value_wo_version`. The token state also marks
+`value_wo_version` as sensitive to match the sensitive variable. The provider
+has no documented import ID format because the resource has no `ImportState`
+method.
+
 ### Import state alignment
 
 This provider does not read back several configured fields on `Read`, so a
@@ -192,6 +283,11 @@ plain fresh import leaves them null and produces a spurious diff:
 - `fly_ip.shared_v4`: `ImportState` infers `public_v4` from the IPv4 shape while
   the config says `shared_v4`; the resource uses `ignore_changes = [type]` to
   avoid a replace (the provider's `Read` never updates `type`).
+- `fly_secret`: provider 0.3.8 has no `ImportState`. Local state was seeded with
+  `tofu state pull` and `tofu state push`; `Read` refreshes only `digest` and
+  never reads `value_wo` or `value_wo_version`. The token resource marks
+  `sensitive_attributes` path `value_wo_version` to match the sensitive
+  variable.
 
 To obtain a clean plan without mutating Fly/Cloudflare, the imported local state
 was aligned with `tofu state pull` / `tofu state push` (bump the state `serial`
@@ -217,9 +313,20 @@ and re-aligning by hand.
   `env`, `guest`, `mount`, `service`, `restart`, or `stop_config` is invisible
   to `tofu plan`; verify with `fly machine status` / `fly machines show` before
   trusting a plan.
-- `fly_app`, `fly_volume`, and `fly_machine` all have `prevent_destroy = true`.
-  There is no `create_before_destroy`, which would be unsafe with a mounted
-  volume.
+- `fly_app`, `fly_volume`, `fly_machine`, and all `fly_secret` resources have
+  `prevent_destroy = true`. There is no `create_before_destroy`, which would be
+  unsafe with a mounted volume.
+
+Provider 0.3.8 also limits `fly_secret`:
+
+- `fly_secret` has no `ImportState`, so `tofu import` fails with
+  `Resource Import Not Implemented`.
+- `fly_secret` create and update call `POST /v1/apps/{app}/secrets`. Fly stages
+  the value as a new app secrets version. The call does not restart existing
+  machines and does not update `fly_machine`.
+- `fly_machine.min_secrets_version` is not set. Setting it would plan a
+  `fly_machine` update, and provider 0.3.8 can drop live fields on machine
+  updates.
 
 Because of these gaps, treat this root as an inventory/plan root for the
 supported fields. Apply is intentionally not wrapped in a Justfile recipe,

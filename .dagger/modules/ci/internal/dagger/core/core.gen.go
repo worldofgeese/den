@@ -594,18 +594,20 @@ type Agent struct {
 	// field again.
 	refetchID bool
 
-	error  *string
-	handle *string
-	id     *ID
-	name   *string
-	notify *ID
-	pause  *ID
-	reseed *ID
-	resume *ID
-	send   *ID
-	state  *AgentState
-	stop   *ID
-	wait   *ID
+	error      *string
+	handle     *string
+	id         *ID
+	lastReply  *string
+	name       *string
+	notify     *ID
+	pause      *ID
+	reseed     *ID
+	resume     *ID
+	send       *ID
+	state      *AgentState
+	stop       *ID
+	transcript *string
+	wait       *ID
 }
 
 func (r *Agent) WithGraphQLQuery(q *querybuilder.Selection) *Agent {
@@ -643,6 +645,8 @@ func (r *Agent) Error(ctx context.Context) (string, error) {
 // The opaque runtime handle minted by the spawn that created this agent.
 //
 // It is the same value the agent's loop span publishes as dagger.io/agent.id, so a client can correlate the agent with what it discovers in the trace. Two spawns of an identical composition have different handles; a display name is shared freely.
+//
+// The handle is a capability: any client of the engine that holds it can address the live agent with the top-level agent(handle:) lookup.
 //
 // Experimental: Agent APIs are likely to change.
 func (r *Agent) Handle(ctx context.Context) (string, error) {
@@ -712,6 +716,23 @@ func (r *Agent) UnmarshalJSON(bs []byte) error {
 	return nil
 }
 
+// The text of the model's most recent reply as of the last committed step: what snapshot's lastReply would return.
+//
+// Readable from any session that holds the agent, like messages.
+//
+// Experimental: Agent APIs are likely to change.
+func (r *Agent) LastReply(ctx context.Context) (string, error) {
+	if r.lastReply != nil {
+		return *r.lastReply, nil
+	}
+	q := r.query.Select("lastReply")
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
 // Look up a previously sent message by its ref.
 //
 // This is the lookup send pins its result's identity through: the returned handle's ID is an honest, replayable chain, addressable from any request in the session (the cancel-and-request-again contract).
@@ -727,6 +748,45 @@ func (r *Agent) Message(ref string) *AgentMessage {
 		query:     q,
 		refetchID: r.refetchID,
 	}
+}
+
+// The conversation's message history as of the last committed step, as structured messages: what snapshot's messages would return.
+//
+// The seed conversation's messages if the agent never stepped. Unlike snapshot, readable from any session that holds the agent, including one that looked it up with the top-level agent(handle:).
+//
+// Not to be confused with message(ref:), which looks up one message sent to the agent's mailbox.
+//
+// Experimental: Agent APIs are likely to change.
+func (r *Agent) Messages(ctx context.Context) ([]LLMMessage, error) {
+	q := r.query.Select("messages")
+
+	q = q.Select("id")
+
+	type messages struct {
+		Id ID
+	}
+
+	convert := func(fields []messages) []LLMMessage {
+		out := []LLMMessage{}
+
+		for i := range fields {
+			val := LLMMessage{id: &fields[i].Id}
+			val.query = selectNode(q.Root(), fields[i].Id, "LLMMessage")
+			out = append(out, val)
+		}
+
+		return out
+	}
+	var response []messages
+
+	q = q.Bind(&response)
+
+	err := q.Execute(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return convert(response), nil
 }
 
 // Display label for the agent; carries no identity.
@@ -885,6 +945,8 @@ func (r *Agent) Resume(ctx context.Context) (*Agent, error) {
 //
 // For an agent restored under a handle, this is the conversation it was restored from.
 //
+// Only the session that owns the agent may read it: the conversation is bound to that session's resources. Another session can read the agent's current conversation, not its seed, with messages or transcript.
+//
 // Experimental: Agent APIs are likely to change.
 func (r *Agent) Seed() *LLM {
 	q := r.query.Select("seed")
@@ -942,6 +1004,8 @@ func (r *Agent) Send(ctx context.Context, message string, opts ...AgentSendOpts)
 //
 // Branching from it does not affect the agent.
 //
+// Only the session that owns the agent may read it: the conversation is bound to that session's resources. From another session, read the conversation's data with messages or transcript instead.
+//
 // Experimental: Agent APIs are likely to change.
 func (r *Agent) Snapshot() *LLM {
 	q := r.query.Select("snapshot")
@@ -997,6 +1061,37 @@ func (r *Agent) Stop(ctx context.Context, opts ...AgentStopOpts) (*Agent, error)
 	}, nil
 }
 
+// The cumulative token usage of the conversation as of the last committed step, summed across every API call: what snapshot's tokenUsage would return.
+//
+// Readable from any session that holds the agent, like messages.
+//
+// Experimental: Agent APIs are likely to change.
+func (r *Agent) TokenUsage() *LLMTokenUsage {
+	q := r.query.Select("tokenUsage")
+
+	return &LLMTokenUsage{
+		query:     q,
+		refetchID: true,
+	}
+}
+
+// The message history as of the last committed step, rendered as a plain-text transcript: what snapshot's transcript would return.
+//
+// Readable from any session that holds the agent, like messages.
+//
+// Experimental: Agent APIs are likely to change.
+func (r *Agent) Transcript(ctx context.Context) (string, error) {
+	if r.transcript != nil {
+		return *r.transcript, nil
+	}
+	q := r.query.Select("transcript")
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
 // Block until the agent settles: IDLE, FAILED, or STOPPED. Read which from state afterwards.
 //
 // Unlike waiting for one exact state, this cannot hang merely because the agent settled in a different outcome.
@@ -1035,6 +1130,7 @@ type AgentMessage struct {
 	refetchID bool
 
 	delivery *AgentMessageDelivery
+	edit     *bool
 	id       *ID
 	ref      *string
 	response *string
@@ -1067,6 +1163,26 @@ func (r *AgentMessage) Delivery(ctx context.Context) (AgentMessageDelivery, erro
 	q := r.query.Select("delivery")
 
 	var response AgentMessageDelivery
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// Replace the text of a message you sent, keeping its ref, queue position and content blocks.
+//
+// Returns true if edited, false if the agent already took the message from its mailbox or discarded it. Edits never enqueue another message. Conversation history and already resolved replies are unchanged.
+//
+// Only the original sender can edit pending mail. Non-agent callers share the user identity. Lifecycle events cannot be edited.
+//
+// Experimental: Agent APIs are likely to change.
+func (r *AgentMessage) Edit(ctx context.Context, message string) (bool, error) {
+	if r.edit != nil {
+		return *r.edit, nil
+	}
+	q := r.query.Select("edit")
+	q = q.Arg("message", message)
+
+	var response bool
 
 	q = q.Bind(&response)
 	return response, q.Execute(ctx)
@@ -1186,6 +1302,7 @@ type Artifact struct {
 	id          *ID
 	loadError   *string
 	moduleName  *string
+	typeName    *string
 	uri         *string
 }
 
@@ -1250,7 +1367,7 @@ func (r *Artifact) Description(ctx context.Context) (string, error) {
 	return response, q.Execute(ctx)
 }
 
-// The module name, collection keys, and full path key in the artifact type dimension.
+// The keys that select this row in its matrix.
 func (r *Artifact) DimensionKeys(ctx context.Context) ([]ArtifactDimensionKey, error) {
 	q := r.query.Select("dimensionKeys")
 
@@ -1384,19 +1501,26 @@ func (r *Artifact) Path(ctx context.Context) ([]string, error) {
 	return response, q.Execute(ctx)
 }
 
-// ArtifactURIOpts contains options for Artifact.URI
-type ArtifactURIOpts struct {
-	// Prefix the workspace's Git address and commit: dag://<workspace>@<commit>:<path>. Fails if the artifact has no workspace, or its workspace has no Git address.
-	Absolute bool
-	// Include the dimension keys as a query. Without them, the address is a path selector.
-	//
-	// Default: true
-	DimensionKeys bool
-	// Include the artifact type in the scheme: dag+container://.
-	TypeAssertion bool
+// The GraphQL type name of the artifact value.
+func (r *Artifact) TypeName(ctx context.Context) (string, error) {
+	if r.typeName != nil {
+		return *r.typeName, nil
+	}
+	q := r.query.Select("typeName")
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
 }
 
-// The artifact's DAG address, such as dag://engine-dev/playground.
+// ArtifactURIOpts contains options for Artifact.URI
+type ArtifactURIOpts struct {
+	// Include the workspace Git address and commit.
+	Absolute bool
+}
+
+// The DAG address of this matrix row, such as dag://#GolangTest.test&golang-test=TestFoo.
 func (r *Artifact) URI(ctx context.Context, opts ...ArtifactURIOpts) (string, error) {
 	if r.uri != nil {
 		return *r.uri, nil
@@ -1406,14 +1530,6 @@ func (r *Artifact) URI(ctx context.Context, opts ...ArtifactURIOpts) (string, er
 		// `absolute` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Absolute) {
 			q = q.Arg("absolute", opts[i].Absolute)
-		}
-		// `dimensionKeys` optional argument
-		if !querybuilder.IsZeroValue(opts[i].DimensionKeys) {
-			q = q.Arg("dimensionKeys", opts[i].DimensionKeys)
-		}
-		// `typeAssertion` optional argument
-		if !querybuilder.IsZeroValue(opts[i].TypeAssertion) {
-			q = q.Arg("typeAssertion", opts[i].TypeAssertion)
 		}
 	}
 
@@ -1573,7 +1689,7 @@ func (r *ArtifactDimension) UnmarshalJSON(bs []byte) error {
 	return nil
 }
 
-// Stable identifier: collection schema path, type:TypeName for an artifact type, or module.
+// The identifier of this matrix dimension.
 func (r *ArtifactDimension) Identifier(ctx context.Context) (string, error) {
 	if r.identifier != nil {
 		return *r.identifier, nil
@@ -1790,23 +1906,22 @@ func (r *ArtifactDimensionKey) AsNode() Node {
 	}
 }
 
-// A schema path and its dimensions. The path can exist even when its collections have no runtime items.
-type ArtifactPath struct {
+// Artifacts from the same field of a collection item or module.
+type ArtifactMatrix struct {
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
 	// field again.
 	refetchID bool
 
+	count       *int
 	description *string
 	id          *ID
-	loadError   *string
-	moduleName  *string
-	uri         *string
+	name        *string
 }
 
-func (r *ArtifactPath) WithGraphQLQuery(q *querybuilder.Selection) *ArtifactPath {
-	return &ArtifactPath{
+func (r *ArtifactMatrix) WithGraphQLQuery(q *querybuilder.Selection) *ArtifactMatrix {
+	return &ArtifactMatrix{
 		query: q,
 		// The query's origin is unknown: it may go through a field that
 		// must be reevaluated.
@@ -1814,14 +1929,27 @@ func (r *ArtifactPath) WithGraphQLQuery(q *querybuilder.Selection) *ArtifactPath
 	}
 }
 
-// withLoadedID is the ArtifactPath that q, a query of the node whose
+// withLoadedID is the ArtifactMatrix that q, a query of the node whose
 // ID is id, selects, knowing that ID (Loaded).
-func (r *ArtifactPath) withLoadedID(q *querybuilder.Selection, id ID) *ArtifactPath {
-	return &ArtifactPath{query: q, id: &id}
+func (r *ArtifactMatrix) withLoadedID(q *querybuilder.Selection, id ID) *ArtifactMatrix {
+	return &ArtifactMatrix{query: q, id: &id}
 }
 
-// The description of the field at this path.
-func (r *ArtifactPath) Description(ctx context.Context) (string, error) {
+// The exact number of selected artifacts in this matrix. Resolves collection keys.
+func (r *ArtifactMatrix) Count(ctx context.Context) (int, error) {
+	if r.count != nil {
+		return *r.count, nil
+	}
+	q := r.query.Select("count")
+
+	var response int
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// The shared description of the selected schema fields, or an empty string if their descriptions differ.
+func (r *ArtifactMatrix) Description(ctx context.Context) (string, error) {
 	if r.description != nil {
 		return *r.description, nil
 	}
@@ -1833,8 +1961,8 @@ func (r *ArtifactPath) Description(ctx context.Context) (string, error) {
 	return response, q.Execute(ctx)
 }
 
-// The dimension identifiers required by this path.
-func (r *ArtifactPath) Dimensions(ctx context.Context) ([]string, error) {
+// The sorted dimension identifiers for this matrix, including dimensions of empty collections.
+func (r *ArtifactMatrix) Dimensions(ctx context.Context) ([]string, error) {
 	q := r.query.Select("dimensions")
 
 	var response []string
@@ -1843,8 +1971,8 @@ func (r *ArtifactPath) Dimensions(ctx context.Context) ([]string, error) {
 	return response, q.Execute(ctx)
 }
 
-// A unique identifier for this ArtifactPath.
-func (r *ArtifactPath) ID(ctx context.Context) (ID, error) {
+// A unique identifier for this ArtifactMatrix.
+func (r *ArtifactMatrix) ID(ctx context.Context) (ID, error) {
 	if r.id != nil {
 		return *r.id, nil
 	}
@@ -1863,17 +1991,17 @@ func (r *ArtifactPath) ID(ctx context.Context) (ID, error) {
 }
 
 // XXX_GraphQLType is an internal function. It returns the native GraphQL type name
-func (r *ArtifactPath) XXX_GraphQLType() string {
-	return "ArtifactPath"
+func (r *ArtifactMatrix) XXX_GraphQLType() string {
+	return "ArtifactMatrix"
 }
 
 // XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
-func (r *ArtifactPath) XXX_GraphQLIDType() string {
+func (r *ArtifactMatrix) XXX_GraphQLIDType() string {
 	return "ID"
 }
 
 // XXX_GraphQLID is an internal function. It returns the underlying type ID
-func (r *ArtifactPath) XXX_GraphQLID(ctx context.Context) (string, error) {
+func (r *ArtifactMatrix) XXX_GraphQLID(ctx context.Context) (string, error) {
 	id, err := r.ID(ctx)
 	if err != nil {
 		return "", err
@@ -1881,29 +2009,29 @@ func (r *ArtifactPath) XXX_GraphQLID(ctx context.Context) (string, error) {
 	return string(id), nil
 }
 
-func (r *ArtifactPath) MarshalJSON() ([]byte, error) {
+func (r *ArtifactMatrix) MarshalJSON() ([]byte, error) {
 	id, err := r.ID(marshalCtx)
 	if err != nil {
 		return nil, err
 	}
 	return json.Marshal(id)
 }
-func (r *ArtifactPath) UnmarshalJSON(bs []byte) error {
+func (r *ArtifactMatrix) UnmarshalJSON(bs []byte) error {
 	var id string
 	err := json.Unmarshal(bs, &id)
 	if err != nil {
 		return err
 	}
-	*r = ArtifactPath{query: selectNode(dag.QueryBuilder(), id, "ArtifactPath")}
+	*r = ArtifactMatrix{query: selectNode(dag.QueryBuilder(), id, "ArtifactMatrix")}
 	return nil
 }
 
-// A module load failure for this path, or an empty string.
-func (r *ArtifactPath) LoadError(ctx context.Context) (string, error) {
-	if r.loadError != nil {
-		return *r.loadError, nil
+// The full matrix name.
+func (r *ArtifactMatrix) Name(ctx context.Context) (string, error) {
+	if r.name != nil {
+		return *r.name, nil
 	}
-	q := r.query.Select("loadError")
+	q := r.query.Select("name")
 
 	var response string
 
@@ -1911,35 +2039,9 @@ func (r *ArtifactPath) LoadError(ctx context.Context) (string, error) {
 	return response, q.Execute(ctx)
 }
 
-// The installed module name.
-func (r *ArtifactPath) ModuleName(ctx context.Context) (string, error) {
-	if r.moduleName != nil {
-		return *r.moduleName, nil
-	}
-	q := r.query.Select("moduleName")
-
-	var response string
-
-	q = q.Bind(&response)
-	return response, q.Execute(ctx)
-}
-
-// The DAG address of this path, without dimension keys.
-func (r *ArtifactPath) URI(ctx context.Context) (string, error) {
-	if r.uri != nil {
-		return *r.uri, nil
-	}
-	q := r.query.Select("uri")
-
-	var response string
-
-	q = q.Bind(&response)
-	return response, q.Execute(ctx)
-}
-
-// AsNode returns this ArtifactPath as a Node.
+// AsNode returns this ArtifactMatrix as a Node.
 // This is a local type conversion — no GraphQL call.
-func (r *ArtifactPath) AsNode() Node {
+func (r *ArtifactMatrix) AsNode() Node {
 	return &NodeClient{
 		query:     r.query,
 		refetchID: r.refetchID,
@@ -2179,40 +2281,6 @@ func (r *Artifacts) DimensionDefinitions(ctx context.Context) ([]ArtifactDimensi
 	return convert(response), nil
 }
 
-// List collection items represented in this selection for the given dimension. Preserve parent keys and remove duplicate item addresses. Does not evaluate item values.
-func (r *Artifacts) DimensionItems(ctx context.Context, dimension string) ([]Artifact, error) {
-	q := r.query.Select("dimensionItems")
-	q = q.Arg("dimension", dimension)
-
-	q = q.Select("id")
-
-	type dimensionItems struct {
-		Id ID
-	}
-
-	convert := func(fields []dimensionItems) []Artifact {
-		out := []Artifact{}
-
-		for i := range fields {
-			val := Artifact{id: &fields[i].Id}
-			val.query = selectNode(q.Root(), fields[i].Id, "Artifact")
-			out = append(out, val)
-		}
-
-		return out
-	}
-	var response []dimensionItems
-
-	q = q.Bind(&response)
-
-	err := q.Execute(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return convert(response), nil
-}
-
 // List keys represented in this selection for the given dimension, sorted with no duplicates.
 func (r *Artifacts) DimensionKeys(ctx context.Context, dimension string) ([]string, error) {
 	q := r.query.Select("dimensionKeys")
@@ -2224,9 +2292,21 @@ func (r *Artifacts) DimensionKeys(ctx context.Context, dimension string) ([]stri
 	return response, q.Execute(ctx)
 }
 
-// List dimension identifiers represented in this selection, sorted with no duplicates.
-func (r *Artifacts) Dimensions(ctx context.Context) ([]string, error) {
+// ArtifactsDimensionsOpts contains options for Artifacts.Dimensions
+type ArtifactsDimensionsOpts struct {
+	// Include dimensions of selected matrices with no rows.
+	All bool
+}
+
+// List the dimensions of the selected matrix rows.
+func (r *Artifacts) Dimensions(ctx context.Context, opts ...ArtifactsDimensionsOpts) ([]string, error) {
 	q := r.query.Select("dimensions")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `all` optional argument
+		if !querybuilder.IsZeroValue(opts[i].All) {
+			q = q.Arg("all", opts[i].All)
+		}
+	}
 
 	var response []string
 
@@ -2246,9 +2326,21 @@ func (r *Artifacts) FilterDimensionKeys(dimension string, keys []string) *Artifa
 	}
 }
 
+// ArtifactsFilterDimensionsOpts contains options for Artifacts.FilterDimensions
+type ArtifactsFilterDimensionsOpts struct {
+	// Remove artifacts with any listed dimension.
+	Exclude bool
+}
+
 // Keep artifacts selected through any listed dimension.
-func (r *Artifacts) FilterDimensions(dimensions []string) *Artifacts {
+func (r *Artifacts) FilterDimensions(dimensions []string, opts ...ArtifactsFilterDimensionsOpts) *Artifacts {
 	q := r.query.Select("filterDimensions")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `exclude` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Exclude) {
+			q = q.Arg("exclude", opts[i].Exclude)
+		}
+	}
 	q = q.Arg("dimensions", dimensions)
 
 	return &Artifacts{
@@ -2371,11 +2463,7 @@ func (r *Artifacts) FilterTypes(types []string, opts ...ArtifactsFilterTypesOpts
 	}
 }
 
-// Apply a DAG address as one filter: the chain of path, type, and dimension-key filters it encodes.
-//
-// The scheme is optional. The path may be a pattern; an empty path selects all artifacts.
-//
-// A module that failed to load keeps its load failure when the module could hold what the address selects, as with every filter (see Artifacts).
+// Select artifacts by matrix, field path, type, and dimension keys.
 func (r *Artifacts) FilterURI(uri string) *Artifacts {
 	q := r.query.Select("filterUri")
 	q = q.Arg("uri", uri)
@@ -2474,6 +2562,39 @@ func (r *Artifacts) Items(ctx context.Context) ([]Artifact, error) {
 	return convert(response), nil
 }
 
+// List matrices from the selected schema, including empty collections, without resolving collection keys. Module load failures have no matrix.
+func (r *Artifacts) Matrices(ctx context.Context) ([]ArtifactMatrix, error) {
+	q := r.query.Select("matrices")
+
+	q = q.Select("id")
+
+	type matrices struct {
+		Id ID
+	}
+
+	convert := func(fields []matrices) []ArtifactMatrix {
+		out := []ArtifactMatrix{}
+
+		for i := range fields {
+			val := ArtifactMatrix{id: &fields[i].Id}
+			val.query = selectNode(q.Root(), fields[i].Id, "ArtifactMatrix")
+			out = append(out, val)
+		}
+
+		return out
+	}
+	var response []matrices
+
+	q = q.Bind(&response)
+
+	err := q.Execute(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return convert(response), nil
+}
+
 // List the modules represented in this selection without evaluating artifact values.
 func (r *Artifacts) Modules(ctx context.Context) ([]Module, error) {
 	q := r.query.Select("modules")
@@ -2507,7 +2628,7 @@ func (r *Artifacts) Modules(ctx context.Context) ([]Module, error) {
 	return convert(response), nil
 }
 
-// Require exactly one artifact; fail if there are zero or multiple matches. Several matches are listed, one address per line.
+// Require exactly one artifact from the selected items snapshot; fail if there are zero or multiple matches.
 func (r *Artifacts) One() *Artifact {
 	q := r.query.Select("one")
 
@@ -2515,63 +2636,6 @@ func (r *Artifacts) One() *Artifact {
 		query:     q,
 		refetchID: r.refetchID,
 	}
-}
-
-// ArtifactsPathDefinitionsOpts contains options for Artifacts.PathDefinitions
-type ArtifactsPathDefinitionsOpts struct {
-	// Prefix each address with the workspace's Git address and commit.
-	Absolute bool
-	// Include the artifact type in each address scheme.
-	TypeAssertion bool
-	// Project paths to the items of this collection dimension. Preserve parent dimensions and remove descendant dimensions.
-	Dimension string
-}
-
-// List selected schema paths, including empty collections. Does not read runtime values. Applies type keys and collection presence; collection key values require items.
-func (r *Artifacts) PathDefinitions(ctx context.Context, opts ...ArtifactsPathDefinitionsOpts) ([]ArtifactPath, error) {
-	q := r.query.Select("pathDefinitions")
-	for i := len(opts) - 1; i >= 0; i-- {
-		// `absolute` optional argument
-		if !querybuilder.IsZeroValue(opts[i].Absolute) {
-			q = q.Arg("absolute", opts[i].Absolute)
-		}
-		// `typeAssertion` optional argument
-		if !querybuilder.IsZeroValue(opts[i].TypeAssertion) {
-			q = q.Arg("typeAssertion", opts[i].TypeAssertion)
-		}
-		// `dimension` optional argument
-		if !querybuilder.IsZeroValue(opts[i].Dimension) {
-			q = q.Arg("dimension", opts[i].Dimension)
-		}
-	}
-
-	q = q.Select("id")
-
-	type pathDefinitions struct {
-		Id ID
-	}
-
-	convert := func(fields []pathDefinitions) []ArtifactPath {
-		out := []ArtifactPath{}
-
-		for i := range fields {
-			val := ArtifactPath{id: &fields[i].Id}
-			val.query = selectNode(q.Root(), fields[i].Id, "ArtifactPath")
-			out = append(out, val)
-		}
-
-		return out
-	}
-	var response []pathDefinitions
-
-	q = q.Bind(&response)
-
-	err := q.Execute(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return convert(response), nil
 }
 
 // List concrete type definitions represented in this selection, sorted by name with no duplicates.
@@ -3962,6 +4026,74 @@ func (r *Container) AsService(opts ...ContainerAsServiceOpts) *Service {
 	}
 }
 
+// ContainerAsStdioServerOpts contains options for Container.AsStdioServer
+type ContainerAsStdioServerOpts struct {
+	// Command to run instead of the container's default command (e.g., ["node", "mcp-server.js"]).
+	//
+	// If empty, the container's default command is used.
+	Args []string
+	// If the container has an entrypoint, prepend it to the args.
+	UseEntrypoint bool
+	// Disable Dagger API access for the executed command. By default, commands can connect to the current Dagger engine.
+	DisableDaggerInDagger bool
+	// Connect Dagger clients started by the command to the current engine as new sessions, instead of as clients of the current session. Each connection gets its own session, released when that client closes.
+	//
+	// The command reaches the engine through DAGGER_ENGINE, so SDKs run a Dagger CLI: set _EXPERIMENTAL_DAGGER_CLI_BIN to one in the container, or let the SDK download one.
+	//
+	// Cannot be combined with "disableDaggerInDagger".
+	DaggerInDaggerNewSession bool
+	// Execute the command with all root capabilities. This is similar to running a command with "sudo" or executing "docker run" with the "--privileged" flag. Containerization does not provide any security guarantees when using this option. It should only be used when absolutely necessary and only with trusted commands.
+	InsecureRootCapabilities bool
+	// Replace "${VAR}" or "$VAR" in the args according to the current environment variables defined in the container (e.g. "/$VAR/foo").
+	Expand bool
+	// If set, skip the automatic init process injected into containers by default.
+	NoInit bool
+}
+
+// Turn the container into a stdio server: an endpoint that starts a new process for each connection.
+//
+// The connection is the stdin and the stdout of the process. Its stderr goes to the logs.
+//
+// When the process exits with an error, the connection is aborted with that error.
+func (r *Container) AsStdioServer(opts ...ContainerAsStdioServerOpts) *ServiceEndpoint {
+	q := r.query.Select("asStdioServer")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `args` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Args) {
+			q = q.Arg("args", opts[i].Args)
+		}
+		// `useEntrypoint` optional argument
+		if !querybuilder.IsZeroValue(opts[i].UseEntrypoint) {
+			q = q.Arg("useEntrypoint", opts[i].UseEntrypoint)
+		}
+		// `disableDaggerInDagger` optional argument
+		if !querybuilder.IsZeroValue(opts[i].DisableDaggerInDagger) {
+			q = q.Arg("disableDaggerInDagger", opts[i].DisableDaggerInDagger)
+		}
+		// `daggerInDaggerNewSession` optional argument
+		if !querybuilder.IsZeroValue(opts[i].DaggerInDaggerNewSession) {
+			q = q.Arg("daggerInDaggerNewSession", opts[i].DaggerInDaggerNewSession)
+		}
+		// `insecureRootCapabilities` optional argument
+		if !querybuilder.IsZeroValue(opts[i].InsecureRootCapabilities) {
+			q = q.Arg("insecureRootCapabilities", opts[i].InsecureRootCapabilities)
+		}
+		// `expand` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Expand) {
+			q = q.Arg("expand", opts[i].Expand)
+		}
+		// `noInit` optional argument
+		if !querybuilder.IsZeroValue(opts[i].NoInit) {
+			q = q.Arg("noInit", opts[i].NoInit)
+		}
+	}
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
 // ContainerAsTarballOpts contains options for Container.AsTarball
 type ContainerAsTarballOpts struct {
 	// Identifiers for other platform specific containers.
@@ -4413,6 +4545,8 @@ type ContainerFromOpts struct {
 	InsecureSkipTLSVerify bool
 	// Ignore the workspace lockfile for this lookup.
 	NoLock bool
+	// Use this provider exclusively for registry authentication during this operation.
+	RegistryAuthProvider *ContainerRegistryAuthProvider
 }
 
 // Download a container image, and apply it to the container state. All previous state will be lost.
@@ -4438,6 +4572,10 @@ func (r *Container) From(address string, opts ...ContainerFromOpts) *Container {
 		// `noLock` optional argument
 		if !querybuilder.IsZeroValue(opts[i].NoLock) {
 			q = q.Arg("noLock", opts[i].NoLock)
+		}
+		// `registryAuthProvider` optional argument
+		if !querybuilder.IsZeroValue(opts[i].RegistryAuthProvider) {
+			q = q.Arg("registryAuthProvider", opts[i].RegistryAuthProvider)
 		}
 	}
 	q = q.Arg("address", address)
@@ -4503,7 +4641,11 @@ func (r *Container) UnmarshalJSON(bs []byte) error {
 	return nil
 }
 
-// The unique image reference which can only be retrieved immediately after the 'Container.From' call.
+// The reference of the image this container was created from, pinned by digest (e.g., "docker.io/library/alpine:3.20@sha256:..."). Can only be retrieved immediately after the 'Container.From' call.
+//
+// References that resolve to the same image share one cached result, so the repository and tag may be those of any such reference. The digest always identifies this image.
+//
+// After 'Container.import' with a tag, it returns that tag instead, without a digest.
 func (r *Container) ImageRef(ctx context.Context) (string, error) {
 	if r.imageRef != nil {
 		return *r.imageRef, nil
@@ -4705,6 +4847,8 @@ type ContainerPublishOpts struct {
 	//
 	// Formatted in seconds following Unix epoch (e.g., 1672531199). File timestamps in every layer and the image's creation times that are later than this are set to it, as with BuildKit's rewrite-timestamp and SOURCE_DATE_EPOCH. Every layer is rewritten, so this costs time on each export.
 	SourceDateEpoch int
+	// Use this provider exclusively for registry authentication during this operation.
+	RegistryAuthProvider *ContainerRegistryAuthProvider
 }
 
 // Package the container state as an OCI image, and publish it to a registry
@@ -4743,6 +4887,10 @@ func (r *Container) Publish(ctx context.Context, address string, opts ...Contain
 		// `sourceDateEpoch` optional argument
 		if !querybuilder.IsZeroValue(opts[i].SourceDateEpoch) {
 			q = q.Arg("sourceDateEpoch", opts[i].SourceDateEpoch)
+		}
+		// `registryAuthProvider` optional argument
+		if !querybuilder.IsZeroValue(opts[i].RegistryAuthProvider) {
+			q = q.Arg("registryAuthProvider", opts[i].RegistryAuthProvider)
 		}
 	}
 	q = q.Arg("address", address)
@@ -4935,6 +5083,8 @@ type ContainerUpOpts struct {
 	//
 	// This should only be used if the user requires that their exec process be the pid 1 process in the container. Otherwise it may result in unexpected behavior.
 	NoInit bool
+	// Listen on all host interfaces (0.0.0.0). Other machines can then connect to the forwarded ports.
+	AllInterfaces bool
 }
 
 // Starts a Service and creates a tunnel that forwards traffic from the caller's network to that service.
@@ -4985,6 +5135,10 @@ func (r *Container) Up(ctx context.Context, opts ...ContainerUpOpts) error {
 		// `noInit` optional argument
 		if !querybuilder.IsZeroValue(opts[i].NoInit) {
 			q = q.Arg("noInit", opts[i].NoInit)
+		}
+		// `allInterfaces` optional argument
+		if !querybuilder.IsZeroValue(opts[i].AllInterfaces) {
+			q = q.Arg("allInterfaces", opts[i].AllInterfaces)
 		}
 	}
 
@@ -5373,6 +5527,8 @@ type ContainerWithExposedPortOpts struct {
 	Description string
 	// Skip the health check when run as a service.
 	ExperimentalSkipHealthcheck bool
+	// The endpoint name when the container runs as a service. Defaults to the protocol and port number, for example "tcp-80".
+	Name string
 }
 
 // Expose a network port. Like EXPOSE in Dockerfile (but with healthcheck support)
@@ -5397,8 +5553,27 @@ func (r *Container) WithExposedPort(port int, opts ...ContainerWithExposedPortOp
 		if !querybuilder.IsZeroValue(opts[i].ExperimentalSkipHealthcheck) {
 			q = q.Arg("experimentalSkipHealthcheck", opts[i].ExperimentalSkipHealthcheck)
 		}
+		// `name` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Name) {
+			q = q.Arg("name", opts[i].Name)
+		}
 	}
 	q = q.Arg("port", port)
+
+	return &Container{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Expose a unix socket when the container runs as a service. An OCI label keeps it, so that a published image keeps it.
+//
+// The service gets an endpoint for it, named for its file name without extension: "/run/docker.sock" is "docker".
+//
+// The service is ready only when the socket accepts connections.
+func (r *Container) WithExposedUnixSocket(path string) *Container {
+	q := r.query.Select("withExposedUnixSocket")
+	q = q.Arg("path", path)
 
 	return &Container{
 		query:     q,
@@ -5757,6 +5932,8 @@ type ContainerWithMountedTempOpts struct {
 	Size int
 	// Replace "${VAR}" or "$VAR" in the value of path according to the current environment variables defined in the container (e.g. "/$VAR/foo").
 	Expand bool
+	// Keep the temporary directory on the engine's disk instead of in memory, for contents too large for memory. Each process gets an empty directory of its own, removed once the process ends. It can't be combined with size.
+	Disk bool
 }
 
 // Retrieves this container plus a temporary directory mounted at the given path. Any writes will be ephemeral to a single withExec call; they will not be persisted to subsequent withExecs.
@@ -5770,6 +5947,10 @@ func (r *Container) WithMountedTemp(path string, opts ...ContainerWithMountedTem
 		// `expand` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Expand) {
 			q = q.Arg("expand", opts[i].Expand)
+		}
+		// `disk` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Disk) {
+			q = q.Arg("disk", opts[i].Disk)
 		}
 	}
 	q = q.Arg("path", path)
@@ -5952,6 +6133,31 @@ func (r *Container) WithServiceBinding(alias string, service *Service) *Containe
 	q := r.query.Select("withServiceBinding")
 	q = q.Arg("alias", alias)
 	q = q.Arg("service", service)
+
+	return &Container{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// ContainerWithServiceEndpointVariableOpts contains options for Container.WithServiceEndpointVariable
+type ContainerWithServiceEndpointVariableOpts struct {
+	// The URL scheme. Default: the appProtocol of the endpoint. With no scheme, the value is "host:port".
+	Scheme string
+}
+
+// Set an environment variable to the URL of an endpoint of a bound service, for example "http://http.api:8080".
+func (r *Container) WithServiceEndpointVariable(name string, alias string, endpoint string, opts ...ContainerWithServiceEndpointVariableOpts) *Container {
+	q := r.query.Select("withServiceEndpointVariable")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `scheme` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Scheme) {
+			q = q.Arg("scheme", opts[i].Scheme)
+		}
+	}
+	q = q.Arg("name", name)
+	q = q.Arg("alias", alias)
+	q = q.Arg("endpoint", endpoint)
 
 	return &Container{
 		query:     q,
@@ -6226,6 +6432,17 @@ func (r *Container) WithoutExposedPort(port int, opts ...ContainerWithoutExposed
 	}
 }
 
+// Unexpose a previously exposed unix socket.
+func (r *Container) WithoutExposedUnixSocket(path string) *Container {
+	q := r.query.Select("withoutExposedUnixSocket")
+	q = q.Arg("path", path)
+
+	return &Container{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
 // ContainerWithoutFileOpts contains options for Container.WithoutFile
 type ContainerWithoutFileOpts struct {
 	// Replace "${VAR}" or "$VAR" in the value of path according to the current environment variables defined in the container (e.g. "/$VAR/foo.txt").
@@ -6426,6 +6643,96 @@ func (r *Container) AsSyncer() Syncer {
 	}
 }
 
+// A server that supplies credentials for container registries.
+type ContainerRegistryAuthProvider struct {
+	query *querybuilder.Selection
+	// refetchID is set when this object is built through a field marked
+	// @reevaluate: it fetches its ID on every use, so each use evaluates that
+	// field again.
+	refetchID bool
+
+	id *ID
+}
+
+func (r *ContainerRegistryAuthProvider) WithGraphQLQuery(q *querybuilder.Selection) *ContainerRegistryAuthProvider {
+	return &ContainerRegistryAuthProvider{
+		query: q,
+		// The query's origin is unknown: it may go through a field that
+		// must be reevaluated.
+		refetchID: true,
+	}
+}
+
+// withLoadedID is the ContainerRegistryAuthProvider that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *ContainerRegistryAuthProvider) withLoadedID(q *querybuilder.Selection, id ID) *ContainerRegistryAuthProvider {
+	return &ContainerRegistryAuthProvider{query: q, id: &id}
+}
+
+// A unique identifier for this ContainerRegistryAuthProvider.
+func (r *ContainerRegistryAuthProvider) ID(ctx context.Context) (ID, error) {
+	if r.id != nil {
+		return *r.id, nil
+	}
+	q := r.query.Select("id")
+
+	var response ID
+
+	q = q.Bind(&response)
+	if r.refetchID {
+		return response, q.Execute(ctx)
+	}
+	return memoizedID(ctx, r.query, func() (ID, error) {
+		err := q.Execute(ctx)
+		return response, err
+	})
+}
+
+// XXX_GraphQLType is an internal function. It returns the native GraphQL type name
+func (r *ContainerRegistryAuthProvider) XXX_GraphQLType() string {
+	return "ContainerRegistryAuthProvider"
+}
+
+// XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
+func (r *ContainerRegistryAuthProvider) XXX_GraphQLIDType() string {
+	return "ID"
+}
+
+// XXX_GraphQLID is an internal function. It returns the underlying type ID
+func (r *ContainerRegistryAuthProvider) XXX_GraphQLID(ctx context.Context) (string, error) {
+	id, err := r.ID(ctx)
+	if err != nil {
+		return "", err
+	}
+	return string(id), nil
+}
+
+func (r *ContainerRegistryAuthProvider) MarshalJSON() ([]byte, error) {
+	id, err := r.ID(marshalCtx)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(id)
+}
+func (r *ContainerRegistryAuthProvider) UnmarshalJSON(bs []byte) error {
+	var id string
+	err := json.Unmarshal(bs, &id)
+	if err != nil {
+		return err
+	}
+	*r = ContainerRegistryAuthProvider{query: selectNode(dag.QueryBuilder(), id, "ContainerRegistryAuthProvider")}
+	return nil
+}
+
+// AsNode returns this ContainerRegistryAuthProvider as a Node.
+// This is a local type conversion — no GraphQL call.
+func (r *ContainerRegistryAuthProvider) AsNode() Node {
+	return &NodeClient{
+		query:     r.query,
+		refetchID: r.refetchID,
+	}
+}
+
 // Reflective module API provided to functions at runtime.
 type CurrentModule struct {
 	query *querybuilder.Selection
@@ -6507,6 +6814,31 @@ func (r *CurrentModule) GeneratedContextDirectory() *Directory {
 		query:     q,
 		refetchID: r.refetchID,
 	}
+}
+
+// The Git ref of the module's source: the resolved commit of a Git source, or the HEAD of the repository that contains a local source. Null for a Directory source, or a local source outside a Git repository.
+//
+// Its asRepository pins HEAD to that commit. For a local source, the repository holds the whole checkout, including files the module does not load, so asRepository.uncommitted lists the uncommitted changes of the whole checkout.
+//
+// For a Git source loaded from a private remote, asRepository and tree are read without the credentials of the client that loaded the module and may fail to authenticate; commitSha needs none.
+//
+// A local repository is read when this field is first selected for a module load, not when the module loads: a file changed in between can differ from the module's contextDirectory.
+//
+// A function result cached across sessions is not recomputed when the repository changes: use the PER_SESSION or NEVER cache policy for a function that returns what it reads from this field.
+func (r *CurrentModule) GitRef(ctx context.Context) (*GitRef, error) {
+	q := r.query.Select("gitRef")
+
+	q = q.Select("id")
+	var objectID *ID
+	if err := q.Bind(&objectID).Execute(ctx); err != nil {
+		return nil, err
+	}
+	if objectID == nil {
+		return nil, nil
+	}
+	return &GitRef{
+		query: selectNode(q.Root(), *objectID, "GitRef"),
+	}, nil
 }
 
 // A unique identifier for this CurrentModule.
@@ -7335,7 +7667,9 @@ type DirectorySearchOpts struct {
 	SkipHidden bool
 	// Only return matching files, not lines and content
 	FilesOnly bool
-	// Limit the number of results to return
+	// Limit the number of results to return.
+	//
+	// Without a limit, a search matching more than 2000 results fails; a limit replaces that cap, truncating the results instead. Either way, a search whose results (paths, matched lines and submatches) exceed about 8 MiB fails.
 	Limit int
 }
 
@@ -9460,7 +9794,9 @@ type FileSearchOpts struct {
 	SkipHidden bool
 	// Only return matching files, not lines and content
 	FilesOnly bool
-	// Limit the number of results to return
+	// Limit the number of results to return.
+	//
+	// Without a limit, a search matching more than 2000 results fails; a limit replaces that cap, truncating the results instead. Either way, a search whose results (paths, matched lines and submatches) exceed about 8 MiB fails.
 	Limit int
 
 	Paths []string
@@ -11570,6 +11906,96 @@ func (r *GitCommit) AsNode() Node {
 	}
 }
 
+// A server that supplies credentials for an HTTP or HTTPS Git remote.
+type GitHTTPAuthProvider struct {
+	query *querybuilder.Selection
+	// refetchID is set when this object is built through a field marked
+	// @reevaluate: it fetches its ID on every use, so each use evaluates that
+	// field again.
+	refetchID bool
+
+	id *ID
+}
+
+func (r *GitHTTPAuthProvider) WithGraphQLQuery(q *querybuilder.Selection) *GitHTTPAuthProvider {
+	return &GitHTTPAuthProvider{
+		query: q,
+		// The query's origin is unknown: it may go through a field that
+		// must be reevaluated.
+		refetchID: true,
+	}
+}
+
+// withLoadedID is the GitHTTPAuthProvider that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *GitHTTPAuthProvider) withLoadedID(q *querybuilder.Selection, id ID) *GitHTTPAuthProvider {
+	return &GitHTTPAuthProvider{query: q, id: &id}
+}
+
+// A unique identifier for this GitHTTPAuthProvider.
+func (r *GitHTTPAuthProvider) ID(ctx context.Context) (ID, error) {
+	if r.id != nil {
+		return *r.id, nil
+	}
+	q := r.query.Select("id")
+
+	var response ID
+
+	q = q.Bind(&response)
+	if r.refetchID {
+		return response, q.Execute(ctx)
+	}
+	return memoizedID(ctx, r.query, func() (ID, error) {
+		err := q.Execute(ctx)
+		return response, err
+	})
+}
+
+// XXX_GraphQLType is an internal function. It returns the native GraphQL type name
+func (r *GitHTTPAuthProvider) XXX_GraphQLType() string {
+	return "GitHTTPAuthProvider"
+}
+
+// XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
+func (r *GitHTTPAuthProvider) XXX_GraphQLIDType() string {
+	return "ID"
+}
+
+// XXX_GraphQLID is an internal function. It returns the underlying type ID
+func (r *GitHTTPAuthProvider) XXX_GraphQLID(ctx context.Context) (string, error) {
+	id, err := r.ID(ctx)
+	if err != nil {
+		return "", err
+	}
+	return string(id), nil
+}
+
+func (r *GitHTTPAuthProvider) MarshalJSON() ([]byte, error) {
+	id, err := r.ID(marshalCtx)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(id)
+}
+func (r *GitHTTPAuthProvider) UnmarshalJSON(bs []byte) error {
+	var id string
+	err := json.Unmarshal(bs, &id)
+	if err != nil {
+		return err
+	}
+	*r = GitHTTPAuthProvider{query: selectNode(dag.QueryBuilder(), id, "GitHTTPAuthProvider")}
+	return nil
+}
+
+// AsNode returns this GitHTTPAuthProvider as a Node.
+// This is a local type conversion — no GraphQL call.
+func (r *GitHTTPAuthProvider) AsNode() Node {
+	return &NodeClient{
+		query:     r.query,
+		refetchID: r.refetchID,
+	}
+}
+
 // A receipt for a completed Git push. Reading or replaying the receipt does not push again.
 type GitPushResult struct {
 	query *querybuilder.Selection
@@ -13025,6 +13451,137 @@ func (r *HealthcheckConfig) AsNode() Node {
 	}
 }
 
+// The TCP endpoints of a service, available on the host of the client.
+type HostTunnel struct {
+	query *querybuilder.Selection
+	// refetchID is set when this object is built through a field marked
+	// @reevaluate: it fetches its ID on every use, so each use evaluates that
+	// field again.
+	refetchID bool
+
+	address *string
+	id      *ID
+	start   *ID
+	stop    *Void
+}
+
+func (r *HostTunnel) WithGraphQLQuery(q *querybuilder.Selection) *HostTunnel {
+	return &HostTunnel{
+		query: q,
+		// The query's origin is unknown: it may go through a field that
+		// must be reevaluated.
+		refetchID: true,
+	}
+}
+
+// withLoadedID is the HostTunnel that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *HostTunnel) withLoadedID(q *querybuilder.Selection, id ID) *HostTunnel {
+	return &HostTunnel{query: q, id: &id}
+}
+
+// The local address of an endpoint, for example "127.0.0.1:54112", even when the tunnel listens on all interfaces. This starts the tunnel if needed.
+func (r *HostTunnel) Address(ctx context.Context, endpoint string) (string, error) {
+	if r.address != nil {
+		return *r.address, nil
+	}
+	q := r.query.Select("address")
+	q = q.Arg("endpoint", endpoint)
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// A unique identifier for this HostTunnel.
+func (r *HostTunnel) ID(ctx context.Context) (ID, error) {
+	if r.id != nil {
+		return *r.id, nil
+	}
+	q := r.query.Select("id")
+
+	var response ID
+
+	q = q.Bind(&response)
+	if r.refetchID {
+		return response, q.Execute(ctx)
+	}
+	return memoizedID(ctx, r.query, func() (ID, error) {
+		err := q.Execute(ctx)
+		return response, err
+	})
+}
+
+// XXX_GraphQLType is an internal function. It returns the native GraphQL type name
+func (r *HostTunnel) XXX_GraphQLType() string {
+	return "HostTunnel"
+}
+
+// XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
+func (r *HostTunnel) XXX_GraphQLIDType() string {
+	return "ID"
+}
+
+// XXX_GraphQLID is an internal function. It returns the underlying type ID
+func (r *HostTunnel) XXX_GraphQLID(ctx context.Context) (string, error) {
+	id, err := r.ID(ctx)
+	if err != nil {
+		return "", err
+	}
+	return string(id), nil
+}
+
+func (r *HostTunnel) MarshalJSON() ([]byte, error) {
+	id, err := r.ID(marshalCtx)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(id)
+}
+func (r *HostTunnel) UnmarshalJSON(bs []byte) error {
+	var id string
+	err := json.Unmarshal(bs, &id)
+	if err != nil {
+		return err
+	}
+	*r = HostTunnel{query: selectNode(dag.QueryBuilder(), id, "HostTunnel")}
+	return nil
+}
+
+// Start the tunnel.
+func (r *HostTunnel) Start(ctx context.Context) (*HostTunnel, error) {
+	q := r.query.Select("start")
+
+	var id ID
+	if err := q.Bind(&id).Execute(ctx); err != nil {
+		return nil, err
+	}
+	return &HostTunnel{
+		query: selectNode(q.Root(), id, "HostTunnel"),
+		id:    &id,
+	}, nil
+}
+
+// Stop the tunnel.
+func (r *HostTunnel) Stop(ctx context.Context) error {
+	if r.stop != nil {
+		return nil
+	}
+	q := r.query.Select("stop")
+
+	return q.Execute(ctx)
+}
+
+// AsNode returns this HostTunnel as a Node.
+// This is a local type conversion — no GraphQL call.
+func (r *HostTunnel) AsNode() Node {
+	return &NodeClient{
+		query:     r.query,
+		refetchID: r.refetchID,
+	}
+}
+
 // A name parsed into words, which can be formatted in any casing.
 type Identifier struct {
 	query *querybuilder.Selection
@@ -14009,7 +14566,7 @@ func (r *LLM) Agent(handle string, name string) *Agent {
 
 // LLMArtifactsOpts contains options for LLM.Artifacts
 type LLMArtifactsOpts struct {
-	// Only include artifacts matching these path patterns, as with Workspace.artifacts. A path selects that path and its children.
+	// Include whole matrix addresses or path patterns, as with Workspace.artifacts.
 	Include []string
 }
 
@@ -14751,16 +15308,6 @@ func (r *LLM) WithWorkspace(workspace *Workspace) *LLM {
 	}
 }
 
-// Disable the default system prompt
-func (r *LLM) WithoutDefaultSystemPrompt() *LLM {
-	q := r.query.Select("withoutDefaultSystemPrompt")
-
-	return &LLM{
-		query:     q,
-		refetchID: r.refetchID,
-	}
-}
-
 // Clear the message history, keeping only the system prompts.
 func (r *LLM) WithoutMessageHistory() *LLM {
 	q := r.query.Select("withoutMessageHistory")
@@ -14771,7 +15318,7 @@ func (r *LLM) WithoutMessageHistory() *LLM {
 	}
 }
 
-// Clear the user-added system prompts, keeping only the default system prompt.
+// Clear all system prompts.
 func (r *LLM) WithoutSystemPrompts() *LLM {
 	q := r.query.Select("withoutSystemPrompts")
 
@@ -18424,6 +18971,402 @@ func (r *Port) AsNode() Node {
 	}
 }
 
+// A question for the user, answered in the terminal of the client running the session.
+//
+// Select the kind of answer wanted to ask it: each selection asks, unless the answer is remembered.
+type Prompt struct {
+	query *querybuilder.Selection
+	// refetchID is set when this object is built through a field marked
+	// @reevaluate: it fetches its ID on every use, so each use evaluates that
+	// field again.
+	refetchID bool
+
+	boolean *bool
+	id      *ID
+	string_ *string
+}
+type WithPromptFunc func(r *Prompt) *Prompt
+
+// With calls the provided function with current Prompt.
+//
+// This is useful for reusability and readability by not breaking the calling chain.
+func (r *Prompt) With(f WithPromptFunc) *Prompt {
+	return f(r)
+}
+
+func (r *Prompt) WithGraphQLQuery(q *querybuilder.Selection) *Prompt {
+	return &Prompt{
+		query: q,
+		// The query's origin is unknown: it may go through a field that
+		// must be reevaluated.
+		refetchID: true,
+	}
+}
+
+// withLoadedID is the Prompt that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *Prompt) withLoadedID(q *querybuilder.Selection, id ID) *Prompt {
+	return &Prompt{query: q, id: &id}
+}
+
+// PromptBooleanOpts contains options for Prompt.Boolean
+type PromptBooleanOpts struct {
+	// The answer selected to begin with, and the answer when nobody can be asked (the client is not interactive).
+	Default bool
+}
+
+// Ask for a yes or no answer.
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *Prompt) Boolean(ctx context.Context, opts ...PromptBooleanOpts) (bool, error) {
+	if r.boolean != nil {
+		return *r.boolean, nil
+	}
+	q := r.query.Select("boolean")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `default` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Default) {
+			q = q.Arg("default", opts[i].Default)
+		}
+	}
+
+	var response bool
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// PromptChoiceOpts contains options for Prompt.Choice
+type PromptChoiceOpts struct {
+	// Let the user answer in their own words instead of making a choice.
+	AllowOther bool
+	// Let the user attach notes to their answer.
+	AllowNotes bool
+}
+
+// Ask for one of the choices offered with withChoice; at least two are needed.
+//
+// The answers are remembered per set of choices: another set of choices is another question.
+//
+// When nobody can be asked (the client is not interactive), the recommended choice is the answer; without one, this is an error.
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *Prompt) Choice(opts ...PromptChoiceOpts) *PromptAnswer {
+	q := r.query.Select("choice")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `allowOther` optional argument
+		if !querybuilder.IsZeroValue(opts[i].AllowOther) {
+			q = q.Arg("allowOther", opts[i].AllowOther)
+		}
+		// `allowNotes` optional argument
+		if !querybuilder.IsZeroValue(opts[i].AllowNotes) {
+			q = q.Arg("allowNotes", opts[i].AllowNotes)
+		}
+	}
+
+	return &PromptAnswer{
+		query:     q,
+		refetchID: true,
+	}
+}
+
+// A unique identifier for this Prompt.
+func (r *Prompt) ID(ctx context.Context) (ID, error) {
+	if r.id != nil {
+		return *r.id, nil
+	}
+	q := r.query.Select("id")
+
+	var response ID
+
+	q = q.Bind(&response)
+	if r.refetchID {
+		return response, q.Execute(ctx)
+	}
+	return memoizedID(ctx, r.query, func() (ID, error) {
+		err := q.Execute(ctx)
+		return response, err
+	})
+}
+
+// XXX_GraphQLType is an internal function. It returns the native GraphQL type name
+func (r *Prompt) XXX_GraphQLType() string {
+	return "Prompt"
+}
+
+// XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
+func (r *Prompt) XXX_GraphQLIDType() string {
+	return "ID"
+}
+
+// XXX_GraphQLID is an internal function. It returns the underlying type ID
+func (r *Prompt) XXX_GraphQLID(ctx context.Context) (string, error) {
+	id, err := r.ID(ctx)
+	if err != nil {
+		return "", err
+	}
+	return string(id), nil
+}
+
+func (r *Prompt) MarshalJSON() ([]byte, error) {
+	id, err := r.ID(marshalCtx)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(id)
+}
+func (r *Prompt) UnmarshalJSON(bs []byte) error {
+	var id string
+	err := json.Unmarshal(bs, &id)
+	if err != nil {
+		return err
+	}
+	*r = Prompt{query: selectNode(dag.QueryBuilder(), id, "Prompt")}
+	return nil
+}
+
+// PromptSecretOpts contains options for Prompt.Secret
+type PromptSecretOpts struct {
+	// Accept several lines.
+	Multiline bool
+}
+
+// Ask for a secret value, masking the user's input.
+//
+// The answer is never remembered beyond the session. When nobody can be asked (the client is not interactive), this is an error.
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *Prompt) Secret(opts ...PromptSecretOpts) *Secret {
+	q := r.query.Select("secret")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `multiline` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Multiline) {
+			q = q.Arg("multiline", opts[i].Multiline)
+		}
+	}
+
+	return &Secret{
+		query:     q,
+		refetchID: true,
+	}
+}
+
+// PromptStringOpts contains options for Prompt.String
+type PromptStringOpts struct {
+	// The text the answer starts with, and the answer when nobody can be asked (the client is not interactive).
+	Default string
+	// Accept several lines.
+	Multiline bool
+}
+
+// Ask for a text answer.
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *Prompt) String(ctx context.Context, opts ...PromptStringOpts) (string, error) {
+	if r.string_ != nil {
+		return *r.string_, nil
+	}
+	q := r.query.Select("string")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `default` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Default) {
+			q = q.Arg("default", opts[i].Default)
+		}
+		// `multiline` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Multiline) {
+			q = q.Arg("multiline", opts[i].Multiline)
+		}
+	}
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// PromptWithChoiceOpts contains options for Prompt.WithChoice
+type PromptWithChoiceOpts struct {
+	// What choosing it means, shown beneath the label.
+	Description string
+	// Recommend this choice, which is marked so and selected to begin with. At most one choice is recommended.
+	//
+	// It is the answer when nobody can be asked (the client is not interactive).
+	Recommended bool
+}
+
+// Offer one more choice to answer with, after those already offered.
+//
+// The choices are only asked for by choice: the other kinds of answer take none.
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *Prompt) WithChoice(id string, label string, opts ...PromptWithChoiceOpts) *Prompt {
+	q := r.query.Select("withChoice")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `description` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Description) {
+			q = q.Arg("description", opts[i].Description)
+		}
+		// `recommended` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Recommended) {
+			q = q.Arg("recommended", opts[i].Recommended)
+		}
+	}
+	q = q.Arg("id", id)
+	q = q.Arg("label", label)
+
+	return &Prompt{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// AsNode returns this Prompt as a Node.
+// This is a local type conversion — no GraphQL call.
+func (r *Prompt) AsNode() Node {
+	return &NodeClient{
+		query:     r.query,
+		refetchID: r.refetchID,
+	}
+}
+
+// The user's answer to a question with choices.
+type PromptAnswer struct {
+	query *querybuilder.Selection
+	// refetchID is set when this object is built through a field marked
+	// @reevaluate: it fetches its ID on every use, so each use evaluates that
+	// field again.
+	refetchID bool
+
+	choice *string
+	id     *ID
+	notes  *string
+	other  *string
+}
+
+func (r *PromptAnswer) WithGraphQLQuery(q *querybuilder.Selection) *PromptAnswer {
+	return &PromptAnswer{
+		query: q,
+		// The query's origin is unknown: it may go through a field that
+		// must be reevaluated.
+		refetchID: true,
+	}
+}
+
+// withLoadedID is the PromptAnswer that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *PromptAnswer) withLoadedID(q *querybuilder.Selection, id ID) *PromptAnswer {
+	return &PromptAnswer{query: q, id: &id}
+}
+
+// The ID of the choice made, or an empty string when the user answered in their own words (other).
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *PromptAnswer) Choice(ctx context.Context) (string, error) {
+	if r.choice != nil {
+		return *r.choice, nil
+	}
+	q := r.query.Select("choice")
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// A unique identifier for this PromptAnswer.
+func (r *PromptAnswer) ID(ctx context.Context) (ID, error) {
+	if r.id != nil {
+		return *r.id, nil
+	}
+	q := r.query.Select("id")
+
+	var response ID
+
+	q = q.Bind(&response)
+	if r.refetchID {
+		return response, q.Execute(ctx)
+	}
+	return memoizedID(ctx, r.query, func() (ID, error) {
+		err := q.Execute(ctx)
+		return response, err
+	})
+}
+
+// XXX_GraphQLType is an internal function. It returns the native GraphQL type name
+func (r *PromptAnswer) XXX_GraphQLType() string {
+	return "PromptAnswer"
+}
+
+// XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
+func (r *PromptAnswer) XXX_GraphQLIDType() string {
+	return "ID"
+}
+
+// XXX_GraphQLID is an internal function. It returns the underlying type ID
+func (r *PromptAnswer) XXX_GraphQLID(ctx context.Context) (string, error) {
+	id, err := r.ID(ctx)
+	if err != nil {
+		return "", err
+	}
+	return string(id), nil
+}
+
+func (r *PromptAnswer) MarshalJSON() ([]byte, error) {
+	id, err := r.ID(marshalCtx)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(id)
+}
+func (r *PromptAnswer) UnmarshalJSON(bs []byte) error {
+	var id string
+	err := json.Unmarshal(bs, &id)
+	if err != nil {
+		return err
+	}
+	*r = PromptAnswer{query: selectNode(dag.QueryBuilder(), id, "PromptAnswer")}
+	return nil
+}
+
+// Notes the user attached to their answer; may be empty.
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *PromptAnswer) Notes(ctx context.Context) (string, error) {
+	if r.notes != nil {
+		return *r.notes, nil
+	}
+	q := r.query.Select("notes")
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// The user's answer in their own words, instead of a choice; an empty string when they made one.
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *PromptAnswer) Other(ctx context.Context) (string, error) {
+	if r.other != nil {
+		return *r.other, nil
+	}
+	q := r.query.Select("other")
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// AsNode returns this PromptAnswer as a Node.
+// This is a local type conversion — no GraphQL call.
+func (r *PromptAnswer) AsNode() Node {
+	return &NodeClient{
+		query:     r.query,
+		refetchID: r.refetchID,
+	}
+}
+
 // The root of the DAG.
 type Query struct {
 	query *querybuilder.Selection
@@ -18436,6 +19379,7 @@ type Query struct {
 	defaultPlatform  *Platform
 	id               *ID
 	serveModule      *Void
+	socketListener   *ID
 	version          *string
 }
 
@@ -18460,6 +19404,25 @@ func (r *Query) Address(value string) *Address {
 	q = q.Arg("value", value)
 
 	return &Address{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Look up a live agent by its runtime handle, in this session or any other session of the engine.
+//
+// The handle is the capability: any client of the engine that holds an agent's handle may address it, as published on its loop span as dagger.io/agent.id. Fails if the handle names no live agent: one that was never spawned or restored, or whose owning session has ended. An agent of this session is found first; otherwise a handle restored into more than one other session is ambiguous, and refused.
+//
+// The agent still lives in, and dies with, the session that spawned it: messages sent from here are consumed by its loop in that session, and traced there. The returned agent stays bound to that one instance; once its session ends, it names no live agent, even if another session restores the same handle. Verbs that exchange session-bound values with an agent of another session (seed, snapshot, reseed, notify across sessions) are not supported yet: read its conversation with messages, transcript, lastReply and tokenUsage instead. Blocking waits across sessions are not checked for deadlock cycles.
+//
+// Unlike LLM.agent, which reconstructs an agent value without checking it, this is the checked lookup.
+//
+// Experimental: Agent APIs are likely to change.
+func (r *Query) Agent(handle string) *Agent {
+	q := r.query.Select("agent")
+	q = q.Arg("handle", handle)
+
+	return &Agent{
 		query:     q,
 		refetchID: r.refetchID,
 	}
@@ -18505,6 +19468,16 @@ type CacheVolumeOpts struct {
 	//
 	// If the group is omitted, it defaults to the same as the user.
 	Owner string
+	// Whether a file of one copy of this volume may be added to a copy that lacks it.
+	//
+	// When Dagger Cloud starts a check on a new engine, it fills the volume from the copies that earlier runs saved. If this is true and several copies are available, as when a check was split over several engines, the volume gets the files of all of them. A file that several copies have stays as the first copy has it.
+	//
+	// Set it for volumes whose files stand alone: downloads, and caches that store each entry under a hash.
+	//
+	// Do not set it for volumes whose files have to match each other, such as the incremental build state of tsc.
+	//
+	// It is part of the volume's identity, as sharing and owner are: the volume with this set and the volume with the same key without it are two volumes. Adding it to a volume that has been used starts a new, empty volume.
+	Mergeable bool
 }
 
 // Constructs a cache volume for a given cache key.
@@ -18522,6 +19495,10 @@ func (r *Query) CacheVolume(key string, opts ...CacheVolumeOpts) *CacheVolume {
 		// `owner` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Owner) {
 			q = q.Arg("owner", opts[i].Owner)
+		}
+		// `mergeable` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Mergeable) {
+			q = q.Arg("mergeable", opts[i].Mergeable)
 		}
 	}
 	q = q.Arg("key", key)
@@ -18571,6 +19548,18 @@ func (r *Query) Container(opts ...ContainerOpts) *Container {
 	}
 
 	return &Container{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Use a server on this socket to obtain container registry credentials on demand.
+func (r *Query) ContainerRegistryAuthProvider(socket *Socket) *ContainerRegistryAuthProvider {
+	assertNotNil("socket", socket)
+	q := r.query.Select("containerRegistryAuthProvider")
+	q = q.Arg("socket", socket)
+
+	return &ContainerRegistryAuthProvider{
 		query:     q,
 		refetchID: r.refetchID,
 	}
@@ -18794,6 +19783,8 @@ type GitOpts struct {
 	HTTPAuthHeader *Secret
 	// A service which must be started before the repo is fetched.
 	ExperimentalServiceHost *Service
+	// Ask this provider for HTTP credentials for this remote. Cannot be combined with other authentication options.
+	HTTPAuthProvider *GitHTTPAuthProvider
 }
 
 // Queries a Git repository.
@@ -18828,10 +19819,26 @@ func (r *Query) Git(url string, opts ...GitOpts) *GitRepository {
 		if !querybuilder.IsZeroValue(opts[i].ExperimentalServiceHost) {
 			q = q.Arg("experimentalServiceHost", opts[i].ExperimentalServiceHost)
 		}
+		// `httpAuthProvider` optional argument
+		if !querybuilder.IsZeroValue(opts[i].HTTPAuthProvider) {
+			q = q.Arg("httpAuthProvider", opts[i].HTTPAuthProvider)
+		}
 	}
 	q = q.Arg("url", url)
 
 	return &GitRepository{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Use a server on this socket to obtain Git HTTP credentials on demand.
+func (r *Query) GitHTTPAuthProvider(socket *Socket) *GitHTTPAuthProvider {
+	assertNotNil("socket", socket)
+	q := r.query.Select("gitHttpAuthProvider")
+	q = q.Arg("socket", socket)
+
+	return &GitHTTPAuthProvider{
 		query:     q,
 		refetchID: r.refetchID,
 	}
@@ -19083,6 +20090,39 @@ func (r *Query) Node(ctx context.Context, id ID) (Node, error) {
 	}, nil
 }
 
+// PromptOpts contains options for Query.Prompt
+type PromptOpts struct {
+	// Remember answers beyond the session under this key, in the user's configuration (prompt-answers.json in Dagger's configuration directory, where they can be removed), for the asking module only. The user is told so when asked.
+	//
+	// Only modules loaded from git are remembered so; secrets never are.
+	Key string
+}
+
+// Ask the user a question.
+//
+// Nothing is asked until an answer is selected from the returned Prompt, in the terminal of the client running the session, which shows who asks: the agent, module and function, as the engine knows them.
+//
+// Answers are remembered for the session, per asking module, message and kind of answer (and, for a choice, the choices offered).
+//
+// A module function that asks is never reused for another call, and neither is what it returns: calls on an object it returns are made again for each call of the function.
+//
+// Experimental: Prompt APIs are likely to change.
+func (r *Query) Prompt(message string, opts ...PromptOpts) *Prompt {
+	q := r.query.Select("prompt")
+	for i := len(opts) - 1; i >= 0; i-- {
+		// `key` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Key) {
+			q = q.Arg("key", opts[i].Key)
+		}
+	}
+	q = q.Arg("message", message)
+
+	return &Prompt{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
 // Load a GraphQL introspection schema for merging.
 func (r *Query) Schema(json JSON) *Schema {
 	q := r.query.Select("schema")
@@ -19143,6 +20183,16 @@ func (r *Query) ServeModule(ctx context.Context, address string, opts ...ServeMo
 	return q.Execute(ctx)
 }
 
+// A service with no endpoints. Add endpoints with Service.withEndpoint.
+func (r *Query) Service() *Service {
+	q := r.query.Select("service")
+
+	return &Service{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
 // Sets a secret given a user defined name to its plaintext and returns the secret.
 //
 // The plaintext value is limited to a size of 128000 bytes.
@@ -19155,6 +20205,20 @@ func (r *Query) SetSecret(name string, plaintext string) *Secret {
 		query:     q,
 		refetchID: true,
 	}
+}
+
+// Allocate a socket listener and return its ID. The SDK registers the server separately.
+func (r *Query) SocketListener(ctx context.Context) (*SocketListener, error) {
+	q := r.query.Select("socketListener")
+
+	var id ID
+	if err := q.Bind(&id).Execute(ctx); err != nil {
+		return nil, err
+	}
+	return &SocketListener{
+		query: selectNode(q.Root(), id, "SocketListener"),
+		id:    &id,
+	}, nil
 }
 
 // Creates source map metadata.
@@ -20104,7 +21168,7 @@ func (r *Secret) AsNode() Node {
 	}
 }
 
-// A content-addressed service providing TCP connectivity.
+// A set of named endpoints with one lifecycle. The service starts when a client needs one of its endpoints, and stops when no client needs it.
 type Service struct {
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
@@ -20112,7 +21176,6 @@ type Service struct {
 	// field again.
 	refetchID bool
 
-	endpoint *string
 	hostname *string
 	id       *ID
 	start    *ID
@@ -20144,36 +21207,44 @@ func (r *Service) withLoadedID(q *querybuilder.Selection, id ID) *Service {
 	return &Service{query: q, id: &id}
 }
 
-// ServiceEndpointOpts contains options for Service.Endpoint
-type ServiceEndpointOpts struct {
-	// The exposed port number for the endpoint
-	Port int
-	// Return a URL with the given scheme, eg. http for http://
-	Scheme string
+// The endpoint with this name.
+func (r *Service) EndpointByName(name string) *ServiceEndpoint {
+	q := r.query.Select("endpointByName")
+	q = q.Arg("name", name)
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
 }
 
-// Retrieves an endpoint that clients can use to reach this container.
-//
-// If no port is specified, the first exposed port is used. If none exist an error is returned.
-//
-// If a scheme is specified, a URL is returned. Otherwise, a host:port pair is returned.
-func (r *Service) Endpoint(ctx context.Context, opts ...ServiceEndpointOpts) (string, error) {
-	if r.endpoint != nil {
-		return *r.endpoint, nil
-	}
-	q := r.query.Select("endpoint")
-	for i := len(opts) - 1; i >= 0; i-- {
-		// `port` optional argument
-		if !querybuilder.IsZeroValue(opts[i].Port) {
-			q = q.Arg("port", opts[i].Port)
-		}
-		// `scheme` optional argument
-		if !querybuilder.IsZeroValue(opts[i].Scheme) {
-			q = q.Arg("scheme", opts[i].Scheme)
-		}
-	}
+// The endpoint with this Unix socket binding path. Fails if no endpoint or more than one endpoint matches.
+func (r *Service) EndpointByPath(path string) *ServiceEndpoint {
+	q := r.query.Select("endpointByPath")
+	q = q.Arg("path", path)
 
-	var response string
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// The endpoint with this TCP binding port. Fails if no endpoint or more than one endpoint matches.
+func (r *Service) EndpointByPort(port int) *ServiceEndpoint {
+	q := r.query.Select("endpointByPort")
+	q = q.Arg("port", port)
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// The names of the endpoints.
+func (r *Service) Endpoints(ctx context.Context) ([]string, error) {
+	q := r.query.Select("endpoints")
+
+	var response []string
 
 	q = q.Bind(&response)
 	return response, q.Execute(ctx)
@@ -20376,6 +21447,8 @@ type ServiceUpOpts struct {
 	Ports []PortForward
 	// Bind each tunnel port to a random port on the host.
 	Random bool
+	// Listen on all host interfaces (0.0.0.0). Other machines can then connect to the forwarded ports.
+	AllInterfaces bool
 }
 
 // Creates a tunnel that forwards traffic from the caller's network to this service.
@@ -20393,15 +21466,69 @@ func (r *Service) Up(ctx context.Context, opts ...ServiceUpOpts) error {
 		if !querybuilder.IsZeroValue(opts[i].Random) {
 			q = q.Arg("random", opts[i].Random)
 		}
+		// `allInterfaces` optional argument
+		if !querybuilder.IsZeroValue(opts[i].AllInterfaces) {
+			q = q.Arg("allInterfaces", opts[i].AllInterfaces)
+		}
 	}
 
 	return q.Execute(ctx)
+}
+
+// Add an endpoint, or replace the endpoint with this name.
+//
+// The endpoint keeps its backend: services that share endpoints of one container start that container one time.
+func (r *Service) WithEndpoint(name string, endpoint *ServiceEndpoint) *Service {
+	assertNotNil("endpoint", endpoint)
+	q := r.query.Select("withEndpoint")
+	q = q.Arg("name", name)
+	q = q.Arg("endpoint", endpoint)
+
+	return &Service{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Rename an endpoint. The new name must not belong to another endpoint.
+func (r *Service) WithEndpointName(oldName string, newName string) *Service {
+	q := r.query.Select("withEndpointName")
+	q = q.Arg("oldName", oldName)
+	q = q.Arg("newName", newName)
+
+	return &Service{
+		query:     q,
+		refetchID: r.refetchID,
+	}
 }
 
 // Configures a hostname which can be used by clients within the session to reach this container.
 func (r *Service) WithHostname(hostname string) *Service {
 	q := r.query.Select("withHostname")
 	q = q.Arg("hostname", hostname)
+
+	return &Service{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Set the TCP binding port of an existing endpoint. The server port stays the same.
+func (r *Service) WithTCPPort(name string, port int) *Service {
+	q := r.query.Select("withTcpPort")
+	q = q.Arg("name", name)
+	q = q.Arg("port", port)
+
+	return &Service{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Remove the endpoint with this name.
+func (r *Service) WithoutEndpoint(name string) *Service {
+	q := r.query.Select("withoutEndpoint")
+	q = q.Arg("name", name)
 
 	return &Service{
 		query:     q,
@@ -20427,7 +21554,241 @@ func (r *Service) AsSyncer() Syncer {
 	}
 }
 
-// A Unix or TCP/IP socket that can be mounted into a container.
+// One way to connect to a service: a port, a unix socket, a stdio server, or any socket. A backend serves it, and a binding puts it in a network.
+type ServiceEndpoint struct {
+	query *querybuilder.Selection
+	// refetchID is set when this object is built through a field marked
+	// @reevaluate: it fetches its ID on every use, so each use evaluates that
+	// field again.
+	refetchID bool
+
+	appProtocol  *string
+	forwardLevel *ForwardLevel
+	id           *ID
+	tcpPort      *int
+	unixPath     *string
+}
+type WithServiceEndpointFunc func(r *ServiceEndpoint) *ServiceEndpoint
+
+// With calls the provided function with current ServiceEndpoint.
+//
+// This is useful for reusability and readability by not breaking the calling chain.
+func (r *ServiceEndpoint) With(f WithServiceEndpointFunc) *ServiceEndpoint {
+	return f(r)
+}
+
+func (r *ServiceEndpoint) WithGraphQLQuery(q *querybuilder.Selection) *ServiceEndpoint {
+	return &ServiceEndpoint{
+		query: q,
+		// The query's origin is unknown: it may go through a field that
+		// must be reevaluated.
+		refetchID: true,
+	}
+}
+
+// withLoadedID is the ServiceEndpoint that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *ServiceEndpoint) withLoadedID(q *querybuilder.Selection, id ID) *ServiceEndpoint {
+	return &ServiceEndpoint{query: q, id: &id}
+}
+
+// The IANA service name of the protocol, for example "http". It gives the URL scheme and the default TCP port.
+func (r *ServiceEndpoint) AppProtocol(ctx context.Context) (string, error) {
+	if r.appProtocol != nil {
+		return *r.appProtocol, nil
+	}
+	q := r.query.Select("appProtocol")
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// How a binding can forward the endpoint. Default: ANY_PROTOCOL. A UDP port is always IP.
+func (r *ServiceEndpoint) ForwardLevel(ctx context.Context) (ForwardLevel, error) {
+	if r.forwardLevel != nil {
+		return *r.forwardLevel, nil
+	}
+	q := r.query.Select("forwardLevel")
+
+	var response ForwardLevel
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// A unique identifier for this ServiceEndpoint.
+func (r *ServiceEndpoint) ID(ctx context.Context) (ID, error) {
+	if r.id != nil {
+		return *r.id, nil
+	}
+	q := r.query.Select("id")
+
+	var response ID
+
+	q = q.Bind(&response)
+	if r.refetchID {
+		return response, q.Execute(ctx)
+	}
+	return memoizedID(ctx, r.query, func() (ID, error) {
+		err := q.Execute(ctx)
+		return response, err
+	})
+}
+
+// XXX_GraphQLType is an internal function. It returns the native GraphQL type name
+func (r *ServiceEndpoint) XXX_GraphQLType() string {
+	return "ServiceEndpoint"
+}
+
+// XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
+func (r *ServiceEndpoint) XXX_GraphQLIDType() string {
+	return "ID"
+}
+
+// XXX_GraphQLID is an internal function. It returns the underlying type ID
+func (r *ServiceEndpoint) XXX_GraphQLID(ctx context.Context) (string, error) {
+	id, err := r.ID(ctx)
+	if err != nil {
+		return "", err
+	}
+	return string(id), nil
+}
+
+func (r *ServiceEndpoint) MarshalJSON() ([]byte, error) {
+	id, err := r.ID(marshalCtx)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(id)
+}
+func (r *ServiceEndpoint) UnmarshalJSON(bs []byte) error {
+	var id string
+	err := json.Unmarshal(bs, &id)
+	if err != nil {
+		return err
+	}
+	*r = ServiceEndpoint{query: selectNode(dag.QueryBuilder(), id, "ServiceEndpoint")}
+	return nil
+}
+
+// The socket of the endpoint. Connect to it from native code, or mount it with Container.withUnixSocket.
+//
+// It fails at the forward level IP.
+func (r *ServiceEndpoint) Socket() *Socket {
+	q := r.query.Select("socket")
+
+	return &Socket{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// The port of a TCP binding. 0 is a random port. Null is no TCP binding.
+//
+// Default: the port of the server, or the port of appProtocol.
+func (r *ServiceEndpoint) TCPPort(ctx context.Context) (int, error) {
+	if r.tcpPort != nil {
+		return *r.tcpPort, nil
+	}
+	q := r.query.Select("tcpPort")
+
+	var response int
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// The path of a unix socket binding. Null is no unix socket binding.
+//
+// Default: the path of the server, for a unix socket.
+func (r *ServiceEndpoint) UnixPath(ctx context.Context) (string, error) {
+	if r.unixPath != nil {
+		return *r.unixPath, nil
+	}
+	q := r.query.Select("unixPath")
+
+	var response string
+
+	q = q.Bind(&response)
+	return response, q.Execute(ctx)
+}
+
+// Set the IANA service name of the protocol.
+func (r *ServiceEndpoint) WithAppProtocol(protocol string) *ServiceEndpoint {
+	q := r.query.Select("withAppProtocol")
+	q = q.Arg("protocol", protocol)
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Set how a binding can forward the endpoint. A setting that breaks the level fails.
+func (r *ServiceEndpoint) WithForwardLevel(level ForwardLevel) *ServiceEndpoint {
+	q := r.query.Select("withForwardLevel")
+	q = q.Arg("level", level)
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Set the port of a TCP binding.
+func (r *ServiceEndpoint) WithTCPPort(port int) *ServiceEndpoint {
+	q := r.query.Select("withTcpPort")
+	q = q.Arg("port", port)
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Set the path of a unix socket binding.
+func (r *ServiceEndpoint) WithUnixPath(path string) *ServiceEndpoint {
+	q := r.query.Select("withUnixPath")
+	q = q.Arg("path", path)
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Remove the TCP binding.
+func (r *ServiceEndpoint) WithoutTCPPort() *ServiceEndpoint {
+	q := r.query.Select("withoutTcpPort")
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// Remove the unix socket binding.
+func (r *ServiceEndpoint) WithoutUnixPath() *ServiceEndpoint {
+	q := r.query.Select("withoutUnixPath")
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// AsNode returns this ServiceEndpoint as a Node.
+// This is a local type conversion — no GraphQL call.
+func (r *ServiceEndpoint) AsNode() Node {
+	return &NodeClient{
+		query:     r.query,
+		refetchID: r.refetchID,
+	}
+}
+
+// A Unix or TCP/IP socket that can be mounted into a container, or that a client can connect to.
 type Socket struct {
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
@@ -20451,6 +21812,16 @@ func (r *Socket) WithGraphQLQuery(q *querybuilder.Selection) *Socket {
 // ID is id, selects, knowing that ID (Loaded).
 func (r *Socket) withLoadedID(q *querybuilder.Selection, id ID) *Socket {
 	return &Socket{query: q, id: &id}
+}
+
+// An endpoint that connects to this socket. Add it to a service with Service.withEndpoint.
+func (r *Socket) AsServiceEndpoint() *ServiceEndpoint {
+	q := r.query.Select("asServiceEndpoint")
+
+	return &ServiceEndpoint{
+		query:     q,
+		refetchID: r.refetchID,
+	}
 }
 
 // A unique identifier for this Socket.
@@ -20511,6 +21882,106 @@ func (r *Socket) UnmarshalJSON(bs []byte) error {
 // AsNode returns this Socket as a Node.
 // This is a local type conversion — no GraphQL call.
 func (r *Socket) AsNode() Node {
+	return &NodeClient{
+		query:     r.query,
+		refetchID: r.refetchID,
+	}
+}
+
+// The right to serve a socket in this session. Share its socket with clients.
+type SocketListener struct {
+	query *querybuilder.Selection
+	// refetchID is set when this object is built through a field marked
+	// @reevaluate: it fetches its ID on every use, so each use evaluates that
+	// field again.
+	refetchID bool
+
+	id *ID
+}
+
+func (r *SocketListener) WithGraphQLQuery(q *querybuilder.Selection) *SocketListener {
+	return &SocketListener{
+		query: q,
+		// The query's origin is unknown: it may go through a field that
+		// must be reevaluated.
+		refetchID: true,
+	}
+}
+
+// withLoadedID is the SocketListener that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *SocketListener) withLoadedID(q *querybuilder.Selection, id ID) *SocketListener {
+	return &SocketListener{query: q, id: &id}
+}
+
+// A unique identifier for this SocketListener.
+func (r *SocketListener) ID(ctx context.Context) (ID, error) {
+	if r.id != nil {
+		return *r.id, nil
+	}
+	q := r.query.Select("id")
+
+	var response ID
+
+	q = q.Bind(&response)
+	if r.refetchID {
+		return response, q.Execute(ctx)
+	}
+	return memoizedID(ctx, r.query, func() (ID, error) {
+		err := q.Execute(ctx)
+		return response, err
+	})
+}
+
+// XXX_GraphQLType is an internal function. It returns the native GraphQL type name
+func (r *SocketListener) XXX_GraphQLType() string {
+	return "SocketListener"
+}
+
+// XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
+func (r *SocketListener) XXX_GraphQLIDType() string {
+	return "ID"
+}
+
+// XXX_GraphQLID is an internal function. It returns the underlying type ID
+func (r *SocketListener) XXX_GraphQLID(ctx context.Context) (string, error) {
+	id, err := r.ID(ctx)
+	if err != nil {
+		return "", err
+	}
+	return string(id), nil
+}
+
+func (r *SocketListener) MarshalJSON() ([]byte, error) {
+	id, err := r.ID(marshalCtx)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(id)
+}
+func (r *SocketListener) UnmarshalJSON(bs []byte) error {
+	var id string
+	err := json.Unmarshal(bs, &id)
+	if err != nil {
+		return err
+	}
+	*r = SocketListener{query: selectNode(dag.QueryBuilder(), id, "SocketListener")}
+	return nil
+}
+
+// The socket that clients can connect to. It does not grant the right to serve.
+func (r *SocketListener) Socket() *Socket {
+	q := r.query.Select("socket")
+
+	return &Socket{
+		query:     q,
+		refetchID: r.refetchID,
+	}
+}
+
+// AsNode returns this SocketListener as a Node.
+// This is a local type conversion — no GraphQL call.
+func (r *SocketListener) AsNode() Node {
 	return &NodeClient{
 		query:     r.query,
 		refetchID: r.refetchID,
@@ -21679,7 +23150,7 @@ func (r *Workspace) Address(ctx context.Context) (string, error) {
 
 // WorkspaceArtifactsOpts contains options for Workspace.Artifacts
 type WorkspaceArtifactsOpts struct {
-	// Only include artifacts matching these path patterns, as with checks and services. A path selects that path and its children.
+	// Include whole matrix addresses or path patterns. A path selects itself and its children.
 	Include []string
 }
 
@@ -22332,7 +23803,9 @@ type WorkspaceSearchOpts struct {
 	SkipHidden bool
 	// Only return matching files, not lines and content
 	FilesOnly bool
-	// Limit the number of results to return
+	// Limit the number of results to return.
+	//
+	// Without a limit, a search matching more than 2000 results fails; a limit replaces that cap, truncating the results instead. Either way, a search whose results (paths, matched lines and submatches) exceed about 8 MiB fails.
 	Limit int
 }
 
@@ -22481,9 +23954,9 @@ func (r *Workspace) WithClient(module string, opts ...WorkspaceWithClientOpts) *
 
 // WorkspaceWithCommitOpts contains options for Workspace.WithCommit
 type WorkspaceWithCommitOpts struct {
-	// Author and committer name. Defaults to git config user.name in the calling client's working directory, otherwise Dagger.
+	// Author and committer name. Defaults to git config user.name in the calling client's working directory, otherwise Dagger. A module or agent gets that default only with the owner's approval, otherwise the asking agent's name.
 	AuthorName string
-	// Author and committer email. Defaults to git config user.email in the calling client's working directory, otherwise dagger@localhost.
+	// Author and committer email. Defaults to git config user.email in the calling client's working directory, otherwise dagger@localhost. A module or agent gets that default only with the owner's approval, otherwise <agent>@<trace ID>.
 	AuthorEmail string
 	// Add a Signed-off-by trailer using the commit author's name and email.
 	Signoff bool
@@ -22495,7 +23968,7 @@ type WorkspaceWithCommitOpts struct {
 //
 // A local workspace is snapshotted automatically before committing; untracked files require interactive approval. The host checkout is not modified.
 //
-// Missing author fields are resolved from Git config in the calling client's working directory at commit time, then recorded explicitly for reproducible commits. Unconfigured fields default to Dagger and dagger@localhost.
+// Missing author fields are resolved from Git config in the calling client's working directory at commit time, then recorded explicitly for reproducible commits. Unconfigured fields default to Dagger and dagger@localhost. When a module or an agent commits, that identity is used only with the owner's approval; if it is denied or cannot be asked, the commit is attributed to the agent that asked, as <agent>@<trace ID> named for the agent (for a module without an agent, the module's name; otherwise dagger), or as Dagger <dagger@localhost> outside a trace.
 func (r *Workspace) WithCommit(changes *Changeset, message string, date string, opts ...WorkspaceWithCommitOpts) *Workspace {
 	assertNotNil("changes", changes)
 	q := r.query.Select("withCommit")
@@ -22539,7 +24012,7 @@ type WorkspaceWithCommitsFromOpts struct {
 //
 // A local receiver is snapshotted automatically; untracked files require interactive approval. The checkout is not modified. Export the result with an explicit path to write it to a checkout.
 //
-// Cherry-picks preserve the source author and author date, use the calling client's Git config for committer identity, and reuse the source committer date for reproducible hashes. Origin trailers track cherry-picked commits. Divergent merge commits require manual integration.
+// Cherry-picks preserve the source author and author date, use the calling client's Git config for committer identity, and reuse the source committer date for reproducible hashes. When a module or an agent pulls, that identity is used only with the owner's approval, otherwise the commits are attributed to the agent that asked (see withCommit); a fast-forward commits nothing and needs no committer. Origin trailers track cherry-picked commits. Divergent merge commits require manual integration.
 func (r *Workspace) WithCommitsFrom(source *Workspace, opts ...WorkspaceWithCommitsFromOpts) *Workspace {
 	assertNotNil("source", source)
 	q := r.query.Select("withCommitsFrom")
@@ -22804,9 +24277,9 @@ func (r *Workspace) WithModule(ref string, opts ...WorkspaceWithModuleOpts) *Wor
 	}
 }
 
-// Return this workspace with a directory mounted read-only at the given path, without mutating the source.
+// Return this workspace with a directory mounted at the given path, without mutating the source.
 //
-// Mounted content is readable through the normal workspace file tools but shadows the source at the mount path and stays out of the pending changeset: it never appears in changes, is never exported, and cannot be modified.
+// Mounted content is readable and editable through the normal workspace file tools but shadows the source at the mount path and stays out of the pending changeset: neither it nor edits to it appear in changes or are exported. Use withoutMount to remove the mount.
 func (r *Workspace) WithMountedDirectory(path string, source *Directory) *Workspace {
 	assertNotNil("source", source)
 	q := r.query.Select("withMountedDirectory")
@@ -22819,9 +24292,9 @@ func (r *Workspace) WithMountedDirectory(path string, source *Directory) *Worksp
 	}
 }
 
-// Return this workspace with a file mounted read-only at the given path, without mutating the source.
+// Return this workspace with a file mounted at the given path, without mutating the source.
 //
-// Mounted content is readable through the normal workspace file tools but shadows the source at the mount path and stays out of the pending changeset: it never appears in changes, is never exported, and cannot be modified.
+// Mounted content is readable and editable through the normal workspace file tools but shadows the source at the mount path and stays out of the pending changeset: neither it nor edits to it appear in changes or are exported. Use withoutMount to remove the mount.
 func (r *Workspace) WithMountedFile(path string, source *File) *Workspace {
 	assertNotNil("source", source)
 	q := r.query.Select("withMountedFile")
@@ -22885,7 +24358,7 @@ type WorkspaceWithPatchFileOpts struct {
 
 // Return this workspace with the given Git-compatible patch file applied, without mutating the source.
 //
-// Paths in the patch are relative to the workspace root, whatever its cwd, as `git diff` writes them. Patching a path at or under a mount is an error.
+// Paths in the patch are relative to the workspace root, whatever its cwd, as `git diff` writes them. Sections for paths in a mount apply to the mounted content; a section cannot move a file across a mount boundary or delete a mount point.
 //
 // Experimental: This API is highly experimental and may be removed or replaced entirely.
 func (r *Workspace) WithPatchFile(patch *File, opts ...WorkspaceWithPatchFileOpts) *Workspace {
@@ -24292,10 +25765,10 @@ func (r *WorkspaceSDK) Clients(ctx context.Context) ([]WorkspaceModule, error) {
 }
 
 // Generate the modules and clients managed by this SDK.
-func (r *WorkspaceSDK) Generate() *Changeset {
+func (r *WorkspaceSDK) Generate() *Generator {
 	q := r.query.Select("generate")
 
-	return &Changeset{
+	return &Generator{
 		query:     q,
 		refetchID: r.refetchID,
 	}
@@ -24657,6 +26130,113 @@ func (r *NodeClient) UnmarshalJSON(bs []byte) error {
 	}
 	*r = NodeClient{query: selectNode(dag.QueryBuilder(), id, "Node")}
 	return nil
+}
+
+// An object whose serve function accepts connections for the lifetime of a socket.
+type SocketServer interface {
+	DaggerObject
+	// Return a socket that starts this object's serve function on demand.
+	AsSocket() *Socket
+
+	ID(ctx context.Context) (ID, error)
+	// Serve connections until the engine stops the server.
+	Serve(ctx context.Context, listener *SocketListener) error
+}
+
+// SocketServerClient is the query-builder for the SocketServer interface.
+type SocketServerClient struct {
+	query *querybuilder.Selection
+	// refetchID is set when this object is built through a field marked
+	// @reevaluate: it fetches its ID on every use, so each use evaluates that
+	// field again.
+	refetchID bool
+
+	id    *ID
+	serve *Void
+}
+
+func (r *SocketServerClient) WithGraphQLQuery(q *querybuilder.Selection) *SocketServerClient {
+	return &SocketServerClient{
+		query: q,
+		// The query's origin is unknown: it may go through a field that
+		// must be reevaluated.
+		refetchID: true,
+	}
+}
+
+// Return a socket that starts this object's serve function on demand.
+func (r *SocketServerClient) AsSocket() *Socket {
+	q := r.query.Select("asSocket")
+
+	return &Socket{
+		query:     q,
+		refetchID: true,
+	}
+}
+
+func (r *SocketServerClient) ID(ctx context.Context) (ID, error) {
+	if r.id != nil {
+		return *r.id, nil
+	}
+	q := r.query.Select("id")
+
+	var response ID
+	q = q.Bind(&response)
+	if r.refetchID {
+		return response, q.Execute(ctx)
+	}
+	return memoizedID(ctx, r.query, func() (ID, error) {
+		err := q.Execute(ctx)
+		return response, err
+	})
+}
+
+// XXX_GraphQLType is an internal function. It returns the native GraphQL type name
+func (r *SocketServerClient) XXX_GraphQLType() string {
+	return "SocketServer"
+}
+
+// XXX_GraphQLIDType is an internal function. It returns the native GraphQL type name for the ID of this object
+func (r *SocketServerClient) XXX_GraphQLIDType() string {
+	return "ID"
+}
+
+// XXX_GraphQLID is an internal function. It returns the underlying type ID
+func (r *SocketServerClient) XXX_GraphQLID(ctx context.Context) (string, error) {
+	id, err := r.ID(ctx)
+	if err != nil {
+		return "", err
+	}
+	return string(id), nil
+}
+
+func (r *SocketServerClient) MarshalJSON() ([]byte, error) {
+	id, err := r.ID(marshalCtx)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(id)
+}
+func (r *SocketServerClient) UnmarshalJSON(bs []byte) error {
+	var id string
+	err := json.Unmarshal(bs, &id)
+	if err != nil {
+		return err
+	}
+	*r = SocketServerClient{query: selectNode(dag.QueryBuilder(), id, "SocketServer")}
+	return nil
+}
+
+// Serve connections until the engine stops the server.
+func (r *SocketServerClient) Serve(ctx context.Context, listener *SocketListener) error {
+	assertNotNil("listener", listener)
+	if r.serve != nil {
+		return nil
+	}
+	q := r.query.Select("serve")
+	q = q.Arg("listener", listener)
+
+	return q.Execute(ctx)
 }
 
 // An object that can be force-evaluated.
@@ -25022,6 +26602,8 @@ func (v ArtifactDimensionKind) Name() string {
 		return "MODULE"
 	case ArtifactDimensionKindType:
 		return "TYPE"
+	case ArtifactDimensionKindName:
+		return "NAME"
 	default:
 		return ""
 	}
@@ -25054,6 +26636,8 @@ func (v *ArtifactDimensionKind) UnmarshalJSON(dt []byte) error {
 		*v = ArtifactDimensionKindCollection
 	case "MODULE":
 		*v = ArtifactDimensionKindModule
+	case "NAME":
+		*v = ArtifactDimensionKindName
 	case "TYPE":
 		*v = ArtifactDimensionKindType
 	default:
@@ -25068,6 +26652,8 @@ const (
 	ArtifactDimensionKindModule ArtifactDimensionKind = "MODULE"
 
 	ArtifactDimensionKindType ArtifactDimensionKind = "TYPE"
+
+	ArtifactDimensionKindName ArtifactDimensionKind = "NAME"
 )
 
 // Sharing mode of the cache volume.
@@ -25570,6 +27156,83 @@ const (
 	FileTypeSymlink FileType = "SYMLINK"
 	// symlink file type
 	FileTypeSymlinkType FileType = FileTypeSymlink
+)
+
+// How a binding can forward a service endpoint. Each level permits less forwarding than the level before it.
+type ForwardLevel string
+
+func (ForwardLevel) IsEnum() {}
+
+func (v ForwardLevel) Name() string {
+	switch v {
+	case ForwardLevelAnyProtocol:
+		return "ANY_PROTOCOL"
+	case ForwardLevelTcpAnyPort:
+		return "TCP_ANY_PORT"
+	case ForwardLevelTcpSamePort:
+		return "TCP_SAME_PORT"
+	case ForwardLevelIp:
+		return "IP"
+	default:
+		return ""
+	}
+}
+
+func (v ForwardLevel) Value() string {
+	return string(v)
+}
+
+func (v *ForwardLevel) MarshalJSON() ([]byte, error) {
+	if *v == "" {
+		return []byte(`""`), nil
+	}
+	name := v.Name()
+	if name == "" {
+		return nil, fmt.Errorf("invalid enum value %q", *v)
+	}
+	return json.Marshal(name)
+}
+
+func (v *ForwardLevel) UnmarshalJSON(dt []byte) error {
+	var s string
+	if err := json.Unmarshal(dt, &s); err != nil {
+		return err
+	}
+	switch s {
+	case "":
+		*v = ""
+	case "ANY_PROTOCOL":
+		*v = ForwardLevelAnyProtocol
+	case "IP":
+		*v = ForwardLevelIp
+	case "TCP_ANY_PORT":
+		*v = ForwardLevelTcpAnyPort
+	case "TCP_SAME_PORT":
+		*v = ForwardLevelTcpSamePort
+	default:
+		return fmt.Errorf("invalid enum value %q", s)
+	}
+	return nil
+}
+
+const (
+	// Forwarding is permitted to a unix socket, to any TCP port, or to a native connection.
+	ForwardLevelAnyProtocol ForwardLevel = "ANY_PROTOCOL"
+
+	// Forwarding is permitted only to a TCP port.
+	//
+	// Use this for servers whose clients connect again to the same address, for example to follow URLs.
+	ForwardLevelTcpAnyPort ForwardLevel = "TCP_ANY_PORT"
+
+	// Forwarding is permitted only to a TCP port with the same number.
+	//
+	// Use this for servers that tell clients their port.
+	ForwardLevelTcpSamePort ForwardLevel = "TCP_SAME_PORT"
+
+	// Forwarding is permitted only at the IP layer: all ports, UDP, and the IP address of the client are kept.
+	//
+	// Use this for FTP, SIP, and access control by IP address. Only a port of a container can have this level.
+	ForwardLevelIp ForwardLevel = "IP"
 )
 
 // The behavior configured for function result caching.

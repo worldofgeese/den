@@ -252,7 +252,7 @@ pi-messenger.
 ## Dagger Checks
 
 `dagger check` runs the checks of the Go module `.dagger/modules/ci`, on
-Dagger 1.0.0-beta.27. Each check runs a recipe or a script of this repository
+Dagger 1.0.0. Each check runs a recipe or a script of this repository
 in a pinned container, so a host and an engine run the same commands. The
 Nix checks get their tools from `flake.lock` (`--inputs-from .`), so they run
 the same alejandra and ShellCheck releases as a host. The Nix checks use the
@@ -462,7 +462,7 @@ its `-wal` and `-shm` files. The command must name the `.swamp/` rule in
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `30c0593797f5ec3666cd17355b95a421180dd6894fadc2322998d4626a046ad8`
+- Repository signal fingerprint: `5548924a3b260d90b6edc793bbc2282149b2ce5eaddb4788b670fe1a9dc4f933`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

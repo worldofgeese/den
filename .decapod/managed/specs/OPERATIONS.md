@@ -1143,7 +1143,7 @@ Offline repair is a separate owner decision after the backup.
 
 #### Dagger engine version and rollback
 
-`Justfile` pins the Dagger engine to beta.27 by digest. A new CLI does not
+`Justfile` pins the Dagger engine to v1.0.0 by digest. A new CLI does not
 upgrade `den-dagger-engine`, and `just dagger-check` deliberately preserves an
 existing container. Query the running engine separately with `dagger query
 --no-load-module` and a `{ version }` request before claiming a version update.
@@ -1156,8 +1156,8 @@ code. Verify the new engine and a synthetic workload before dropping rollback
 material. If the new engine changes persisted state and must be reverted, stop
 it and restore the volume as well as the old container. An old image alone is
 not a complete data rollback. For source rollback, restore both the module's
-`engineVersion` and `dagger_engine_image` to beta.21, with engine digest
-`sha256:3444c48e871bedaa95f5b1e57b8c41de929d9e061dd75e9ac6f6deb1f0a74bc3`.
+`engineVersion` to `v1.0.0-beta.27` and `dagger_engine_image` to
+`registry.dagger.io/engine:v1.0.0-beta.27@sha256:ad121f720ed9bfb8e740f99dd783fa8472965a5e262fc64ff3ef2634cea1e6dd`.
 
 #### pi through the chain
 
@@ -2421,7 +2421,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `30c0593797f5ec3666cd17355b95a421180dd6894fadc2322998d4626a046ad8`
+- Repository signal fingerprint: `5548924a3b260d90b6edc793bbc2282149b2ce5eaddb4788b670fe1a9dc4f933`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

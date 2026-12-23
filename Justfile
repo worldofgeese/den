@@ -754,7 +754,7 @@ check-shellcheck:
 # The engine of the Dagger checks on a Mac: the release of
 # .dagger/modules/ci/dagger-module.toml (engineVersion), pinned by digest.
 # Update that engineVersion requirement, then run `dagger generate`.
-dagger_engine_image := "registry.dagger.io/engine:v1.0.0-beta.27@sha256:ad121f720ed9bfb8e740f99dd783fa8472965a5e262fc64ff3ef2634cea1e6dd"
+dagger_engine_image := "registry.dagger.io/engine:v1.0.0@sha256:9d95178c4495e08fa68a55cab610ff35a855cca13a19c3a77f3628c2ceb96da9"
 
 # Run the Dagger checks (`dagger check`) on a local engine in podman.
 #

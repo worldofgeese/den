@@ -177,15 +177,16 @@ den's repository and set `core.bare = true`, 11 times on 2026-11-10 alone
 `source_coverage` has one row for each workflow in `.github/workflows/`. If a
 workflow has no row, Decapod 0.132.0 stops validation with
 `REPOSITORY_CONTRACT_INVALID` (measured 2026-11-09). `decapod-validate.yml`
-maps to `fmt` and `shellcheck`. `bump.yml`, `dagger.yml`, `eval-targets.yml`
-and `shepherd.yml` are `ci_only` rows, and each row gives its reason.
-`bump.yml` and `shepherd.yml` check no candidate. `dagger.yml` and
-`eval-targets.yml` need a container engine or the Nix daemon, and the profile
-refuses both. Validation reports a `ci_only` row as a limitation stage, not as
-a passed check. Their proof stays in CI: branch protection requires
-`den/dagger-check`, and the merge rules wait for each check of the head. If you
-add a workflow, add its row in the same PR. If you add a script to
-`scripts/*.sh`, add it to the `shellcheck` arguments.
+maps to `fmt` and `shellcheck`. `bump.yml`, `dagger.yml`,
+`dependabot-spec-repair.yml`, `eval-targets.yml` and `shepherd.yml` are
+`ci_only` rows, and each row gives its reason. `bump.yml`,
+`dependabot-spec-repair.yml` and `shepherd.yml` check no candidate.
+`dagger.yml` and `eval-targets.yml` need a container engine or the Nix daemon,
+and the profile refuses both. Validation reports a `ci_only` row as a
+limitation stage, not as a passed check. Their proof stays in CI: branch
+protection requires `den/dagger-check`, and the merge rules wait for each
+check of the head. If you add a workflow, add its row in the same PR. If you
+add a script to `scripts/*.sh`, add it to the `shellcheck` arguments.
 
 The contract pins two digests. `proof.required_profile.reviewed_sources_digest`
 covers the workflows, the Justfile, the flake files and `scripts/*`.
@@ -454,7 +455,7 @@ its `-wal` and `-shm` files. The command must name the `.swamp/` rule in
 
 ## Codebase Contract Snapshot
 
-- CI workflows (6): `.github/workflows/bump.yml`, `.github/workflows/dagger.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/eval-targets.yml`, `.github/workflows/shepherd.yml`, `.github/workflows/tuwunel-update.yml`
+- CI workflows (7): `.github/workflows/bump.yml`, `.github/workflows/dagger.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/dependabot-spec-repair.yml`, `.github/workflows/eval-targets.yml`, `.github/workflows/shepherd.yml`, `.github/workflows/tuwunel-update.yml`
 - Integration test targets (0): none detected
 <!-- decapod:codebase-contract:end -->
 
@@ -462,7 +463,7 @@ its `-wal` and `-shm` files. The command must name the `.swamp/` rule in
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `83799db04f4bae7086ea2a783604477376352972fd4fe8e3d030eed7c00de45a`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
+- Repository signal fingerprint: `bdc1cf04a57459752da854cb83f5c503279af5326e676c4190eb8f98c439c145`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (7 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

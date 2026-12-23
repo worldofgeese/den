@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "32a8405f46c292f37d8dfb7a0399c98b02a3fdf6",
+    "accepted_commit": "e6f3dfde901d142ce8f7c0cb4de2c5519f3f858e",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -107,29 +107,24 @@
     }
   },
   "change": {
-    "id": "change_01MA96HV2GNEND3QVM7VQCE2GD",
-    "base_commit": "32a8405f46c292f37d8dfb7a0399c98b02a3fdf6",
+    "id": "change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+    "base_commit": "e6f3dfde901d142ce8f7c0cb4de2c5519f3f858e",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "forgejo-backup-tar",
-      "summary": "paphos-forgejo-backup excludes live Forgejo queue/tmp/log and tolerates tar exit 1; release-bound entrypoints refreshed",
-      "input_digest": "sha256:dc1851092104671fc7f757eee51922cb8f5a6e9600f4d6fddcd307e0b0a204cd"
-    },
-    {
-      "id": "forgejo-backup-tar-final",
-      "summary": "manifest refreshed after plan approval",
-      "input_digest": "sha256:3914dacc7e85e367aa006b6edd89e857fb458c8c8b369ac0f3f1ce53372e50b4"
-    },
-    {
-      "id": "forgejo-backup-tar-squashed",
-      "summary": "paphos-forgejo-backup excludes live Forgejo queue/tmp/log and tolerates tar exit 1",
-      "input_digest": "sha256:3914dacc7e85e367aa006b6edd89e857fb458c8c8b369ac0f3f1ce53372e50b4"
+      "id": "retry-unacquired-runner-01majc",
+      "summary": "Add eval-targets unacquired-runner retry workflow, tested decision script, and living spec updates",
+      "input_digest": "sha256:bad4eeae503615049840e746af8599e5a1431f40a959c4177a0b0054978564cb",
+      "proof_refs": [
+        "live-sweep-dry-run",
+        "python-compile",
+        "unacquired-runner-tests"
+      ]
     }
   ],
   "intents": {
-    "intent:change_01MA96HV2GNEND3QVM7VQCE2GD": {
+    "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -139,14 +134,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
+      "id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "paphos-forgejo-backup: tolerate live Forgejo queue files in tar",
-      "refined_intent": "paphos-forgejo-backup: tolerate live Forgejo queue files in tar",
+      "raw_intent": "Retry eval-targets runs when macOS runner acquisition fails",
+      "refined_intent": "Retry eval-targets runs when macOS runner acquisition fails",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -159,7 +154,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "paphos-forgejo-backup: tolerate live Forgejo queue files in tar",
+      "intent": "Retry eval-targets runs when macOS runner acquisition fails",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -167,48 +162,52 @@
       "schema_version": "1.1.0",
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "paphos-forgejo-backup: tolerate live Forgejo queue files in tar",
+      "title": "Retry eval-targets runs when macOS runner acquisition fails",
       "todo_ids": [
-        "code_01ma96gp937mjmx8"
+        "fend_01majc2zcyqsqhbj"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797753734Z"
+      "updated_at": "1798061060Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:f1479b24cc362c32b9deea017f2a3167b59c15535cd81979386d2b249afae64e",
+      "artifact_hash": "sha256:b4f70ba592eb0b7919e1d252032f1d8c8caf9efc93d204af98752bef6172e040",
       "checks": [
         {
-          "name": "nix-eval-paphos-backup-unit",
+          "name": "live-sweep-dry-run",
           "status": "passed"
         },
         {
-          "name": "paphos-live-tar-exit",
+          "name": "python-compile",
+          "status": "passed"
+        },
+        {
+          "name": "unacquired-runner-tests",
           "status": "passed"
         }
       ],
-      "current_phase": "intent",
+      "current_phase": "validation",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
+            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
+            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MA96HV4Y16Z3BXNVMZ10M4AV",
+            "detail": "trajectory:branch_01MAJC40D6GP0GWAAFY391M20H",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
+            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -217,56 +216,86 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MA96HV4Y16Z3BXNVMZ10M4AV": {
+          "branch_01MAJC40D6GP0GWAAFY391M20H": {
             "evidence_only": true,
-            "id": "branch_01MA96HV4Y16Z3BXNVMZ10M4AV",
-            "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
+            "id": "branch_01MAJC40D6GP0GWAAFY391M20H",
+            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
             "steps": [
               {
-                "action": "trajectory.record",
+                "action": "validation",
+                "command": "python3 -B -m unittest scripts/test_retry_unacquired_runner.py",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "modules/paphos/ops.nix",
-                  "modules/paphos/ops.nix",
-                  ".decapod/managed/specs/OPERATIONS.md"
+                  ".github/workflows/eval-targets.yml",
+                  ".github/workflows/dependabot-spec-repair.yml",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  "scripts/retry-unacquired-runner.py",
+                  "scripts/test_retry_unacquired_runner.py",
+                  ".github/workflows/retry-unacquired-runner.yml",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  "21 unit tests pass; dry-run identifies eligible unacquired run 51431113081 and skips executed failures, stale heads and branch-tip-moved runs"
                 ],
                 "proof_refs": [
-                  "paphos-live-tar-exit",
-                  "nix-eval-paphos-backup-unit"
+                  "unacquired-runner-tests",
+                  "python-compile",
+                  "live-sweep-dry-run"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "validation_findings": []
+                "validation_findings": [
+                  "GitHub workflow_run runs only default-branch workflow; retry checks out main and never untrusted PR code"
+                ]
               }
             ]
           }
         }
       },
-      "declared_commands": [],
-      "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [
-        "modules/paphos/ops.nix"
+      "declared_commands": [
+        "GH_TOKEN=<redacted> GITHUB_REPOSITORY=worldofgeese/den python3 -B scripts/retry-unacquired-runner.py --sweep --dry-run",
+        "python3 -B -m unittest scripts/test_retry_unacquired_runner.py",
+        "python3 -m py_compile scripts/retry-unacquired-runner.py"
       ],
-      "intent_id": "intent:change_01MA96HV2GNEND3QVM7VQCE2GD",
-      "modified_files": [
+      "destination": "pull request",
+      "evidence": [
+        "21 unit tests pass; dry-run identifies eligible unacquired run 51431113081 and skips executed failures, stale heads and branch-tip-moved runs"
+      ],
+      "inspected_files": [
+        ".decapod/config.toml",
         ".decapod/managed/specs/OPERATIONS.md",
-        "modules/paphos/ops.nix"
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/dependabot-spec-repair.yml",
+        ".github/workflows/eval-targets.yml"
+      ],
+      "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/retry-unacquired-runner.yml",
+        "scripts/retry-unacquired-runner.py",
+        "scripts/test_retry_unacquired_runner.py"
       ],
       "next_transitions": [
-        "Refine plan and declare falsifiable checks"
+        "Refine plan and declare falsifiable checks",
+        "run decapod validate and commit candidate"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MA96HV4Y16Z3BXNVMZ10M4AV",
+      "run_id": "branch_01MAJC40D6GP0GWAAFY391M20H",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01ma96gp937mjmx8",
+      "task_id": "fend_01majc2zcyqsqhbj",
       "tool_calls": [],
-      "unresolved_assumptions": []
+      "unresolved_assumptions": [
+        "GitHub workflow_run runs only default-branch workflow; retry checks out main and never untrusted PR code"
+      ]
     }
   },
   "legacy_digests": {

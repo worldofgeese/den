@@ -1,0 +1,56 @@
+# Retry eval-targets runs whose jobs never acquired a runner.
+#
+# GitHub sometimes leaves a job queued with runner_id 0 and no steps until the
+# job is cancelled. The workflow_run trigger runs the trusted code of main, not
+# the pull request code. The script checks freshness, job state and an attempt
+# cap before it calls rerun-failed-jobs.
+name: retry-unacquired-runner
+
+on:
+  workflow_run:
+    workflows: ["eval-targets"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Completed eval-targets run ID to retry"
+        required: true
+        type: string
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: retry-unacquired-runner
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    name: den/retry-unacquired-runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Retry unacquired eval-targets runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_RUN_ID: ${{ github.event.inputs.run_id }}
+          WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          args=()
+          if [[ "$EVENT_NAME" == "workflow_run" ]]; then
+            args+=(--run-id "$WORKFLOW_RUN_ID")
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            args+=(--run-id "$INPUT_RUN_ID")
+          else
+            args+=(--sweep)
+          fi
+          python3 -B scripts/retry-unacquired-runner.py "${args[@]}"

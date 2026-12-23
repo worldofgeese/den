@@ -84,6 +84,33 @@ a human merge; the GitHub Actions and Go module PRs stay eligible for
 automerge.
 - Dependabot repair on 2026-12-23: pull request #258 (branch `dependabot/opentofu/terraform/oracle/oracle/oci-10.0.0`, dependency head `b576f849db7fce42f1f7e7d10624ee11e9882ab8`) changed `terraform/oracle/.terraform.lock.hcl`, `terraform/oracle/versions.tf`. The pull request title is "chore(deps): bump oracle/oci from 6.37.0 to 10.0.0 in /terraform/oracle".
 
+`.github/workflows/dependabot-spec-repair.yml` runs on a schedule every 30
+minutes and on `workflow_dispatch`. It runs only the code of `main` in the
+`shepherd` environment with `DEN_SHEPHERD_TOKEN` and the locked Decapod
+release. `scripts/repair-dependabot-prs.sh` lists open PRs from
+`app/dependabot`, skips PRs whose changed files fall outside this allowlist:
+- GitHub Actions workflow files in `.github/workflows/`.
+- The Dagger CI Go module files `.dagger/modules/ci/go.mod` and
+  `.dagger/modules/ci/go.sum`.
+- OpenTofu lock files and `.tf` files in `terraform/<provider>/`.
+
+The script fetches the PR branch into a temporary repository and runs no PR
+code. If `main` has moved past the branch, the script merges `main` into the
+branch with a merge commit. A conflict that is entirely inside
+`.decapod/managed` resolves to the `main` side, because the script adds the
+repair prose again. A conflict outside `.decapod/managed` stops the repair.
+The script skips a branch that already has an authored spec change against
+`main` and already contains `main`. If `main` has moved past the branch, the
+script validates and pushes the merged branch even when the authored spec
+change is already present. For a branch that needs a repair, the script adds a
+dated record of the PR, branch, branch head and changed dependency files to
+the Dependency updates section of `.decapod/managed/specs/OPERATIONS.md`,
+refreshes the specs with the locked Decapod, and validates with the same
+environment as the pull request workflow. The repair commit changes only
+`.decapod/managed`, keeps the dependency commits, and pushes fast-forward to
+the PR branch. The push starts the PR checks again. The script never
+force-pushes and never bypasses validation.
+
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in
 the main checkout. Decapod moves forward with no hold: the nightly bump moves
@@ -2436,14 +2463,14 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Contract Snapshot
 
-- Operational/deployment/workflow surfaces (7): `.github/workflows/bump.yml`, `.github/workflows/dagger.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/eval-targets.yml`, `.github/workflows/shepherd.yml`, `.github/workflows/tuwunel-update.yml`, `flake.nix`
+- Operational/deployment/workflow surfaces (8): `.github/workflows/bump.yml`, `.github/workflows/dagger.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/dependabot-spec-repair.yml`, `.github/workflows/eval-targets.yml`, `.github/workflows/shepherd.yml`, `.github/workflows/tuwunel-update.yml`, `flake.nix`
 <!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `83799db04f4bae7086ea2a783604477376352972fd4fe8e3d030eed7c00de45a`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
+- Repository signal fingerprint: `bdc1cf04a57459752da854cb83f5c503279af5326e676c4190eb8f98c439c145`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (7 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

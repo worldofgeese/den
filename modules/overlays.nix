@@ -41,7 +41,10 @@
         # 0.200.0 added a git dependency (memoria-core 0.2.0) to Cargo.lock but
         # upstream's flake has no importCargoLock outputHash for it, so its
         # packages.default fails to evaluate. Build the same package here with
-        # the missing outputHash until upstream releases a fixed flake.
+        # the missing outputHash. Upstream fixed the root cause on master via
+        # DecapodLabs/decapod#2692 (memoria-core crates.io pin); remove this
+        # temporary local overlay when home-manager bumps to the next fixed
+        # Decapod release (upstream issue #2675 tracks release channels).
         decapod = let
           decapodSrc = inputs.decapod;
           decapodPkgs = import inputs.nixpkgs {

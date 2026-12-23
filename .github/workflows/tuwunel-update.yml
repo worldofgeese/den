@@ -30,21 +30,16 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Install flyctl
-        env:
-          FLYCTL_VERSION: v0.5.40
-          FLYCTL_SHA256: 9738fb8f0ae7cdbea7beb06dbe0a5b5d0fb75162b47efee5156710a288a684d7
-        run: |
-          version="${FLYCTL_VERSION#v}"
-          archive="${RUNNER_TEMP}/flyctl.tgz"
-          curl -fsSL -o "$archive" \
-            "https://github.com/superfly/flyctl/releases/download/${FLYCTL_VERSION}/flyctl_${version}_Linux_x86_64.tar.gz"
-          echo "${FLYCTL_SHA256}  ${archive}" | sha256sum -c -
-          mkdir -p "$HOME/.fly/bin"
-          tar -xzf "$archive" -C "$HOME/.fly/bin" flyctl
-          ln -sf "$HOME/.fly/bin/flyctl" "$HOME/.fly/bin/fly"
-          echo "$HOME/.fly/bin" >> "$GITHUB_PATH"
+      # Official Fly setup action, pinned to its current master commit (2026-12-07).
+      # It currently has no checksum verification of its own
+      # (superfly/flyctl-actions#115).
+      - name: Set up flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@bbcd1a56a152a17ba6a0f72011ea586b7364cbaa
+        with:
+          version: 0.5.40
       - name: Check for a new Tuwunel image and update the Machine
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          # This action installs only `flyctl`, not the `fly` alias.
+          FLY_BIN: flyctl
         run: scripts/tuwunel-auto-update.sh

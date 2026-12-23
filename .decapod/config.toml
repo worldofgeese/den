@@ -40,7 +40,7 @@ validation_buildkite_preflights = false
 
 [proof.required_profile]
 id = "repo.pr-readiness.v1"
-reviewed_sources_digest = "sha256:b360dfc228c97315d35295e43fbd5ae0c96654372d2043ccc277d88a34ff4fae"
+reviewed_sources_digest = "sha256:91d7fedee40c1858aa3fbb69a463faa31695301e9661fc8c731181bfe088b219"
 
 [[proof.commands]]
 name = "fmt"

@@ -121,6 +121,14 @@
         "python-compile",
         "unacquired-runner-tests"
       ]
+    },
+    {
+      "id": "retry-unacquired-runner-digest",
+      "summary": "Reconcile reviewed source digest with committed candidate inventory",
+      "input_digest": "sha256:0d64cf63f86f5ec79c4a31e5e179b4939212ff2936282c8211069aa91bb2e796",
+      "proof_refs": [
+        "inventory-digest-reconciled"
+      ]
     }
   ],
   "intents": {
@@ -174,8 +182,12 @@
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b4f70ba592eb0b7919e1d252032f1d8c8caf9efc93d204af98752bef6172e040",
+      "artifact_hash": "sha256:3ae2119a38bc17bd00acfb4b39c35f7d5477bd62772e6986495cf3ca7c539927",
       "checks": [
+        {
+          "name": "inventory-digest-reconciled",
+          "status": "passed"
+        },
         {
           "name": "live-sweep-dry-run",
           "status": "passed"
@@ -210,10 +222,17 @@
             "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01MAJC40D6GP0GWAAFY391M20H",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAJC40D6GP0GWAAFY391M20H": {
@@ -251,6 +270,23 @@
                 "validation_findings": [
                   "GitHub workflow_run runs only default-branch workflow; retry checks out main and never untrusted PR code"
                 ]
+              },
+              {
+                "action": "trajectory.record",
+                "command": "decapod rpc --op agent.init",
+                "custody_event_id": "event:5",
+                "observations": [
+                  ".decapod/config.toml",
+                  "agent.init reported inventory_digest sha256:91d7fedee40c1858aa3fbb69a463faa31695301e9661fc8c731181bfe088b219 and command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; config updated to match committed candidate inventory"
+                ],
+                "proof_refs": [
+                  "inventory-digest-reconciled"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": []
               }
             ]
           }
@@ -258,12 +294,14 @@
       },
       "declared_commands": [
         "GH_TOKEN=<redacted> GITHUB_REPOSITORY=worldofgeese/den python3 -B scripts/retry-unacquired-runner.py --sweep --dry-run",
+        "decapod rpc --op agent.init",
         "python3 -B -m unittest scripts/test_retry_unacquired_runner.py",
         "python3 -m py_compile scripts/retry-unacquired-runner.py"
       ],
       "destination": "pull request",
       "evidence": [
-        "21 unit tests pass; dry-run identifies eligible unacquired run 51431113081 and skips executed failures, stale heads and branch-tip-moved runs"
+        "21 unit tests pass; dry-run identifies eligible unacquired run 51431113081 and skips executed failures, stale heads and branch-tip-moved runs",
+        "agent.init reported inventory_digest sha256:91d7fedee40c1858aa3fbb69a463faa31695301e9661fc8c731181bfe088b219 and command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; config updated to match committed candidate inventory"
       ],
       "inspected_files": [
         ".decapod/config.toml",

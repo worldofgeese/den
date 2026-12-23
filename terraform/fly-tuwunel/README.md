@@ -176,6 +176,48 @@ export TF_VAR_tuwunel_registration_token="$(gopass show -o services/matrix/swans
 
 Share the token only with people granted access.
 
+### Server admin
+
+`@tao:swans.quest` is the Tuwunel server admin. It is a member of
+`#admins:swans.quest` (`!WBzrFked73UQQ1aX30:swans.quest`) with power level 100.
+
+Do not use `TUWUNEL_REGISTRATION__GRANT_ADMIN_TO_FIRST_USER` to promote an
+existing account. Tuwunel applies that flag only to the first new registration,
+and the flag is not retroactive.
+
+To promote an existing local account when the server has zero admins, use the
+one-time `[global.admin] execute` bootstrap:
+
+1. Back up `/data/tuwunel.toml` to `/data/tuwunel.toml.pre-admin-bootstrap.bak`
+   and record its SHA-256 hash.
+2. Add this block to the live `/data/tuwunel.toml`:
+
+   ```toml
+   [global.admin]
+   execute = ["users make-user-admin tao"]
+   ```
+
+3. Restart Tuwunel through the temporary BusyBox volume workflow. Tuwunel runs
+   the command after startup and promotes the local account `tao`.
+4. Confirm the log line `@tao:swans.quest has been granted admin privileges.`
+   and confirm that `https://matrix.swans.quest/_matrix/client/versions`
+   returns HTTP 200.
+5. Log in as `@tao:swans.quest`. Resolve `#admins:swans.quest` and confirm
+   that `/_matrix/client/v3/joined_rooms` contains
+   `!WBzrFked73UQQ1aX30:swans.quest`. Log out.
+6. Restore `/data/tuwunel.toml` from
+   `/data/tuwunel.toml.pre-admin-bootstrap.bak` and remove the
+   `[global.admin]` block. Restart Tuwunel.
+7. Confirm that the live config SHA-256 hash matches
+   `terraform/fly-tuwunel/seed/tuwunel.toml`, that `/_matrix/client/versions`
+   returns HTTP 200, and that `@tao:swans.quest` remains in the admin room.
+   Keep `/data/tuwunel.toml.pre-admin-bootstrap.bak` on the volume as the
+   rollback backup.
+
+Do not leave the `execute` line in the live config. With the default
+`execute_errors_ignore = false`, a later command failure stops startup and can
+cause a restart loop.
+
 ### Secret rotation and activation
 
 A `fly_secret` create or update calls `POST /v1/apps/{app}/secrets`. Fly stages

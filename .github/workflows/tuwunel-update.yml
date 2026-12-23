@@ -42,6 +42,7 @@ jobs:
           echo "${FLYCTL_SHA256}  ${archive}" | sha256sum -c -
           mkdir -p "$HOME/.fly/bin"
           tar -xzf "$archive" -C "$HOME/.fly/bin" flyctl
+          ln -sf "$HOME/.fly/bin/flyctl" "$HOME/.fly/bin/fly"
           echo "$HOME/.fly/bin" >> "$GITHUB_PATH"
       - name: Check for a new Tuwunel image and update the Machine
         env:

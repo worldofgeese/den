@@ -15,8 +15,8 @@ Quick lookup for Terraform, NixOS, ports, and commands. No narrative — see [tu
 | `just oracle-tofu-plan` | Plan (needs `terraform.tfvars`) |
 | `just oracle-tofu-apply` | Apply infrastructure |
 | `just oracle-tofu-output <name>` | Raw output (`instance_public_ip`, `ssh_command`, …) |
-| `just oracle-tofu-backup-state` | Copy `terraform.tfstate` (+ backup) to gopass |
-| `just oracle-tofu-restore-state` | Restore state from gopass (destructive overwrite) |
+| `just oracle-tofu-backup-state` | Copy remote R2 state to gopass (rotating previous) |
+| `just oracle-tofu-restore-state` | Push gopass state into R2 (destructive overwrite) |
 
 Default deploy host: `<deployUser>@<publicIp>` from `oracle.json`.
 

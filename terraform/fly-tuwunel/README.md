@@ -50,9 +50,10 @@ It deliberately does **not** manage the Cloudflare Tunnel ingress config for
 loving-kypris. That config has 14 ingress rules and the obsolete Matrix rule
 has already been removed.
 
-State is local and gitignored (`terraform.tfstate`), following the
-`terraform/oracle` convention. `terraform.tfvars` is also gitignored; only
-`terraform.tfvars.example` is committed.
+State is remote in Cloudflare R2 bucket `home-manager-tfstate`, key
+`fly-tuwunel/terraform.tfstate`, using the S3 backend with
+`use_lockfile = true` in `versions.tf`. `terraform.tfvars` is gitignored;
+only `terraform.tfvars.example` is committed.
 
 ## Credentials
 
@@ -64,6 +65,12 @@ export CLOUDFLARE_API_KEY="$(gopass show -o tokens/cloudflare/api-key)"
 export CLOUDFLARE_EMAIL="cloudflare@tao.mozmail.com"
 export TF_VAR_tuwunel_registration_token="$(gopass show -o services/matrix/swans-quest/registration-token)"
 ```
+
+The R2 state backend credentials live in gopass at
+`tokens/cloudflare/r2-tfstate/access-key-id` and
+`tokens/cloudflare/r2-tfstate/secret-access-key`. The `just tuwunel-tofu-*`
+recipes load them through `scripts/tofu-r2.sh`; do not export or commit them
+in OpenTofu files.
 
 `TF_VAR_tuwunel_registration_token` supplies the sensitive OpenTofu variable
 `tuwunel_registration_token`. Never write the token into `terraform.tfvars`,
@@ -101,15 +108,16 @@ just tuwunel-tofu-backup-state
 just tuwunel-tofu-restore-state
 ```
 
-Direct OpenTofu equivalents (the recipes use `nix run nixpkgs#opentofu`):
+Direct OpenTofu equivalents (the recipes use `scripts/tofu-r2.sh`, which
+injects the R2 backend credentials and runs `nix run nixpkgs#opentofu`):
 
 ```bash
-cd terraform/fly-tuwunel
-tofu init
-tofu fmt -recursive
-tofu fmt -check -recursive
-tofu validate
-tofu plan
+cd /home/worldofgeese/.config/home-manager
+scripts/tofu-r2.sh terraform/fly-tuwunel init
+scripts/tofu-r2.sh terraform/fly-tuwunel fmt -recursive
+scripts/tofu-r2.sh terraform/fly-tuwunel fmt -check -recursive
+scripts/tofu-r2.sh terraform/fly-tuwunel validate
+scripts/tofu-r2.sh terraform/fly-tuwunel plan
 ```
 
 `tofu plan` must be clean (no create/update/destroy) for the current state of
@@ -309,8 +317,8 @@ Notes discovered from the live API:
 
 ## Import procedure (already performed)
 
-All eight original resources were imported into local state with `tofu import`;
-no `tofu apply` was run. Import IDs used:
+All eight original resources were imported into local state with `tofu import`
+(state has since migrated to R2); no `tofu apply` was run. Import IDs used:
 
 | Address | Import ID |
 | --- | --- |
@@ -419,26 +427,28 @@ reconcile state. Never run `fly deploy` concurrently with OpenTofu.
 
 ## State backup and restore
 
-State lives locally at `terraform/fly-tuwunel/terraform.tfstate` and is
-gitignored. Back it up to gopass after any state change:
+State lives remotely in Cloudflare R2 (`home-manager-tfstate` /
+`fly-tuwunel/terraform.tfstate`). Local `terraform.tfstate` files are gitignored
+legacy copies and are not authoritative. Back up the remote state to gopass
+after any state change:
 
 ```bash
 just tuwunel-tofu-backup-state
 ```
 
-The recipe stores `terraform/fly-tuwunel/terraform.tfstate` under
-`dev/fly/tuwunel/terraform-state` and the `.backup` file under
-`dev/fly/tuwunel/terraform-state.backup` (it never prints state contents).
+The recipe reads remote state with `tofu state pull`, rotates the previous
+gopass value into `dev/fly/tuwunel/terraform-state.backup`, and stores the new
+state under `dev/fly/tuwunel/terraform-state` (it never prints state contents).
 Restore with:
 
 ```bash
 just tuwunel-tofu-restore-state
 ```
 
-The restore recipe reads the state with raw `gopass show`, without `-o`, into
-a temporary file. It validates the state JSON before it touches local targets,
-then moves the file into place atomically. If the backup gopass entry is absent
-or invalid, the recipe leaves the existing `.backup` file unchanged.
+The restore recipe reads the state with raw `gopass show`, validates the state
+JSON, initializes the R2 backend, and pushes the state back with
+`tofu state push -force` (disaster recovery). Never run it concurrently with
+other OpenTofu operations.
 
 `terraform/oracle` uses the same pattern under
 `dev/oci/oracle-cloud-nixos/terraform-state`.

@@ -18,9 +18,11 @@ See [Oracle Always Free FAQ](https://www.oracle.com/cloud/free/faq/) and your te
 
 ## Before disaster: backups and IP stability
 
-### Terraform state (gopass)
+### Terraform state (Cloudflare R2 + gopass)
 
-State lives in `terraform/oracle/terraform.tfstate` and is **not** in git. Back up after every successful apply:
+State lives in Cloudflare R2 bucket `home-manager-tfstate`, key
+`oracle/terraform.tfstate`, managed by the S3 backend in
+`terraform/oracle/versions.tf`. Back up after every successful apply:
 
 ```bash
 just oracle-tofu-backup-state
@@ -30,14 +32,14 @@ Stores:
 
 | gopass path | Content |
 |-------------|---------|
-| `dev/oci/oracle-cloud-nixos/terraform-state` | Current `terraform.tfstate` |
-| `dev/oci/oracle-cloud-nixos/terraform-state.backup` | Local `.backup` file when present |
+| `dev/oci/oracle-cloud-nixos/terraform-state` | Current remote state from `tofu state pull` |
+| `dev/oci/oracle-cloud-nixos/terraform-state.backup` | Previous gopass state before rotation |
 
-Restore before replanning:
+Restore into R2 before replanning (the recipe validates the backup and pushes
+it to the R2 backend):
 
 ```bash
 just oracle-tofu-restore-state
-just oracle-tofu-init
 just oracle-tofu-plan
 ```
 
@@ -61,10 +63,9 @@ Migration (existing instance with ephemeral IP): [terraform/oracle/README.md](..
 
 ```bash
 just oracle-tofu-restore-state
-just oracle-tofu-init
 ```
 
-If state is lost entirely, you must import or recreate resources manually — prefer gopass backup.
+If state is lost entirely, you must import or recreate resources manually — prefer the gopass backup.
 
 ### 2. Build image (if qcow2 missing locally)
 

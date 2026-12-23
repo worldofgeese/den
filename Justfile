@@ -10,6 +10,7 @@ kernel := "linux-omarchy"
 # `just kernel-build` and the `guix system reconfigure` that adopts it.
 kernel-gc-root := "/var/guix/gcroots/" + kernel + "-kernel"
 repo-dir := justfile_directory()
+tofu-r2 := repo-dir + "/scripts/tofu-r2.sh"
 
 # Closure `just cachix-push` uploads by default. Cache entries are per system,
 # so each host pushes its own: mahakala the Home Manager activation package,
@@ -809,7 +810,7 @@ check-oracle-image:
     nix eval --no-warn-dirty .#packages.aarch64-linux.oracle-image.drvPath
 
 oracle-tofu-init:
-    cd terraform/oracle && nix run nixpkgs#opentofu -- init
+    {{ tofu-r2 }} terraform/oracle init
 
 oracle-tofu-validate:
     cd terraform/oracle && nix run nixpkgs#opentofu -- validate
@@ -821,44 +822,59 @@ oracle-tofu-fmt:
     cd terraform/oracle && nix run nixpkgs#opentofu -- fmt -recursive
 
 oracle-tofu-plan:
-    cd terraform/oracle && nix run nixpkgs#opentofu -- plan
+    {{ tofu-r2 }} terraform/oracle plan
 
 oracle-tofu-apply:
-    cd terraform/oracle && nix run nixpkgs#opentofu -- apply -auto-approve
+    {{ tofu-r2 }} terraform/oracle apply -auto-approve
 
 oracle-tofu-output output:
-    cd terraform/oracle && nix run nixpkgs#opentofu -- output -raw {{ output }}
+    {{ tofu-r2 }} terraform/oracle output -raw {{ output }}
 
-# Back up local OpenTofu state to gopass (never commit state to git)
+# Back up remote OpenTofu state from Cloudflare R2 to gopass (never commit state to git)
 oracle-tofu-backup-state:
     #!/usr/bin/env bash
     set -euo pipefail
     cd /home/worldofgeese/.config/home-manager
-    state="terraform/oracle/terraform.tfstate"
-    backup="terraform/oracle/terraform.tfstate.backup"
     secret="dev/oci/oracle-cloud-nixos/terraform-state"
     backup_secret="dev/oci/oracle-cloud-nixos/terraform-state.backup"
-    if [[ ! -f "$state" ]]; then
-        echo "oracle-tofu-backup-state: missing $state" >&2
-        exit 1
-    fi
     if ! command -v gopass >/dev/null 2>&1; then
         echo "oracle-tofu-backup-state: gopass not found" >&2
         exit 1
     fi
-    gopass insert -f "$secret" < "$state"
-    if [[ -f "$backup" ]]; then
-        gopass insert -f "$backup_secret" < "$backup"
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "oracle-tofu-backup-state: jq not found" >&2
+        exit 1
     fi
-    echo "oracle-tofu-backup-state: stored $secret"
+    tmp="$(mktemp)"
+    prev="$(mktemp)"
+    cleanup() {
+        rm -f "$tmp" "$prev"
+    }
+    trap cleanup EXIT
+    validate_state() {
+        jq -e '(.version|type=="number") and (.serial|type=="number") and (.lineage|type=="string") and (.resources|type=="array")' "$1" >/dev/null 2>&1
+    }
+    if ! ./scripts/tofu-r2.sh terraform/oracle state pull > "$tmp"; then
+        echo "oracle-tofu-backup-state: failed to read remote state from R2" >&2
+        exit 1
+    fi
+    if [[ ! -s "$tmp" ]] || ! validate_state "$tmp"; then
+        echo "oracle-tofu-backup-state: invalid remote state from R2" >&2
+        exit 1
+    fi
+    if gopass show "$secret" > "$prev" 2>/dev/null && [[ -s "$prev" ]] && validate_state "$prev"; then
+        gopass insert -f "$backup_secret" < "$prev"
+    else
+        rm -f "$prev"
+    fi
+    gopass insert -f "$secret" < "$tmp"
+    echo "oracle-tofu-backup-state: stored $secret (remote R2 state)"
 
-# Restore OpenTofu state from gopass (overwrites local terraform.tfstate)
+# Restore remote OpenTofu state from gopass into Cloudflare R2 (disaster recovery)
 oracle-tofu-restore-state:
     #!/usr/bin/env bash
     set -euo pipefail
     cd /home/worldofgeese/.config/home-manager
-    state="terraform/oracle/terraform.tfstate"
-    backup="terraform/oracle/terraform.tfstate.backup"
     secret="dev/oci/oracle-cloud-nixos/terraform-state"
     backup_secret="dev/oci/oracle-cloud-nixos/terraform-state.backup"
     if ! command -v gopass >/dev/null 2>&1; then
@@ -869,8 +885,8 @@ oracle-tofu-restore-state:
         echo "oracle-tofu-restore-state: jq not found" >&2
         exit 1
     fi
-    tmp="$(mktemp "$(dirname "$state")/.terraform.tfstate.restore.XXXXXX")"
-    backup_tmp="${tmp}.backup"
+    tmp="$(mktemp)"
+    backup_tmp="$(mktemp)"
     cleanup() {
         rm -f "$tmp" "$backup_tmp"
     }
@@ -887,16 +903,16 @@ oracle-tofu-restore-state:
         exit 1
     fi
     if gopass show "$backup_secret" > "$backup_tmp" 2>/dev/null && [[ -s "$backup_tmp" ]] && validate_state "$backup_tmp"; then
-        mv -f "$backup_tmp" "$backup"
+        echo "oracle-tofu-restore-state: backup remains available at $backup_secret" >&2
     else
-        rm -f "$backup_tmp"
-        echo "oracle-tofu-restore-state: no valid backup in $backup_secret; leaving $backup unchanged" >&2
+        echo "oracle-tofu-restore-state: no valid backup in $backup_secret" >&2
     fi
-    mv -f "$tmp" "$state"
-    echo "oracle-tofu-restore-state: restored $secret -> $state"
+    ./scripts/tofu-r2.sh terraform/oracle init -input=false
+    ./scripts/tofu-r2.sh terraform/oracle state push -force "$tmp"
+    echo "oracle-tofu-restore-state: restored $secret -> R2 backend"
 
 tuwunel-tofu-init:
-    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- init
+    {{ tofu-r2 }} terraform/fly-tuwunel init
 
 tuwunel-tofu-validate:
     cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- validate
@@ -908,7 +924,7 @@ tuwunel-tofu-fmt:
     cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- fmt -recursive
 
 tuwunel-tofu-plan:
-    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- plan
+    {{ tofu-r2 }} terraform/fly-tuwunel plan
 
 # Apply only the five fly_secret resources (staged secrets, no machine update).
 # This recipe prompts for approval and never runs a full apply.
@@ -928,7 +944,7 @@ tuwunel-tofu-apply-secrets:
         echo "tuwunel-tofu-apply-secrets: TF_VAR_tuwunel_registration_token is not set" >&2
         exit 1
     fi
-    nix run nixpkgs#opentofu -- apply \
+    "{{ tofu-r2 }}" terraform/fly-tuwunel apply \
         -target=fly_secret.registration_token \
         -target=fly_secret.registration_enable \
         -target=fly_secret.registration_grant_admin_to_first_user \
@@ -970,38 +986,53 @@ tuwunel-secrets-activate:
     "$fly" secrets deploy -a swans-matrix
 
 tuwunel-tofu-output output:
-    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- output -raw "{{ output }}"
+    {{ tofu-r2 }} terraform/fly-tuwunel output -raw "{{ output }}"
 
-# Back up local OpenTofu state to gopass (never commit state to git)
+# Back up remote OpenTofu state from Cloudflare R2 to gopass (never commit state to git)
 tuwunel-tofu-backup-state:
     #!/usr/bin/env bash
     set -euo pipefail
     cd /home/worldofgeese/.config/home-manager
-    state="terraform/fly-tuwunel/terraform.tfstate"
-    backup="terraform/fly-tuwunel/terraform.tfstate.backup"
     secret="dev/fly/tuwunel/terraform-state"
     backup_secret="dev/fly/tuwunel/terraform-state.backup"
-    if [[ ! -f "$state" ]]; then
-        echo "tuwunel-tofu-backup-state: missing $state" >&2
-        exit 1
-    fi
     if ! command -v gopass >/dev/null 2>&1; then
         echo "tuwunel-tofu-backup-state: gopass not found" >&2
         exit 1
     fi
-    gopass insert -f "$secret" < "$state"
-    if [[ -f "$backup" ]]; then
-        gopass insert -f "$backup_secret" < "$backup"
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "tuwunel-tofu-backup-state: jq not found" >&2
+        exit 1
     fi
-    echo "tuwunel-tofu-backup-state: stored $secret"
+    tmp="$(mktemp)"
+    prev="$(mktemp)"
+    cleanup() {
+        rm -f "$tmp" "$prev"
+    }
+    trap cleanup EXIT
+    validate_state() {
+        jq -e '(.version|type=="number") and (.serial|type=="number") and (.lineage|type=="string") and (.resources|type=="array")' "$1" >/dev/null 2>&1
+    }
+    if ! ./scripts/tofu-r2.sh terraform/fly-tuwunel state pull > "$tmp"; then
+        echo "tuwunel-tofu-backup-state: failed to read remote state from R2" >&2
+        exit 1
+    fi
+    if [[ ! -s "$tmp" ]] || ! validate_state "$tmp"; then
+        echo "tuwunel-tofu-backup-state: invalid remote state from R2" >&2
+        exit 1
+    fi
+    if gopass show "$secret" > "$prev" 2>/dev/null && [[ -s "$prev" ]] && validate_state "$prev"; then
+        gopass insert -f "$backup_secret" < "$prev"
+    else
+        rm -f "$prev"
+    fi
+    gopass insert -f "$secret" < "$tmp"
+    echo "tuwunel-tofu-backup-state: stored $secret (remote R2 state)"
 
-# Restore OpenTofu state from gopass (overwrites local terraform.tfstate)
+# Restore remote OpenTofu state from gopass into Cloudflare R2 (disaster recovery)
 tuwunel-tofu-restore-state:
     #!/usr/bin/env bash
     set -euo pipefail
     cd /home/worldofgeese/.config/home-manager
-    state="terraform/fly-tuwunel/terraform.tfstate"
-    backup="terraform/fly-tuwunel/terraform.tfstate.backup"
     secret="dev/fly/tuwunel/terraform-state"
     backup_secret="dev/fly/tuwunel/terraform-state.backup"
     if ! command -v gopass >/dev/null 2>&1; then
@@ -1012,8 +1043,8 @@ tuwunel-tofu-restore-state:
         echo "tuwunel-tofu-restore-state: jq not found" >&2
         exit 1
     fi
-    tmp="$(mktemp "$(dirname "$state")/.terraform.tfstate.restore.XXXXXX")"
-    backup_tmp="${tmp}.backup"
+    tmp="$(mktemp)"
+    backup_tmp="$(mktemp)"
     cleanup() {
         rm -f "$tmp" "$backup_tmp"
     }
@@ -1030,10 +1061,10 @@ tuwunel-tofu-restore-state:
         exit 1
     fi
     if gopass show "$backup_secret" > "$backup_tmp" 2>/dev/null && [[ -s "$backup_tmp" ]] && validate_state "$backup_tmp"; then
-        mv -f "$backup_tmp" "$backup"
+        echo "tuwunel-tofu-restore-state: backup remains available at $backup_secret" >&2
     else
-        rm -f "$backup_tmp"
-        echo "tuwunel-tofu-restore-state: no valid backup in $backup_secret; leaving $backup unchanged" >&2
+        echo "tuwunel-tofu-restore-state: no valid backup in $backup_secret" >&2
     fi
-    mv -f "$tmp" "$state"
-    echo "tuwunel-tofu-restore-state: restored $secret -> $state"
+    ./scripts/tofu-r2.sh terraform/fly-tuwunel init -input=false
+    ./scripts/tofu-r2.sh terraform/fly-tuwunel state push -force "$tmp"
+    echo "tuwunel-tofu-restore-state: restored $secret -> R2 backend"

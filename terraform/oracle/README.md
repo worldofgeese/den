@@ -97,13 +97,19 @@ Assigning a reserved IP to a private IP that already has an ephemeral public IP 
 
 ## Terraform state backup
 
-State is local (`terraform.tfstate`) and gitignored. Back up to gopass after apply:
+State is remote in Cloudflare R2 bucket `home-manager-tfstate`, key
+`oracle/terraform.tfstate`, using the S3 backend with `use_lockfile = true` in
+`versions.tf`. Local `terraform.tfstate` files are gitignored legacy copies.
+Back up the remote state to gopass after apply:
 
 ```bash
 just oracle-tofu-backup-state
 ```
 
-Restore: `just oracle-tofu-restore-state`. Paths: `dev/oci/oracle-cloud-nixos/terraform-state` (+ `.backup`). Details: [docs/oracle/how-to-rebuild-after-reclaim.md](../../docs/oracle/how-to-rebuild-after-reclaim.md).
+Restore: `just oracle-tofu-restore-state` pushes validated gopass state back
+into R2. Paths: `dev/oci/oracle-cloud-nixos/terraform-state` (+ `.backup`). R2
+credentials live at `tokens/cloudflare/r2-tfstate/{access-key-id,secret-access-key}`
+and are loaded by `scripts/tofu-r2.sh`. Details: [docs/oracle/how-to-rebuild-after-reclaim.md](../../docs/oracle/how-to-rebuild-after-reclaim.md).
 
 ## A2 bootstrap when A1 is out of capacity
 

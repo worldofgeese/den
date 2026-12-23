@@ -246,7 +246,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `5548924a3b260d90b6edc793bbc2282149b2ce5eaddb4788b670fe1a9dc4f933`
+- Repository signal fingerprint: `83799db04f4bae7086ea2a783604477376352972fd4fe8e3d030eed7c00de45a`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

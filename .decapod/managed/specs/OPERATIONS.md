@@ -62,6 +62,27 @@ another switch is running`; `pgrep -fl 'darwin-rebuild switch'` shows the
 holder. The lock wraps `sh -c`, so `sudo` stays the direct command and the
 sudoers rule `darwin-rebuild switch *` still matches.
 
+### Dependency updates
+
+`.github/dependabot.yml` keeps the dependency surfaces that Dependabot
+understands current on a weekly schedule. It covers GitHub Actions workflow
+pins at `/` (`github-actions`, grouped minor and patch updates), the Dagger CI
+Go module at `/.dagger/modules/ci` (`gomod`, grouped `dagger-ci-go`), and
+OpenTofu providers at `/terraform/fly-tuwunel` and `/terraform/oracle`
+(`opentofu`, grouped `fly-tuwunel-providers` and `oracle-providers`).
+
+Nix flake inputs are deliberately not in Dependabot: `flake.nix` release-tag
+pins, `flake.lock`, the Decapod release and config/spec lockstep, and the
+"Flake Input Updates" record below are handled by
+`.github/workflows/bump.yml` and `scripts/bump-flake-inputs.sh`. A second Nix
+updater would race those lockstep changes.
+
+Dependabot PRs come from `app/dependabot`, which is in the `dagger.toml`
+`authors` list, so the Dagger review and automerge path applies once required
+checks and review pass. `terraform/` is in `riskyPaths`, so OpenTofu PRs need
+a human merge; the GitHub Actions and Go module PRs stay eligible for
+automerge.
+
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in
 the main checkout. Decapod moves forward with no hold: the nightly bump moves
@@ -2421,7 +2442,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `5548924a3b260d90b6edc793bbc2282149b2ce5eaddb4788b670fe1a9dc4f933`
+- Repository signal fingerprint: `83799db04f4bae7086ea2a783604477376352972fd4fe8e3d030eed7c00de45a`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

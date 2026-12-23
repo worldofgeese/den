@@ -537,6 +537,11 @@ were reverted, and the module is again the one of 040a18b.
   `authors` (a bot is `app/<login>`), `reviewer` (the login whose review of
   the head counts) and `riskyPaths` (path prefixes that a person merges).
   Each one is optional, and an empty value refuses.
+- **Dependabot.** `.github/dependabot.yml` groups weekly updates for GitHub
+  Actions, the Dagger CI Go module and the OpenTofu providers. Nix flake
+  inputs stay with the nightly bump above. Dependabot's `app/dependabot`
+  author is accepted by `authors`; `terraform/` in `riskyPaths` requires a
+  human merge for its OpenTofu PRs.
 - **Incomplete data refuses.** When GitHub has more changed files, check
   contexts or label events than one query reads, the rules refuse.
 - **Branch protection.** The live rule `protected` reads GitHub's
@@ -639,7 +644,7 @@ ownership that is easy to break:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `5548924a3b260d90b6edc793bbc2282149b2ce5eaddb4788b670fe1a9dc4f933`
+- Repository signal fingerprint: `83799db04f4bae7086ea2a783604477376352972fd4fe8e3d030eed7c00de45a`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

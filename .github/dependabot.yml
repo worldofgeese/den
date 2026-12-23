@@ -1,0 +1,49 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "gomod"
+    directory: "/.dagger/modules/ci"
+    schedule:
+      interval: "weekly"
+    groups:
+      dagger-ci-go:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "opentofu"
+    directory: "/terraform/fly-tuwunel"
+    schedule:
+      interval: "weekly"
+    groups:
+      fly-tuwunel-providers:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "opentofu"
+    directory: "/terraform/oracle"
+    schedule:
+      interval: "weekly"
+    groups:
+      oracle-providers:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"

@@ -279,8 +279,9 @@ publish a container image for every release (DecapodLabs/decapod#2675).
 | `install-hooks` | none | It installs the git hooks of a host checkout |
 
 The Go SDK adds `go-sdk:generate/stale`: the generated bindings in
-`.dagger/modules/ci` are current. After a change to `main.go`, run
-`dagger generate -y`.
+`.dagger/modules/ci` are current. The source map line numbers in
+`.dagger/modules/ci/dagger.gen.go` match `.dagger/modules/ci/main.go`.
+After a change to `main.go`, run `dagger generate -y`.
 
 Two limits apply:
 - `ci:nix-eval` skips a check when the engine can neither build nor download
@@ -461,7 +462,7 @@ its `-wal` and `-shm` files. The command must name the `.swamp/` rule in
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `1c38c0707b886ef82821699f066256c9a0aa0c9be983c13c6b1233b6f3bf2005`
+- Repository signal fingerprint: `30c0593797f5ec3666cd17355b95a421180dd6894fadc2322998d4626a046ad8`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

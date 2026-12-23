@@ -82,6 +82,7 @@ Dependabot PRs come from `app/dependabot`, which is in the `dagger.toml`
 checks and review pass. `terraform/` is in `riskyPaths`, so OpenTofu PRs need
 a human merge; the GitHub Actions and Go module PRs stay eligible for
 automerge.
+- Dependabot repair on 2026-12-23: pull request #260 (branch `dependabot/go_modules/dot-dagger/modules/ci/dagger-ci-go-47589ca341`, dependency head `49fcd2e50e1e2001a6830f40d27d3d546d55c274`) changed `.dagger/modules/ci/go.mod`, `.dagger/modules/ci/go.sum`. The pull request title is "chore(deps): bump the dagger-ci-go group in /.dagger/modules/ci with 4 updates".
 
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in

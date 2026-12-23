@@ -2039,6 +2039,22 @@ failed 3/3 with `ETIMEDOUT`. With the flag, it returned 200. Processes that
 started before the deploy keep their old environment until they restart.
 Upstream: https://github.com/ranxianglei/billion-context/issues/8065.
 
+### Tuwunel auto-update on Fly.io
+
+`.github/workflows/tuwunel-update.yml` runs `scripts/tuwunel-auto-update.sh`
+on the hourly schedule (`37 * * * *`) and on `workflow_dispatch`. The
+workflow checks out `main` and installs flyctl 0.5.40 with the official
+`superfly/flyctl-actions/setup-flyctl@bbcd1a56a152a17ba6a0f72011ea586b7364cbaa`
+action. That action installs only `flyctl`, not the `fly` alias, so the step
+sets `FLY_BIN=flyctl`. The step gets `FLY_API_TOKEN` from the
+`tuwunel-updater` environment. The script compares the linux/amd64 digest of
+`ghcr.io/matrix-construct/tuwunel:latest` with the `image_ref.digest` of the
+`lustrous-feather-1225` Machine in the `swans-matrix` app. It runs
+`flyctl machine update` only when the digest changed, then checks the new
+digest and every Machine health check. The script accepts `TUWUNEL_APP`,
+`TUWUNEL_MACHINE_NAME`, `TUWUNEL_IMAGE` and `FLY_BIN` overrides for those
+defaults.
+
 ## Service Level Objectives
 | SLI | SLO Target | Measurement Window | Owner |
 |---|---|---|---|
@@ -2405,7 +2421,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `0e50fb2a9e3ba9016585682e2b576fd52ff8de38c5a290dc5b4e06a9f164841f`
+- Repository signal fingerprint: `1c38c0707b886ef82821699f066256c9a0aa0c9be983c13c6b1233b6f3bf2005`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -31,9 +31,11 @@ const nixConfig = "experimental-features = nix-command flakes\n" +
 // The tools that each Nix check gets from the nixpkgs input of flake.lock.
 var nixTools = []string{"nixpkgs#bash", "nixpkgs#just", "nixpkgs#jq"}
 
-// The Decapod image is the one that .decapod/managed/Dockerfile.decapod pins,
-// so that the release stays in one file.
-var decapodImageArg = regexp.MustCompile(`(?m)^ARG DECAPOD_IMAGE=(\S+)\s*$`)
+// The Decapod release is the one that .decapod/managed/Dockerfile.decapod
+// pins, so that the release stays in one file. Upstream publishes no container
+// image for every release, so the check installs the matching GitHub Release
+// binary instead.
+var decapodVersionArg = regexp.MustCompile(`(?m)^ARG DECAPOD_VERSION=(\S+)\s*$`)
 
 // No check calls the Dagger engine from its container.
 var noNest = dagger.ContainerWithExecOpts{DisableDaggerInDagger: true}
@@ -112,23 +114,29 @@ func (m *Ci) inNix(ctx context.Context, args ...string) error {
 	return err
 }
 
-// decapod is the Decapod image with jq, which the image does not have, and
-// a copy of the repository in /work. The engine can store identical files as
-// hard links of one file, and Decapod refuses to write a state file that has
-// more than one link (STORAGE_UNSAFE_PERMISSIONS). cp -R does not keep links.
+// decapod is a Debian container with the Decapod release that
+// .decapod/managed/Dockerfile.decapod pins, its runtime dependencies, and a
+// copy of the repository in /work. The release binary comes from GitHub
+// Releases through the checksum-verifying installer script. The engine can
+// store identical files as hard links of one file, and Decapod refuses to
+// write a state file that has more than one link
+// (STORAGE_UNSAFE_PERMISSIONS). cp -R does not keep links.
 func (m *Ci) decapod(ctx context.Context) (*dagger.Container, error) {
 	dockerfile, err := m.Source.File(".decapod/managed/Dockerfile.decapod").Contents(ctx)
 	if err != nil {
 		return nil, err
 	}
-	match := decapodImageArg.FindStringSubmatch(dockerfile)
+	match := decapodVersionArg.FindStringSubmatch(dockerfile)
 	if match == nil {
-		return nil, fmt.Errorf(".decapod/managed/Dockerfile.decapod has no ARG DECAPOD_IMAGE line")
+		return nil, fmt.Errorf(".decapod/managed/Dockerfile.decapod has no ARG DECAPOD_VERSION line")
 	}
-	return dag.Container().From(match[1]).
-		WithExec([]string{"sh", "-c", "apt-get update -qq && " +
-			"apt-get install -y -qq --no-install-recommends jq >/dev/null"}, noNest).
+	return dag.Container().From("debian:bookworm-slim").
+		WithExec([]string{"sh", "-c",
+			"apt-get update -qq && " +
+				"DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends " +
+				"bash ca-certificates coreutils curl git jq libgcc-s1 libsqlite3-0 openssh-client xz-utils >/dev/null"}, noNest).
 		WithDirectory("/src", m.Source).
+		WithExec([]string{"bash", "/src/scripts/install-decapod-release.sh", match[1], "/usr/local/bin"}, noNest).
 		WithExec([]string{"cp", "-R", "/src/.", "/work"}, noNest).
 		WithWorkdir("/work"), nil
 }

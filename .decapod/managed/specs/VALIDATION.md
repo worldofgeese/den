@@ -254,17 +254,24 @@ pi-messenger.
 `dagger check` runs the checks of the Go module `.dagger/modules/ci`, on
 Dagger 1.0.0-beta.27. Each check runs a recipe or a script of this repository
 in a pinned container, so a host and an engine run the same commands. The
-module code names an image by its tag, and `dagger.lock` pins its digest. The
 Nix checks get their tools from `flake.lock` (`--inputs-from .`), so they run
-the same alejandra and ShellCheck releases as a host.
+the same alejandra and ShellCheck releases as a host. The Nix checks use the
+`ghcr.io/nixos/nix:2.35.4` image by tag, and `dagger.lock` pins its digest.
+The Decapod checks start from `debian:bookworm-slim`, install the release
+runtime dependencies, and run `scripts/install-decapod-release.sh` with the
+`ARG DECAPOD_VERSION` value from `.decapod/managed/Dockerfile.decapod`. The
+script downloads the matching GitHub Release asset, verifies its checksum,
+and installs the exact `decapod` binary in `/usr/local/bin`. The Decapod
+checks do not use the `ARG DECAPOD_IMAGE` GHCR tag, because upstream does not
+publish a container image for every release (DecapodLabs/decapod#2675).
 
 | `just check` step | Dagger check | Container |
 |---|---|---|
 | `scripts/check-drvpaths.sh` | `ci:nix-eval` | `ghcr.io/nixos/nix:2.35.4`. The Nix store and the fetcher cache are cache volumes |
 | `just check-fmt` | `ci:fmt` | The same Nix container |
 | `just check-shellcheck` | `ci:shellcheck` | The same Nix container |
-| `just check-decapod-overrides` | `ci:decapod-overrides` | The image that `.decapod/managed/Dockerfile.decapod` pins, with `jq` |
-| none: the workflow `decapod-validate.yml` | `ci:decapod-validate` (`scripts/decapod-validate-ci.sh`) | The same Decapod image |
+| `just check-decapod-overrides` | `ci:decapod-overrides` | `debian:bookworm-slim` with the release runtime dependencies and the GitHub Release `decapod` binary that `ARG DECAPOD_VERSION` names |
+| none: the workflow `decapod-validate.yml` | `ci:decapod-validate` (`scripts/decapod-validate-ci.sh`) | The same Debian container and release binary |
 | none: the merge rules of plan P0 | `ci:automerge-rules` | The module's own Go: fixed pull requests for each rule and for the replay. No network and no token |
 | none: the shepherd of plan P3 | `ci:shepherd-rules` | The module's own Go: fixed pull requests for each step of the shepherd. No network and no token |
 | `check-doom-darwin` | none | It builds the Darwin Doom wrapper. A Linux engine cannot build for Darwin |
@@ -454,7 +461,7 @@ its `-wal` and `-shm` files. The command must name the `.swamp/` rule in
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `0e50fb2a9e3ba9016585682e2b576fd52ff8de38c5a290dc5b4e06a9f164841f`
+- Repository signal fingerprint: `1c38c0707b886ef82821699f066256c9a0aa0c9be983c13c6b1233b6f3bf2005`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

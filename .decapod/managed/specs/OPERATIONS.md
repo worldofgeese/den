@@ -109,6 +109,7 @@ environment as the pull request workflow. The repair commit changes only
 `.decapod/managed`, keeps the dependency commits, and pushes fast-forward to
 the PR branch. The push starts the PR checks again. The script never
 force-pushes and never bypasses validation.
+- Dependabot repair on 2026-12-23: pull request #259 (branch `dependabot/github_actions/cachix/install-nix-action-32.1.1`, dependency head `ca3ba6af65c3b6030cffbc49a593b92ccdc6876f`) changed `.github/workflows/bump.yml`, `.github/workflows/eval-targets.yml`. The pull request title is "chore(deps): bump cachix/install-nix-action from 31.11.3 to 32.1.1".
 
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in
@@ -2469,7 +2470,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `bdc1cf04a57459752da854cb83f5c503279af5326e676c4190eb8f98c439c145`
+- Repository signal fingerprint: `fd3f644608136fb3595a2662527b6c3ec772cd16871d3bfefb0b5d421a2f5958`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (7 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

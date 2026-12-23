@@ -82,6 +82,7 @@ Dependabot PRs come from `app/dependabot`, which is in the `dagger.toml`
 checks and review pass. `terraform/` is in `riskyPaths`, so OpenTofu PRs need
 a human merge; the GitHub Actions and Go module PRs stay eligible for
 automerge.
+- Dependabot repair on 2026-12-23: pull request #259 (branch `dependabot/github_actions/cachix/install-nix-action-32.1.1`, dependency head `4401ac8b4dbd9e75a24219e29b183740f05a2bcf`) changed `.github/workflows/bump.yml`, `.github/workflows/eval-targets.yml`. The pull request title is "chore(deps): bump cachix/install-nix-action from 31.11.3 to 32.1.1".
 
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in
@@ -2442,7 +2443,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `83799db04f4bae7086ea2a783604477376352972fd4fe8e3d030eed7c00de45a`
+- Repository signal fingerprint: `90904a63b5647c1e2e5a290b516d0914f0449768d96104f8c85d05a108983a2b`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

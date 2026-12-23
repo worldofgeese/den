@@ -110,6 +110,15 @@ Completion claims never prove completion: `passed`, `failed`, `partial`, `unavai
 - External task managers are allowed, but Decapod todos are still mandatory for workspace isolation.
 - Machine-owned `.decapod` state is accessed only via decapod CLI. Agents may read and edit authored semantic prose in `.decapod/managed/specs/*.md` directly from the isolated workspace; generated attestations, overlays, manifests, governance artifacts, data, sessions, workspaces, and other machine-owned state remain CLI-only.
 - Investigate conflicting or ambiguous requirements via bounded reflection (`decapod govern plan reflect`) before escalating to the human; ask only when escalation admission confirms irreducible ambiguity or missing authority. Respect the interface abstraction boundary.
+
+## OpenTofu state and gopass backups
+
+- State is local-only: there is no remote state backend and no state locking. Never commit state, state backups, plan files, or secret `terraform.tfvars`; they are gitignored.
+- Oracle stack: local state `terraform/oracle/terraform.tfstate`, backup `terraform/oracle/terraform.tfstate.backup`; encrypted gopass keys `dev/oci/oracle-cloud-nixos/terraform-state` and `dev/oci/oracle-cloud-nixos/terraform-state.backup`. Recipes: `just oracle-tofu-backup-state`, `just oracle-tofu-restore-state`.
+- Fly Tuwunel stack: local state `terraform/fly-tuwunel/terraform.tfstate`, backup `terraform/fly-tuwunel/terraform.tfstate.backup`; encrypted gopass keys `dev/fly/tuwunel/terraform-state` and `dev/fly/tuwunel/terraform-state.backup`. Recipes: `just tuwunel-tofu-backup-state`, `just tuwunel-tofu-restore-state`.
+- Run the matching `*-backup-state` recipe after any state-changing apply or import; gopass is the durable backup. Avoid concurrent OpenTofu runs because local state has no locking. Restore only from a validated backup, and never print state or secret contents.
+- Detailed runbooks: `terraform/oracle/README.md` and `terraform/fly-tuwunel/README.md`.
+
 <!-- decapod-validator-anchors
 Strict Dependency: You are strictly bound to the Decapod control plane
 Strict Dependency: You are strictly bound to the Decapod governance kernel

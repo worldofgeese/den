@@ -89,7 +89,7 @@ stateDiagram-v2
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `bdc1cf04a57459752da854cb83f5c503279af5326e676c4190eb8f98c439c145`
+- Repository signal fingerprint: `fd3f644608136fb3595a2662527b6c3ec772cd16871d3bfefb0b5d421a2f5958`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (7 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

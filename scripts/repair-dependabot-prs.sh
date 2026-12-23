@@ -5,8 +5,9 @@
 #
 # The workflow .github/workflows/dependabot-spec-repair.yml runs this script
 # from main with DEN_SHEPHERD_TOKEN. The script runs no code from a pull
-# request branch. It edits only .decapod/managed, pushes one repair commit on
-# top of the dependency commits, and never force-pushes.
+# request branch. It edits only .decapod/managed, merges main when the branch
+# is behind, pushes a fast-forward repair on top of the dependency commits,
+# and never force-pushes.
 #
 # It needs GITHUB_REPOSITORY and GH_TOKEN (contents and pull request write).
 set -euo pipefail
@@ -34,6 +35,10 @@ is_allowed_file() {
   [[ "$file" == ".dagger/modules/ci/go.sum" ]] && return 0
   [[ "$file" =~ ^terraform/[^/]+/\.terraform\.lock\.hcl$ ]] && return 0
   [[ "$file" =~ ^terraform/[^/]+/[^/]+\.tf$ ]] && return 0
+  [[ "$file" =~ ^\.decapod/managed/specs/[^/]+\.md$ ]] && return 0
+  [[ "$file" == ".decapod/managed/.manifest.json" ]] && return 0
+  [[ "$file" == ".decapod/managed/specs/.manifest.json" ]] && return 0
+  [[ "$file" == ".decapod/managed/Dockerfile.decapod" ]] && return 0
   return 1
 }
 
@@ -147,6 +152,39 @@ validate() {
   )
 }
 
+sync_with_base() {
+  local work="$1" base_ref="$2" file
+  local -a conflicts=()
+  if git -C "$work" merge-base --is-ancestor "$base_ref" HEAD; then
+    return 0
+  fi
+  if git -C "$work" merge --no-ff --no-edit "$base_ref" >/dev/null 2>&1; then
+    return 0
+  fi
+  mapfile -d '' conflicts < <(
+    git -C "$work" diff --name-only --diff-filter=U -z
+  )
+  if (( ${#conflicts[@]} == 0 )); then
+    return 1
+  fi
+  for file in "${conflicts[@]}"; do
+    if [[ "$file" != .decapod/managed/* ]]; then
+      git -C "$work" merge --abort >/dev/null 2>&1 || true
+      return 1
+    fi
+  done
+  for file in "${conflicts[@]}"; do
+    git -C "$work" checkout --theirs -- "$file"
+    git -C "$work" add -- "$file"
+  done
+  if [[ -n "$(git -C "$work" diff --name-only --diff-filter=U)" ]]; then
+    git -C "$work" merge --abort >/dev/null 2>&1 || true
+    return 1
+  fi
+  git -C "$work" commit -q --no-edit
+  return 0
+}
+
 failed=0
 total="$(jq 'length' "$pr_list")"
 for ((i = 0; i < total; i++)); do
@@ -225,20 +263,43 @@ for ((i = 0; i < total; i++)); do
     continue
   fi
 
-  if has_material_spec_change "$work" "$merge_base" HEAD; then
+  base_ref="refs/remotes/origin/$base_branch"
+  base_sha="$(git -C "$work" rev-parse "$base_ref")"
+  prior_head="$head"
+  if ! sync_with_base "$work" "$base_ref"; then
+    echo "repair: skip PR #$number: cannot merge $base_branch cleanly" >&2
+    failed=1
+    continue
+  fi
+  if has_material_spec_change "$work" "$base_sha" HEAD; then
     echo "repair: skip PR #$number: branch already has an authored spec change"
+    continue
+  fi
+
+  changed=()
+  while IFS= read -r -d '' file; do
+    changed+=("$file")
+  done < <(git -C "$work" diff --name-only -z "$base_sha" HEAD)
+  dependency_files=()
+  for file in "${changed[@]}"; do
+    if [[ "$file" != .decapod/managed/* ]]; then
+      dependency_files+=("$file")
+    fi
+  done
+  if (( ${#dependency_files[@]} == 0 )); then
+    echo "repair: skip PR #$number: no dependency changes after sync"
     continue
   fi
 
   today="$(date -u +%Y-%m-%d)"
   add_repair_record "$work/.decapod/managed/specs/OPERATIONS.md" \
-    "$number" "$branch" "$head" "$title" "$today" "${changed[@]}"
+    "$number" "$branch" "$prior_head" "$title" "$today" "${dependency_files[@]}"
   git -C "$work" add -- .decapod/managed/specs/OPERATIONS.md
   git -C "$work" commit -q \
     -m "chore(ci): repair Decapod specs for Dependabot PR #$number" \
     -m "Record the dependency change in OPERATIONS.md and refresh the specs so Decapod Validate and Dagger pass. The dependency commits stay unchanged."
 
-  if ! validate "$work" "$merge_base"; then
+  if ! validate "$work" "$base_sha"; then
     echo "repair: PR #$number: decapod validate failed" >&2
     failed=1
     continue
@@ -253,7 +314,7 @@ for ((i = 0; i < total; i++)); do
   if ! no_drift "$work"; then
     git -C "$work" add -A -- .decapod/managed
     git -C "$work" commit -q --amend --no-edit
-    if ! validate "$work" "$merge_base"; then
+    if ! validate "$work" "$base_sha"; then
       echo "repair: PR #$number: decapod validate failed after refresh commit" >&2
       failed=1
       continue

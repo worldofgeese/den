@@ -82,6 +82,7 @@ Dependabot PRs come from `app/dependabot`, which is in the `dagger.toml`
 checks and review pass. `terraform/` is in `riskyPaths`, so OpenTofu PRs need
 a human merge; the GitHub Actions and Go module PRs stay eligible for
 automerge.
+- Dependabot repair on 2026-12-23: pull request #258 (branch `dependabot/opentofu/terraform/oracle/oracle/oci-10.0.0`, dependency head `b576f849db7fce42f1f7e7d10624ee11e9882ab8`) changed `terraform/oracle/.terraform.lock.hcl`, `terraform/oracle/versions.tf`. The pull request title is "chore(deps): bump oracle/oci from 6.37.0 to 10.0.0 in /terraform/oracle".
 
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in

@@ -99,14 +99,16 @@ branch with a merge commit. A conflict that is entirely inside
 `.decapod/managed` resolves to the `main` side, because the script adds the
 repair prose again. A conflict outside `.decapod/managed` stops the repair.
 The script skips a branch that already has an authored spec change against
-`main`. For a branch that needs a repair, the script adds a dated record of
-the PR, branch, branch head and changed dependency files to the Dependency
-updates section of `.decapod/managed/specs/OPERATIONS.md`, refreshes the specs
-with the locked Decapod, and validates with the same environment as the pull
-request workflow. The repair commit changes only `.decapod/managed`, keeps
-the dependency commits, and pushes fast-forward to the PR branch. The push
-starts the PR checks again. The script never force-pushes and never bypasses
-validation.
+`main` and already contains `main`. If `main` has moved past the branch, the
+script validates and pushes the merged branch even when the authored spec
+change is already present. For a branch that needs a repair, the script adds a
+dated record of the PR, branch, branch head and changed dependency files to
+the Dependency updates section of `.decapod/managed/specs/OPERATIONS.md`,
+refreshes the specs with the locked Decapod, and validates with the same
+environment as the pull request workflow. The repair commit changes only
+`.decapod/managed`, keeps the dependency commits, and pushes fast-forward to
+the PR branch. The push starts the PR checks again. The script never
+force-pushes and never bypasses validation.
 
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in

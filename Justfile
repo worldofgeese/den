@@ -865,10 +865,34 @@ oracle-tofu-restore-state:
         echo "oracle-tofu-restore-state: gopass not found" >&2
         exit 1
     fi
-    gopass show -o "$secret" > "$state"
-    if gopass show -o "$backup_secret" > /dev/null 2>&1; then
-        gopass show -o "$backup_secret" > "$backup"
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "oracle-tofu-restore-state: jq not found" >&2
+        exit 1
     fi
+    tmp="$(mktemp "$(dirname "$state")/.terraform.tfstate.restore.XXXXXX")"
+    backup_tmp="${tmp}.backup"
+    cleanup() {
+        rm -f "$tmp" "$backup_tmp"
+    }
+    trap cleanup EXIT
+    validate_state() {
+        jq -e '(.version|type=="number") and (.serial|type=="number") and (.lineage|type=="string") and (.resources|type=="array")' "$1" >/dev/null 2>&1
+    }
+    if ! gopass show "$secret" > "$tmp"; then
+        echo "oracle-tofu-restore-state: gopass show failed for $secret" >&2
+        exit 1
+    fi
+    if [[ ! -s "$tmp" ]] || ! validate_state "$tmp"; then
+        echo "oracle-tofu-restore-state: invalid state from $secret" >&2
+        exit 1
+    fi
+    if gopass show "$backup_secret" > "$backup_tmp" 2>/dev/null && [[ -s "$backup_tmp" ]] && validate_state "$backup_tmp"; then
+        mv -f "$backup_tmp" "$backup"
+    else
+        rm -f "$backup_tmp"
+        echo "oracle-tofu-restore-state: no valid backup in $backup_secret; leaving $backup unchanged" >&2
+    fi
+    mv -f "$tmp" "$state"
     echo "oracle-tofu-restore-state: restored $secret -> $state"
 
 tuwunel-tofu-init:
@@ -885,6 +909,65 @@ tuwunel-tofu-fmt:
 
 tuwunel-tofu-plan:
     cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- plan
+
+# Apply only the five fly_secret resources (staged secrets, no machine update).
+# This recipe prompts for approval and never runs a full apply.
+tuwunel-tofu-apply-secrets:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd /home/worldofgeese/.config/home-manager/terraform/fly-tuwunel
+    if [[ -z "${FLY_API_TOKEN:-}" ]]; then
+        echo "tuwunel-tofu-apply-secrets: FLY_API_TOKEN is not set" >&2
+        exit 1
+    fi
+    if [[ -z "${CLOUDFLARE_API_KEY:-}" || -z "${CLOUDFLARE_EMAIL:-}" ]]; then
+        echo "tuwunel-tofu-apply-secrets: CLOUDFLARE_API_KEY and CLOUDFLARE_EMAIL must be set" >&2
+        exit 1
+    fi
+    if [[ -z "${TF_VAR_tuwunel_registration_token:-}" ]]; then
+        echo "tuwunel-tofu-apply-secrets: TF_VAR_tuwunel_registration_token is not set" >&2
+        exit 1
+    fi
+    nix run nixpkgs#opentofu -- apply \
+        -target=fly_secret.registration_token \
+        -target=fly_secret.registration_enable \
+        -target=fly_secret.registration_grant_admin_to_first_user \
+        -target=fly_secret.registration_guests_enable \
+        -target=fly_secret.registration_open_registration
+
+# Activate staged Fly secrets on swans-matrix and restart its Machine via flyctl.
+# The recipe stops when no secret is staged and asks for confirmation before deploy.
+tuwunel-secrets-activate:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    fly="${HOME}/.fly/bin/fly"
+    if [[ ! -x "$fly" ]]; then
+        echo "tuwunel-secrets-activate: flyctl not found at $fly" >&2
+        exit 1
+    fi
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "tuwunel-secrets-activate: jq not found" >&2
+        exit 1
+    fi
+    if [[ -z "${FLY_API_TOKEN:-}" ]]; then
+        echo "tuwunel-secrets-activate: FLY_API_TOKEN is not set" >&2
+        exit 1
+    fi
+    status_json="$("$fly" secrets list -a swans-matrix --json)"
+    staged="$(jq -r '[.[] | select(.status != "Deployed")] | length' <<<"$status_json")"
+    if [[ "$staged" == 0 ]]; then
+        echo "tuwunel-secrets-activate: no staged secrets for swans-matrix"
+        exit 0
+    fi
+    echo "tuwunel-secrets-activate: $staged staged secret(s) for swans-matrix"
+    "$fly" secrets list -a swans-matrix
+    printf 'Activate staged secrets and restart Machines for swans-matrix? [y/N] ' >&2
+    read -r answer
+    if [[ "$answer" != "y" && "$answer" != "Y" ]]; then
+        echo "tuwunel-secrets-activate: aborted" >&2
+        exit 1
+    fi
+    "$fly" secrets deploy -a swans-matrix
 
 tuwunel-tofu-output output:
     cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- output -raw "{{ output }}"

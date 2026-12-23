@@ -94,6 +94,8 @@ just tuwunel-tofu-init
 just tuwunel-tofu-fmt-check
 just tuwunel-tofu-validate
 just tuwunel-tofu-plan
+just tuwunel-tofu-apply-secrets
+just tuwunel-secrets-activate
 just tuwunel-tofu-output matrix_url
 just tuwunel-tofu-backup-state
 just tuwunel-tofu-restore-state
@@ -111,9 +113,13 @@ tofu plan
 ```
 
 `tofu plan` must be clean (no create/update/destroy) for the current state of
-this root. There is no `just tuwunel-tofu-apply` recipe because provider 0.3.8
-can drop unmodeled live machine fields on apply. Review `tofu plan` and use the
-supported manual tooling described in **Provider gaps and safety** below. Never run `fly deploy` (or other mutating `flyctl` commands) concurrently
+this root. There is no full `just tuwunel-tofu-apply` recipe because provider
+0.3.8 can drop unmodeled live machine fields on apply. Use
+`just tuwunel-tofu-apply-secrets` only for the five `fly_secret` resources; it
+passes explicit `-target` flags for those resources and prompts for approval.
+Review `tofu plan` and use the supported manual tooling described in **Provider
+gaps and safety** below. Never run `fly deploy` (or other mutating `flyctl`
+commands) concurrently
 with OpenTofu; they mutate the same app/machine/volume behind Terraform's back.
 If `flyctl` is used for a change, stop, let it finish, then re-run `tofu plan`
 and reconcile state/config before any further OpenTofu work.
@@ -168,16 +174,46 @@ the literal boolean secrets use their literal value. Set
 export TF_VAR_tuwunel_registration_token="$(gopass show -o services/matrix/swans-quest/registration-token)"
 ```
 
-Share the token only with people granted access. To rotate the token, store
-the new value in gopass, export the new value, and review `tofu plan`. A
-`fly_secret` create or update calls `POST /v1/apps/{app}/secrets`. Fly stages
+Share the token only with people granted access.
+
+### Secret rotation and activation
+
+A `fly_secret` create or update calls `POST /v1/apps/{app}/secrets`. Fly stages
 the new value as a new app secrets version and does not restart existing
 machines. This root does not set `fly_machine.min_secrets_version`, because
 any `fly_machine` update with provider 0.3.8 can drop live fields that the
-schema does not model. To activate a staged secret on the existing machine,
-deploy the staged secrets with `flyctl` after the OpenTofu operation:
+schema does not model.
+
+Use this safe rotation path. Never print a secret value.
+
+1. Store the new token in gopass at
+   `services/matrix/swans-quest/registration-token`.
+2. Export the four credentials from the **Credentials** section.
+3. Run `just tuwunel-tofu-fmt-check`, `just tuwunel-tofu-validate`, and
+   `just tuwunel-tofu-plan`. Review the plan.
+4. Run `just tuwunel-tofu-apply-secrets`. The recipe targets only the five
+   `fly_secret.*` resources, never runs `fly_machine`, and prompts for
+   approval.
+5. Run `just tuwunel-tofu-backup-state` to store the updated state in gopass.
+6. Run `just tuwunel-secrets-activate`. The recipe checks the secret status,
+   stops when no secret is staged, asks for confirmation, then runs
+   `~/.fly/bin/fly secrets deploy -a swans-matrix`.
+7. Run `just tuwunel-tofu-plan` again. The plan must show `No changes`.
+8. Run `~/.fly/bin/fly secrets list -a swans-matrix` and confirm that every
+   secret shows `Deployed`.
+
+The installed flyctl v0.5.40 `fly secrets deploy` command applies staged secret
+changes to Fly Launch-managed machines with their current configuration and
+image, then restarts the running machines. The live machine
+`lustrous-feather-1225` is Fly Launch-managed (its metadata includes
+`fly_flyctl_deploy_update_id` and `fly_release_id`). `fly secrets list` shows
+the `Staged`, `Partial`, or `Deployed` status for each secret. The
+`tuwunel-secrets-activate` recipe uses this status as its guard.
+
+The direct command sequence after a targeted OpenTofu apply is:
 
 ```bash
+~/.fly/bin/fly secrets list -a swans-matrix
 ~/.fly/bin/fly secrets deploy -a swans-matrix
 ```
 
@@ -329,9 +365,11 @@ Provider 0.3.8 also limits `fly_secret`:
   updates.
 
 Because of these gaps, treat this root as an inventory/plan root for the
-supported fields. Apply is intentionally not wrapped in a Justfile recipe,
-because provider 0.3.8 can drop unmodeled live machine fields on apply. Review
-`tofu plan` and use the supported manual tooling.
+supported fields. A full apply is intentionally not wrapped in a Justfile
+recipe, because provider 0.3.8 can drop unmodeled live machine fields on apply.
+The only apply recipe, `just tuwunel-tofu-apply-secrets`, passes explicit
+`-target` flags for the five `fly_secret` resources and never updates
+`fly_machine`. Review `tofu plan` and use the supported manual tooling.
 Do not use `tofu apply` for changes involving `force_https`,
 `min_machines_running`, health-check `grace_period`, or the tunnel config; make
 those changes with the appropriate `flyctl`/Cloudflare tooling, then re-plan and

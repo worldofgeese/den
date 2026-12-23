@@ -271,8 +271,52 @@ for ((i = 0; i < total; i++)); do
     failed=1
     continue
   fi
+  merged=0
+  if [[ "$(git -C "$work" rev-parse HEAD)" != "$prior_head" ]]; then
+    merged=1
+  fi
   if has_material_spec_change "$work" "$base_sha" HEAD; then
-    echo "repair: skip PR #$number: branch already has an authored spec change"
+    if (( merged == 0 )); then
+      echo "repair: skip PR #$number: branch already has an authored spec change"
+      continue
+    fi
+    if ! validate "$work" "$base_sha"; then
+      echo "repair: PR #$number: decapod validate failed after merge" >&2
+      failed=1
+      continue
+    fi
+    if [[ -n "$(git -C "$work" status --porcelain --untracked-files=no |
+      grep -v '^.. \.decapod/managed/' || true)" ]]; then
+      echo "repair: PR #$number: unexpected file changed during merge validate" >&2
+      git -C "$work" status --short >&2
+      failed=1
+      continue
+    fi
+    if ! no_drift "$work"; then
+      git -C "$work" add -A -- .decapod/managed
+      git -C "$work" commit -q --amend --no-edit
+      if ! validate "$work" "$base_sha"; then
+        echo "repair: PR #$number: decapod validate failed after merge refresh" >&2
+        failed=1
+        continue
+      fi
+      if ! no_drift "$work"; then
+        echo "repair: PR #$number: specs still drift after merge refresh" >&2
+        failed=1
+        continue
+      fi
+    fi
+    if [[ -n "$(git -C "$work" status --porcelain --untracked-files=no)" ]]; then
+      echo "repair: PR #$number: working tree is not clean before merge push" >&2
+      failed=1
+      continue
+    fi
+    if git -C "$work" push -q origin "HEAD:refs/heads/$branch"; then
+      echo "repair: PR #$number: pushed sync commit $(git -C "$work" rev-parse HEAD)"
+    else
+      echo "repair: PR #$number: merge push failed" >&2
+      failed=1
+    fi
     continue
   fi
 

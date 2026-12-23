@@ -99,15 +99,16 @@ branch with a merge commit. A conflict that is entirely inside
 `.decapod/managed` resolves to the `main` side, because the script adds the
 repair prose again. A conflict outside `.decapod/managed` stops the repair.
 The script skips a branch that already has an authored spec change against
-`main`. For a branch that needs a repair, the script adds a dated record of
-the PR, branch, branch head and changed dependency files to the Dependency
-updates section of `.decapod/managed/specs/OPERATIONS.md`, refreshes the specs
-with the locked Decapod, and validates with the same environment as the pull
-request workflow. The repair commit changes only `.decapod/managed`, keeps
-the dependency commits, and pushes fast-forward to the PR branch. The push
-starts the PR checks again. The script never force-pushes and never bypasses
-validation.
-- Dependabot repair on 2026-12-23: pull request #259 (branch `dependabot/github_actions/cachix/install-nix-action-32.1.1`, dependency head `87edecea67db0a9980f1d9dcf8189b179a5645a9`) changed `.github/workflows/bump.yml`, `.github/workflows/eval-targets.yml`. The pull request title is "chore(deps): bump cachix/install-nix-action from 31.11.3 to 32.1.1".
+`main` and already contains `main`. If `main` has moved past the branch, the
+script validates and pushes the merged branch even when the authored spec
+change is already present. For a branch that needs a repair, the script adds a
+dated record of the PR, branch, branch head and changed dependency files to
+the Dependency updates section of `.decapod/managed/specs/OPERATIONS.md`,
+refreshes the specs with the locked Decapod, and validates with the same
+environment as the pull request workflow. The repair commit changes only
+`.decapod/managed`, keeps the dependency commits, and pushes fast-forward to
+the PR branch. The push starts the PR checks again. The script never
+force-pushes and never bypasses validation.
 
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in
@@ -2468,7 +2469,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `fd3f644608136fb3595a2662527b6c3ec772cd16871d3bfefb0b5d421a2f5958`
+- Repository signal fingerprint: `bdc1cf04a57459752da854cb83f5c503279af5326e676c4190eb8f98c439c145`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (7 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

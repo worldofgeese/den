@@ -1,0 +1,23 @@
+# Copy to terraform.tfvars (gitignored) and adjust as needed.
+# Do not put credentials here. Export them in your shell:
+#
+#   export FLY_API_TOKEN="$(~/.fly/bin/fly auth token)"
+#   export CLOUDFLARE_API_KEY="$(gopass show -o tokens/cloudflare/api-key)"
+#   export CLOUDFLARE_EMAIL="cloudflare@tao.mozmail.com"
+#
+# The Cloudflare credential is a Global API Key, so the provider reads
+# CLOUDFLARE_API_KEY + CLOUDFLARE_EMAIL rather than CLOUDFLARE_API_TOKEN.
+
+fly_org_slug = "personal"
+fly_region   = "fra"
+
+cloudflare_zone_id = "08558bc596193952839448573229ab61"
+
+# Defaults matching the live swans-matrix deployment:
+# fly_app_name             = "swans-matrix"
+# fly_volume_name          = "tuwunel_data"
+# fly_volume_size_gb       = 3
+# fly_machine_name         = "lustrous-feather-1225"
+# fly_machine_image        = "ghcr.io/matrix-construct/tuwunel:latest"
+# matrix_hostname          = "matrix.swans.quest"
+# cloudflare_record_comment = "Matrix homeserver on Fly.io (swans-matrix)"

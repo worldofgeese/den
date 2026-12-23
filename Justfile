@@ -480,6 +480,8 @@ check-all: check
     just check-oracle-image
     just oracle-tofu-fmt-check
     just oracle-tofu-validate
+    just tuwunel-tofu-fmt-check
+    just tuwunel-tofu-validate
 
 # Build Darwin Doom wrapper and verify generated CLI and GUI launchers
 check-doom-darwin:
@@ -868,3 +870,87 @@ oracle-tofu-restore-state:
         gopass show -o "$backup_secret" > "$backup"
     fi
     echo "oracle-tofu-restore-state: restored $secret -> $state"
+
+tuwunel-tofu-init:
+    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- init
+
+tuwunel-tofu-validate:
+    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- validate
+
+tuwunel-tofu-fmt-check:
+    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- fmt -check -recursive
+
+tuwunel-tofu-fmt:
+    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- fmt -recursive
+
+tuwunel-tofu-plan:
+    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- plan
+
+tuwunel-tofu-output output:
+    cd terraform/fly-tuwunel && nix run nixpkgs#opentofu -- output -raw "{{ output }}"
+
+# Back up local OpenTofu state to gopass (never commit state to git)
+tuwunel-tofu-backup-state:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd /home/worldofgeese/.config/home-manager
+    state="terraform/fly-tuwunel/terraform.tfstate"
+    backup="terraform/fly-tuwunel/terraform.tfstate.backup"
+    secret="dev/fly/tuwunel/terraform-state"
+    backup_secret="dev/fly/tuwunel/terraform-state.backup"
+    if [[ ! -f "$state" ]]; then
+        echo "tuwunel-tofu-backup-state: missing $state" >&2
+        exit 1
+    fi
+    if ! command -v gopass >/dev/null 2>&1; then
+        echo "tuwunel-tofu-backup-state: gopass not found" >&2
+        exit 1
+    fi
+    gopass insert -f "$secret" < "$state"
+    if [[ -f "$backup" ]]; then
+        gopass insert -f "$backup_secret" < "$backup"
+    fi
+    echo "tuwunel-tofu-backup-state: stored $secret"
+
+# Restore OpenTofu state from gopass (overwrites local terraform.tfstate)
+tuwunel-tofu-restore-state:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd /home/worldofgeese/.config/home-manager
+    state="terraform/fly-tuwunel/terraform.tfstate"
+    backup="terraform/fly-tuwunel/terraform.tfstate.backup"
+    secret="dev/fly/tuwunel/terraform-state"
+    backup_secret="dev/fly/tuwunel/terraform-state.backup"
+    if ! command -v gopass >/dev/null 2>&1; then
+        echo "tuwunel-tofu-restore-state: gopass not found" >&2
+        exit 1
+    fi
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "tuwunel-tofu-restore-state: jq not found" >&2
+        exit 1
+    fi
+    tmp="$(mktemp "$(dirname "$state")/.terraform.tfstate.restore.XXXXXX")"
+    backup_tmp="${tmp}.backup"
+    cleanup() {
+        rm -f "$tmp" "$backup_tmp"
+    }
+    trap cleanup EXIT
+    validate_state() {
+        jq -e '(.version|type=="number") and (.serial|type=="number") and (.lineage|type=="string") and (.resources|type=="array")' "$1" >/dev/null 2>&1
+    }
+    if ! gopass show "$secret" > "$tmp"; then
+        echo "tuwunel-tofu-restore-state: gopass show failed for $secret" >&2
+        exit 1
+    fi
+    if [[ ! -s "$tmp" ]] || ! validate_state "$tmp"; then
+        echo "tuwunel-tofu-restore-state: invalid state from $secret" >&2
+        exit 1
+    fi
+    if gopass show "$backup_secret" > "$backup_tmp" 2>/dev/null && [[ -s "$backup_tmp" ]] && validate_state "$backup_tmp"; then
+        mv -f "$backup_tmp" "$backup"
+    else
+        rm -f "$backup_tmp"
+        echo "tuwunel-tofu-restore-state: no valid backup in $backup_secret; leaving $backup unchanged" >&2
+    fi
+    mv -f "$tmp" "$state"
+    echo "tuwunel-tofu-restore-state: restored $secret -> $state"

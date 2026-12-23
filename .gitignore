@@ -60,6 +60,15 @@ terraform/oracle/terraform.tfstate.backup
 terraform/oracle/terraform.tfvars
 terraform/oracle/*.auto.tfvars
 
+# Fly.io Tuwunel OpenTofu local state and secrets
+terraform/fly-tuwunel/.terraform/
+terraform/fly-tuwunel/terraform.tfstate*
+terraform/fly-tuwunel/terraform.tfvars
+terraform/fly-tuwunel/terraform.tfvars.json
+terraform/fly-tuwunel/*.auto.tfvars
+terraform/fly-tuwunel/*.auto.tfvars.json
+terraform/fly-tuwunel/*.tfplan
+
 # Nix build output for Oracle OCI image
 result/
 

@@ -129,6 +129,14 @@
       "proof_refs": [
         "inventory-digest-reconciled"
       ]
+    },
+    {
+      "id": "retry-unacquired-runner-spec-review",
+      "summary": "Record spec review receipt and refreshed managed manifest",
+      "input_digest": "sha256:d9eb07c03b1afa9ddcab820af0abe8529820eadcd264c5531d76204e8e597262",
+      "proof_refs": [
+        "spec-review"
+      ]
     }
   ],
   "intents": {
@@ -168,6 +176,16 @@
         "decapod validate"
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Only generated codebase attestation fingerprint and surface counts changed; semantic interface boundaries and contracts are unchanged.",
+          "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
+          "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
+          "spec_material_hash": "e813df720d5585f1483b69406127454bfd43cd9da38efe4a2cbc4909975e7d95"
+        }
+      ],
       "state": "APPROVED",
       "stop_conditions": [],
       "title": "Retry eval-targets runs when macOS runner acquisition fails",
@@ -176,13 +194,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798061060Z"
+      "updated_at": "1798061924Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:3ae2119a38bc17bd00acfb4b39c35f7d5477bd62772e6986495cf3ca7c539927",
+      "artifact_hash": "sha256:7621a0da8497ebf95878c2ead14b25a1ce933c8edb3fe68179533771f456f569",
       "checks": [
         {
           "name": "inventory-digest-reconciled",
@@ -194,6 +212,10 @@
         },
         {
           "name": "python-compile",
+          "status": "passed"
+        },
+        {
+          "name": "spec-review",
           "status": "passed"
         },
         {
@@ -229,10 +251,17 @@
             "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01MAJC40D6GP0GWAAFY391M20H",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAJC40D6GP0GWAAFY391M20H": {
@@ -287,6 +316,23 @@
                 ],
                 "sequence": 5,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "command": "decapod govern plan review-spec --path .decapod/managed/specs/INTERFACES.md --disposition unchanged-with-reason",
+                "custody_event_id": "event:6",
+                "observations": [
+                  ".decapod/managed/.manifest.json",
+                  "INTERFACES.md review recorded; only generated attestation fingerprint/counts changed"
+                ],
+                "proof_refs": [
+                  "spec-review"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
@@ -294,6 +340,7 @@
       },
       "declared_commands": [
         "GH_TOKEN=<redacted> GITHUB_REPOSITORY=worldofgeese/den python3 -B scripts/retry-unacquired-runner.py --sweep --dry-run",
+        "decapod govern plan review-spec --path .decapod/managed/specs/INTERFACES.md --disposition unchanged-with-reason",
         "decapod rpc --op agent.init",
         "python3 -B -m unittest scripts/test_retry_unacquired_runner.py",
         "python3 -m py_compile scripts/retry-unacquired-runner.py"
@@ -301,6 +348,7 @@
       "destination": "pull request",
       "evidence": [
         "21 unit tests pass; dry-run identifies eligible unacquired run 51431113081 and skips executed failures, stale heads and branch-tip-moved runs",
+        "INTERFACES.md review recorded; only generated attestation fingerprint/counts changed",
         "agent.init reported inventory_digest sha256:91d7fedee40c1858aa3fbb69a463faa31695301e9661fc8c731181bfe088b219 and command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; config updated to match committed candidate inventory"
       ],
       "inspected_files": [
@@ -313,6 +361,7 @@
       "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
       "modified_files": [
         ".decapod/config.toml",
+        ".decapod/managed/.manifest.json",
         ".decapod/managed/specs/OPERATIONS.md",
         ".decapod/managed/specs/VALIDATION.md",
         ".github/workflows/retry-unacquired-runner.yml",

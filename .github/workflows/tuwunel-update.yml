@@ -1,0 +1,49 @@
+# Keeps the Tuwunel Fly Machine on the current linux/amd64 digest of
+# ghcr.io/matrix-construct/tuwunel:latest. Fly does not watch tags, so this
+# scheduled job compares the registry digest with the Machine's image_ref and
+# runs `fly machine update` only when it moved. It runs entirely on GitHub's
+# runners, independent of the homelab.
+name: tuwunel-update
+
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tuwunel-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: den/tuwunel-update
+    runs-on: ubuntu-24.04
+    environment:
+      name: tuwunel-updater
+      deployment: false
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Install flyctl
+        env:
+          FLYCTL_VERSION: v0.5.40
+          FLYCTL_SHA256: 9738fb8f0ae7cdbea7beb06dbe0a5b5d0fb75162b47efee5156710a288a684d7
+        run: |
+          version="${FLYCTL_VERSION#v}"
+          archive="${RUNNER_TEMP}/flyctl.tgz"
+          curl -fsSL -o "$archive" \
+            "https://github.com/superfly/flyctl/releases/download/${FLYCTL_VERSION}/flyctl_${version}_Linux_x86_64.tar.gz"
+          echo "${FLYCTL_SHA256}  ${archive}" | sha256sum -c -
+          mkdir -p "$HOME/.fly/bin"
+          tar -xzf "$archive" -C "$HOME/.fly/bin" flyctl
+          echo "$HOME/.fly/bin" >> "$GITHUB_PATH"
+      - name: Check for a new Tuwunel image and update the Machine
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: scripts/tuwunel-auto-update.sh

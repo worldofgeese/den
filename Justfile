@@ -985,6 +985,15 @@ tuwunel-secrets-activate:
     fi
     "$fly" secrets deploy -a swans-matrix
 
+# Update the Fly Machine if ghcr.io/matrix-construct/tuwunel:latest moved.
+tuwunel-auto-update:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ -z "${FLY_API_TOKEN:-}" ]]; then
+        export FLY_API_TOKEN="$(~/.fly/bin/fly auth token 2>/dev/null)"
+    fi
+    FLY_BIN="${HOME}/.fly/bin/fly" scripts/tuwunel-auto-update.sh
+
 tuwunel-tofu-output output:
     {{ tofu-r2 }} terraform/fly-tuwunel output -raw "{{ output }}"
 

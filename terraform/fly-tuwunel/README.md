@@ -452,3 +452,28 @@ other OpenTofu operations.
 
 `terraform/oracle` uses the same pattern under
 `dev/oci/oracle-cloud-nixos/terraform-state`.
+
+## Automated `:latest` updates
+
+Fly does not watch image tags: an existing Machine keeps the image digest it
+was created or updated with. The scheduled workflow
+`.github/workflows/tuwunel-update.yml` runs hourly at `:37` (and on
+`workflow_dispatch`), compares the `linux/amd64` digest of
+`ghcr.io/matrix-construct/tuwunel:latest` on GHCR with the Machine's
+`image_ref.digest`, and runs `fly machine update <id> --image ...:latest --yes`
+only when the digest changed. `scripts/tuwunel-auto-update.sh` then verifies
+the new digest and that the Machine health checks pass. If the digest already
+matches, the job exits without restarting anything.
+
+The workflow runs on GitHub's runners so updates do not depend on the homelab.
+It uses the GitHub environment `tuwunel-updater` (restricted to `main`) whose
+`FLY_API_TOKEN` secret is an app-scoped Fly deploy token for `swans-matrix`,
+also stored in gopass at `dev/fly/tuwunel/auto-update-token` (rotated after
+its two-year expiry). To run the updater manually:
+
+```bash
+just tuwunel-auto-update
+```
+
+This updater only changes the live Machine image; it does not alter OpenTofu
+state, and `fly_machine_image` remains `:latest` in the Terraform root.

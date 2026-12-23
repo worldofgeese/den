@@ -162,6 +162,16 @@ Repository updates and deployments run through the `Justfile`, never the underly
 
 ---
 
+## Infrastructure Overrides (State and Backups)
+
+### infrastructure/STATE.md
+
+- Remote OpenTofu state lives in Cloudflare R2 bucket `home-manager-tfstate` via the S3 backend in each stack's `versions.tf`; keys `oracle/terraform.tfstate` and `fly-tuwunel/terraform.tfstate`. `use_lockfile = true` enables conditional-write state locking (OpenTofu >= 1.10).
+- `scripts/tofu-r2.sh <stack-dir> <tofu args...>` loads R2 credentials from gopass keys `tokens/cloudflare/r2-tfstate/access-key-id` and `tokens/cloudflare/r2-tfstate/secret-access-key`, exports the AWS S3 environment variables, and runs OpenTofu. The `just *-tofu-*` recipes use it; never put credentials in tfvars or commit them.
+- Local `terraform.tfstate` / `.backup` files are gitignored legacy copies and are not authoritative after the R2 migration. Encrypted gopass backups remain: Oracle `dev/oci/oracle-cloud-nixos/terraform-state` (+ `.backup`); Fly Tuwunel `dev/fly/tuwunel/terraform-state` (+ `.backup`). Recipes: `just oracle-tofu-backup-state`, `just oracle-tofu-restore-state`, `just tuwunel-tofu-backup-state`, `just tuwunel-tofu-restore-state`.
+- Backup recipes read remote state with `tofu state pull` and rotate the previous gopass value into `.backup`. Restore recipes validate the gopass state and `tofu state push -force` it into R2 (disaster recovery). Never commit state, state backups, plan files, or secret `terraform.tfvars`; never print state or secret contents. Avoid concurrent OpenTofu runs (lockfile locking is enabled but a lost response can leave an orphan lock).
+- Detailed runbooks: `terraform/oracle/README.md` and `terraform/fly-tuwunel/README.md`.
+
 ## Plugins Overrides (Operational Subsystems)
 
 ### plugins/TODO.md

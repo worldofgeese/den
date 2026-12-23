@@ -240,16 +240,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797060065,
-        "narHash": "sha256-tjnF2AOcak3s4XYAWtCB2gGrZSw9mXZ18rVXp93c/XA=",
+        "lastModified": 1797974657,
+        "narHash": "sha256-E7GvGA8HLmaYZqdGx17tLdIWwl7/EmyU0LLPGIo+Pc4=",
         "owner": "DecapodLabs",
         "repo": "decapod",
-        "rev": "a4fbb5b8dbd4d93caa5d86ce0f353712b8c3b868",
+        "rev": "3a54f57d27e86e4c3f23d4efb47ff917fd87418d",
         "type": "github"
       },
       "original": {
         "owner": "DecapodLabs",
-        "ref": "v0.186.0",
+        "ref": "v0.200.0",
         "repo": "decapod",
         "type": "github"
       }

@@ -45,6 +45,18 @@ This project's architecture consists of the following key layers/directories:
   that it opens moves each flake input that changed upstream (plan P6). The
   bump is one path for flake inputs, not the only one (owner decision,
   2026-11-05). A normal PR can also add or move a flake input when it is ready.
+  Decapod release versions stay in lock-step across hosts, CI, and generated
+  metadata: `scripts/decapod-version.sh` reads the release tag from the
+  `decapod` node in `flake.lock`; GitHub Actions install that exact GitHub
+  Release through `scripts/install-decapod-release.sh`, and the generated
+  entrypoint headers, `Dockerfile.decapod`, and README badge are refreshed
+  from the same release. When the nightly bump advances `flake.nix` to the
+  latest published Decapod tag, it installs that locked release to refresh
+  the entrypoints, so CI does not drift ahead of the Nix hosts or checked-in
+  release metadata. `modules/overlays.nix` builds the same locked source tree
+  for Nix hosts, supplying the missing `importCargoLock` output hash for
+  0.200.0's `memoria-core` git dependency until upstream publishes a fixed
+  flake.
   The fixer of the Dagger plan comes in a later phase. The module has only
   the settings that this repository uses: the settings for other
   repositories (den PRs #100, #102, #103, #104 and #106) were reverted on
@@ -866,7 +878,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `7a8bbe4163d6a07e3e9022f4ea023f931998ee93fd74ade93ea217b5d0176b44`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (5 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (1 files)
+- Repository signal fingerprint: `0e50fb2a9e3ba9016585682e2b576fd52ff8de38c5a290dc5b4e06a9f164841f`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

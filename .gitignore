@@ -93,3 +93,6 @@ result/
 # bd doctor per-run artifacts
 .doctor/
 !.decapod/managed/.manifest.json
+.decapod/memoria/.local
+.decapod/memoria/.local/*
+.decapod/memoria/*.lock

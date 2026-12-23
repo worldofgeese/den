@@ -1,5 +1,5 @@
-<!-- decapod-release: 0.183.0 -->
-<!-- decapod-fingerprint: b7321af0570a872f83c5250eb6a2d4a469e303f5cbd720c8c3d93ce8b23308e2 -->
+<!-- decapod-release: 0.200.0 -->
+<!-- decapod-fingerprint: 4005ff0ef6f4958f4cfe4f0a941e842fc53592be427a62a57d799f817471f210 -->
 # GEMINI.md - Agent Entrypoint
 
 You are working in a Decapod-managed repository.
@@ -24,14 +24,14 @@ Run this gate once when the agent starts and again after every new prompt or use
 - Agent-held request context (the prompt, conversation, and user clarifications) remains authoritative for request meaning across workspace isolation. The workspace is the detached filesystem for execution; todos govern ownership, collision avoidance, lifecycle, and handoff. A missing workspace-local todo projection does not invalidate the prompt. Preserve the discrepancy in trajectory/proof evidence and follow `TODO_PROJECTION_MISSING` recovery in `decapod docs` without redundant intent clarification. Clear context does not establish ownership or waive execution gates; continue when the applicable gates are satisfied, and resolve real ambiguity or conflicts.
 - Read `.decapod/config.toml` before planning; it captures project name, summary, architecture, primary languages, and entrypoint preferences.
 - Treat `.decapod/config.toml` as human-editable project context. You may update it when user intent or project direction changes.
-- Read `.decapod/OVERRIDE.md` when present; it is the repo-local place for constitution overrides.
+- Read `.decapod/OVERRIDE.md` when present; it is the repo-local place for constitution overrides. Use this repository's Memoria store at `.decapod/memoria/` to retain important project knowledge and consult it when relevant. Keep project knowledge inside this repository.
 - Do not mutate machine-owned Decapod state under `.decapod/` directly; use Decapod CLI surfaces for generated attestations, projections, data, workspaces, sessions, governance artifacts, and manifests. The authored semantic prose in `.decapod/managed/specs/*.md` is the narrow exception: edit it directly in the isolated workspace, preserve generated blocks, and refresh with the CLI afterward.
 
 ## Quick Start
 ```bash
-# Version detection is informational only and never authorizes a toolchain change.
-# Updates flow only through `decapod session acquire` (auto-install is opt-in).
-decapod docs ingest && decapod session acquire
+# changelog_reader checks crates.io/embedded notices; never authorizes a toolchain change.
+# Updates flow via `decapod session acquire` (auto-install opt-in).
+decapod docs ingest && decapod session acquire && decapod docs changelog --check-update
 decapod rpc --op agent.init
 decapod workspace status
 decapod todo add "<task>" && decapod todo claim --id <task-id>

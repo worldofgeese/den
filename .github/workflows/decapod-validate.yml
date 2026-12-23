@@ -15,35 +15,15 @@ jobs:
           # Decapod compares the event's base and head, so it needs the history
           # and the origin/main ref.
           fetch-depth: 0
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-      # AGENTS.md names the one Decapod release that governs den
-      # (VALIDATION.md, "Decapod Upgrades and the Merge Gate"). CI installs
-      # exactly that release, and the cache key holds it. Before, CI installed
-      # the newest crate and cached it by the hash of AGENTS.md.
-      - name: Read the pinned Decapod release
-        id: decapod_pin
+      # Install the Decapod release locked in flake.lock so CI, Nix hosts,
+      # generated entrypoints, and Dockerfile.decapod all test the exact same
+      # version. The nightly bump workflow advances flake.lock to the latest
+      # published release, keeping every consumer in lock-step.
+      - name: Install locked Decapod
         run: |
-          version="$(sed -n 's/^<!-- decapod-release: \([0-9][0-9.]*\) -->$/\1/p' AGENTS.md)"
-          if [ -z "$version" ]; then
-            echo "::error::AGENTS.md has no decapod-release header"
-            exit 1
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Cache cargo-binstall and Decapod
-        id: cache_decapod_tools
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin/cargo-binstall
-            ~/.cargo/bin/decapod
-          key: ${{ runner.os }}-decapod-tools-v2-${{ steps.decapod_pin.outputs.version }}
-      - name: Install cargo-binstall
-        if: steps.cache_decapod_tools.outputs.cache-hit != 'true'
-        uses: cargo-bins/cargo-binstall@main
-      - name: Install Decapod
-        if: steps.cache_decapod_tools.outputs.cache-hit != 'true'
-        run: cargo binstall --no-confirm "decapod@${{ steps.decapod_pin.outputs.version }}"
+          version="$(scripts/decapod-version.sh)"
+          scripts/install-decapod-release.sh "$version" "$RUNNER_TEMP/decapod-bin"
+          echo "$RUNNER_TEMP/decapod-bin" >> "$GITHUB_PATH"
       - name: Decapod Validate
         env:
           DECAPOD_VALIDATE_SKIP_GIT_GATES: 1

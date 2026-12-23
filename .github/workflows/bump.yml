@@ -36,32 +36,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
-      # The same Decapod release and cache as decapod-validate.yml.
-      - name: Read the pinned Decapod release
-        id: decapod_pin
+      # Start from the release locked in flake.lock; after the bump updates
+      # flake.lock, the script installs the new locked release from GitHub
+      # Releases. Checks and hosts use the same lock-derived version.
+      - name: Install locked Decapod
         run: |
-          version="$(sed -n 's/^<!-- decapod-release: \([0-9][0-9.]*\) -->$/\1/p' AGENTS.md)"
-          if [ -z "$version" ]; then
-            echo "::error::AGENTS.md has no decapod-release header"
-            exit 1
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Cache cargo-binstall and Decapod
-        id: cache_decapod_tools
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.cargo/bin/cargo-binstall
-            ~/.cargo/bin/decapod
-          key: ${{ runner.os }}-decapod-tools-v2-${{ steps.decapod_pin.outputs.version }}
-      - name: Install cargo-binstall
-        if: steps.cache_decapod_tools.outputs.cache-hit != 'true'
-        uses: cargo-bins/cargo-binstall@851112458b5f28a29e5bc14a690c3f283d9dcc6f # v1.26.2
-      - name: Install Decapod
-        if: steps.cache_decapod_tools.outputs.cache-hit != 'true'
-        run: cargo binstall --no-confirm "decapod@${{ steps.decapod_pin.outputs.version }}"
+          version="$(scripts/decapod-version.sh)"
+          scripts/install-decapod-release.sh "$version" "$RUNNER_TEMP/decapod-bin"
+          echo "$RUNNER_TEMP/decapod-bin" >> "$GITHUB_PATH"
       - name: Update the flake inputs, and open or update the pull request
         env:
           GH_TOKEN: ${{ secrets.DEN_SHEPHERD_TOKEN }}

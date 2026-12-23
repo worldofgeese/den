@@ -223,19 +223,22 @@ open(path, "w").write(text[:start] + section + text[stop:])
 print(f"bump: {len(rows)} node(s) of flake.lock changed")
 EOF
 
-# Den runs the Decapod of flake.lock (modules/overlays.nix), and CI runs the
-# release in the header of AGENTS.md. When the update moves Decapod, the
-# script installs that release and writes the entrypoints again with it. Then
-# validate below writes the release into Dockerfile.decapod and the manifest.
-# Since 0.125.0, validate does not overwrite the entrypoints of an older
-# release. It keeps the old header, and the entrypoint check fails (the bumps
-# of 2026-11-04 and 2026-11-05). A rev of flake.lock can come before its
-# release on crates.io. Then the header stays, and the next bump tries again.
+# Den, CI, and the checked-in entrypoints all use the Decapod release locked
+# in flake.lock (resolved by scripts/decapod-version.sh). When the update moves
+# Decapod to the latest published tag, the script installs that exact release
+# from GitHub Releases and writes the entrypoints again with it. Then validate
+# below writes the release into Dockerfile.decapod and the manifest. Since
+# 0.125.0, validate does not overwrite the entrypoints of an older release. It
+# keeps the old header, and the entrypoint check fails (the bumps of 2026-11-04
+# and 2026-11-05). A rev of flake.lock can come before its release assets
+# exist; then the header stays, and the next bump tries again.
 pinned="$(sed -n 's/^<!-- decapod-release: \([0-9][0-9.]*\) -->$/\1/p' AGENTS.md)"
 # shellcheck disable=SC2016 # Nix expands ${builtins.currentSystem}.
-locked="$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.decapod.packages.${builtins.currentSystem}.default.version')"
+locked="$(scripts/decapod-version.sh)"
 if [[ -n "$locked" && "$locked" != "$pinned" ]]; then
-  if cargo binstall --no-confirm "decapod@${locked}"; then
+  decapod_bin="$(mktemp -d)"
+  if scripts/install-decapod-release.sh "$locked" "$decapod_bin"; then
+    export PATH="$decapod_bin:$PATH"
     echo "bump: Decapod ${pinned} -> ${locked}"
     # As `just decapod-refresh` does: init with --force resets
     # .decapod/config.toml, so the script puts the file back.
@@ -243,9 +246,10 @@ if [[ -n "$locked" && "$locked" != "$pinned" ]]; then
     cp .decapod/config.toml "$keep"
     decapod init with --all --force --no-specs --no-ci
     cp "$keep" .decapod/config.toml
-    rm -f "$keep" AGENTS.md.bak CLAUDE.md.bak GEMINI.md.bak CODEX.md.bak
+    rm -rf "$decapod_bin" "$keep" AGENTS.md.bak CLAUDE.md.bak GEMINI.md.bak CODEX.md.bak
   else
-    echo "::warning::bump: Decapod ${locked} has no release to install; the entrypoints stay at ${pinned}"
+    rm -rf "$decapod_bin"
+    echo "::warning::bump: Decapod ${locked} has no release assets to install; the entrypoints stay at ${pinned}"
   fi
 fi
 

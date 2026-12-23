@@ -37,7 +37,49 @@
         # buildRustPackage here, which meant scripts/update-rust-tools.sh had to
         # re-derive the crate hash and discover cargoHash by building with a fake
         # one and scraping the mismatch out of stderr on every release.
-        decapod = inputs.decapod.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        #
+        # 0.200.0 added a git dependency (memoria-core 0.2.0) to Cargo.lock but
+        # upstream's flake has no importCargoLock outputHash for it, so its
+        # packages.default fails to evaluate. Build the same package here with
+        # the missing outputHash until upstream releases a fixed flake.
+        decapod = let
+          decapodSrc = inputs.decapod;
+          decapodPkgs = import inputs.nixpkgs {
+            system = final.stdenv.hostPlatform.system;
+            overlays = [inputs.rust-overlay.overlays.default];
+          };
+          cargoToml = builtins.fromTOML (builtins.readFile "${decapodSrc}/Cargo.toml");
+          buildToolchain = decapodPkgs.rust-bin.fromRustupToolchainFile "${decapodSrc}/rust-toolchain.toml";
+          buildRustPlatform = decapodPkgs.makeRustPlatform {
+            cargo = buildToolchain;
+            rustc = buildToolchain;
+          };
+        in
+          buildRustPlatform.buildRustPackage {
+            pname = cargoToml.package.name;
+            inherit (cargoToml.package) version;
+            src = decapodSrc;
+            cargoLock = {
+              lockFile = "${decapodSrc}/Cargo.lock";
+              outputHashes = {
+                "memoria-core-0.2.0" = "sha256-Dmn+ZWgRB0NW/l8IYEUsc3ATbB8r2kZjJSf91YAGtzg=";
+              };
+            };
+            preBuild = ''
+              export RUSTFLAGS="--remap-path-prefix=$NIX_BUILD_TOP=/build''${RUSTFLAGS:+ $RUSTFLAGS}"
+            '';
+            nativeBuildInputs = [decapodPkgs.makeWrapper];
+            postInstall = ''
+              wrapProgram $out/bin/decapod \
+                --prefix LD_LIBRARY_PATH : ${decapodPkgs.lib.makeLibraryPath [decapodPkgs.sqlite]}
+            '';
+            doCheck = false;
+            meta = {
+              inherit (cargoToml.package) description homepage;
+              license = decapodPkgs.lib.licenses.mit;
+              mainProgram = "decapod";
+            };
+          };
 
         agent-token-dashboard = final.buildGoModule {
           pname = "agent-token-dashboard";

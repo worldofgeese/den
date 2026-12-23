@@ -644,7 +644,7 @@ ownership that is easy to break:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `90904a63b5647c1e2e5a290b516d0914f0449768d96104f8c85d05a108983a2b`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (6 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
+- Repository signal fingerprint: `bdc1cf04a57459752da854cb83f5c503279af5326e676c4190eb8f98c439c145`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (7 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

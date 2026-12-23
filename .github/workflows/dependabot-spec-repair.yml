@@ -1,0 +1,47 @@
+# Repair open Dependabot pull requests so their dependency bumps pass the
+# Decapod validation gate. Dependabot cannot change the authored spec prose
+# that a pull request must change. The script runs the trusted code of main
+# only, edits .decapod/managed, verifies with the same Decapod environment as
+# the pull request workflow, and pushes one repair commit to the branch.
+#
+# The token DEN_SHEPHERD_TOKEN comes from the environment shepherd, which only
+# jobs on main can use. A push with that token starts the pull request checks
+# again.
+name: dependabot-spec-repair
+
+on:
+  schedule:
+    - cron: "12,42 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependabot-spec-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    name: den/dependabot-spec-repair
+    runs-on: ubuntu-24.04
+    environment:
+      name: shepherd
+      deployment: false
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install locked Decapod
+        run: |
+          version="$(scripts/decapod-version.sh)"
+          scripts/install-decapod-release.sh "$version" "$RUNNER_TEMP/decapod-bin"
+          echo "$RUNNER_TEMP/decapod-bin" >> "$GITHUB_PATH"
+      - name: Repair open Dependabot pull requests
+        env:
+          GH_TOKEN: ${{ secrets.DEN_SHEPHERD_TOKEN }}
+          DECAPOD_AGENT_ID: den-dependabot-repair
+        run: scripts/repair-dependabot-prs.sh

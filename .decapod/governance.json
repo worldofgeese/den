@@ -137,6 +137,14 @@
       "proof_refs": [
         "spec-review"
       ]
+    },
+    {
+      "id": "retry-unacquired-runner-spec-review-2",
+      "summary": "Record canonical spec reviews for retry automation",
+      "input_digest": "sha256:1cc7e193021aaa4711ae33b225c29cf7991ba625a59187a57dc3ea31711402b9",
+      "proof_refs": [
+        "spec-review-canonical"
+      ]
     }
   ],
   "intents": {
@@ -179,11 +187,35 @@
       "spec_reviews": [
         {
           "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Only generated codebase attestation fingerprint and surface counts changed; semantic spec content is unchanged.",
+          "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
+          "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
+          "spec_material_hash": "eae0d6785957ec8b3ceb8940fcce33332f8cb9f0a1693b0c0717cb12af8add17"
+        },
+        {
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
           "reason": "Only generated codebase attestation fingerprint and surface counts changed; semantic interface boundaries and contracts are unchanged.",
           "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
           "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
           "spec_material_hash": "e813df720d5585f1483b69406127454bfd43cd9da38efe4a2cbc4909975e7d95"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Documented eval-targets unacquired-runner retry automation, safety checks, manual dispatch and test coverage.",
+          "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
+          "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
+          "spec_material_hash": "fccc2d02619459b082faa1dea592e0f9460f44a0db5de209b6f34e1ef7d1b2cb"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Only generated codebase attestation fingerprint and surface counts changed; semantic security controls are unchanged.",
+          "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
+          "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
+          "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
@@ -194,13 +226,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798061924Z"
+      "updated_at": "1798062203Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:7621a0da8497ebf95878c2ead14b25a1ce933c8edb3fe68179533771f456f569",
+      "artifact_hash": "sha256:f24871e3949682426b3df1affb6f4cd61be223a5f4a0436856561be49006c6ec",
       "checks": [
         {
           "name": "inventory-digest-reconciled",
@@ -216,6 +248,10 @@
         },
         {
           "name": "spec-review",
+          "status": "passed"
+        },
+        {
+          "name": "spec-review-canonical",
           "status": "passed"
         },
         {
@@ -258,10 +294,17 @@
             "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
             "kind": "trajectory_step_recorded",
             "sequence": 6
+          },
+          {
+            "detail": "trajectory:branch_01MAJC40D6GP0GWAAFY391M20H",
+            "event_id": "event:7",
+            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "kind": "trajectory_step_recorded",
+            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 7,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAJC40D6GP0GWAAFY391M20H": {
@@ -333,6 +376,22 @@
                 ],
                 "sequence": 6,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "command": "decapod govern plan review-spec for ARCHITECTURE, SECURITY, OPERATIONS",
+                "custody_event_id": "event:7",
+                "observations": [
+                  "canonical specs reviewed: ARCHITECTURE and SECURITY unchanged-with-reason; OPERATIONS updated for retry automation"
+                ],
+                "proof_refs": [
+                  "spec-review-canonical"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 7,
+                "validation_findings": []
               }
             ]
           }
@@ -341,6 +400,7 @@
       "declared_commands": [
         "GH_TOKEN=<redacted> GITHUB_REPOSITORY=worldofgeese/den python3 -B scripts/retry-unacquired-runner.py --sweep --dry-run",
         "decapod govern plan review-spec --path .decapod/managed/specs/INTERFACES.md --disposition unchanged-with-reason",
+        "decapod govern plan review-spec for ARCHITECTURE, SECURITY, OPERATIONS",
         "decapod rpc --op agent.init",
         "python3 -B -m unittest scripts/test_retry_unacquired_runner.py",
         "python3 -m py_compile scripts/retry-unacquired-runner.py"
@@ -349,7 +409,8 @@
       "evidence": [
         "21 unit tests pass; dry-run identifies eligible unacquired run 51431113081 and skips executed failures, stale heads and branch-tip-moved runs",
         "INTERFACES.md review recorded; only generated attestation fingerprint/counts changed",
-        "agent.init reported inventory_digest sha256:91d7fedee40c1858aa3fbb69a463faa31695301e9661fc8c731181bfe088b219 and command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; config updated to match committed candidate inventory"
+        "agent.init reported inventory_digest sha256:91d7fedee40c1858aa3fbb69a463faa31695301e9661fc8c731181bfe088b219 and command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; config updated to match committed candidate inventory",
+        "canonical specs reviewed: ARCHITECTURE and SECURITY unchanged-with-reason; OPERATIONS updated for retry automation"
       ],
       "inspected_files": [
         ".decapod/config.toml",

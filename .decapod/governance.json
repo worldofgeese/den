@@ -118,6 +118,11 @@
       "id": "topgrade-cursor-agent-1",
       "summary": "Disable topgrade cursor_agent step",
       "input_digest": "sha256:412c67cc689ec2dd834ce208e5a895a8adfdb88412b72228166dc1c1ba7a2459"
+    },
+    {
+      "id": "topgrade-cursor-agent-3",
+      "summary": "Reorder ARCHITECTURE notes per review",
+      "input_digest": "sha256:ad9331b9bd96ff0f73dda48fea2245e353c1e3cb05eb4c15a84283ca1a1d090a"
     }
   ],
   "intents": {
@@ -161,10 +166,10 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documents the disabled cursor_agent step and skill warning remedy",
+          "reason": "Moves the cursor_agent and skill-warning notes",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
           "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "edc6c78b296abef65b1fe6a685eb63118079916f372617645eeb409e4cddb1ab"
+          "spec_material_hash": "4ebd9b3927b11e07d8613df8e6da4441816083773cd743bbe957c88b627e05b4"
         },
         {
           "disposition": "unchanged_with_reason",
@@ -199,7 +204,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798140938Z"
+      "updated_at": "1798145808Z"
     },
     "trajectory": {
       "active_boundaries": [

@@ -6,12 +6,15 @@ test_dir=$(mktemp -d)
 
 cleanup() {
   rm -f "$test_dir/bin/localsend" "$test_dir/bin/systemd-run" \
-    "$test_dir/arguments" "$test_dir/expected"
+    "$test_dir/arguments" "$test_dir/expected" \
+    "$test_dir/file one" "$test_dir/file-two"
   rmdir "$test_dir/bin" "$test_dir"
 }
 trap cleanup EXIT
 
 mkdir "$test_dir/bin"
+# omarchy-menu-share refuses paths that do not exist (upstream omarchy 4.6.2).
+touch "$test_dir/file one" "$test_dir/file-two"
 printf '#!%s\n' "$BASH" >"$test_dir/bin/localsend"
 cat >>"$test_dir/bin/localsend" <<'EOF'
 printf '%s\0' "$@" >"$OMARCHY_TEST_ARGS"

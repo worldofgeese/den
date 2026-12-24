@@ -76,8 +76,11 @@ recipe, the script or the symbol, because line numbers change with each edit.
 - `guix/container-updater.sh` runs as the `container-updater` Shepherd
   service in `guix/home-configuration.scm`. Once a day it pulls each image.
   If the image changed and the service runs, it restarts the container.
-- The images use `:latest`. Signet uses `ghcr.io/signet-ai/signet:latest`
-  (`signet-image` in `guix/home-configuration.scm`). Headroom uses
+- The images use `:latest`. Signet is the one exception for now: it is
+  pinned to `ghcr.io/signet-ai/signet:v1.0.2-next.2670` (`signet-image` in
+  `guix/home-configuration.scm`) because `:latest` is still 1.0.1, which
+  used most of a core while idle (Signet-AI/signetai#2311). It goes back to
+  `:latest` when a stable release after 1.0.1 ships. Headroom uses
   `ghcr.io/headroomlabs-ai/headroom:latest` (`headroom.image` in
   `gateway.json`). On M-02877, the headroom agent pulls that image at each
   start (`pullOrCached` in `modules/M-02877/darwin.nix`). Since 2026-12-01,
@@ -118,11 +121,11 @@ openclaw-config policy also forbids it.
 - Rollback comes from the previous profile generation, not from an older pin.
   Home Manager and Guix Home both keep their earlier generations.
 - Images have no digest pin, so an image change has no rollback by an edit.
-  `container-updater` snapshots `~/.agents/memory` before it restarts signet
+  `container-updater` snapshots `~/.agents/data` before it restarts signet
   for this reason.
 - We accept the supply-chain risk on purpose. `container-updater` pulls
   third-party images each day and restarts them with no digest check and no
-  review. Signet holds `~/.agents/memory`. If an upstream image or release is
+  review. Signet holds `~/.agents/data`. If an upstream image or release is
   compromised, the change reaches that service with no person in the path.
   The same is true for each flake input that a mahakala or paphos deploy
   updates.

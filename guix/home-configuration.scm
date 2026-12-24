@@ -77,13 +77,19 @@ than quietly substituting #f into a container's environment."
               (error "gateway.json: missing key" (car path) keys)
               (loop value (cdr path)))))))
 
-;; :latest on purpose, like headroom's image in gateway.json. The
-;; container-updater service below pulls it daily. It restarts signet only if
-;; signet runs and the image changed. Signet is off by default since 2026-12-11
-;; (see the signet-daemon service), so a manual start uses the newest image.
-;; There is no digest pin and no rollback; the updater snapshots
-;; ~/.agents/memory before each signet restart instead.
-(define signet-image "ghcr.io/signet-ai/signet:latest")
+;; Pinned to the 1.0.2-next.2670 pre-release, not :latest, until a stable
+;; release after 1.0.1 is on ghcr. :latest is still 1.0.1, which held 53-75% of
+;; one core while idle (Signet-AI/signetai#2311): its vector backfill probe
+;; read Bun SQLite's null "no row" as pending work and probed again, about 25
+;; times a second. Upstream commit 0a569238f fixed that, and next.2670 is the
+;; first image with it. Measured here on 2026-12-24 with the same data, after
+;; startup recovery settled: 3-7% of one core in ten one-minute samples.
+;; Go back to :latest when it is newer than 1.0.1. The container-updater
+;; service below pulls the image daily and restarts signet only if signet runs
+;; and the image changed. Signet is off by default since 2026-12-11 (see the
+;; signet-daemon service). There is no rollback; the updater snapshots
+;; ~/.agents/data before each signet restart instead.
+(define signet-image "ghcr.io/signet-ai/signet:v1.0.2-next.2670")
 
 ;; Where the podman client records a container's host PID for its Shepherd
 ;; service to find. See the (pid-file ...) comments on the containers below.
@@ -483,7 +489,19 @@ mv \"$tmp\" \"$target\""))
                        (oci-container-configuration
                         (provision "signet")
                         (image signet-image)
-                        (ports (list "127.0.0.1:3850:3850"))
+                        ;; Host network, not a published port. From
+                        ;; 1.0.2-next, local auth mode refuses any listen
+                        ;; address except loopback ("Listen addresses planned"
+                        ;; ... "reason":"auth_mode_local"), so the daemon binds
+                        ;; the container's own 127.0.0.1 and a published
+                        ;; 127.0.0.1:3850:3850 never reaches it. With the host
+                        ;; network its 127.0.0.1:3850 is the host's loopback,
+                        ;; which is what the published port gave before.
+                        ;; The loopback-only property now rests on Signet's
+                        ;; own listen config, not on a podman publish list:
+                        ;; any other listener it opens binds the host's
+                        ;; interfaces. Nothing else on mahakala uses 3850.
+                        (network "host")
                         (volumes (list (cons (string-append (getenv "HOME") "/.agents")
                                              "/data/agents")))
                         ;; Both of these mirror modules/M-02877/darwin.nix, which
@@ -674,8 +692,11 @@ mv \"$tmp\" \"$target\""))
     ;; `sh -c`, hence the quoted script path.
     ;; copilot-cli's wake home (~/.config/tincan/copilot-cli.wake/.copilot)
     ;; needs no login of its own: Copilot falls back to the gh keyring login.
-    ;; Add ("cursor-cli" "cursor-wake.sh") after `cursor-agent login`; until
-    ;; then every wake would fail authentication.
+    ;; cursor-cli stays out. Its tincan-written wake script runs
+    ;; ${CURSOR_AGENT_BIN:-cursor-agent}, and mahakala has no cursor-agent
+    ;; since llm-agents.nix dropped it (den installs its successor, grok).
+    ;; Add ("cursor-cli" "cursor-wake.sh") only once that script runs a
+    ;; binary that exists and is logged in.
     (simple-service
      'tincan-listeners
      home-shepherd-service-type

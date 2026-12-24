@@ -392,11 +392,13 @@ team server runs 0.24.0 since LEGO/devrel-infra#711. Chorus 0.24.0 adds Agent
 Teams, the `chorus_request_review` tool, a `review` role and an optional
 `proposalUuid` for `chorus_recommend_team_agent`, and an optional `ideaUuid` on
 tasks. All of them are additive, so 0.23.0 clients kept working against the
-0.24.0 server until den moved. The personal Signet image in `modules/M-02877/darwin.nix` is
-`ghcr.io/signet-ai/signet:latest`, like every other container (it was 1.0.1 by
-digest). Its image supplies both the CLI and daemon. The tag is resolved only
-when the container is recreated; nothing on the Mac re-pulls a running box. Preserve the private workspace and stop the named
-job, then rename and stop the old container so the `signet` name is free.
+0.24.0 server until den moved. M-02877 no longer declares a personal Signet container: #233 removed its
+auto-start, and `modules/M-02877/darwin.nix` names no Signet image. The
+personal daemon is mahakala's Guix Home container (`signet-image` in
+`guix/home-configuration.scm`, pinned to `v1.0.2-next.2670`). That image
+supplies both the CLI and daemon. To move mahakala's container to a new
+image by hand, back up `~/.agents/data`, stop the `signet` Shepherd service,
+then rename and stop the old container so the `signet` name is free.
 Keep that container until the new daemon, migration, scoped recall, and
 connector checks pass. Rollback restores the workspace backup as well as the
 old container name; the container alone is not a backup of its bind mount. This change

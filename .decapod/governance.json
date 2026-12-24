@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "da8eedb9ccdba45a971dd3e1011ea8b33189af7c",
+    "accepted_commit": "9e118109932daae13de0bd4d7a187ec77d9df21e",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -109,19 +109,19 @@
     }
   },
   "change": {
-    "id": "change_01MAMHWYKS08T3Z9KGB0S7EK3B",
-    "base_commit": "da8eedb9ccdba45a971dd3e1011ea8b33189af7c",
+    "id": "change_01MAMRR0D69P6A0H51A666CXCR",
+    "base_commit": "9e118109932daae13de0bd4d7a187ec77d9df21e",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "omarchy-share-test-1",
-      "summary": "Create the share test's input files",
-      "input_digest": "sha256:5c5f71c81a6b1cfde678b8fb85b425c78b237c08337301b8333a5732e482d8bd"
+      "id": "topgrade-cursor-agent-1",
+      "summary": "Disable topgrade cursor_agent step",
+      "input_digest": "sha256:412c67cc689ec2dd834ce208e5a895a8adfdb88412b72228166dc1c1ba7a2459"
     }
   ],
   "intents": {
-    "intent:change_01MAMHWYKS08T3Z9KGB0S7EK3B": {
+    "intent:change_01MAMRR0D69P6A0H51A666CXCR": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -131,14 +131,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAMHWYKS08T3Z9KGB0S7EK3B",
+      "id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Fix omarchy share test after upstream path check",
-      "refined_intent": "Fix omarchy share test after upstream path check",
+      "raw_intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
+      "refined_intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -151,7 +151,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Fix omarchy share test after upstream path check",
+      "intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -161,58 +161,54 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documents the omarchy share build test",
+          "reason": "Documents the disabled cursor_agent step and skill warning remedy",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "42bcbf7c24d976d97a253d2bc5b521219ca2df3854ec74a926ce46cf6505d4b1",
-          "spec_material_hash": "a09ef13d9c2ffde67615d279631d047ab5012fee5ab5a3c8cfc916102d24df08"
+          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
+          "spec_material_hash": "edc6c78b296abef65b1fe6a685eb63118079916f372617645eeb409e4cddb1ab"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "A build-time test fix changes no interface, operation or security boundary",
+          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "42bcbf7c24d976d97a253d2bc5b521219ca2df3854ec74a926ce46cf6505d4b1",
+          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
           "spec_material_hash": "b4a92216f62fcff9974bb979452cfdea7c3b5c5292dd39c283df6ea4094460d4"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "A build-time test fix changes no interface, operation or security boundary",
+          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "42bcbf7c24d976d97a253d2bc5b521219ca2df3854ec74a926ce46cf6505d4b1",
+          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
           "spec_material_hash": "09763d9b5910e808ff4827e2c4bb294e8fafd23d9f83777f820e0aefc9d72a15"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "A build-time test fix changes no interface, operation or security boundary",
+          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "42bcbf7c24d976d97a253d2bc5b521219ca2df3854ec74a926ce46cf6505d4b1",
+          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
           "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Fix omarchy share test after upstream path check",
+      "title": "Disable topgrade cursor_agent step (grok is nix-managed)",
       "todo_ids": [
-        "bugs_01mamhvqy1d7fk1z"
+        "code_01mamrpgx8xrvj4w"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798133815Z"
+      "updated_at": "1798140938Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:f6023ff5581ef1f93528a768c31f314fedb462d11964b35442e0496a5540943c",
+      "artifact_hash": "sha256:ec0f90d3a8c3174a1b5f62718a492c713d667f7a302cfb3231e92f887646d02b",
       "checks": [
         {
-          "name": "omarchy-4.6.2-build-on-mahakala",
-          "status": "passed"
-        },
-        {
-          "name": "shellcheck",
+          "name": "hm-eval-disable-list",
           "status": "passed"
         }
       ],
@@ -221,20 +217,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAMHWYKS08T3Z9KGB0S7EK3B",
+            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAMHWYKS08T3Z9KGB0S7EK3B",
+            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAMHWYQ8SZ726SA3Y17KQT8J",
+            "detail": "trajectory:branch_01MAMRR0GFA8K365101PDPEHH1",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAMHWYKS08T3Z9KGB0S7EK3B",
+            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -243,21 +239,20 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAMHWYQ8SZ726SA3Y17KQT8J": {
+          "branch_01MAMRR0GFA8K365101PDPEHH1": {
             "evidence_only": true,
-            "id": "branch_01MAMHWYQ8SZ726SA3Y17KQT8J",
-            "intent_id": "intent:change_01MAMHWYKS08T3Z9KGB0S7EK3B",
+            "id": "branch_01MAMRR0GFA8K365101PDPEHH1",
+            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "modules/omarchy.nix",
-                  "scripts/test-omarchy-share.sh"
+                  "scripts/topgrade-agent-skills.mjs",
+                  "modules/workstation.nix"
                 ],
                 "proof_refs": [
-                  "omarchy-4.6.2-build-on-mahakala",
-                  "shellcheck"
+                  "hm-eval-disable-list"
                 ],
                 "scope": [
                   "root"
@@ -273,11 +268,11 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [
-        "modules/omarchy.nix"
+        "scripts/topgrade-agent-skills.mjs"
       ],
-      "intent_id": "intent:change_01MAMHWYKS08T3Z9KGB0S7EK3B",
+      "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
       "modified_files": [
-        "scripts/test-omarchy-share.sh"
+        "modules/workstation.nix"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -285,10 +280,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAMHWYQ8SZ726SA3Y17KQT8J",
+      "run_id": "branch_01MAMRR0GFA8K365101PDPEHH1",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "bugs_01mamhvqy1d7fk1z",
+      "task_id": "code_01mamrpgx8xrvj4w",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

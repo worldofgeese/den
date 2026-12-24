@@ -361,6 +361,12 @@ The GitHub CLI update step selects unpinned skills with GitHub source metadata.
 `scripts/topgrade-gh-skills.sh` backs up each selected skill before its update.
 It uses a forced dry run to check that each source skill still exists.
 It reports a skipped source check or update as a failure.
+On mahakala, `modules/workstation.nix` disables Topgrade's built-in
+`cursor_agent` step. Home Manager installs grok (Cursor's CLI became Grok
+Build), whose `agent` launcher answers `agent update` with "Grok is not
+updating" and failed the step. Flake bumps update grok instead.
+The agent skills updater fails on any `Warning:` line, including skills that
+were deleted upstream. Remove such a skill with `skills remove --global`.
 `scripts/topgrade-agent-skills.mjs` replaces the built-in agent skills step.
 It inventories global skill roots through the installed skills package and
 backs up each existing resolved root and the active global lock before updating.

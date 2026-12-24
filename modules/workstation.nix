@@ -651,8 +651,10 @@ in {
             pre_sudo = true;
             show_distribution_summary = false;
             # Guix System updates Tailscale; its own updater cannot write to
-            # the immutable Guix store.
-            disable = ["nix" "home_manager" "containers" "helm" "guix" "bun" "node" "emacs" "claude_code" "pi" "system" "distrobox" "a_m" "tailscale" "hyprpm" "github_cli_skills" "claude_code_plugins" "skills"];
+            # the immutable Guix store. Home Manager installs grok, whose
+            # `agent` launcher answers the cursor_agent step's `agent update`
+            # with "Grok is not updating" and fails it.
+            disable = ["nix" "home_manager" "containers" "helm" "guix" "bun" "node" "emacs" "claude_code" "cursor_agent" "pi" "system" "distrobox" "a_m" "tailscale" "hyprpm" "github_cli_skills" "claude_code_plugins" "skills"];
           };
           commands = {
             "Distrobox (arch)" = "distrobox enter arch -- sudo bash -s < ${../scripts/topgrade-arch-distrobox-hooks.sh} && distrobox-upgrade arch";

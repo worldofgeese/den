@@ -65,15 +65,15 @@ These files are the project-local contract for humans and agents.
 
 ## Codebase Contract Snapshot
 
-- Tracked significant codebase files: 47 across `.beads/` (1), `.dagger/` (12), `.github/` (7), `README.md/` (1), `docs/` (2), `modules/` (2), `scripts/` (20), `terraform/` (2)
-- Core modules: 0 | Workflows: 7 | Integration targets: 0
+- Tracked significant codebase files: 50 across `.beads/` (1), `.dagger/` (12), `.github/` (8), `README.md/` (1), `docs/` (2), `modules/` (2), `scripts/` (22), `terraform/` (2)
+- Core modules: 0 | Workflows: 8 | Integration targets: 0
 <!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `fd3f644608136fb3595a2662527b6c3ec772cd16871d3bfefb0b5d421a2f5958`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (7 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
+- Repository signal fingerprint: `32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

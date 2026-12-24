@@ -109,7 +109,29 @@ environment as the pull request workflow. The repair commit changes only
 `.decapod/managed`, keeps the dependency commits, and pushes fast-forward to
 the PR branch. The push starts the PR checks again. The script never
 force-pushes and never bypasses validation.
-- Dependabot repair on 2026-12-23: pull request #259 (branch `dependabot/github_actions/cachix/install-nix-action-32.1.1`, dependency head `ca3ba6af65c3b6030cffbc49a593b92ccdc6876f`) changed `.github/workflows/bump.yml`, `.github/workflows/eval-targets.yml`. The pull request title is "chore(deps): bump cachix/install-nix-action from 31.11.3 to 32.1.1".
+
+### Retry of unacquired eval-targets runners
+
+`.github/workflows/retry-unacquired-runner.yml` handles a GitHub runner fault
+where a job such as `den/eval-M-02877` on `macos-15` stays queued with
+`runner_id: 0`, an empty `runner_name` and no steps until the job is cancelled.
+The workflow runs on `workflow_run` completion of `eval-targets`, on
+`workflow_dispatch` with a numeric `run_id`, and every 30 minutes. It checks out
+only `main`, uses no secret and holds `actions: write`, `contents: read` and
+`pull-requests: read`. The concurrency group `retry-unacquired-runner` with
+`cancel-in-progress: false` serializes retries.
+
+`scripts/retry-unacquired-runner.py` applies the safety rules before it calls
+`POST /repos/{owner}/{repo}/actions/runs/{id}/rerun-failed-jobs`. It requires a
+completed `eval-targets` run with conclusion `failure`, `cancelled` or
+`timed_out`, at least one non-success or non-skipped job, and every such job
+cancelled or failed with `runner_id` 0, an empty `runner_name` and no steps. It
+stops at 10 total attempts. It skips closed PRs, fork PRs, stale PR heads,
+stale branch tips and runs with a newer `eval-targets` run in the same PR or
+ref concurrency group. The schedule sweeps the 30 newest completed retryable
+runs through the same checks. Each decision is one JSON log line and no token
+appears in the output. To retry one run by hand, run
+`gh workflow run retry-unacquired-runner.yml -f run_id=<id>`.
 
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in
@@ -2463,14 +2485,14 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Contract Snapshot
 
-- Operational/deployment/workflow surfaces (8): `.github/workflows/bump.yml`, `.github/workflows/dagger.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/dependabot-spec-repair.yml`, `.github/workflows/eval-targets.yml`, `.github/workflows/shepherd.yml`, `.github/workflows/tuwunel-update.yml`, `flake.nix`
+- Operational/deployment/workflow surfaces (9): `.github/workflows/bump.yml`, `.github/workflows/dagger.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/dependabot-spec-repair.yml`, `.github/workflows/eval-targets.yml`, `.github/workflows/retry-unacquired-runner.yml`, `.github/workflows/shepherd.yml`, `.github/workflows/tuwunel-update.yml`, `flake.nix`
 <!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `fd3f644608136fb3595a2662527b6c3ec772cd16871d3bfefb0b5d421a2f5958`
-- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (7 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (20 files), `terraform/` (2 files)
+- Repository signal fingerprint: `32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e`
+- Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

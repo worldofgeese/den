@@ -142,6 +142,14 @@
       "proof_refs": [
         "decapod rpc --op agent.init inventory_digest=sha256:21519218eec9cdf1ec58bb14c2a03b2f3c126f00ec8f3f86fc2b2e1802abc181"
       ]
+    },
+    {
+      "id": "deck-hm-target-3",
+      "summary": "Refresh manifest and re-bind spec reviews to reconciled candidate diff",
+      "input_digest": "sha256:8dfea926c9c1fddf6f5343ce313841628e67f8c2da605eab3ecd454f2ea67767",
+      "proof_refs": [
+        "trajectory check spec-review-refresh=passed"
+      ]
     }
   ],
   "intents": {
@@ -187,33 +195,33 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documents deck as a standalone Home Manager target with no signing key or packages yet",
+          "reason": "Document deck as an unsigned standalone Home Manager target in the host/signing table.",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "34f32fe05982149e696d40a6b72e1e31d43abc09cd7c4367e6ddbb84074d9607",
+          "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
           "spec_material_hash": "828975a84aaf41b2672d3f45bca51f20c2a656a93fb13cc8facbabd07e5fd02c"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "No interface change beyond generated attestation refresh",
+          "reason": "Deck uses existing Home Manager host interface; no new interface or signing credential.",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "34f32fe05982149e696d40a6b72e1e31d43abc09cd7c4367e6ddbb84074d9607",
+          "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
           "spec_material_hash": "57aa22017e6ab6f61eb09749f7d55cc9256e076d281ddb618de10bf2768b796a"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "No deployment operation is added for deck; device stays without installed packages",
+          "reason": "No deploy or operational procedure is added for deck in this target-only change.",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "34f32fe05982149e696d40a6b72e1e31d43abc09cd7c4367e6ddbb84074d9607",
+          "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
           "spec_material_hash": "a4a4dccaffb537b003d1573df65706c0c8e75b0dbe99a3863ca9d52c794f0d9e"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "No security boundary change; deck has no signing key",
+          "reason": "Deck is unsigned and has no secrets or signing wrapper; security model unchanged.",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "34f32fe05982149e696d40a6b72e1e31d43abc09cd7c4367e6ddbb84074d9607",
+          "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
@@ -225,13 +233,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798117844Z"
+      "updated_at": "1798119234Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:9650ca83315ecd3d64c5d3a3fc3421753fbbc1baec70ab8ab40e9fc6750af340",
+      "artifact_hash": "sha256:2c74fb7cf89c4fdd4fb87f5f96fa76db5f6e95a41f35a64e87edc8430eca52a7",
       "checks": [
         {
           "name": "eval-deck",
@@ -247,6 +255,10 @@
         },
         {
           "name": "just-check-fmt",
+          "status": "passed"
+        },
+        {
+          "name": "spec-review-refresh",
           "status": "passed"
         }
       ],
@@ -278,10 +290,17 @@
             "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAM2QYA7ENY0ANQSK7C3FWA2": {
@@ -354,12 +373,30 @@
                 ],
                 "sequence": 5,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "command": "decapod govern plan review-spec",
+                "custody_event_id": "event:6",
+                "observations": [
+                  ".decapod/managed/.manifest.json",
+                  "Validation auto-refreshed .decapod/managed/.manifest.json config_input_hash after config reconciliation; re-recorded current-content reviews for ARCHITECTURE (updated), INTERFACES, SECURITY, OPERATIONS (unchanged-with-reason); reviewed_diff_fingerprint now c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62."
+                ],
+                "proof_refs": [
+                  "spec-review-refresh"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
         }
       },
       "declared_commands": [
+        "decapod govern plan review-spec",
         "decapod rpc --op agent.init",
         "decapod validate",
         "just check",
@@ -368,6 +405,7 @@
       ],
       "destination": "pull request",
       "evidence": [
+        "Validation auto-refreshed .decapod/managed/.manifest.json config_input_hash after config reconciliation; re-recorded current-content reviews for ARCHITECTURE (updated), INTERFACES, SECURITY, OPERATIONS (unchanged-with-reason); reviewed_diff_fingerprint now c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62.",
         "Workflow change in .github/workflows/eval-targets.yml changes source inventory; agent.init reports inventory_digest sha256:21519218eec9cdf1ec58bb14c2a03b2f3c126f00ec8f3f86fc2b2e1802abc181 and unchanged command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; reviewed_sources_digest updated in .decapod/config.toml.",
         "just check-fmt: Alejandra style check passed on 46 files",
         "just check: all repo checks passed; deck evaluation included",

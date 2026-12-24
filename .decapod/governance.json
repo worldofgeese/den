@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "a4f6d08e7c3b278e118f5dd5ec0a036004303281",
+    "accepted_commit": "ed49e34f2046f49044ff9c3b4c548bb595c1aed0",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -108,59 +108,24 @@
     }
   },
   "change": {
-    "id": "change_01MAKB2Y62SYWXVN4T2R2YESTX",
-    "base_commit": "a4f6d08e7c3b278e118f5dd5ec0a036004303281",
+    "id": "change_01MAKH3ERWFTJKC15KYE7HT6ZS",
+    "base_commit": "ed49e34f2046f49044ff9c3b4c548bb595c1aed0",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "unstick-prs-20261224",
-      "summary": "Dependabot repair on push, record without head, bump fixes, Signet pin and snapshot path",
-      "input_digest": "sha256:04116f6a837790fbdce431e20c79a29b88eea5ba37f7f4cd250c277ef86605bc"
+      "id": "bump-bin-1",
+      "summary": "Keep installed Decapod until bump script exits",
+      "input_digest": "sha256:2687070df84c3c13e5ccdc02104f05f4af5c6d554be5dac2c78a8bf8dd690497"
     },
     {
-      "id": "branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
-      "summary": "Dependabot repair on push, record without head, bump fixes, Signet pin and snapshot path",
-      "input_digest": "sha256:4632ca5d130124c3e8eebca227371ee283c31d4e72f5fb71def3135e62b9a01a"
-    },
-    {
-      "id": "final-candidate-20261224",
-      "summary": "Repair dispatch from automerge, record without head, bump fixes, Signet pin, digest reconcile",
-      "input_digest": "sha256:3c86b4bce57de54b6dcb9c7a1450a0184c699f66e3387d98844f59bef13ff6c4"
-    },
-    {
-      "id": "final-candidate-20261224b",
-      "summary": "Spec reviews recorded; final candidate",
-      "input_digest": "sha256:e6efb96246080b52c1653bc5402537338075c1c3e99f6dad8c4a23e3d1fff520"
-    },
-    {
-      "id": "review-fixes-20261224",
-      "summary": "Address pr-reviewer findings on #261",
-      "input_digest": "sha256:a6dc40cfe34b925fd10e5ea8f22bcdc04631f90cdc51707fa413195e0ba2d1b0"
-    },
-    {
-      "id": "review-fixes-20261224b",
-      "summary": "Address pr-reviewer findings on #261; reconcile inventory digest",
-      "input_digest": "sha256:13e036abe73547c737cd039d1a2ac6dfb6877fcda9f3d208cbff2778a90225cf"
-    },
-    {
-      "id": "review-fixes-20261224c",
-      "summary": "Address pr-reviewer findings on #261; reconcile inventory digest; spec reviews",
-      "input_digest": "sha256:bba086e1bbc1fed70d2a401d365ee702b86f987138b97107c81c61ac87a0647d"
-    },
-    {
-      "id": "merge-main-260",
-      "summary": "Merge main after #260",
-      "input_digest": "sha256:17ca1f7290cbce19e2e1560b05b057892726d910c2bec7646a775e7ba3677d79"
-    },
-    {
-      "id": "merge-main-260b",
-      "summary": "Merge main after #260; spec reviews against merged candidate",
-      "input_digest": "sha256:f874b1902b2850e594857be4fc284397f043ee0894c5e7d9552426c4f4b4554c"
+      "id": "bump-bin-2",
+      "summary": "Spec review for bump Decapod fix",
+      "input_digest": "sha256:f9aa79370a0043dad6f3a4d33676824a96693d609d0162f1494e20e143e32b8b"
     }
   ],
   "intents": {
-    "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX": {
+    "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -170,14 +135,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
+      "id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Unstick den PRs: run dependabot spec repair on main pushes",
-      "refined_intent": "Unstick den PRs: run dependabot spec repair on main pushes",
+      "raw_intent": "Keep installed Decapod until bump script exits",
+      "refined_intent": "Keep installed Decapod until bump script exits",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -190,7 +155,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Unstick den PRs: Dependabot repair dispatch, flake bump fixes, Signet idle-CPU pin",
+      "intent": "Keep installed Decapod until bump script exits",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -198,88 +163,56 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Tag pin vs digest pin tradeoff clarified; cursor-cli exclusion cites the missing cursor-agent binary; reviewed against merged candidate",
+          "reason": "Bump script fix changes no interface, architecture or security boundary",
           "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
-          "reviewed_diff_fingerprint": "3a7c9ab7e24ae861097d222697307623218aad29e574070e4ee50f5bbe97a334",
+          "reviewed_diff_fingerprint": "ddba6eff2ee0e066ccc1f90a82daa61f6a77c09b868a0f18c43a81287d96a585",
           "spec_material_hash": "09ede7b73f2089c2b0acbe14b581b6c61bb470b0d47e2f9c90484ba865f48b0d"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Signet hand-upgrade paragraph rescoped to mahakala's Guix container; reviewed against the merged candidate including main's dagger-ci-go bump",
+          "reason": "Bump script fix changes no interface, architecture or security boundary",
           "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
-          "reviewed_diff_fingerprint": "3a7c9ab7e24ae861097d222697307623218aad29e574070e4ee50f5bbe97a334",
+          "reviewed_diff_fingerprint": "ddba6eff2ee0e066ccc1f90a82daa61f6a77c09b868a0f18c43a81287d96a585",
           "spec_material_hash": "57aa22017e6ab6f61eb09749f7d55cc9256e076d281ddb618de10bf2768b796a"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Automerge repair dispatch, record without head, signet pin and snapshot path; reviewed against merged candidate with #260's repair record",
+          "reason": "Documents that the bump keeps the installed Decapod until exit",
           "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
-          "reviewed_diff_fingerprint": "3a7c9ab7e24ae861097d222697307623218aad29e574070e4ee50f5bbe97a334",
-          "spec_material_hash": "8e1f897f2b036d2cac7357aafa02f96be7909e20709270ed70748d8825591b50"
+          "reviewed_diff_fingerprint": "ddba6eff2ee0e066ccc1f90a82daa61f6a77c09b868a0f18c43a81287d96a585",
+          "spec_material_hash": "1f7ba5751c0e1f9d99953f0dc77e9ca23841bce432a02f764b989b5a202f7a27"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Host network for signet keeps loopback binding via Signet's local auth mode; no new trust boundary or credential path; reviewed against merged candidate",
+          "reason": "Bump script fix changes no interface, architecture or security boundary",
           "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
-          "reviewed_diff_fingerprint": "3a7c9ab7e24ae861097d222697307623218aad29e574070e4ee50f5bbe97a334",
+          "reviewed_diff_fingerprint": "ddba6eff2ee0e066ccc1f90a82daa61f6a77c09b868a0f18c43a81287d96a585",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Unstick den PRs: Dependabot repair dispatch, flake bump fixes, Signet idle-CPU pin",
+      "title": "Keep installed Decapod until bump script exits",
       "todo_ids": [
-        "test_01mak8re5c0kmnd0"
+        "code_01makh2hrff09c0f"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798096003Z"
+      "updated_at": "1798099602Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:a8da069f318679b8f7f5ff971dafc8a1b423e8704e455fe52307866c4f75850d",
+      "artifact_hash": "sha256:13c47b8e17084be22bd665ab57ac9440b354a634fdab6244cfae9a7a975b66d2",
       "checks": [
         {
-          "name": "alejandra-4.1.0-and-5.0.0",
-          "status": "passed"
-        },
-        {
-          "name": "automerge-dispatch-live",
-          "status": "passed"
-        },
-        {
-          "name": "darwin-eval-with-bump-lock",
-          "status": "passed"
-        },
-        {
-          "name": "guix-home-build",
-          "status": "passed"
-        },
-        {
-          "name": "home-eval-with-bump-lock",
-          "status": "passed"
-        },
-        {
-          "name": "inventory-digest-reconciled",
-          "status": "passed"
-        },
-        {
           "name": "shellcheck",
-          "status": "passed"
-        },
-        {
-          "name": "signet-next2670-idle-cpu",
-          "status": "passed"
-        },
-        {
-          "name": "test-container-updater",
           "status": "passed"
         }
       ],
@@ -288,101 +221,47 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
+            "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
+            "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
+            "detail": "trajectory:branch_01MAKH3EV38S5F55ZHN5EVHXFV",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
+            "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
             "kind": "trajectory_step_recorded",
             "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
-          },
-          {
-            "detail": "trajectory:branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
-            "event_id": "event:6",
-            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
-            "kind": "trajectory_step_recorded",
-            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH": {
+          "branch_01MAKH3EV38S5F55ZHN5EVHXFV": {
             "evidence_only": true,
-            "id": "branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
-            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
+            "id": "branch_01MAKH3EV38S5F55ZHN5EVHXFV",
+            "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  ".github/workflows/dependabot-spec-repair.yml",
-                  "scripts/repair-dependabot-prs.sh",
-                  "modules/shared-devtools.nix",
-                  "modules/omarchy.nix",
-                  "guix/home-configuration.scm",
-                  "guix/container-updater.sh"
+                  "scripts/bump-flake-inputs.sh",
+                  "scripts/bump-flake-inputs.sh"
                 ],
                 "proof_refs": [
-                  "shellcheck",
-                  "test-container-updater",
-                  "alejandra-4.1.0-and-5.0.0",
-                  "home-eval-with-bump-lock",
-                  "darwin-eval-with-bump-lock",
-                  "guix-home-build",
-                  "signet-next2670-idle-cpu"
+                  "shellcheck"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:5",
-                "observations": [
-                  "modules/M-02877/pr-reviewer.nix"
-                ],
-                "proof_refs": [
-                  "automerge-dispatch-live"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:6",
-                "observations": [
-                  ".decapod/config.toml"
-                ],
-                "proof_refs": [
-                  "inventory-digest-reconciled"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 6,
                 "validation_findings": []
               }
             ]
@@ -393,27 +272,22 @@
       "destination": "pull request",
       "evidence": [],
       "inspected_files": [
-        ".decapod/config.toml",
-        ".github/workflows/dependabot-spec-repair.yml",
-        "guix/container-updater.sh",
-        "guix/home-configuration.scm",
-        "modules/M-02877/pr-reviewer.nix",
-        "modules/omarchy.nix",
-        "modules/shared-devtools.nix",
-        "scripts/repair-dependabot-prs.sh"
+        "scripts/bump-flake-inputs.sh"
       ],
-      "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
-      "modified_files": [],
+      "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
+      "modified_files": [
+        "scripts/bump-flake-inputs.sh"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
+      "run_id": "branch_01MAKH3EV38S5F55ZHN5EVHXFV",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "test_01mak8re5c0kmnd0",
+      "task_id": "code_01makh2hrff09c0f",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

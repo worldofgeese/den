@@ -91,7 +91,9 @@ drops many scheduled runs (on 2026-12-23 and 2026-12-24 the schedule fired
 once in about five hours, so #258 and #260 stayed `CONFLICTING`). So the
 `pr-reviewer-automerge` agent on M-02877 (`modules/M-02877/pr-reviewer.nix`)
 dispatches the workflow when it sees a Dependabot PR on den that is
-`CONFLICTING`, once per PR head. The trigger lives there, not in a `push:`
+`CONFLICTING`, at most once per pass. Its marker holds `main`'s head and each
+conflicting PR's head, so a new merge or push re-arms it, and so does an hour
+with nothing changed. The trigger lives there, not in a `push:`
 trigger on the workflow, because a workflow edit changes the accepted
 repository contract's source inventory and needs a maintainer-approved
 policy transition. It runs only the code of `main` in the
@@ -2418,8 +2420,8 @@ backup with that prefix counts too). If the copy fails, signet is left stopped
 rather than started on a new image without a backup. Signet 1.0 keeps its
 database in `~/.agents/data/signet.db`; until 2026-12-24 the updater still
 copied `~/.agents/memory`, which no longer existed, so it skipped every
-snapshot without a word. It now logs `no <dir> to snapshot` when the directory
-is missing.
+snapshot without a word. Now a missing directory is logged and leaves signet
+stopped, as a failed copy does.
 
 The signet image is pinned to `v1.0.2-next.2670` until a stable release after
 1.0.1 is on ghcr. 1.0.1 held 53-75% of one core while idle

@@ -396,8 +396,9 @@ tasks. All of them are additive, so 0.23.0 clients kept working against the
 auto-start, and `modules/M-02877/darwin.nix` names no Signet image. The
 personal daemon is mahakala's Guix Home container (`signet-image` in
 `guix/home-configuration.scm`, pinned to `v1.0.2-next.2670`). That image
-supplies both the CLI and daemon. When a container is recreated by hand: Preserve the private workspace and stop the named
-job, then rename and stop the old container so the `signet` name is free.
+supplies both the CLI and daemon. To move mahakala's container to a new
+image by hand, back up `~/.agents/data`, stop the `signet` Shepherd service,
+then rename and stop the old container so the `signet` name is free.
 Keep that container until the new daemon, migration, scoped recall, and
 connector checks pass. Rollback restores the workspace backup as well as the
 old container name; the container alone is not a backup of its bind mount. This change

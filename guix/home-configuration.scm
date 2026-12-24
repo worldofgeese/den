@@ -497,6 +497,10 @@ mv \"$tmp\" \"$target\""))
                         ;; 127.0.0.1:3850:3850 never reaches it. With the host
                         ;; network its 127.0.0.1:3850 is the host's loopback,
                         ;; which is what the published port gave before.
+                        ;; The loopback-only property now rests on Signet's
+                        ;; own listen config, not on a podman publish list:
+                        ;; any other listener it opens binds the host's
+                        ;; interfaces. Nothing else on mahakala uses 3850.
                         (network "host")
                         (volumes (list (cons (string-append (getenv "HOME") "/.agents")
                                              "/data/agents")))
@@ -688,8 +692,11 @@ mv \"$tmp\" \"$target\""))
     ;; `sh -c`, hence the quoted script path.
     ;; copilot-cli's wake home (~/.config/tincan/copilot-cli.wake/.copilot)
     ;; needs no login of its own: Copilot falls back to the gh keyring login.
-    ;; Add ("cursor-cli" "cursor-wake.sh") after `cursor-agent login`; until
-    ;; then every wake would fail authentication.
+    ;; cursor-cli stays out. Its tincan-written wake script runs
+    ;; ${CURSOR_AGENT_BIN:-cursor-agent}, and mahakala has no cursor-agent
+    ;; since llm-agents.nix dropped it (den installs its successor, grok).
+    ;; Add ("cursor-cli" "cursor-wake.sh") only once that script runs a
+    ;; binary that exists and is logged in.
     (simple-service
      'tincan-listeners
      home-shepherd-service-type

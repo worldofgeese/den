@@ -23,9 +23,12 @@ log() { printf '%s container-updater: %s\n' "$(date '+%F %T')" "$*"; }
 
 snapshot_memory() {
   # $1: short id of the image signet is leaving.
+  # A running signet always has this directory. If it is missing, the path
+  # is wrong again (as ~/.agents/memory was after Signet 1.0), so leave signet
+  # stopped rather than start a new image with no backup.
   if [ ! -d "$memory" ]; then
-    log "no $memory to snapshot"
-    return 0
+    log "no $memory to snapshot; leaving signet stopped rather than migrate unbacked"
+    return 1
   fi
   dest="$memory.bak-$1-$(date +%F)"
   if [ -e "$dest" ]; then

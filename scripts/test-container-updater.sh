@@ -82,4 +82,12 @@ check "up-to-date service is not touched" \
 check "dangling images pruned" grep -qx 'podman image prune -f' "$calls"
 check "stamp written" test -f "$home/.local/state/container-updater.stamp"
 
-[ "$fail" -eq 0 ] || { cat "$tmp/log"; exit 1; }
+# Second run: signet's data directory is missing, so signet must stay stopped.
+rm -rf "$home/.agents/data" "$home/sleeps" "$home"/stopped-* "$calls" "$home/.local/state/container-updater.stamp"
+HOME=$home PATH=$tmp/bin:$PATH sh "$script" \
+  signet signet img/signet:latest > "$tmp/log2" 2>&1 || true
+check "missing data directory leaves signet stopped" \
+  bash -c "grep -qx 'podman stop -t 30 signet' '$calls' && ! grep -qx 'herd start signet' '$calls'"
+check "missing data directory is logged" grep -q 'no .*/.agents/data to snapshot' "$tmp/log2"
+
+[ "$fail" -eq 0 ] || { cat "$tmp/log" "$tmp/log2"; exit 1; }

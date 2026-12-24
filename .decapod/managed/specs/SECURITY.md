@@ -92,6 +92,16 @@ owning a fork does not make its content personal.
   (`tincan-relay.hound-celsius.ts.net`), not on a signature. A missing binary
   is bootstrapped from the agenttincan.com installer pinned to the latest
   `mvanhorn/agent-tincan` GitHub release tag.
+- The personal Signet on M-02877 (`modules/M-02877/signet.nix`) is a binary
+  built outside upstream: release `v1.0.2-next.2670-den.1` on the
+  worldofgeese/signetai fork, built by hand on M-02877 from fork commit
+  c4d3830d7 (upstream tag v1.0.2-next.2670 plus Signet-AI/signetai#2605) with
+  `bun run build:native-bun`. It is ad-hoc signed, not Developer ID signed,
+  and there is no CI run behind it; trust rests on the pinned sha256 in the
+  Nix fetch and on that commit. Unlike the earlier podman container in a VM,
+  it runs unconfined as the user, with full access to the user's files, and
+  its daemon binds 127.0.0.1:3850 with no key. Replace it with an upstream
+  release once #2605 ships.
 
 ## Secrets Management
 | Secret | Source | Rotation | Consumer |

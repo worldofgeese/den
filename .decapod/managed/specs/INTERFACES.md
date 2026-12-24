@@ -366,7 +366,7 @@ installed on the personal hosts.
 |---|---|---|---|
 | Chorus (`projects/aws-chorus`, server v0.24.0) | `http://127.0.0.1:3870/api/mcp`, through the `chorus-team-tunnel` launchd agent | `CHORUS_API_KEY` from `chorus-api-key`: secretspec, else the last-known-good cache `~/.local/state/chorus-api-key.cache`; agent "Tao's Key" | interactive pi through `mcp.json` and `@chorus-aidlc/chorus-pi@0.23.0`; the `chorus-pi-daemon` launchd agent. Both get `CHORUS_URL` and `CHORUS_SUBMIT_GATE=block` from `chorusEnv` |
 | Team Signet (`projects/aws-signet`) | `http://127.0.0.1:3860` (manual tunnel only; `signet-team-tunnel` and `signet-auto-curator` launchd agents are removed) | `~/.config/signet/token`, scoped to agent `tao.hansen` | a shell with `SIGNET_STORE=team`, where `_signet_store` exports `SIGNET_DAEMON_URL=http://127.0.0.1:3860` and `SIGNET_API_KEY` |
-| Personal Signet (container) | `http://127.0.0.1:3850` (not auto-started; `signet-container` and `signet-gateway-shim` launchd agents are removed) | none: the daemon binds loopback only | shells with `SIGNET_DAEMON_URL`, `SIGNET_TEAM_URL`, and `SIGNET_AGENT_ID` in `home.sessionVariables` |
+| Personal Signet (native, `modules/M-02877/signet.nix`) | `http://127.0.0.1:3850` (launchd agent `com.dktaohan.signet`; the old `signet-container` and `signet-gateway-shim` agents stay removed) | none: the daemon binds loopback only | shells with `SIGNET_DAEMON_URL`, `SIGNET_TEAM_URL`, and `SIGNET_AGENT_ID` in `home.sessionVariables` |
 | M-02877 battery power (`pmset -b`) | `system.activationScripts.postActivation.text` in `modules/M-02877/darwin.nix` | root (via nix-darwin activation) | sets `displaysleep 10`, `lowpowermode 1`, `powernap 0`, and `ttyskeepawake 0` on battery |
 | M-02877 unmanaged LaunchAgents | `home.activation.disableBatteryDrainAgents` in `modules/M-02877/agent-integrations.nix` | user `gui/<uid>` domain | runs `launchctl disable` and `launchctl bootout` on `com.podman.machine.default` and `com.lego.btsbox.devrel.serve` |
 | Team Friendship Hour (`projects/aws-tfh`) | `http://127.0.0.1:3880` through `tfh-tunnel` | none: tfh has no login, so the tunnel is the only access control | a browser |
@@ -392,9 +392,11 @@ team server runs 0.24.0 since LEGO/devrel-infra#711. Chorus 0.24.0 adds Agent
 Teams, the `chorus_request_review` tool, a `review` role and an optional
 `proposalUuid` for `chorus_recommend_team_agent`, and an optional `ideaUuid` on
 tasks. All of them are additive, so 0.23.0 clients kept working against the
-0.24.0 server until den moved. M-02877 no longer declares a personal Signet container: #233 removed its
-auto-start, and `modules/M-02877/darwin.nix` names no Signet image. The
-personal daemon is mahakala's Guix Home container (`signet-image` in
+0.24.0 server until den moved. M-02877 no longer runs a personal Signet
+container: #233 removed it to stop the podman VM's battery drain. M-02877 now
+runs the native daemon from `modules/M-02877/signet.nix` (pinned to the fork
+build `v1.0.2-next.2670-den.1`; return to an upstream release once
+Signet-AI/signetai#2605 ships). mahakala's personal daemon is its Guix Home container (`signet-image` in
 `guix/home-configuration.scm`, pinned to `v1.0.2-next.2670`). That image
 supplies both the CLI and daemon. To move mahakala's container to a new
 image by hand, back up `~/.agents/data`, stop the `signet` Shepherd service,

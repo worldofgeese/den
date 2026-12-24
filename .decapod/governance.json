@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "ed49e34f2046f49044ff9c3b4c548bb595c1aed0",
+    "accepted_commit": "4d2bcc4c3e6ad6c9d8f5f9d8393ac7bb80886132",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -108,24 +108,19 @@
     }
   },
   "change": {
-    "id": "change_01MAKH3ERWFTJKC15KYE7HT6ZS",
-    "base_commit": "ed49e34f2046f49044ff9c3b4c548bb595c1aed0",
+    "id": "change_01MAKM72KTBPDXME8K6TVAT3ST",
+    "base_commit": "4d2bcc4c3e6ad6c9d8f5f9d8393ac7bb80886132",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "bump-bin-1",
-      "summary": "Keep installed Decapod until bump script exits",
-      "input_digest": "sha256:2687070df84c3c13e5ccdc02104f05f4af5c6d554be5dac2c78a8bf8dd690497"
-    },
-    {
-      "id": "bump-bin-2",
-      "summary": "Spec review for bump Decapod fix",
-      "input_digest": "sha256:f9aa79370a0043dad6f3a4d33676824a96693d609d0162f1494e20e143e32b8b"
+      "id": "decapod-overlay-1",
+      "summary": "Use upstream Decapod once Cargo.lock drops memoria git dep",
+      "input_digest": "sha256:0372fdfa38cd172d3bfdc7d5f152cb0deef3859c7c20bf2a2d37e0a1af5b083b"
     }
   ],
   "intents": {
-    "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS": {
+    "intent:change_01MAKM72KTBPDXME8K6TVAT3ST": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -135,14 +130,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
+      "id": "intent:change_01MAKM72KTBPDXME8K6TVAT3ST",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Keep installed Decapod until bump script exits",
-      "refined_intent": "Keep installed Decapod until bump script exits",
+      "raw_intent": "Use upstream Decapod package once Cargo.lock drops the memoria git dep",
+      "refined_intent": "Use upstream Decapod package once Cargo.lock drops the memoria git dep",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -155,7 +150,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Keep installed Decapod until bump script exits",
+      "intent": "Use upstream Decapod package once Cargo.lock drops the memoria git dep",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -163,131 +158,91 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Bump script fix changes no interface, architecture or security boundary",
+          "reason": "Documents conditional local Decapod build",
           "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
-          "reviewed_diff_fingerprint": "ddba6eff2ee0e066ccc1f90a82daa61f6a77c09b868a0f18c43a81287d96a585",
-          "spec_material_hash": "09ede7b73f2089c2b0acbe14b581b6c61bb470b0d47e2f9c90484ba865f48b0d"
+          "reviewed_diff_fingerprint": "cf98a70d0a9400e9528c67faac24c07508958e5ad6ebd88dfe55623c234b4f94",
+          "spec_material_hash": "199bb38792cb9a9b2e80be50b783aad9b25ff324ddc75239fbbca0c991384001"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Bump script fix changes no interface, architecture or security boundary",
+          "reason": "Overlay condition changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
-          "reviewed_diff_fingerprint": "ddba6eff2ee0e066ccc1f90a82daa61f6a77c09b868a0f18c43a81287d96a585",
+          "reviewed_diff_fingerprint": "cf98a70d0a9400e9528c67faac24c07508958e5ad6ebd88dfe55623c234b4f94",
           "spec_material_hash": "57aa22017e6ab6f61eb09749f7d55cc9256e076d281ddb618de10bf2768b796a"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Documents that the bump keeps the installed Decapod until exit",
+          "reason": "Overlay condition changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
-          "reviewed_diff_fingerprint": "ddba6eff2ee0e066ccc1f90a82daa61f6a77c09b868a0f18c43a81287d96a585",
+          "reviewed_diff_fingerprint": "cf98a70d0a9400e9528c67faac24c07508958e5ad6ebd88dfe55623c234b4f94",
           "spec_material_hash": "1f7ba5751c0e1f9d99953f0dc77e9ca23841bce432a02f764b989b5a202f7a27"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Bump script fix changes no interface, architecture or security boundary",
+          "reason": "Overlay condition changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
-          "reviewed_diff_fingerprint": "ddba6eff2ee0e066ccc1f90a82daa61f6a77c09b868a0f18c43a81287d96a585",
+          "reviewed_diff_fingerprint": "cf98a70d0a9400e9528c67faac24c07508958e5ad6ebd88dfe55623c234b4f94",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Keep installed Decapod until bump script exits",
+      "title": "Use upstream Decapod package once Cargo.lock drops the memoria git dep",
       "todo_ids": [
-        "code_01makh2hrff09c0f"
+        "code_01makm650xb02yee"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798099602Z"
+      "updated_at": "1798103432Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:13c47b8e17084be22bd665ab57ac9440b354a634fdab6244cfae9a7a975b66d2",
-      "checks": [
-        {
-          "name": "shellcheck",
-          "status": "passed"
-        }
-      ],
+      "artifact_hash": "sha256:b34dbfc6e98c9ec5a7b8f20c5a07ac9d5cb9d10c467b27049182a9c326db6504",
+      "checks": [],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
+            "intent_id": "intent:change_01MAKM72KTBPDXME8K6TVAT3ST",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
+            "intent_id": "intent:change_01MAKM72KTBPDXME8K6TVAT3ST",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01MAKH3EV38S5F55ZHN5EVHXFV",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01MAKH3EV38S5F55ZHN5EVHXFV": {
-            "evidence_only": true,
-            "id": "branch_01MAKH3EV38S5F55ZHN5EVHXFV",
-            "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
-            "steps": [
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "scripts/bump-flake-inputs.sh",
-                  "scripts/bump-flake-inputs.sh"
-                ],
-                "proof_refs": [
-                  "shellcheck"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [
-        "scripts/bump-flake-inputs.sh"
-      ],
-      "intent_id": "intent:change_01MAKH3ERWFTJKC15KYE7HT6ZS",
-      "modified_files": [
-        "scripts/bump-flake-inputs.sh"
-      ],
+      "inspected_files": [],
+      "intent_id": "intent:change_01MAKM72KTBPDXME8K6TVAT3ST",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAKH3EV38S5F55ZHN5EVHXFV",
+      "run_id": "branch_01MAKM72P0EK2XAWN1X59FBQ9Y",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01makh2hrff09c0f",
+      "task_id": "code_01makm650xb02yee",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

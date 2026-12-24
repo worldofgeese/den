@@ -42,11 +42,19 @@
         # upstream's flake has no importCargoLock outputHash for it, so its
         # packages.default fails to evaluate. Build the same package here with
         # the missing outputHash. Upstream fixed the root cause on master via
-        # DecapodLabs/decapod#2692 (memoria-core crates.io pin); remove this
-        # temporary local overlay when home-manager bumps to the next fixed
-        # Decapod release (upstream issue #2675 tracks release channels).
+        # DecapodLabs/decapod#2692 (memoria-core crates.io pin), released in
+        # 0.201.0. The local build is used only while the locked Cargo.lock
+        # still has the git dependency, so the nightly bump to a fixed release
+        # evaluates with upstream's package (the bump of 2026-12-24 failed
+        # with "A hash was specified for memoria-core-0.2.0, but there is no
+        # corresponding git dependency"). Remove the local build after that
+        # bump merges.
         decapod = let
           decapodSrc = inputs.decapod;
+          needsLocalBuild =
+            final.lib.hasInfix
+            "source = \"git+https://github.com/DecapodLabs/memoria.git"
+            (builtins.readFile "${decapodSrc}/Cargo.lock");
           decapodPkgs = import inputs.nixpkgs {
             system = final.stdenv.hostPlatform.system;
             overlays = [inputs.rust-overlay.overlays.default];
@@ -58,31 +66,34 @@
             rustc = buildToolchain;
           };
         in
-          buildRustPlatform.buildRustPackage {
-            pname = cargoToml.package.name;
-            inherit (cargoToml.package) version;
-            src = decapodSrc;
-            cargoLock = {
-              lockFile = "${decapodSrc}/Cargo.lock";
-              outputHashes = {
-                "memoria-core-0.2.0" = "sha256-Dmn+ZWgRB0NW/l8IYEUsc3ATbB8r2kZjJSf91YAGtzg=";
+          if !needsLocalBuild
+          then inputs.decapod.packages.${final.stdenv.hostPlatform.system}.default
+          else
+            buildRustPlatform.buildRustPackage {
+              pname = cargoToml.package.name;
+              inherit (cargoToml.package) version;
+              src = decapodSrc;
+              cargoLock = {
+                lockFile = "${decapodSrc}/Cargo.lock";
+                outputHashes = {
+                  "memoria-core-0.2.0" = "sha256-Dmn+ZWgRB0NW/l8IYEUsc3ATbB8r2kZjJSf91YAGtzg=";
+                };
+              };
+              preBuild = ''
+                export RUSTFLAGS="--remap-path-prefix=$NIX_BUILD_TOP=/build''${RUSTFLAGS:+ $RUSTFLAGS}"
+              '';
+              nativeBuildInputs = [decapodPkgs.makeWrapper];
+              postInstall = ''
+                wrapProgram $out/bin/decapod \
+                  --prefix LD_LIBRARY_PATH : ${decapodPkgs.lib.makeLibraryPath [decapodPkgs.sqlite]}
+              '';
+              doCheck = false;
+              meta = {
+                inherit (cargoToml.package) description homepage;
+                license = decapodPkgs.lib.licenses.mit;
+                mainProgram = "decapod";
               };
             };
-            preBuild = ''
-              export RUSTFLAGS="--remap-path-prefix=$NIX_BUILD_TOP=/build''${RUSTFLAGS:+ $RUSTFLAGS}"
-            '';
-            nativeBuildInputs = [decapodPkgs.makeWrapper];
-            postInstall = ''
-              wrapProgram $out/bin/decapod \
-                --prefix LD_LIBRARY_PATH : ${decapodPkgs.lib.makeLibraryPath [decapodPkgs.sqlite]}
-            '';
-            doCheck = false;
-            meta = {
-              inherit (cargoToml.package) description homepage;
-              license = decapodPkgs.lib.licenses.mit;
-              mainProgram = "decapod";
-            };
-          };
 
         agent-token-dashboard = final.buildGoModule {
           pname = "agent-token-dashboard";

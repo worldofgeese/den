@@ -496,7 +496,7 @@ its `-wal` and `-shm` files. The command must name the `.swamp/` rule in
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03`
+- Repository signal fingerprint: `ed6368df83b56e1d95202c7d9b7591adce72e1383546990188dc4f6c7d84fa9b`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

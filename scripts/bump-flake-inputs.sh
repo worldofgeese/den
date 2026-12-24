@@ -61,9 +61,54 @@ def latest_tag_fallback(owner, repo):
     return best
 
 
+# Den installs these releases from their GitHub Release assets (CI and the
+# bump run scripts/install-decapod-release.sh with the locked version). A
+# release can be published before its assets are uploaded, or without them
+# (Decapod v0.201.1 on 2026-12-24); bumping to it breaks the validate job with
+# a 404. For these repos, take the newest release that has assets.
+NEEDS_ASSETS = {("DecapodLabs", "decapod")}
+
+
+def latest_release_with_assets(owner, repo):
+    proc = subprocess.run(
+        [
+            "gh",
+            "api",
+            f"repos/{owner}/{repo}/releases?per_page=30",
+            "--jq",
+            ".[] | select((.draft or .prerelease) | not) | select((.assets | length) > 0) | .tag_name",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        err = proc.stderr.strip().splitlines()[:1]
+        detail = err[0] if err else f"exit {proc.returncode}"
+        print(
+            f"::warning::bump: could not list releases for {owner}/{repo}: {detail}",
+            file=sys.stderr,
+        )
+        return None
+    best = None
+    for raw in proc.stdout.splitlines():
+        tag = raw.strip()
+        if tag_re.match(tag) and (best is None or is_newer_version(tag, best)):
+            best = tag
+    if best is None:
+        print(
+            f"::warning::bump: no release of {owner}/{repo} has assets yet",
+            file=sys.stderr,
+        )
+    return best
+
+
 def latest_release_tag(owner, repo):
     key = (owner, repo)
     if key in cache:
+        return cache[key]
+    if key in NEEDS_ASSETS:
+        cache[key] = latest_release_with_assets(owner, repo)
         return cache[key]
     proc = subprocess.run(
         ["gh", "api", f"repos/{owner}/{repo}/releases/latest", "--jq", ".tag_name"],

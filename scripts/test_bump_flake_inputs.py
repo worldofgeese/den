@@ -83,7 +83,7 @@ class BumpReleaseTagsTest(unittest.TestCase):
 }
 """
         responses = {
-            "repos/DecapodLabs/decapod/releases/latest": (0, "v0.182.9\n", ""),
+            "repos/DecapodLabs/decapod/releases?per_page=30": (0, "v0.182.9\nv0.182.8\n", ""),
             "repos/worldofgeese/pr-reviewer/releases/latest": (0, "v0.2.9\n", ""),
             "repos/eval-exec/neomacs/releases/latest": (0, "v0.0.22\n", ""),
             "repos/org/tag-only/releases/latest": (1, "", "gh: Not Found (HTTP 404)\n"),
@@ -130,6 +130,27 @@ class BumpReleaseTagsTest(unittest.TestCase):
         self.assertEqual(flake_out, flake_in)
         self.assertIn("ignoring non-version release tag", proc.stderr)
         self.assertIn("could not fetch latest release for org/fail", proc.stderr)
+
+
+    def test_decapod_skips_releases_without_assets(self) -> None:
+        flake_in = 'decapod.url = "github:DecapodLabs/decapod/v0.200.0";\n'
+        # The stub ignores --jq, so it returns what the filter would: only
+        # releases with assets. v0.201.1 (no assets yet) is absent.
+        responses = {
+            "repos/DecapodLabs/decapod/releases?per_page=30": (0, "v0.201.0\nv0.200.0\n", ""),
+            "repos/DecapodLabs/decapod/releases/latest": (0, "v0.201.1\n", ""),
+        }
+        proc, flake_out = self.run_bump_tags(flake_in, responses)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(flake_out, 'decapod.url = "github:DecapodLabs/decapod/v0.201.0";\n')
+
+    def test_decapod_stays_when_no_release_has_assets(self) -> None:
+        flake_in = 'decapod.url = "github:DecapodLabs/decapod/v0.200.0";\n'
+        responses = {"repos/DecapodLabs/decapod/releases?per_page=30": (0, "", "")}
+        proc, flake_out = self.run_bump_tags(flake_in, responses)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(flake_out, flake_in)
+        self.assertIn("no release of DecapodLabs/decapod has assets yet", proc.stderr)
 
 
 class NormalizeManifestsTest(unittest.TestCase):

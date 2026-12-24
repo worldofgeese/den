@@ -84,6 +84,13 @@ digest step and both `decapod validate` runs need that same binary; the bump
 of 2026-12-24 (Decapod 0.200.0 -> 0.201.0) failed because the directory was
 removed right after `decapod init`.
 
+The bump moves the Decapod tag in `flake.nix` only to the newest
+non-draft, non-prerelease release that has assets (`NEEDS_ASSETS` in
+`scripts/bump-flake-inputs.sh`). Den installs Decapod from those assets, so a
+release published before its binaries (v0.201.1 on 2026-12-24) made the
+`validate` job fail with `curl: (22) ... 404`. Other release-pinned inputs
+still follow `releases/latest`.
+
 Dependabot PRs come from `app/dependabot`, which is in the `dagger.toml`
 `authors` list, so the Dagger review and automerge path applies once required
 checks and review pass. `terraform/` is in `riskyPaths`, so OpenTofu PRs need
@@ -2524,7 +2531,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03`
+- Repository signal fingerprint: `ed6368df83b56e1d95202c7d9b7591adce72e1383546990188dc4f6c7d84fa9b`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

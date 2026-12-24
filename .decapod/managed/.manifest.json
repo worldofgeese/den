@@ -9,7 +9,7 @@
   ],
   "capability_definition_version": "1.0.0",
   "config_input_hash": "0a5207117f5adc89b9d469211130b817c4e9132836ed02e3ef773f07ce886eb7",
-  "spec_input_hash": "d8ad9d776ce2d2d0a497dfc2e8ed34d3b1127cf2db363479b6d45aafd669e67d",
+  "spec_input_hash": "238f77537ea3f32834558267779d559941a0b93d1b883064335477f092af57bb",
   "decapod_release": "0.200.0",
   "entrypoints": [
     {
@@ -77,7 +77,7 @@
     {
       "path": ".decapod/managed/specs/OPERATIONS.md",
       "template_hash": "0636ac7163dd3a9369fbe46b80df87ecfd43f3f6215c0b761876d9e57236956c",
-      "content_hash": "bdff156913ce785fa8f7d25d50c3ed3082edba6ecf45229728a534f07b834815",
+      "content_hash": "8ee97f7f97d8472f3a32042a28f623f1c783be39de1d28c786d878972fec1d1d",
       "fingerprint": ""
     },
     {

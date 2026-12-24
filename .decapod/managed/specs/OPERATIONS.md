@@ -85,10 +85,12 @@ of 2026-12-24 (Decapod 0.200.0 -> 0.201.0) failed because the directory was
 removed right after `decapod init`.
 
 The bump moves the Decapod tag in `flake.nix` only to the newest
-non-draft, non-prerelease release that has assets (`NEEDS_ASSETS` in
-`scripts/bump-flake-inputs.sh`). Den installs Decapod from those assets, so a
-release published before its binaries (v0.201.1 on 2026-12-24) made the
-`validate` job fail with `curl: (22) ... 404`. Other release-pinned inputs
+non-draft, non-prerelease release where every file that
+`scripts/install-decapod-release.sh` can fetch (`decapod-<arch>-<os>.tar.xz`
+and its `.sha256`, for x86_64 and aarch64 on Linux and macOS) is in state
+`uploaded` (`NEEDS_ASSETS` in `scripts/bump-flake-inputs.sh`). GitHub attaches
+assets one at a time, and a release published before its binaries (v0.201.1
+on 2026-12-24) made the `validate` job fail with `curl: (22) ... 404`. Other release-pinned inputs
 still follow `releases/latest`.
 
 Dependabot PRs come from `app/dependabot`, which is in the `dagger.toml`
@@ -2531,7 +2533,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `ed6368df83b56e1d95202c7d9b7591adce72e1383546990188dc4f6c7d84fa9b`
+- Repository signal fingerprint: `9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

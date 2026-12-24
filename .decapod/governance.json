@@ -117,6 +117,11 @@
       "id": "decapod-assets-1",
       "summary": "Bump Decapod only to releases with assets",
       "input_digest": "sha256:1d1381ad4c1e3625c34f9258ffa195f74cf0a1452bd60c521898da1c517a0129"
+    },
+    {
+      "id": "decapod-assets-2",
+      "summary": "Require every installer asset uploaded",
+      "input_digest": "sha256:97e49f8b43dd4c4c0885d9d3a3e2294478c916dfb6f3cc19a3bbd1ef18d2f69f"
     }
   ],
   "intents": {
@@ -161,32 +166,32 @@
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
           "reason": "Bump tag selection changes no interface, architecture or security boundary",
-          "reviewed_code_fingerprint": "ed6368df83b56e1d95202c7d9b7591adce72e1383546990188dc4f6c7d84fa9b",
-          "reviewed_diff_fingerprint": "7ac1cf8cd00200cafe0dfaba8be83b4b97028617ae053dfdb924611c1674012b",
+          "reviewed_code_fingerprint": "9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba",
+          "reviewed_diff_fingerprint": "6f7908a1e8d3779e3976695a1cc22eab00d9a98e4d45a6e20863383c088ced11",
           "spec_material_hash": "199bb38792cb9a9b2e80be50b783aad9b25ff324ddc75239fbbca0c991384001"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
           "reason": "Bump tag selection changes no interface, architecture or security boundary",
-          "reviewed_code_fingerprint": "ed6368df83b56e1d95202c7d9b7591adce72e1383546990188dc4f6c7d84fa9b",
-          "reviewed_diff_fingerprint": "7ac1cf8cd00200cafe0dfaba8be83b4b97028617ae053dfdb924611c1674012b",
+          "reviewed_code_fingerprint": "9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba",
+          "reviewed_diff_fingerprint": "6f7908a1e8d3779e3976695a1cc22eab00d9a98e4d45a6e20863383c088ced11",
           "spec_material_hash": "57aa22017e6ab6f61eb09749f7d55cc9256e076d281ddb618de10bf2768b796a"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Documents asset-gated Decapod bump",
-          "reviewed_code_fingerprint": "ed6368df83b56e1d95202c7d9b7591adce72e1383546990188dc4f6c7d84fa9b",
-          "reviewed_diff_fingerprint": "7ac1cf8cd00200cafe0dfaba8be83b4b97028617ae053dfdb924611c1674012b",
-          "spec_material_hash": "14c1581e87915214270c9ed5e22b386b118d7c90dcf2eb777551133fd8c7cb62"
+          "reason": "Documents per-asset Decapod bump gate",
+          "reviewed_code_fingerprint": "9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba",
+          "reviewed_diff_fingerprint": "6f7908a1e8d3779e3976695a1cc22eab00d9a98e4d45a6e20863383c088ced11",
+          "spec_material_hash": "d60a4112e21f0712d2b0605a4fac6c634afdd8fcd0fc8264efe73d1ebdebd504"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
           "reason": "Bump tag selection changes no interface, architecture or security boundary",
-          "reviewed_code_fingerprint": "ed6368df83b56e1d95202c7d9b7591adce72e1383546990188dc4f6c7d84fa9b",
-          "reviewed_diff_fingerprint": "7ac1cf8cd00200cafe0dfaba8be83b4b97028617ae053dfdb924611c1674012b",
+          "reviewed_code_fingerprint": "9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba",
+          "reviewed_diff_fingerprint": "6f7908a1e8d3779e3976695a1cc22eab00d9a98e4d45a6e20863383c088ced11",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
@@ -198,7 +203,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798107807Z"
+      "updated_at": "1798109332Z"
     },
     "trajectory": {
       "active_boundaries": [

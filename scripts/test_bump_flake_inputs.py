@@ -41,6 +41,23 @@ sys.exit(1)
     gh_path.chmod(gh_path.stat().st_mode | stat.S_IXUSR)
 
 
+DECAPOD_ASSETS = [
+    f"decapod-{arch}-{os_part}.tar.xz{ext}"
+    for arch in ("x86_64", "aarch64")
+    for os_part in ("unknown-linux-gnu", "apple-darwin")
+    for ext in ("", ".sha256")
+]
+
+
+def decapod_release(tag, assets=DECAPOD_ASSETS, state="uploaded", draft=False, prerelease=False):
+    return {
+        "tag_name": tag,
+        "draft": draft,
+        "prerelease": prerelease,
+        "assets": [{"name": name, "state": state} for name in assets],
+    }
+
+
 class BumpReleaseTagsTest(unittest.TestCase):
     def run_bump_tags(
         self, flake_text: str, responses: dict[str, tuple[int, str, str]]
@@ -83,7 +100,11 @@ class BumpReleaseTagsTest(unittest.TestCase):
 }
 """
         responses = {
-            "repos/DecapodLabs/decapod/releases?per_page=30": (0, "v0.182.9\nv0.182.8\n", ""),
+            "repos/DecapodLabs/decapod/releases?per_page=30": (
+                0,
+                json.dumps([decapod_release("v0.182.9"), decapod_release("v0.182.8")]),
+                "",
+            ),
             "repos/worldofgeese/pr-reviewer/releases/latest": (0, "v0.2.9\n", ""),
             "repos/eval-exec/neomacs/releases/latest": (0, "v0.0.22\n", ""),
             "repos/org/tag-only/releases/latest": (1, "", "gh: Not Found (HTTP 404)\n"),
@@ -132,25 +153,34 @@ class BumpReleaseTagsTest(unittest.TestCase):
         self.assertIn("could not fetch latest release for org/fail", proc.stderr)
 
 
-    def test_decapod_skips_releases_without_assets(self) -> None:
+    def run_decapod(self, releases):
         flake_in = 'decapod.url = "github:DecapodLabs/decapod/v0.200.0";\n'
-        # The stub ignores --jq, so it returns what the filter would: only
-        # releases with assets. v0.201.1 (no assets yet) is absent.
         responses = {
-            "repos/DecapodLabs/decapod/releases?per_page=30": (0, "v0.201.0\nv0.200.0\n", ""),
+            "repos/DecapodLabs/decapod/releases?per_page=30": (0, json.dumps(releases), ""),
             "repos/DecapodLabs/decapod/releases/latest": (0, "v0.201.1\n", ""),
         }
-        proc, flake_out = self.run_bump_tags(flake_in, responses)
+        return self.run_bump_tags(flake_in, responses)
+
+    def test_decapod_skips_releases_without_every_installer_asset(self) -> None:
+        releases = [
+            decapod_release("v0.203.0", draft=True),
+            decapod_release("v0.202.1", prerelease=True),
+            decapod_release("v0.202.0", state="starter"),
+            # Mid-upload: the Linux tarball is there, its checksum is not.
+            decapod_release("v0.201.2", assets=[a for a in DECAPOD_ASSETS if a != "decapod-x86_64-unknown-linux-gnu.tar.xz.sha256"]),
+            decapod_release("v0.201.1", assets=[]),
+            decapod_release("v0.201.0"),
+            decapod_release("v0.200.0"),
+        ]
+        proc, flake_out = self.run_decapod(releases)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(flake_out, 'decapod.url = "github:DecapodLabs/decapod/v0.201.0";\n')
 
-    def test_decapod_stays_when_no_release_has_assets(self) -> None:
-        flake_in = 'decapod.url = "github:DecapodLabs/decapod/v0.200.0";\n'
-        responses = {"repos/DecapodLabs/decapod/releases?per_page=30": (0, "", "")}
-        proc, flake_out = self.run_bump_tags(flake_in, responses)
+    def test_decapod_stays_when_no_release_has_installer_assets(self) -> None:
+        proc, flake_out = self.run_decapod([decapod_release("v0.201.1", assets=[])])
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertEqual(flake_out, flake_in)
-        self.assertIn("no release of DecapodLabs/decapod has assets yet", proc.stderr)
+        self.assertEqual(flake_out, 'decapod.url = "github:DecapodLabs/decapod/v0.200.0";\n')
+        self.assertIn("no release of DecapodLabs/decapod has all installer assets yet", proc.stderr)
 
 
 class NormalizeManifestsTest(unittest.TestCase):

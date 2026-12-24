@@ -343,6 +343,7 @@ deploy evaluates:
 | Job | Runner | Attribute |
 |---|---|---|
 | `den/eval-worldofgeese-home` | `ubuntu-24.04` | `homeConfigurations.worldofgeese.activationPackage` |
+| `den/eval-deck` | `ubuntu-24.04` | `homeConfigurations.deck.activationPackage` |
 | `den/eval-paphos` | `ubuntu-24.04` | `nixosConfigurations.paphos.config.system.build.toplevel` |
 | `den/eval-oracle` | `ubuntu-24.04-arm` | `nixosConfigurations.oracle.config.system.build.toplevel` |
 | `den/eval-pixel-fold` | `ubuntu-24.04-arm` | `nixOnDroidConfigurations.pixel-fold.activationPackage` |
@@ -496,7 +497,7 @@ its `-wal` and `-shm` files. The command must name the `.swamp/` rule in
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `9cd4dc40db6ee2041f8a5aa5a87f8a6e85827402ad7d37eb57e17089bb0e0937`
+- Repository signal fingerprint: `77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

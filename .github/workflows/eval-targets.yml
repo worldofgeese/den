@@ -39,6 +39,9 @@ jobs:
           - target: worldofgeese-home
             runner: ubuntu-24.04
             attr: homeConfigurations.worldofgeese.activationPackage
+          - target: deck
+            runner: ubuntu-24.04
+            attr: homeConfigurations.deck.activationPackage
           - target: paphos
             runner: ubuntu-24.04
             attr: nixosConfigurations.paphos.config.system.build.toplevel

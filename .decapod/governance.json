@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "4fcb939602b05076110932c331751dbfa31a971f",
+    "accepted_commit": "41146f893bb9fbb34cb04122e437f6e417d893ba",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -109,19 +109,24 @@
     }
   },
   "change": {
-    "id": "change_01MAM698DN4C1VW72ZGTXRKY8A",
-    "base_commit": "4fcb939602b05076110932c331751dbfa31a971f",
+    "id": "change_01MAM7YAN7X80PBA12H51MY7DS",
+    "base_commit": "41146f893bb9fbb34cb04122e437f6e417d893ba",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "drop-overlay-3",
-      "summary": "Remove local Decapod build overlay",
-      "input_digest": "sha256:2a40cfcc5d29f433b2eb4b2dfec04fa6623a1c5508f19e7e7f4aa8ccfc06cfa5"
+      "id": "fend_01mam7wybxd86601",
+      "summary": "Native Signet launchd agent on M-02877 pinned to fork build v1.0.2-next.2670-den.1 (upstream PR Signet-AI/signetai#2605)",
+      "input_digest": "sha256:cb807cb1ba8ef1705da156a07ea561a30fcc1bb2c73d5a9b8f115a6aa4f41199"
+    },
+    {
+      "id": "mac-native-signet-1",
+      "summary": "Native Signet launchd agent on M-02877 pinned to fork build v1.0.2-next.2670-den.1",
+      "input_digest": "sha256:624496b625741b57a965503aaa8a344049aa467bc04a3ad75f95760f52c251b3"
     }
   ],
   "intents": {
-    "intent:change_01MAM698DN4C1VW72ZGTXRKY8A": {
+    "intent:change_01MAM7YAN7X80PBA12H51MY7DS": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -131,14 +136,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAM698DN4C1VW72ZGTXRKY8A",
+      "id": "intent:change_01MAM7YAN7X80PBA12H51MY7DS",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Drop local Decapod build overlay (fresh branch)",
-      "refined_intent": "Drop local Decapod build overlay (fresh branch)",
+      "raw_intent": "M-02877: run Signet natively under launchd with pinned build",
+      "refined_intent": "M-02877: run Signet natively under launchd with pinned build",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -151,7 +156,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Drop local Decapod build overlay (fresh branch)",
+      "intent": "M-02877: run Signet natively under launchd with pinned build",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -161,89 +166,146 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Records removal of the temporary local Decapod build",
+          "reason": "Records the native M-02877 Signet launchd agent and its fork pin",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "b114322dc467497133d522ec476747ea0df601290f9e174a827db34f8a64f45b",
-          "spec_material_hash": "c571d840a63cd40fccc63c3377f34605c0508d9c0b6f576a6d5f1da6075f6463"
+          "reviewed_diff_fingerprint": "87aed0b264d7d5b8e9162afbd57f1a2b370bdbbcd3ff6e018f983076dce83292",
+          "spec_material_hash": "4196f771db8b1177143fdabe2a9336fd2381973d5893fafe1244b7ba0865d101"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Dropping the overlay changes no interface, operation or security boundary",
+          "reason": "Records the native M-02877 Signet launchd agent and its fork pin",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "b114322dc467497133d522ec476747ea0df601290f9e174a827db34f8a64f45b",
-          "spec_material_hash": "57aa22017e6ab6f61eb09749f7d55cc9256e076d281ddb618de10bf2768b796a"
+          "reviewed_diff_fingerprint": "87aed0b264d7d5b8e9162afbd57f1a2b370bdbbcd3ff6e018f983076dce83292",
+          "spec_material_hash": "b4a92216f62fcff9974bb979452cfdea7c3b5c5292dd39c283df6ea4094460d4"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Dropping the overlay changes no interface, operation or security boundary",
+          "reason": "The daemon still binds loopback only with no key; no new operation or security boundary",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "b114322dc467497133d522ec476747ea0df601290f9e174a827db34f8a64f45b",
+          "reviewed_diff_fingerprint": "87aed0b264d7d5b8e9162afbd57f1a2b370bdbbcd3ff6e018f983076dce83292",
           "spec_material_hash": "09763d9b5910e808ff4827e2c4bb294e8fafd23d9f83777f820e0aefc9d72a15"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Dropping the overlay changes no interface, operation or security boundary",
+          "reason": "The daemon still binds loopback only with no key; no new operation or security boundary",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "b114322dc467497133d522ec476747ea0df601290f9e174a827db34f8a64f45b",
+          "reviewed_diff_fingerprint": "87aed0b264d7d5b8e9162afbd57f1a2b370bdbbcd3ff6e018f983076dce83292",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Drop local Decapod build overlay (fresh branch)",
+      "title": "M-02877: run Signet natively under launchd with pinned build",
       "todo_ids": [
-        "fend_01mam67zf61hf4fr"
+        "fend_01mam7wybxd86601"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798121521Z"
+      "updated_at": "1798126333Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:4879cfa0f2a600b07c800b808197bf8ecc91de6c2df4a5274ac5668c40e86ef9",
-      "checks": [],
+      "artifact_hash": "sha256:908e8a8f15227a21f62d9054a23a02016f47c194c8a036e5222b3368ef6da7d6",
+      "checks": [
+        {
+          "name": "db-snapshot-on-version-change",
+          "status": "passed"
+        },
+        {
+          "name": "idle-cpu-under-5pct-after-warmup",
+          "status": "passed"
+        },
+        {
+          "name": "launchd-agent-manual-bootstrap",
+          "status": "passed"
+        },
+        {
+          "name": "nix-build-darwin-system",
+          "status": "passed"
+        }
+      ],
       "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAM698DN4C1VW72ZGTXRKY8A",
+            "intent_id": "intent:change_01MAM7YAN7X80PBA12H51MY7DS",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAM698DN4C1VW72ZGTXRKY8A",
+            "intent_id": "intent:change_01MAM7YAN7X80PBA12H51MY7DS",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01MAM7YAR9E498CDW6BRZ0QZJP",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01MAM7YAN7X80PBA12H51MY7DS",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01MAM7YAR9E498CDW6BRZ0QZJP": {
+            "evidence_only": true,
+            "id": "branch_01MAM7YAR9E498CDW6BRZ0QZJP",
+            "intent_id": "intent:change_01MAM7YAN7X80PBA12H51MY7DS",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/M-02877/agent-integrations.nix",
+                  "modules/M-02877/signet.nix",
+                  "modules/M-02877/agent-integrations.nix"
+                ],
+                "proof_refs": [
+                  "nix-build-darwin-system",
+                  "launchd-agent-manual-bootstrap",
+                  "idle-cpu-under-5pct-after-warmup",
+                  "db-snapshot-on-version-change"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01MAM698DN4C1VW72ZGTXRKY8A",
-      "modified_files": [],
+      "inspected_files": [
+        "modules/M-02877/agent-integrations.nix"
+      ],
+      "intent_id": "intent:change_01MAM7YAN7X80PBA12H51MY7DS",
+      "modified_files": [
+        "modules/M-02877/agent-integrations.nix",
+        "modules/M-02877/signet.nix"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAM698GCKQ0A7BEF7P761TAB",
+      "run_id": "branch_01MAM7YAR9E498CDW6BRZ0QZJP",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01mam67zf61hf4fr",
+      "task_id": "fend_01mam7wybxd86601",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

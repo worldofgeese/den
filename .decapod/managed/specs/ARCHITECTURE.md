@@ -73,7 +73,22 @@ This project's architecture consists of the following key layers/directories:
   `com.lego.btsbox.devrel.serve` so neither restarts at login.
   `modules/M-02877/darwin.nix` no longer declares `signet-container`,
   `signet-team-tunnel`, or `signet-gateway-shim`, and `agent-integrations.nix`
-  no longer declares `signet-auto-curator`. `modules/M-02877/darwin.nix` sets
+  no longer declares `signet-auto-curator`.
+- `modules/M-02877/signet.nix`: the personal Signet daemon on M-02877. It
+  runs the compiled macOS binary (no podman VM) as the launchd agent
+  `com.dktaohan.signet` (`KeepAlive`, `ThrottleInterval = 30`,
+  `ProcessType = "Background"`, log `~/.local/state/signet.log`) through the
+  `signet-daemon` start script, and puts the same binary on PATH as the CLI.
+  The pin is `v1.0.2-next.2670-den.1` from the worldofgeese/signetai fork:
+  upstream `v1.0.2-next.2670` plus the embedding-tracker agent-scope fix
+  (Signet-AI/signetai#2605). Without it the daemon re-embedded one batch
+  every poll on this two-agent database and used about 70% of a core.
+  `signet-daemon` snapshots `signet.db` to `~/.agents-snapshots/` when the
+  pinned version changes and sets `updates.auto_install` to false in
+  `~/.agents/agent.yaml`, so Signet's nightly self-update cannot replace the
+  pin. An activation step deletes the old distrobox export
+  `~/.local/bin/signet`.
+- `modules/M-02877/darwin.nix` sets
   macOS battery defaults in `system.activationScripts.postActivation.text`
   with `/usr/bin/pmset -b displaysleep 10 lowpowermode 1 powernap 0 ttyskeepawake 0`.
   `agent-integrations.nix` also installs the pi extension
@@ -246,7 +261,7 @@ The direct providers preserve a control path when a local proxy is unavailable. 
 The proxy chain preserves bearer authentication, `x-headroom-cwd`, protocol shape, and source recovery.
 Prompt-cache reuse has priority over a smaller payload that rewrites the cached prefix.
 
-The personal Signet container owns both its CLI and daemon version. Its private workspace remains on the host bind mount.
+On mahakala the personal Signet container owns both its CLI and daemon version, and its private workspace remains on the host bind mount. On M-02877 the den-pinned native binary in `modules/M-02877/signet.nix` owns both, and the workspace is `~/.agents`.
 The team endpoint and curator remain separate. A personal upgrade must preserve that boundary and prove client compatibility.
 Image version probes are preparation evidence, not proof that the live service or its data migration succeeded.
 

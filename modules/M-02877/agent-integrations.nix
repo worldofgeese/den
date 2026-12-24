@@ -33,8 +33,9 @@
     };
     exportLines = env: lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "export ${n}=${lib.escapeShellArg v}") env);
 
-    # Every harness here talks to the personal Signet (the podman container on
-    # 3850, local mode, no key), whatever the repository: every memory is
+    # Every harness here talks to the personal Signet (the native daemon in
+    # signet.nix, on 3850, local mode, no key), whatever the repository: every
+    # memory is
     # captured there. The team pool is LEGO/devrel-infra projects/aws-signet,
     # reached through the signet-team-tunnel launchd agent (darwin.nix) on
     # 3860. The memory curator's auto pass (signet-auto-curator below) publishes

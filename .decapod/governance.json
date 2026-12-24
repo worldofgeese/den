@@ -150,6 +150,14 @@
       "proof_refs": [
         "trajectory check spec-review-refresh=passed"
       ]
+    },
+    {
+      "id": "deck-hm-target-4",
+      "summary": "Materially document deck target evaluation in OPERATIONS spec and refresh reviews",
+      "input_digest": "sha256:ec6fab70e75896c76b351ac6f57980fc6d18a6aa249a14b08a56c68db386aa83",
+      "proof_refs": [
+        "trajectory check operations-spec-material-update=passed"
+      ]
     }
   ],
   "intents": {
@@ -209,12 +217,12 @@
           "spec_material_hash": "57aa22017e6ab6f61eb09749f7d55cc9256e076d281ddb618de10bf2768b796a"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "No deploy or operational procedure is added for deck in this target-only change.",
+          "reason": "Document deck Home Manager target evaluation in the eval-targets CI matrix without deployment.",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
           "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
-          "spec_material_hash": "a4a4dccaffb537b003d1573df65706c0c8e75b0dbe99a3863ca9d52c794f0d9e"
+          "spec_material_hash": "09763d9b5910e808ff4827e2c4bb294e8fafd23d9f83777f820e0aefc9d72a15"
         },
         {
           "disposition": "unchanged_with_reason",
@@ -233,13 +241,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798119234Z"
+      "updated_at": "1798119690Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:2c74fb7cf89c4fdd4fb87f5f96fa76db5f6e95a41f35a64e87edc8430eca52a7",
+      "artifact_hash": "sha256:8e1834ecd2ab13cffbdc6047021f5f6da14e74b3bac39a7a6f0dd3055ce95862",
       "checks": [
         {
           "name": "eval-deck",
@@ -255,6 +263,10 @@
         },
         {
           "name": "just-check-fmt",
+          "status": "passed"
+        },
+        {
+          "name": "operations-spec-material-update",
           "status": "passed"
         },
         {
@@ -297,10 +309,17 @@
             "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
             "kind": "trajectory_step_recorded",
             "sequence": 6
+          },
+          {
+            "detail": "trajectory:branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
+            "event_id": "event:7",
+            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+            "kind": "trajectory_step_recorded",
+            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 7,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAM2QYA7ENY0ANQSK7C3FWA2": {
@@ -390,6 +409,23 @@
                 ],
                 "sequence": 6,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "command": "decapod rpc --op specs.refresh",
+                "custody_event_id": "event:7",
+                "observations": [
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "Validation reported SPEC_MATERIALITY_CONTRADICTION because deployment_container_workflow surface .github/workflows/eval-targets.yml changed without materially updating OPERATIONS.md or SECURITY.md. Added Home Manager target evaluation section to OPERATIONS.md documenting deck eval on ubuntu-24.04 without deployment; refreshed specs and re-reviewed all four specs."
+                ],
+                "proof_refs": [
+                  "operations-spec-material-update"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 7,
+                "validation_findings": []
               }
             ]
           }
@@ -398,6 +434,7 @@
       "declared_commands": [
         "decapod govern plan review-spec",
         "decapod rpc --op agent.init",
+        "decapod rpc --op specs.refresh",
         "decapod validate",
         "just check",
         "just check-fmt",
@@ -406,6 +443,7 @@
       "destination": "pull request",
       "evidence": [
         "Validation auto-refreshed .decapod/managed/.manifest.json config_input_hash after config reconciliation; re-recorded current-content reviews for ARCHITECTURE (updated), INTERFACES, SECURITY, OPERATIONS (unchanged-with-reason); reviewed_diff_fingerprint now c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62.",
+        "Validation reported SPEC_MATERIALITY_CONTRADICTION because deployment_container_workflow surface .github/workflows/eval-targets.yml changed without materially updating OPERATIONS.md or SECURITY.md. Added Home Manager target evaluation section to OPERATIONS.md documenting deck eval on ubuntu-24.04 without deployment; refreshed specs and re-reviewed all four specs.",
         "Workflow change in .github/workflows/eval-targets.yml changes source inventory; agent.init reports inventory_digest sha256:21519218eec9cdf1ec58bb14c2a03b2f3c126f00ec8f3f86fc2b2e1802abc181 and unchanged command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; reviewed_sources_digest updated in .decapod/config.toml.",
         "just check-fmt: Alejandra style check passed on 46 files",
         "just check: all repo checks passed; deck evaluation included",

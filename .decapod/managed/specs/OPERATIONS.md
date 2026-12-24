@@ -163,6 +163,15 @@ runs through the same checks. Each decision is one JSON log line and no token
 appears in the output. To retry one run by hand, run
 `gh workflow run retry-unacquired-runner.yml -f run_id=<id>`.
 
+### Home Manager target evaluation
+
+`.github/workflows/eval-targets.yml` evaluates the declared Home Manager
+configurations as a matrix without deploying them. The x86_64-linux `deck`
+target is evaluated as `homeConfigurations.deck.activationPackage` on
+`ubuntu-24.04`, alongside the existing host and module targets. Evaluation
+proves the flake output instantiates on CI; it does not contact or change the
+Steam Deck, and deployment remains a separate explicit step.
+
 ### Decapod store copies
 All agents on M-02877 share one Decapod store, `.decapod/data/decapod.db` in
 the main checkout. Decapod moves forward with no hold: the nightly bump moves

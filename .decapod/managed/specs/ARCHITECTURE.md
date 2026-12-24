@@ -880,7 +880,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03`
+- Repository signal fingerprint: `9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

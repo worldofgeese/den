@@ -16,6 +16,7 @@ set -euo pipefail
 bump_release_tags() {
   local flake_file="${1:-flake.nix}"
   python3 - "$flake_file" <<'EOF'
+import json
 import re
 import subprocess
 import sys
@@ -61,9 +62,72 @@ def latest_tag_fallback(owner, repo):
     return best
 
 
+# Den installs Decapod from its GitHub Release assets: CI and the bump run
+# scripts/install-decapod-release.sh with the locked version, and it downloads
+# decapod-<arch>-<os>.tar.xz plus its .sha256. A release can be published
+# before those files are uploaded (v0.201.1 on 2026-12-24 had none), and
+# GitHub attaches them one by one, so bumping to it breaks the validate job
+# with a 404. For these repos, take the newest non-draft, non-prerelease
+# release where every file the installer can fetch is in state "uploaded".
+NEEDS_ASSETS = {
+    ("DecapodLabs", "decapod"): {
+        f"decapod-{arch}-{os_part}.tar.xz{ext}"
+        for arch in ("x86_64", "aarch64")
+        for os_part in ("unknown-linux-gnu", "apple-darwin")
+        for ext in ("", ".sha256")
+    },
+}
+
+
+def latest_release_with_assets(owner, repo, required):
+    proc = subprocess.run(
+        ["gh", "api", f"repos/{owner}/{repo}/releases?per_page=30"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    releases = None
+    if proc.returncode == 0:
+        try:
+            releases = json.loads(proc.stdout)
+        except ValueError:
+            pass
+    if not isinstance(releases, list):
+        err = proc.stderr.strip().splitlines()[:1]
+        detail = err[0] if err else f"exit {proc.returncode}"
+        print(
+            f"::warning::bump: could not list releases for {owner}/{repo}: {detail}",
+            file=sys.stderr,
+        )
+        return None
+    best = None
+    for release in releases:
+        tag = str(release.get("tag_name", ""))
+        if release.get("draft") or release.get("prerelease") or not tag_re.match(tag):
+            continue
+        uploaded = {
+            asset.get("name")
+            for asset in release.get("assets") or []
+            if asset.get("state") == "uploaded"
+        }
+        if not required <= uploaded:
+            continue
+        if best is None or is_newer_version(tag, best):
+            best = tag
+    if best is None:
+        print(
+            f"::warning::bump: no release of {owner}/{repo} has all installer assets yet",
+            file=sys.stderr,
+        )
+    return best
+
+
 def latest_release_tag(owner, repo):
     key = (owner, repo)
     if key in cache:
+        return cache[key]
+    if key in NEEDS_ASSETS:
+        cache[key] = latest_release_with_assets(owner, repo, NEEDS_ASSETS[key])
         return cache[key]
     proc = subprocess.run(
         ["gh", "api", f"repos/{owner}/{repo}/releases/latest", "--jq", ".tag_name"],

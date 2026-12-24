@@ -188,6 +188,11 @@ This project's architecture consists of the following key layers/directories:
   Package construction runs `scripts/test-omarchy-superwhisper.sh` against the
   generated scripts and a fake daemon during `postFixup`.
   The test runs after Nix's interpreter fixup, inside the build sandbox.
+  Package construction also runs `scripts/test-omarchy-share.sh` against
+  `bin/omarchy-menu-share`, which den rewrites to wait for `localsend` with
+  `setsid --fork --wait`. The test checks that LocalSend's arguments and exit
+  status (0 and 42) reach the caller. It creates its two input files first,
+  because omarchy 4.6.2 refuses paths that do not exist.
 
 ## Data Flows
 - Inbound request/command parses and validates at the entrypoint.

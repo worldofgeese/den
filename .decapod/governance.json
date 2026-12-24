@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "bddef56422c785cbde05f3ecd8028ee3eb3bc533",
+    "accepted_commit": "4fcb939602b05076110932c331751dbfa31a971f",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -83,6 +83,7 @@
       "trajectory:2e73ace6f8b455ed": "Local readiness cannot pass on macOS (DecapodLabs/decapod#1470); the merge gate is CI validate, the pre-commit just check and the deploy proof (VALIDATION.md).",
       "trajectory:2fc25673715437ce": "Headroom's model loading uses huggingface_hub and honors HF_HOME (the image sets no HF_* variables)",
       "trajectory:3830f3fed597e8bf": "The cgroup implementation received PROMPT_EVAL_BLOCKED and requires human review. Guix upstream emits deprecation warnings. Full Topgrade has not run against this candidate.",
+      "trajectory:3a3cbbe393d8ff10": "The Steam Deck boot partition has Nix 2.36.1 installed with flakes enabled, but the repo work is the deck target declaration only; deploying or installing packages on the device is out of scope for this PR.",
       "trajectory:41ab09cc3a9efcb7": "Deploy verification follows the merge and is recorded on bead prr-0ji.19",
       "trajectory:4b9d0230624a5890": "chorus-pi stays pinned to chorusVersion (server compatibility), as proposed to the user and not objected to",
       "trajectory:4c3a11d1469258d8": "Plain decapod validate can stop on macOS at READINESS_BLOCKED: missing bound input: justfile (DecapodLabs/decapod#1470 is open; VALIDATION.md). If it does, the PR waits and the blocker goes to the orchestrator.",
@@ -108,60 +109,19 @@
     }
   },
   "change": {
-    "id": "change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
-    "base_commit": "bddef56422c785cbde05f3ecd8028ee3eb3bc533",
+    "id": "change_01MAM698DN4C1VW72ZGTXRKY8A",
+    "base_commit": "4fcb939602b05076110932c331751dbfa31a971f",
     "target_base": "origin/main"
-  },
-  "claims": {
-    "claim:deck-hm-target": {
-      "statement": "Home Manager evaluates a standalone deck target with username deck, homeDirectory /home/deck, and stateVersion 25.11; just check-fmt and just check pass.",
-      "falsifier": "Either nix eval reports a different username, homeDirectory, stateVersion, or drvPath, or just check-fmt or just check fails.",
-      "status": "supported",
-      "proof_refs": [
-        "trajectory check eval-deck=passed",
-        "trajectory check just-check-fmt=passed",
-        "trajectory check just-check=passed"
-      ]
-    }
   },
   "checkpoints": [
     {
-      "id": "deck-hm-target-1",
-      "summary": "Add Steam Deck standalone Home Manager target, CI eval row, docs, and living spec updates",
-      "input_digest": "sha256:fc9866dcd24efe06e05374ad54da546a8fb806a5120cbcec621a2e55aee7a3ca",
-      "proof_refs": [
-        "trajectory check eval-deck=passed",
-        "trajectory check just-check-fmt=passed",
-        "trajectory check just-check=passed"
-      ]
-    },
-    {
-      "id": "deck-hm-target-2",
-      "summary": "Reconcile repo.pr-readiness reviewed_sources_digest after eval-targets workflow change",
-      "input_digest": "sha256:492241a26246b23920752cc503068c6f9c3e22da44348ad6492e8d10f3e7b413",
-      "proof_refs": [
-        "decapod rpc --op agent.init inventory_digest=sha256:21519218eec9cdf1ec58bb14c2a03b2f3c126f00ec8f3f86fc2b2e1802abc181"
-      ]
-    },
-    {
-      "id": "deck-hm-target-3",
-      "summary": "Refresh manifest and re-bind spec reviews to reconciled candidate diff",
-      "input_digest": "sha256:8dfea926c9c1fddf6f5343ce313841628e67f8c2da605eab3ecd454f2ea67767",
-      "proof_refs": [
-        "trajectory check spec-review-refresh=passed"
-      ]
-    },
-    {
-      "id": "deck-hm-target-4",
-      "summary": "Materially document deck target evaluation in OPERATIONS spec and refresh reviews",
-      "input_digest": "sha256:ec6fab70e75896c76b351ac6f57980fc6d18a6aa249a14b08a56c68db386aa83",
-      "proof_refs": [
-        "trajectory check operations-spec-material-update=passed"
-      ]
+      "id": "drop-overlay-3",
+      "summary": "Remove local Decapod build overlay",
+      "input_digest": "sha256:2a40cfcc5d29f433b2eb4b2dfec04fa6623a1c5508f19e7e7f4aa8ccfc06cfa5"
     }
   ],
   "intents": {
-    "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT": {
+    "intent:change_01MAM698DN4C1VW72ZGTXRKY8A": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -171,14 +131,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+      "id": "intent:change_01MAM698DN4C1VW72ZGTXRKY8A",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Add Steam Deck as Home Manager target",
-      "refined_intent": "Add Steam Deck as Home Manager target",
+      "raw_intent": "Drop local Decapod build overlay (fresh branch)",
+      "refined_intent": "Drop local Decapod build overlay (fresh branch)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -191,312 +151,101 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Add the Steam Deck (deck) as a standalone Home Manager target with CI evaluation and docs, without deploying to or declaring packages on the device.",
+      "intent": "Drop local Decapod build overlay (fresh branch)",
       "phases": [],
       "proof_hooks": [
-        "decapod validate",
-        "just check-fmt",
-        "just check"
+        "decapod validate"
       ],
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Document deck as an unsigned standalone Home Manager target in the host/signing table.",
+          "reason": "Records removal of the temporary local Decapod build",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
-          "spec_material_hash": "828975a84aaf41b2672d3f45bca51f20c2a656a93fb13cc8facbabd07e5fd02c"
+          "reviewed_diff_fingerprint": "b114322dc467497133d522ec476747ea0df601290f9e174a827db34f8a64f45b",
+          "spec_material_hash": "c571d840a63cd40fccc63c3377f34605c0508d9c0b6f576a6d5f1da6075f6463"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Deck uses existing Home Manager host interface; no new interface or signing credential.",
+          "reason": "Dropping the overlay changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
+          "reviewed_diff_fingerprint": "b114322dc467497133d522ec476747ea0df601290f9e174a827db34f8a64f45b",
           "spec_material_hash": "57aa22017e6ab6f61eb09749f7d55cc9256e076d281ddb618de10bf2768b796a"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Document deck Home Manager target evaluation in the eval-targets CI matrix without deployment.",
+          "reason": "Dropping the overlay changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
+          "reviewed_diff_fingerprint": "b114322dc467497133d522ec476747ea0df601290f9e174a827db34f8a64f45b",
           "spec_material_hash": "09763d9b5910e808ff4827e2c4bb294e8fafd23d9f83777f820e0aefc9d72a15"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Deck is unsigned and has no secrets or signing wrapper; security model unchanged.",
+          "reason": "Dropping the overlay changes no interface, operation or security boundary",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62",
+          "reviewed_diff_fingerprint": "b114322dc467497133d522ec476747ea0df601290f9e174a827db34f8a64f45b",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Add Steam Deck as Home Manager target",
+      "title": "Drop local Decapod build overlay (fresh branch)",
       "todo_ids": [
-        "feat_01mam1bdr9nbctgm"
+        "fend_01mam67zf61hf4fr"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798119690Z"
+      "updated_at": "1798121521Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:8e1834ecd2ab13cffbdc6047021f5f6da14e74b3bac39a7a6f0dd3055ce95862",
-      "checks": [
-        {
-          "name": "eval-deck",
-          "status": "passed"
-        },
-        {
-          "name": "inventory-reconciliation",
-          "status": "passed"
-        },
-        {
-          "name": "just-check",
-          "status": "passed"
-        },
-        {
-          "name": "just-check-fmt",
-          "status": "passed"
-        },
-        {
-          "name": "operations-spec-material-update",
-          "status": "passed"
-        },
-        {
-          "name": "spec-review-refresh",
-          "status": "passed"
-        }
-      ],
-      "current_phase": "executing",
+      "artifact_hash": "sha256:4879cfa0f2a600b07c800b808197bf8ecc91de6c2df4a5274ac5668c40e86ef9",
+      "checks": [],
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+            "intent_id": "intent:change_01MAM698DN4C1VW72ZGTXRKY8A",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+            "intent_id": "intent:change_01MAM698DN4C1VW72ZGTXRKY8A",
             "kind": "refined",
             "sequence": 3
-          },
-          {
-            "detail": "trajectory:branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
-            "event_id": "event:4",
-            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
-            "kind": "trajectory_step_recorded",
-            "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
-          },
-          {
-            "detail": "trajectory:branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
-            "event_id": "event:6",
-            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
-            "kind": "trajectory_step_recorded",
-            "sequence": 6
-          },
-          {
-            "detail": "trajectory:branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
-            "event_id": "event:7",
-            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
-            "kind": "trajectory_step_recorded",
-            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 7,
+        "next_sequence": 3,
         "schema_version": "1.1.0",
-        "trajectories": {
-          "branch_01MAM2QYA7ENY0ANQSK7C3FWA2": {
-            "evidence_only": true,
-            "id": "branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
-            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
-            "steps": [
-              {
-                "action": "executing",
-                "command": "just check-fmt",
-                "custody_event_id": "event:4",
-                "observations": [
-                  "modules/hosts.nix",
-                  "modules/deck.nix",
-                  ".github/workflows/eval-targets.yml",
-                  "README.md",
-                  ".decapod/OVERRIDE.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/README.md",
-                  ".decapod/managed/specs/SECURITY.md",
-                  ".decapod/managed/specs/SEMANTICS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
-                  "modules/deck.nix",
-                  "modules/hosts.nix",
-                  ".github/workflows/eval-targets.yml",
-                  "README.md",
-                  ".decapod/OVERRIDE.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/README.md",
-                  ".decapod/managed/specs/SECURITY.md",
-                  ".decapod/managed/specs/SEMANTICS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
-                  ".decapod/managed/.manifest.json",
-                  "just check-fmt: Alejandra style check passed on 46 files",
-                  "just check: all repo checks passed; deck evaluation included",
-                  "nix eval deck: username=deck homeDirectory=/home/deck stateVersion=25.11 drvPath=/nix/store/xd4lkz0ifabyx10s02xl62f9wpyrdz8z-home-manager-generation.drv"
-                ],
-                "proof_refs": [
-                  "just-check-fmt",
-                  "just-check",
-                  "eval-deck"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 4,
-                "validation_findings": [
-                  "The Steam Deck boot partition has Nix 2.36.1 installed with flakes enabled, but the repo work is the deck target declaration only; deploying or installing packages on the device is out of scope for this PR."
-                ]
-              },
-              {
-                "action": "trajectory.record",
-                "command": "decapod rpc --op agent.init",
-                "custody_event_id": "event:5",
-                "observations": [
-                  ".decapod/config.toml",
-                  "Workflow change in .github/workflows/eval-targets.yml changes source inventory; agent.init reports inventory_digest sha256:21519218eec9cdf1ec58bb14c2a03b2f3c126f00ec8f3f86fc2b2e1802abc181 and unchanged command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; reviewed_sources_digest updated in .decapod/config.toml."
-                ],
-                "proof_refs": [
-                  "inventory-reconciliation"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "command": "decapod govern plan review-spec",
-                "custody_event_id": "event:6",
-                "observations": [
-                  ".decapod/managed/.manifest.json",
-                  "Validation auto-refreshed .decapod/managed/.manifest.json config_input_hash after config reconciliation; re-recorded current-content reviews for ARCHITECTURE (updated), INTERFACES, SECURITY, OPERATIONS (unchanged-with-reason); reviewed_diff_fingerprint now c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62."
-                ],
-                "proof_refs": [
-                  "spec-review-refresh"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 6,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "command": "decapod rpc --op specs.refresh",
-                "custody_event_id": "event:7",
-                "observations": [
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  "Validation reported SPEC_MATERIALITY_CONTRADICTION because deployment_container_workflow surface .github/workflows/eval-targets.yml changed without materially updating OPERATIONS.md or SECURITY.md. Added Home Manager target evaluation section to OPERATIONS.md documenting deck eval on ubuntu-24.04 without deployment; refreshed specs and re-reviewed all four specs."
-                ],
-                "proof_refs": [
-                  "operations-spec-material-update"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 7,
-                "validation_findings": []
-              }
-            ]
-          }
-        }
+        "trajectories": {}
       },
-      "declared_commands": [
-        "decapod govern plan review-spec",
-        "decapod rpc --op agent.init",
-        "decapod rpc --op specs.refresh",
-        "decapod validate",
-        "just check",
-        "just check-fmt",
-        "nix eval .#homeConfigurations.deck"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "Validation auto-refreshed .decapod/managed/.manifest.json config_input_hash after config reconciliation; re-recorded current-content reviews for ARCHITECTURE (updated), INTERFACES, SECURITY, OPERATIONS (unchanged-with-reason); reviewed_diff_fingerprint now c830ee1ecde001550a00a1e56100137053fdac4195e2387b375ef6953ee31f62.",
-        "Validation reported SPEC_MATERIALITY_CONTRADICTION because deployment_container_workflow surface .github/workflows/eval-targets.yml changed without materially updating OPERATIONS.md or SECURITY.md. Added Home Manager target evaluation section to OPERATIONS.md documenting deck eval on ubuntu-24.04 without deployment; refreshed specs and re-reviewed all four specs.",
-        "Workflow change in .github/workflows/eval-targets.yml changes source inventory; agent.init reports inventory_digest sha256:21519218eec9cdf1ec58bb14c2a03b2f3c126f00ec8f3f86fc2b2e1802abc181 and unchanged command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; reviewed_sources_digest updated in .decapod/config.toml.",
-        "just check-fmt: Alejandra style check passed on 46 files",
-        "just check: all repo checks passed; deck evaluation included",
-        "nix eval deck: username=deck homeDirectory=/home/deck stateVersion=25.11 drvPath=/nix/store/xd4lkz0ifabyx10s02xl62f9wpyrdz8z-home-manager-generation.drv"
-      ],
-      "inspected_files": [
-        ".decapod/OVERRIDE.md",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/README.md",
-        ".decapod/managed/specs/SECURITY.md",
-        ".decapod/managed/specs/SEMANTICS.md",
-        ".decapod/managed/specs/VALIDATION.md",
-        ".github/workflows/eval-targets.yml",
-        "README.md",
-        "modules/deck.nix",
-        "modules/hosts.nix"
-      ],
-      "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
-      "modified_files": [
-        ".decapod/OVERRIDE.md",
-        ".decapod/config.toml",
-        ".decapod/managed/.manifest.json",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/README.md",
-        ".decapod/managed/specs/SECURITY.md",
-        ".decapod/managed/specs/SEMANTICS.md",
-        ".decapod/managed/specs/VALIDATION.md",
-        ".github/workflows/eval-targets.yml",
-        "README.md",
-        "modules/deck.nix",
-        "modules/hosts.nix"
-      ],
+      "evidence": [],
+      "inspected_files": [],
+      "intent_id": "intent:change_01MAM698DN4C1VW72ZGTXRKY8A",
+      "modified_files": [],
       "next_transitions": [
-        "Commit candidate then validate and publish",
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
+      "run_id": "branch_01MAM698GCKQ0A7BEF7P761TAB",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "feat_01mam1bdr9nbctgm",
+      "task_id": "fend_01mam67zf61hf4fr",
       "tool_calls": [],
-      "unresolved_assumptions": [
-        "The Steam Deck boot partition has Nix 2.36.1 installed with flakes enabled, but the repo work is the deck target declaration only; deploying or installing packages on the device is out of scope for this PR."
-      ]
+      "unresolved_assumptions": []
     }
   },
   "legacy_digests": {

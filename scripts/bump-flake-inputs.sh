@@ -246,7 +246,12 @@ if [[ -n "$locked" && "$locked" != "$pinned" ]]; then
     cp .decapod/config.toml "$keep"
     decapod init with --all --force --no-specs --no-ci
     cp "$keep" .decapod/config.toml
-    rm -rf "$decapod_bin" "$keep" AGENTS.md.bak CLAUDE.md.bak GEMINI.md.bak CODEX.md.bak
+    # The rest of the script (agent.init and validate) runs this release, so
+    # its directory stays until the script exits. Removing it here made the
+    # bump of 2026-12-24 fail with "decapod: No such file or directory".
+    # shellcheck disable=SC2064 # Expand the path now.
+    trap "rm -rf '$decapod_bin'" EXIT
+    rm -rf "$keep" AGENTS.md.bak CLAUDE.md.bak GEMINI.md.bak CODEX.md.bak
   else
     rm -rf "$decapod_bin"
     echo "::warning::bump: Decapod ${locked} has no release assets to install; the entrypoints stay at ${pinned}"

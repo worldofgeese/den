@@ -77,6 +77,13 @@ pins, `flake.lock`, the Decapod release and config/spec lockstep, and the
 `.github/workflows/bump.yml` and `scripts/bump-flake-inputs.sh`. A second Nix
 updater would race those lockstep changes.
 
+When the bump moves Decapod to a new release, `scripts/bump-flake-inputs.sh`
+installs it into a temporary directory and keeps that directory on `PATH`
+until the script exits (an `EXIT` trap removes it). The later `agent.init`
+digest step and both `decapod validate` runs need that same binary; the bump
+of 2026-12-24 (Decapod 0.200.0 -> 0.201.0) failed because the directory was
+removed right after `decapod init`.
+
 Dependabot PRs come from `app/dependabot`, which is in the `dagger.toml`
 `authors` list, so the Dagger review and automerge path applies once required
 checks and review pass. `terraform/` is in `riskyPaths`, so OpenTofu PRs need

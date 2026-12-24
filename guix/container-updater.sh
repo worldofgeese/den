@@ -7,20 +7,26 @@
 # home-configuration.scm). Once a day, for each entry: pull IMAGE, and if the
 # running CONTAINER is on an older image id, restart CONTAINER and the shepherd
 # SERVICE that owns it -- but only when that service is running, so a service
-# the user stopped stays stopped. Signet's memory directory is snapshotted first,
-# because a new signet may migrate memories.db with no way back.
+# the user stopped stays stopped. Signet's data directory is snapshotted first,
+# because a new signet may migrate signet.db with no way back.
 #
 # A wall-clock stamp file, not `sleep 86400`: sleep does not count time spent
 # suspended, so on a laptop a plain day-long sleep may never finish.
 
 stamp="$HOME/.local/state/container-updater.stamp"
-memory="$HOME/.agents/memory"
+# Signet 1.0 moved its database from ~/.agents/memory/memories.db to
+# ~/.agents/data/signet.db. Until 2026-12-24 this still named memory, which
+# no longer exists, so every signet update ran with no snapshot at all.
+memory="$HOME/.agents/data"
 
 log() { printf '%s container-updater: %s\n' "$(date '+%F %T')" "$*"; }
 
 snapshot_memory() {
   # $1: short id of the image signet is leaving.
-  [ -d "$memory" ] || return 0
+  if [ ! -d "$memory" ]; then
+    log "no $memory to snapshot"
+    return 0
+  fi
   dest="$memory.bak-$1-$(date +%F)"
   if [ -e "$dest" ]; then
     log "snapshot $dest already exists"
@@ -32,7 +38,7 @@ snapshot_memory() {
     return 1
   fi
   # Keep the three newest snapshots. ls -t is the portable mtime sort; the
-  # names are ours (memory.bak-<id>-<date>), so no odd characters.
+  # names are ours (data.bak-<id>-<date>), so no odd characters.
   # shellcheck disable=SC2012
   ls -1dt "$memory".bak-* 2>/dev/null | tail -n +4 | while IFS= read -r old; do
     log "removing old snapshot $old"

@@ -7,11 +7,11 @@ script="$(cd "$(dirname "$0")/.." && pwd)/guix/container-updater.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 home=$tmp/home
-mkdir -p "$tmp/bin" "$home/.agents/memory"
-echo db > "$home/.agents/memory/memories.db"
+mkdir -p "$tmp/bin" "$home/.agents/data"
+echo db > "$home/.agents/data/signet.db"
 for i in 1 2 3; do
-  mkdir "$home/.agents/memory.bak-old$i-2020"
-  touch -t "2020010${i}0000" "$home/.agents/memory.bak-old$i-2020"
+  mkdir "$home/.agents/data.bak-old$i-2020"
+  touch -t "2020010${i}0000" "$home/.agents/data.bak-old$i-2020"
 done
 
 cat > "$tmp/bin/podman" <<'EOF'
@@ -36,7 +36,7 @@ case "$1" in
       echo "It is running since now"
     fi ;;
   start)
-    for d in "$HOME"/.agents/memory.bak-oldid*; do
+    for d in "$HOME"/.agents/data.bak-oldid*; do
       [ -e "$d" ] && echo "snapshot exists at start $2" >> "$HOME/calls"
     done ;;
   stop|restart) exit 1 ;;  # Fails live with EPERM (guix #12581).
@@ -71,9 +71,9 @@ check "signet container is stopped, then signet started" \
   bash -c "grep -A2 -x 'podman stop -t 30 signet' '$calls' | grep -qx 'herd start signet'"
 check "signet snapshot taken before start" grep -qx 'snapshot exists at start signet' "$calls"
 check "herd stop and herd restart never called" bash -c "! grep -Eq '^herd (stop|restart) ' '$calls'"
-check "signet snapshot taken" test -f "$home/.agents/memory.bak-oldid1234567-$(date +%F)/memories.db"
-check "only three snapshots kept" test "$(find "$home/.agents" -maxdepth 1 -name 'memory.bak-*' | wc -l)" -eq 3
-check "oldest snapshot removed" test ! -e "$home/.agents/memory.bak-old1-2020"
+check "signet snapshot taken" test -f "$home/.agents/data.bak-oldid1234567-$(date +%F)/signet.db"
+check "only three snapshots kept" test "$(find "$home/.agents" -maxdepth 1 -name 'data.bak-*' | wc -l)" -eq 3
+check "oldest snapshot removed" test ! -e "$home/.agents/data.bak-old1-2020"
 check "failed pull does not stop the loop" grep -q 'img/same:latest' "$calls"
 check "stopped service is not touched" \
   bash -c "! grep -Eq '^(herd (re)?start|herd stop|podman stop -t 30) stopped$' '$calls'"

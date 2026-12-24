@@ -86,14 +86,16 @@ PY
 }
 
 add_repair_record() {
-  local ops="$1" number="$2" branch="$3" head="$4" title="$5" today="$6"
-  shift 6
-  python3 - "$ops" "$number" "$branch" "$head" "$title" "$today" "$@" <<'PY'
+  # No branch head in the record: every later push or sync moves the head,
+  # so a recorded SHA is stale at once (reviewers flagged it on #258 and #260).
+  local ops="$1" number="$2" branch="$3" title="$4" today="$5"
+  shift 5
+  python3 - "$ops" "$number" "$branch" "$title" "$today" "$@" <<'PY'
 import re
 import sys
 
-path, number, branch, head, title, today = sys.argv[1:7]
-files = sys.argv[7:]
+path, number, branch, title, today = sys.argv[1:6]
+files = sys.argv[6:]
 text = open(path).read()
 heading = "### Dependency updates\n"
 start = text.find(heading)
@@ -104,7 +106,7 @@ title = " ".join(title.split())
 file_list = ", ".join(f"`{name}`" for name in files)
 record = (
     f"- Dependabot repair on {today}: pull request #{number} "
-    f"(branch `{branch}`, dependency head `{head}`) changed {file_list}. "
+    f"(branch `{branch}`) changed {file_list}. "
     f"The pull request title is \"{title}\".\n"
 )
 match = re.search(r"\n#{2,3} ", text[start:])
@@ -337,7 +339,7 @@ for ((i = 0; i < total; i++)); do
 
   today="$(date -u +%Y-%m-%d)"
   add_repair_record "$work/.decapod/managed/specs/OPERATIONS.md" \
-    "$number" "$branch" "$prior_head" "$title" "$today" "${dependency_files[@]}"
+    "$number" "$branch" "$title" "$today" "${dependency_files[@]}"
   git -C "$work" add -- .decapod/managed/specs/OPERATIONS.md
   git -C "$work" commit -q \
     -m "chore(ci): repair Decapod specs for Dependabot PR #$number" \

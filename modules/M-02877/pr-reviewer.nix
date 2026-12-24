@@ -370,6 +370,29 @@
               : >"$state/failed-$key-$n-$sha"
             fi
           done <<<"$verdicts"
+
+          # A merge leaves den's other Dependabot PRs CONFLICTING: their
+          # repair records in OPERATIONS.md collide. The repair workflow syncs
+          # them, but GitHub drops many of its scheduled runs (one ran in five
+          # hours on 2026-12-23), so dispatch it here, once per PR head. A
+          # repair that fails leaves the head as it was, so it is not retried
+          # until Dependabot or someone pushes again.
+          if [ "$repo" = worldofgeese/den ]; then
+            for c in $(jq -r '.[] | select(.author.login == "app/dependabot" and .mergeable == "CONFLICTING")
+                | "\(.number)-\(.headRefOid)"' <<<"$prs"); do
+              [ ! -e "$state/repair-$key-$c" ] || continue
+              if [ -n "''${PR_AUTOMERGE_DRY_RUN:-}" ]; then
+                log "$repo#''${c%%-*}: CONFLICTING; would dispatch dependabot-spec-repair"
+                continue
+              fi
+              if out="$(gh workflow run dependabot-spec-repair.yml -R "$repo" 2>&1)"; then
+                log "$repo#''${c%%-*}: CONFLICTING; dispatched dependabot-spec-repair"
+                : >"$state/repair-$key-$c"
+              else
+                log "$repo#''${c%%-*}: could not dispatch dependabot-spec-repair: $(brief "$out")"
+              fi
+            done
+          fi
         done
       '';
     };

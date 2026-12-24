@@ -85,7 +85,16 @@ automerge.
 - Dependabot repair on 2026-12-23: pull request #258 (branch `dependabot/opentofu/terraform/oracle/oracle/oci-10.0.0`, dependency head `b576f849db7fce42f1f7e7d10624ee11e9882ab8`) changed `terraform/oracle/.terraform.lock.hcl`, `terraform/oracle/versions.tf`. The pull request title is "chore(deps): bump oracle/oci from 6.37.0 to 10.0.0 in /terraform/oracle".
 
 `.github/workflows/dependabot-spec-repair.yml` runs on a schedule every 30
-minutes and on `workflow_dispatch`. It runs only the code of `main` in the
+minutes and on `workflow_dispatch`. Each merge leaves the other open
+Dependabot PRs behind `main` with conflicting repair records, and GitHub
+drops many scheduled runs (on 2026-12-23 and 2026-12-24 the schedule fired
+once in about five hours, so #258 and #260 stayed `CONFLICTING`). So the
+`pr-reviewer-automerge` agent on M-02877 (`modules/M-02877/pr-reviewer.nix`)
+dispatches the workflow when it sees a Dependabot PR on den that is
+`CONFLICTING`, once per PR head. The trigger lives there, not in a `push:`
+trigger on the workflow, because a workflow edit changes the accepted
+repository contract's source inventory and needs a maintainer-approved
+policy transition. It runs only the code of `main` in the
 `shepherd` environment with `DEN_SHEPHERD_TOKEN` and the locked Decapod
 release. `scripts/repair-dependabot-prs.sh` lists open PRs from
 `app/dependabot`, skips PRs whose changed files fall outside this allowlist:
@@ -103,7 +112,7 @@ The script skips a branch that already has an authored spec change against
 `main` and already contains `main`. If `main` has moved past the branch, the
 script validates and pushes the merged branch even when the authored spec
 change is already present. For a branch that needs a repair, the script adds a
-dated record of the PR, branch, branch head and changed dependency files to
+dated record of the PR, branch and changed dependency files to
 the Dependency updates section of `.decapod/managed/specs/OPERATIONS.md`,
 refreshes the specs with the locked Decapod, and validates with the same
 environment as the pull request workflow. The repair commit changes only
@@ -2403,10 +2412,21 @@ For each entry it pulls the image (a failed pull is logged and retried next
 run), restarts the service only if the container's image id differs **and** the
 service is running — a stopped or disabled service stays that way — then runs
 `podman image prune -f`. Before a signet restart it stops signet and copies
-`~/.agents/memory` to `~/.agents/memory.bak-<old-image-id-12>-<YYYY-MM-DD>`,
-keeping the three newest `memory.bak-*` directories (by mtime, so a manual
+`~/.agents/data` to `~/.agents/data.bak-<old-image-id-12>-<YYYY-MM-DD>`,
+keeping the three newest `data.bak-*` directories (by mtime, so a manual
 backup with that prefix counts too). If the copy fails, signet is left stopped
-rather than started on a new image without a backup.
+rather than started on a new image without a backup. Signet 1.0 keeps its
+database in `~/.agents/data/signet.db`; until 2026-12-24 the updater still
+copied `~/.agents/memory`, which no longer existed, so it skipped every
+snapshot without a word. It now logs `no <dir> to snapshot` when the directory
+is missing.
+
+The signet image is pinned to `v1.0.2-next.2670` until a stable release after
+1.0.1 is on ghcr. 1.0.1 held 53-75% of one core while idle
+(Signet-AI/signetai#2311, fixed upstream in 0a569238f); next.2670 measured
+3-7% on the same data on 2026-12-24. From 1.0.2-next, local auth mode binds
+only loopback (`"reason":"auth_mode_local"`), so the container runs with
+`(network "host")` instead of publishing `127.0.0.1:3850:3850`.
 
 The updater does not use `herd stop` or `herd restart`. On this machine they
 fail for an OCI service with `In procedure setsid: Operation not permitted`
@@ -2430,9 +2450,9 @@ service definition by hand:
 4. `herd start <service>`
 
 Tradeoff: there is no rollback by pin. To go back, stop the service, restore the
-snapshot over `~/.agents/memory`, and run the old image by id or tag
+snapshot over `~/.agents/data`, and run the old image by id or tag
 (`podman images` lists what prune has not removed yet). Large version jumps that
-migrate `memories.db` — such as 0.214.x to 1.0 — should be done by hand once,
+migrate `signet.db` — such as 0.214.x to 1.0 — should be done by hand once,
 with a backup of `~/.agents`, before the updater takes over. Watch
 `~/.local/state/container-updater.log`.
 

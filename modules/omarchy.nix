@@ -437,14 +437,17 @@ in {
         omarchy-refresh-plymouth = "refresh-plymouth.sh";
         omarchy-dns = "dns.sh";
       };
+      # A named function, not an inline lambda: Alejandra 4.1.0 and 5.0.0
+      # indent an inline lambda argument differently, so no layout passed both
+      # (the 2026-12-23 flake bump, #254, failed ci/fmt on it).
+      guixPkgScriptDrv = name: file:
+        guixScript name file {
+          appmap = "${appMap}";
+          denApps = "${denApps}";
+          table = "@table@";
+        };
       guixPkgScriptDrvs =
-        (lib.mapAttrs (name: file:
-          guixScript name file {
-            appmap = "${appMap}";
-            denApps = "${denApps}";
-            table = "@table@";
-          })
-        guixPkgScripts)
+        lib.mapAttrs guixPkgScriptDrv guixPkgScripts
         // {
           omarchy-install-dictation-superwhisper = superwhisperInstall;
           omarchy-remove-dictation-superwhisper = superwhisperRemove;

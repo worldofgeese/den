@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "e6f3dfde901d142ce8f7c0cb4de2c5519f3f858e",
+    "accepted_commit": "a4f6d08e7c3b278e118f5dd5ec0a036004303281",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -95,6 +95,7 @@
       "trajectory:77f57b43e47a2caa": "The unattended Tang unlock stays unproven until paphos reboots after enrollment.",
       "trajectory:785bd980c176e691": "The completed Superwhisper task has no verification artifacts; qa verify reported unknown, and supported recovery requires a fresh passing full validation.",
       "trajectory:89321a5242cf24b0": "The running desktop still uses a mutable profile path, so its session sync must defer until a later login.",
+      "trajectory:9cfd4086ce6e6d9a": "GitHub workflow_run runs only default-branch workflow; retry checks out main and never untrusted PR code",
       "trajectory:a11ddf38831feaab": "Live behaviour (delayed transition test on the deployed extension) is verified by PureViper after deploy",
       "trajectory:af872a91299f1590": "PureViper's overlay fix home-manager-b0k keeps the package name decapod-<version>; the script matches parseDrvName name == decapod",
       "trajectory:bb7f2b410288c6ec": "Extension-sent user messages are identified by arrival order, best effort and fail safe",
@@ -107,48 +108,34 @@
     }
   },
   "change": {
-    "id": "change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
-    "base_commit": "e6f3dfde901d142ce8f7c0cb4de2c5519f3f858e",
+    "id": "change_01MAKB2Y62SYWXVN4T2R2YESTX",
+    "base_commit": "a4f6d08e7c3b278e118f5dd5ec0a036004303281",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "retry-unacquired-runner-01majc",
-      "summary": "Add eval-targets unacquired-runner retry workflow, tested decision script, and living spec updates",
-      "input_digest": "sha256:bad4eeae503615049840e746af8599e5a1431f40a959c4177a0b0054978564cb",
-      "proof_refs": [
-        "live-sweep-dry-run",
-        "python-compile",
-        "unacquired-runner-tests"
-      ]
+      "id": "unstick-prs-20261224",
+      "summary": "Dependabot repair on push, record without head, bump fixes, Signet pin and snapshot path",
+      "input_digest": "sha256:04116f6a837790fbdce431e20c79a29b88eea5ba37f7f4cd250c277ef86605bc"
     },
     {
-      "id": "retry-unacquired-runner-digest",
-      "summary": "Reconcile reviewed source digest with committed candidate inventory",
-      "input_digest": "sha256:0d64cf63f86f5ec79c4a31e5e179b4939212ff2936282c8211069aa91bb2e796",
-      "proof_refs": [
-        "inventory-digest-reconciled"
-      ]
+      "id": "branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
+      "summary": "Dependabot repair on push, record without head, bump fixes, Signet pin and snapshot path",
+      "input_digest": "sha256:4632ca5d130124c3e8eebca227371ee283c31d4e72f5fb71def3135e62b9a01a"
     },
     {
-      "id": "retry-unacquired-runner-spec-review",
-      "summary": "Record spec review receipt and refreshed managed manifest",
-      "input_digest": "sha256:d9eb07c03b1afa9ddcab820af0abe8529820eadcd264c5531d76204e8e597262",
-      "proof_refs": [
-        "spec-review"
-      ]
+      "id": "final-candidate-20261224",
+      "summary": "Repair dispatch from automerge, record without head, bump fixes, Signet pin, digest reconcile",
+      "input_digest": "sha256:3c86b4bce57de54b6dcb9c7a1450a0184c699f66e3387d98844f59bef13ff6c4"
     },
     {
-      "id": "retry-unacquired-runner-spec-review-2",
-      "summary": "Record canonical spec reviews for retry automation",
-      "input_digest": "sha256:1cc7e193021aaa4711ae33b225c29cf7991ba625a59187a57dc3ea31711402b9",
-      "proof_refs": [
-        "spec-review-canonical"
-      ]
+      "id": "final-candidate-20261224b",
+      "summary": "Spec reviews recorded; final candidate",
+      "input_digest": "sha256:e6efb96246080b52c1653bc5402537338075c1c3e99f6dad8c4a23e3d1fff520"
     }
   ],
   "intents": {
-    "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE": {
+    "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -158,14 +145,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+      "id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Retry eval-targets runs when macOS runner acquisition fails",
-      "refined_intent": "Retry eval-targets runs when macOS runner acquisition fails",
+      "raw_intent": "Unstick den PRs: run dependabot spec repair on main pushes",
+      "refined_intent": "Unstick den PRs: run dependabot spec repair on main pushes",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -178,7 +165,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Retry eval-targets runs when macOS runner acquisition fails",
+      "intent": "Unstick den PRs: Dependabot repair dispatch, flake bump fixes, Signet idle-CPU pin",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -186,173 +173,171 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Only generated codebase attestation fingerprint and surface counts changed; semantic spec content is unchanged.",
-          "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
-          "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
-          "spec_material_hash": "eae0d6785957ec8b3ceb8940fcce33332f8cb9f0a1693b0c0717cb12af8add17"
+          "reason": "grok replaces cursor-agent from llm-agents; signet image pinned to v1.0.2-next.2670 on host network; updater snapshots ~/.agents/data",
+          "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
+          "reviewed_diff_fingerprint": "3228251f594801b8597d9f37d9a65117d07f06d941dc9109d9c923ca813b0db0",
+          "spec_material_hash": "616397c545e2b77314c945f822153c582f014902fae4159215549f7f0fec4dc4"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Only generated codebase attestation fingerprint and surface counts changed; semantic interface boundaries and contracts are unchanged.",
-          "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
-          "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
-          "spec_material_hash": "e813df720d5585f1483b69406127454bfd43cd9da38efe4a2cbc4909975e7d95"
+          "reason": "M-02877 no longer declares a personal Signet container (#233); personal daemon is mahakala's Guix container pinned to v1.0.2-next.2670",
+          "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
+          "reviewed_diff_fingerprint": "3228251f594801b8597d9f37d9a65117d07f06d941dc9109d9c923ca813b0db0",
+          "spec_material_hash": "c03f3ed6552a16a958b5c34080aad6727b2bc17033ce3c66f9f75d5e2870bbac"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Documented eval-targets unacquired-runner retry automation, safety checks, manual dispatch and test coverage.",
-          "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
-          "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
-          "spec_material_hash": "fccc2d02619459b082faa1dea592e0f9460f44a0db5de209b6f34e1ef7d1b2cb"
+          "reason": "pr-reviewer-automerge dispatches dependabot-spec-repair for CONFLICTING Dependabot heads; repair records omit branch head; signet pin, host network and snapshot path",
+          "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
+          "reviewed_diff_fingerprint": "3228251f594801b8597d9f37d9a65117d07f06d941dc9109d9c923ca813b0db0",
+          "spec_material_hash": "73cbfc3e62662191c45b1d890b68a315bae35092469e1608ae79d05cd42a5b45"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Only generated codebase attestation fingerprint and surface counts changed; semantic security controls are unchanged.",
-          "reviewed_code_fingerprint": "32a542a93bdd0209185dba536ac7e9866662d94fd7ff218333369806d209c04e",
-          "reviewed_diff_fingerprint": "8cdcaa12bbca484b8c2e3f2e527627c4d520302a61414e0cbf6ded35862e01ac",
+          "reason": "Change touches CI repair dispatch, flake package names, formatting and the Signet container; it does not alter intent, security boundaries, semantics or validation rules described here",
+          "reviewed_code_fingerprint": "77c85ddccb2c0c6232b9565989c25fb7d1c3b2ccf29f8425599f74d50315fc03",
+          "reviewed_diff_fingerprint": "3228251f594801b8597d9f37d9a65117d07f06d941dc9109d9c923ca813b0db0",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Retry eval-targets runs when macOS runner acquisition fails",
+      "title": "Unstick den PRs: Dependabot repair dispatch, flake bump fixes, Signet idle-CPU pin",
       "todo_ids": [
-        "fend_01majc2zcyqsqhbj"
+        "test_01mak8re5c0kmnd0"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798062203Z"
+      "updated_at": "1798093933Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:f24871e3949682426b3df1affb6f4cd61be223a5f4a0436856561be49006c6ec",
+      "artifact_hash": "sha256:a8da069f318679b8f7f5ff971dafc8a1b423e8704e455fe52307866c4f75850d",
       "checks": [
+        {
+          "name": "alejandra-4.1.0-and-5.0.0",
+          "status": "passed"
+        },
+        {
+          "name": "automerge-dispatch-live",
+          "status": "passed"
+        },
+        {
+          "name": "darwin-eval-with-bump-lock",
+          "status": "passed"
+        },
+        {
+          "name": "guix-home-build",
+          "status": "passed"
+        },
+        {
+          "name": "home-eval-with-bump-lock",
+          "status": "passed"
+        },
         {
           "name": "inventory-digest-reconciled",
           "status": "passed"
         },
         {
-          "name": "live-sweep-dry-run",
+          "name": "shellcheck",
           "status": "passed"
         },
         {
-          "name": "python-compile",
+          "name": "signet-next2670-idle-cpu",
           "status": "passed"
         },
         {
-          "name": "spec-review",
-          "status": "passed"
-        },
-        {
-          "name": "spec-review-canonical",
-          "status": "passed"
-        },
-        {
-          "name": "unacquired-runner-tests",
+          "name": "test-container-updater",
           "status": "passed"
         }
       ],
-      "current_phase": "validation",
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAJC40D6GP0GWAAFY391M20H",
+            "detail": "trajectory:branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           },
           {
-            "detail": "trajectory:branch_01MAJC40D6GP0GWAAFY391M20H",
+            "detail": "trajectory:branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
             "event_id": "event:5",
-            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
             "kind": "trajectory_step_recorded",
             "sequence": 5
           },
           {
-            "detail": "trajectory:branch_01MAJC40D6GP0GWAAFY391M20H",
+            "detail": "trajectory:branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
             "event_id": "event:6",
-            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
             "kind": "trajectory_step_recorded",
             "sequence": 6
-          },
-          {
-            "detail": "trajectory:branch_01MAJC40D6GP0GWAAFY391M20H",
-            "event_id": "event:7",
-            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
-            "kind": "trajectory_step_recorded",
-            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 7,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAJC40D6GP0GWAAFY391M20H": {
+          "branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH": {
             "evidence_only": true,
-            "id": "branch_01MAJC40D6GP0GWAAFY391M20H",
-            "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
+            "id": "branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
+            "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
             "steps": [
               {
-                "action": "validation",
-                "command": "python3 -B -m unittest scripts/test_retry_unacquired_runner.py",
+                "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  ".github/workflows/eval-targets.yml",
                   ".github/workflows/dependabot-spec-repair.yml",
-                  ".decapod/config.toml",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
-                  "scripts/retry-unacquired-runner.py",
-                  "scripts/test_retry_unacquired_runner.py",
-                  ".github/workflows/retry-unacquired-runner.yml",
-                  ".decapod/config.toml",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
-                  "21 unit tests pass; dry-run identifies eligible unacquired run 51431113081 and skips executed failures, stale heads and branch-tip-moved runs"
+                  "scripts/repair-dependabot-prs.sh",
+                  "modules/shared-devtools.nix",
+                  "modules/omarchy.nix",
+                  "guix/home-configuration.scm",
+                  "guix/container-updater.sh"
                 ],
                 "proof_refs": [
-                  "unacquired-runner-tests",
-                  "python-compile",
-                  "live-sweep-dry-run"
+                  "shellcheck",
+                  "test-container-updater",
+                  "alejandra-4.1.0-and-5.0.0",
+                  "home-eval-with-bump-lock",
+                  "darwin-eval-with-bump-lock",
+                  "guix-home-build",
+                  "signet-next2670-idle-cpu"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "validation_findings": [
-                  "GitHub workflow_run runs only default-branch workflow; retry checks out main and never untrusted PR code"
-                ]
+                "validation_findings": []
               },
               {
                 "action": "trajectory.record",
-                "command": "decapod rpc --op agent.init",
                 "custody_event_id": "event:5",
                 "observations": [
-                  ".decapod/config.toml",
-                  "agent.init reported inventory_digest sha256:91d7fedee40c1858aa3fbb69a463faa31695301e9661fc8c731181bfe088b219 and command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; config updated to match committed candidate inventory"
+                  "modules/M-02877/pr-reviewer.nix"
                 ],
                 "proof_refs": [
-                  "inventory-digest-reconciled"
+                  "automerge-dispatch-live"
                 ],
                 "scope": [
                   "root"
@@ -362,88 +347,50 @@
               },
               {
                 "action": "trajectory.record",
-                "command": "decapod govern plan review-spec --path .decapod/managed/specs/INTERFACES.md --disposition unchanged-with-reason",
                 "custody_event_id": "event:6",
                 "observations": [
-                  ".decapod/managed/.manifest.json",
-                  "INTERFACES.md review recorded; only generated attestation fingerprint/counts changed"
+                  ".decapod/config.toml"
                 ],
                 "proof_refs": [
-                  "spec-review"
+                  "inventory-digest-reconciled"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 6,
                 "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "command": "decapod govern plan review-spec for ARCHITECTURE, SECURITY, OPERATIONS",
-                "custody_event_id": "event:7",
-                "observations": [
-                  "canonical specs reviewed: ARCHITECTURE and SECURITY unchanged-with-reason; OPERATIONS updated for retry automation"
-                ],
-                "proof_refs": [
-                  "spec-review-canonical"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 7,
-                "validation_findings": []
               }
             ]
           }
         }
       },
-      "declared_commands": [
-        "GH_TOKEN=<redacted> GITHUB_REPOSITORY=worldofgeese/den python3 -B scripts/retry-unacquired-runner.py --sweep --dry-run",
-        "decapod govern plan review-spec --path .decapod/managed/specs/INTERFACES.md --disposition unchanged-with-reason",
-        "decapod govern plan review-spec for ARCHITECTURE, SECURITY, OPERATIONS",
-        "decapod rpc --op agent.init",
-        "python3 -B -m unittest scripts/test_retry_unacquired_runner.py",
-        "python3 -m py_compile scripts/retry-unacquired-runner.py"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "21 unit tests pass; dry-run identifies eligible unacquired run 51431113081 and skips executed failures, stale heads and branch-tip-moved runs",
-        "INTERFACES.md review recorded; only generated attestation fingerprint/counts changed",
-        "agent.init reported inventory_digest sha256:91d7fedee40c1858aa3fbb69a463faa31695301e9661fc8c731181bfe088b219 and command_contract_digest sha256:fe8bd2870bc31579c2686479b25f4ae855c2699235093aaf2f039e4d87ef650e; config updated to match committed candidate inventory",
-        "canonical specs reviewed: ARCHITECTURE and SECURITY unchanged-with-reason; OPERATIONS updated for retry automation"
-      ],
+      "evidence": [],
       "inspected_files": [
         ".decapod/config.toml",
-        ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/VALIDATION.md",
         ".github/workflows/dependabot-spec-repair.yml",
-        ".github/workflows/eval-targets.yml"
+        "guix/container-updater.sh",
+        "guix/home-configuration.scm",
+        "modules/M-02877/pr-reviewer.nix",
+        "modules/omarchy.nix",
+        "modules/shared-devtools.nix",
+        "scripts/repair-dependabot-prs.sh"
       ],
-      "intent_id": "intent:change_01MAJC40CJK2ZPK1YQ1XDJJWEE",
-      "modified_files": [
-        ".decapod/config.toml",
-        ".decapod/managed/.manifest.json",
-        ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/VALIDATION.md",
-        ".github/workflows/retry-unacquired-runner.yml",
-        "scripts/retry-unacquired-runner.py",
-        "scripts/test_retry_unacquired_runner.py"
-      ],
+      "intent_id": "intent:change_01MAKB2Y62SYWXVN4T2R2YESTX",
+      "modified_files": [],
       "next_transitions": [
-        "Refine plan and declare falsifiable checks",
-        "run decapod validate and commit candidate"
+        "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAJC40D6GP0GWAAFY391M20H",
+      "run_id": "branch_01MAKB2Y85Z6Z6X15CX6TJ2ZMH",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01majc2zcyqsqhbj",
+      "task_id": "test_01mak8re5c0kmnd0",
       "tool_calls": [],
-      "unresolved_assumptions": [
-        "GitHub workflow_run runs only default-branch workflow; retry checks out main and never untrusted PR code"
-      ]
+      "unresolved_assumptions": []
     }
   },
   "legacy_digests": {

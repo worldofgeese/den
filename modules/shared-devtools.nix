@@ -100,7 +100,11 @@
           # The Agent Tincan agents cursor-cli (woken by the tincan-listeners
           # shepherd service in guix/home-configuration.scm) and
           # opencode-local run on mahakala. M-02877 runs neither.
-          agents.cursor-agent
+          # llm-agents.nix dropped cursor-agent on 2026-12-16 (ef58da73b9):
+          # Cursor's CLI became Grok Build, packaged as grok, which also
+          # provides the `agent` command. Keeping cursor-agent broke every
+          # flake bump with "attribute 'cursor-agent' missing" (#254).
+          agents.grok
           agents.opencode
           # Darwin installs crucible-llm with uv instead; see programs.uv.
           crucible

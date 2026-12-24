@@ -53,12 +53,10 @@ This project's architecture consists of the following key layers/directories:
   from the same release. When the nightly bump advances `flake.nix` to the
   latest published Decapod tag, it installs that locked release to refresh
   the entrypoints, so CI does not drift ahead of the Nix hosts or checked-in
-  release metadata. `modules/overlays.nix` builds the same locked source tree
-  for Nix hosts, supplying the missing `importCargoLock` output hash for
-  0.200.0's `memoria-core` git dependency. It does so only while the locked
-  `Cargo.lock` still names `git+https://github.com/DecapodLabs/memoria.git`;
-  from 0.201.0 (crates.io pin) it returns upstream's `packages.default`, so
-  the nightly bump to the fixed release evaluates without the stale hash.
+  release metadata. `modules/overlays.nix` uses upstream's
+  `packages.default` for the locked release. The temporary local build that
+  supplied a `memoria-core` output hash for 0.200.0 was removed after the bump
+  to 0.201.1 (#254), which pins `memoria-core` from crates.io.
   The fixer of the Dagger plan comes in a later phase. The module has only
   the settings that this repository uses: the settings for other
   repositories (den PRs #100, #102, #103, #104 and #106) were reverted on

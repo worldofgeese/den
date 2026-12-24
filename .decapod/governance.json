@@ -123,6 +123,11 @@
       "id": "mac-native-signet-1",
       "summary": "Native Signet launchd agent on M-02877 pinned to fork build v1.0.2-next.2670-den.1",
       "input_digest": "sha256:624496b625741b57a965503aaa8a344049aa467bc04a3ad75f95760f52c251b3"
+    },
+    {
+      "id": "mac-native-signet-2",
+      "summary": "Address review: yq self-update guard, marker order, snapshot retention, PATH, SECURITY provenance",
+      "input_digest": "sha256:fbcb127e4db5b5f7adf318a51473e5a78b4373c970a155c4cdacb40e462c35db"
     }
   ],
   "intents": {
@@ -188,12 +193,12 @@
           "spec_material_hash": "09763d9b5910e808ff4827e2c4bb294e8fafd23d9f83777f820e0aefc9d72a15"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "The daemon still binds loopback only with no key; no new operation or security boundary",
+          "reason": "Records the unconfined, fork-built native Signet binary and its provenance",
           "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "87aed0b264d7d5b8e9162afbd57f1a2b370bdbbcd3ff6e018f983076dce83292",
-          "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
+          "reviewed_diff_fingerprint": "41cc74d45525a29c741c903194de24f7bf9d18d5d0ced97a918c8fc8dd79b476",
+          "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
@@ -204,7 +209,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798126333Z"
+      "updated_at": "1798128544Z"
     },
     "trajectory": {
       "active_boundaries": [

@@ -831,6 +831,7 @@ holds a signing key. On a deploy target without the key, each commit fails.
 | mahakala (`homeConfigurations.worldofgeese`) | `modules/worldofgeese.nix` | OpenPGP key `63D28F81460A224A`, held by the gpg-agent of Guix Home. |
 | paphos, oracle | none | No signing. On paphos, kypris does not include `gitcommon`. oracle has no Home Manager user. Neither server makes commits. |
 | pixel-fold | `modules/pixel-fold/_home.nix` (the nix-on-droid Home Manager) | No signing. pixel-fold holds only `~/.ssh/id_ed25519`, and GitHub does not have that key as a signing key. |
+| deck | none | No signing. `modules/deck.nix` sets no git configuration and installs no packages yet. |
 
 On M-02877 the signing key is the path of the public key file, not the key
 text. With the path, `ssh-keygen -Y sign` uses the SSH agent if the agent holds
@@ -880,7 +881,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `9cd4dc40db6ee2041f8a5aa5a87f8a6e85827402ad7d37eb57e17089bb0e0937`
+- Repository signal fingerprint: `77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

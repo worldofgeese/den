@@ -2590,7 +2590,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `9cd4dc40db6ee2041f8a5aa5a87f8a6e85827402ad7d37eb57e17089bb0e0937`
+- Repository signal fingerprint: `77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

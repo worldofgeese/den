@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "fee1049dd33a978a2be69a5992567a7c4c7dcaa5",
+    "accepted_commit": "bddef56422c785cbde05f3ecd8028ee3eb3bc533",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -108,24 +108,36 @@
     }
   },
   "change": {
-    "id": "change_01MAKS6966TTXYM22910J47H74",
-    "base_commit": "fee1049dd33a978a2be69a5992567a7c4c7dcaa5",
+    "id": "change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+    "base_commit": "bddef56422c785cbde05f3ecd8028ee3eb3bc533",
     "target_base": "origin/main"
+  },
+  "claims": {
+    "claim:deck-hm-target": {
+      "statement": "Home Manager evaluates a standalone deck target with username deck, homeDirectory /home/deck, and stateVersion 25.11; just check-fmt and just check pass.",
+      "falsifier": "Either nix eval reports a different username, homeDirectory, stateVersion, or drvPath, or just check-fmt or just check fails.",
+      "status": "supported",
+      "proof_refs": [
+        "trajectory check eval-deck=passed",
+        "trajectory check just-check-fmt=passed",
+        "trajectory check just-check=passed"
+      ]
+    }
   },
   "checkpoints": [
     {
-      "id": "decapod-assets-1",
-      "summary": "Bump Decapod only to releases with assets",
-      "input_digest": "sha256:1d1381ad4c1e3625c34f9258ffa195f74cf0a1452bd60c521898da1c517a0129"
-    },
-    {
-      "id": "decapod-assets-2",
-      "summary": "Require every installer asset uploaded",
-      "input_digest": "sha256:97e49f8b43dd4c4c0885d9d3a3e2294478c916dfb6f3cc19a3bbd1ef18d2f69f"
+      "id": "deck-hm-target-1",
+      "summary": "Add Steam Deck standalone Home Manager target, CI eval row, docs, and living spec updates",
+      "input_digest": "sha256:fc9866dcd24efe06e05374ad54da546a8fb806a5120cbcec621a2e55aee7a3ca",
+      "proof_refs": [
+        "trajectory check eval-deck=passed",
+        "trajectory check just-check-fmt=passed",
+        "trajectory check just-check=passed"
+      ]
     }
   ],
   "intents": {
-    "intent:change_01MAKS6966TTXYM22910J47H74": {
+    "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -135,14 +147,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAKS6966TTXYM22910J47H74",
+      "id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Bump Decapod only to releases with assets",
-      "refined_intent": "Bump Decapod only to releases with assets",
+      "raw_intent": "Add Steam Deck as Home Manager target",
+      "refined_intent": "Add Steam Deck as Home Manager target",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -155,101 +167,221 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Bump Decapod only to releases with assets",
+      "intent": "Add the Steam Deck (deck) as a standalone Home Manager target with CI evaluation and docs, without deploying to or declaring packages on the device.",
       "phases": [],
       "proof_hooks": [
-        "decapod validate"
+        "decapod validate",
+        "just check-fmt",
+        "just check"
       ],
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Bump tag selection changes no interface, architecture or security boundary",
-          "reviewed_code_fingerprint": "9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba",
-          "reviewed_diff_fingerprint": "6f7908a1e8d3779e3976695a1cc22eab00d9a98e4d45a6e20863383c088ced11",
-          "spec_material_hash": "199bb38792cb9a9b2e80be50b783aad9b25ff324ddc75239fbbca0c991384001"
+          "reason": "Documents deck as a standalone Home Manager target with no signing key or packages yet",
+          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
+          "reviewed_diff_fingerprint": "34f32fe05982149e696d40a6b72e1e31d43abc09cd7c4367e6ddbb84074d9607",
+          "spec_material_hash": "828975a84aaf41b2672d3f45bca51f20c2a656a93fb13cc8facbabd07e5fd02c"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Bump tag selection changes no interface, architecture or security boundary",
-          "reviewed_code_fingerprint": "9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba",
-          "reviewed_diff_fingerprint": "6f7908a1e8d3779e3976695a1cc22eab00d9a98e4d45a6e20863383c088ced11",
+          "reason": "No interface change beyond generated attestation refresh",
+          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
+          "reviewed_diff_fingerprint": "34f32fe05982149e696d40a6b72e1e31d43abc09cd7c4367e6ddbb84074d9607",
           "spec_material_hash": "57aa22017e6ab6f61eb09749f7d55cc9256e076d281ddb618de10bf2768b796a"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Documents per-asset Decapod bump gate",
-          "reviewed_code_fingerprint": "9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba",
-          "reviewed_diff_fingerprint": "6f7908a1e8d3779e3976695a1cc22eab00d9a98e4d45a6e20863383c088ced11",
-          "spec_material_hash": "d60a4112e21f0712d2b0605a4fac6c634afdd8fcd0fc8264efe73d1ebdebd504"
+          "reason": "No deployment operation is added for deck; device stays without installed packages",
+          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
+          "reviewed_diff_fingerprint": "34f32fe05982149e696d40a6b72e1e31d43abc09cd7c4367e6ddbb84074d9607",
+          "spec_material_hash": "a4a4dccaffb537b003d1573df65706c0c8e75b0dbe99a3863ca9d52c794f0d9e"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Bump tag selection changes no interface, architecture or security boundary",
-          "reviewed_code_fingerprint": "9c982064774c418113a9389a3f0fdf5495cdb949b06e7f6db0899213bc9553ba",
-          "reviewed_diff_fingerprint": "6f7908a1e8d3779e3976695a1cc22eab00d9a98e4d45a6e20863383c088ced11",
+          "reason": "No security boundary change; deck has no signing key",
+          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
+          "reviewed_diff_fingerprint": "34f32fe05982149e696d40a6b72e1e31d43abc09cd7c4367e6ddbb84074d9607",
           "spec_material_hash": "467235cb224363ff9fcdc46ec29c7d9b1a99e0ad03d84a0d4b7874f70bbc9f91"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Bump Decapod only to releases with assets",
+      "title": "Add Steam Deck as Home Manager target",
       "todo_ids": [
-        "code_01maks5de284nc6p"
+        "feat_01mam1bdr9nbctgm"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798109332Z"
+      "updated_at": "1798117844Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:738d6828488222e755b736bad5bd3a83b9d2c496c80c1462603e4ca5e0f96574",
-      "checks": [],
-      "current_phase": "intent",
+      "artifact_hash": "sha256:aacd07fdd747bbea8fe0c481bb62199ffd60fcf80e8a817e4ba41d1c665a6836",
+      "checks": [
+        {
+          "name": "eval-deck",
+          "status": "passed"
+        },
+        {
+          "name": "just-check",
+          "status": "passed"
+        },
+        {
+          "name": "just-check-fmt",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "executing",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAKS6966TTXYM22910J47H74",
+            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAKS6966TTXYM22910J47H74",
+            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01MAM2QYA7ENY0ANQSK7C3FWA2": {
+            "evidence_only": true,
+            "id": "branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
+            "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+            "steps": [
+              {
+                "action": "executing",
+                "command": "just check-fmt",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "modules/hosts.nix",
+                  "modules/deck.nix",
+                  ".github/workflows/eval-targets.yml",
+                  "README.md",
+                  ".decapod/OVERRIDE.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/README.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/specs/SEMANTICS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  "modules/deck.nix",
+                  "modules/hosts.nix",
+                  ".github/workflows/eval-targets.yml",
+                  "README.md",
+                  ".decapod/OVERRIDE.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/README.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/specs/SEMANTICS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  ".decapod/managed/.manifest.json",
+                  "just check-fmt: Alejandra style check passed on 46 files",
+                  "just check: all repo checks passed; deck evaluation included",
+                  "nix eval deck: username=deck homeDirectory=/home/deck stateVersion=25.11 drvPath=/nix/store/xd4lkz0ifabyx10s02xl62f9wpyrdz8z-home-manager-generation.drv"
+                ],
+                "proof_refs": [
+                  "just-check-fmt",
+                  "just-check",
+                  "eval-deck"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": [
+                  "The Steam Deck boot partition has Nix 2.36.1 installed with flakes enabled, but the repo work is the deck target declaration only; deploying or installing packages on the device is out of scope for this PR."
+                ]
+              }
+            ]
+          }
+        }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "decapod validate",
+        "just check",
+        "just check-fmt",
+        "nix eval .#homeConfigurations.deck"
+      ],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:change_01MAKS6966TTXYM22910J47H74",
-      "modified_files": [],
+      "evidence": [
+        "just check-fmt: Alejandra style check passed on 46 files",
+        "just check: all repo checks passed; deck evaluation included",
+        "nix eval deck: username=deck homeDirectory=/home/deck stateVersion=25.11 drvPath=/nix/store/xd4lkz0ifabyx10s02xl62f9wpyrdz8z-home-manager-generation.drv"
+      ],
+      "inspected_files": [
+        ".decapod/OVERRIDE.md",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".decapod/managed/specs/SEMANTICS.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/eval-targets.yml",
+        "README.md",
+        "modules/deck.nix",
+        "modules/hosts.nix"
+      ],
+      "intent_id": "intent:change_01MAM2QY8P0YQ3Q8WMW9GXA8RT",
+      "modified_files": [
+        ".decapod/OVERRIDE.md",
+        ".decapod/managed/.manifest.json",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".decapod/managed/specs/SEMANTICS.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/eval-targets.yml",
+        "README.md",
+        "modules/deck.nix",
+        "modules/hosts.nix"
+      ],
       "next_transitions": [
+        "Commit candidate then validate and publish",
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAKS698B77QT7A5QS77QF5K4",
+      "run_id": "branch_01MAM2QYA7ENY0ANQSK7C3FWA2",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01maks5de284nc6p",
+      "task_id": "feat_01mam1bdr9nbctgm",
       "tool_calls": [],
-      "unresolved_assumptions": []
+      "unresolved_assumptions": [
+        "The Steam Deck boot partition has Nix 2.36.1 installed with flakes enabled, but the repo work is the deck target declaration only; deploying or installing packages on the device is out of scope for this PR."
+      ]
     }
   },
   "legacy_digests": {

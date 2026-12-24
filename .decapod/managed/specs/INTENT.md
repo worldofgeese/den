@@ -14,7 +14,7 @@
 - On mahakala, GDM starts EWM through Home Manager's `ewm-start`. Nix supplies both Emacs and `ewm-core`, which must use compatible glibc versions.
 
 ## What This Project Is
-Den is the configuration repository for the user's workstations, servers, and mobile deploy targets.
+Den is the configuration repository for the user's workstations, servers, handheld devices, and mobile deploy targets.
 `flake.nix`, `modules/`, the Guix files, and `Justfile` define their packages, services, agent integrations, and deployment procedures.
 Shared gateway facts have one owner in `gateway.json`; each host and harness adapts those facts without embedding credentials.
 
@@ -246,7 +246,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `9cd4dc40db6ee2041f8a5aa5a87f8a6e85827402ad7d37eb57e17089bb0e0937`
+- Repository signal fingerprint: `77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

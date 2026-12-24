@@ -32,6 +32,7 @@ Unified Nix infrastructure for all my machines. Built on [Den](https://github.co
 | **M-02877** | aarch64-darwin | Work MacBook — nix-darwin + Home Manager + Homebrew |
 | **paphos** | x86_64-linux | Home server — NixOS, Forgejo, Forgesync, Tailscale, agenix secrets ([docs/paphos/](docs/paphos/)) |
 | **pixel-fold** | aarch64-linux | Android phone — nix-on-droid (proot, not NixOS) |
+| **deck** | x86_64-linux | Steam Deck — standalone Home Manager (baseline only; no packages yet) |
 | **oracle** | aarch64-linux | Oracle Cloud Free Tier A1.Flex — OCI image, OpenTofu, Tailscale peer relay ([docs/oracle/](docs/oracle/), [terraform/oracle/README.md](terraform/oracle/README.md)) |
 
 ## Prerequisites
@@ -233,6 +234,7 @@ modules/
 ├── hosts.nix            # Host/home declarations
 ├── defaults.nix         # Global defaults + aspect wiring
 ├── worldofgeese.nix     # Shared user aspect (git, shell tools, direnv, atuin)
+├── deck.nix             # Standalone Home Manager baseline (Steam Deck)
 ├── git-common.nix       # Shared git settings aspect (hosts add identity)
 ├── terminal.nix         # Shared terminal UX (Dracula delta, previews, persistence)
 ├── shared-devtools.nix  # Dev tooling shared by mahakala + M-02877

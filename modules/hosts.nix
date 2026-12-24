@@ -14,6 +14,7 @@
 # Refs: home-manager-0pr.8
 {den, ...}: {
   den.homes.x86_64-linux.worldofgeese = {};
+  den.homes.x86_64-linux.deck = {};
   den.aspects.worldofgeese.includes = [
     den._.primary-user
     den.aspects.gitcommon

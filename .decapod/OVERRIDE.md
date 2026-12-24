@@ -117,7 +117,7 @@ Repository updates and deployments run through the `Justfile`, never the underly
   - "override node" — a filled `###` section in `.decapod/OVERRIDE.md`. Not "override rule", not "override block".
   - "bead" — an issue in the beads tracker. Not "ticket", not "issue", not "task".
   - "work unit" — the claimed `decapod todo` that mirrors a bead. Not "todo", not "job".
-  - "deploy target" — a host that receives a configuration: mahakala, paphos, oracle, M-02877, or pixel-fold. Not "machine", not "box", not "node".
+  - "deploy target" — a host that receives a configuration: mahakala, paphos, oracle, M-02877, pixel-fold, or deck. Not "machine", not "box", not "node".
   - "flake input" — a dependency pinned in `flake.lock`. Not "package source", not "upstream".
   - "profile" — a Home Manager or Guix Home generation. Not "environment", not "install".
 ````

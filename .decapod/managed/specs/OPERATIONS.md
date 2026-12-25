@@ -2338,74 +2338,21 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-24 it changed 64 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-25 it changed 11 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `ai-mirror` | 3a514e1 (2026-12-03) | c25879d (2026-12-23) |
-| `ai-mirror_2` | 3a514e1 (2026-12-03) | c25879d (2026-12-23) |
-| `crucible-src` | 63a7af1 (2026-11-30) | 29580fb (2026-12-23) |
-| `darwin` | 7204741 (2026-12-12) | 193967a (2026-12-24) |
-| `decapod` | v0.200.0 (3a54f57, 2026-12-22) | v0.201.1 (ad40b8f, 2026-12-24) |
-| `den` | 4b2873a (2026-12-12) | 614dec5 (2026-12-24) |
-| `devenv` | 228d422 (2026-12-11) | 16e9fae (2026-12-20) |
-| `devshell` | 255a2b1 (2026-01-19) | 9e29c63 (2026-10-13) |
-| `devshell_2` | 255a2b1 (2026-01-19) | 9e29c63 (2026-10-13) |
-| `doomemacs` | c5b45bd (2026-12-11) | 49213b4 (2026-12-12) |
-| `emacs-overlay` | fce2566 (2026-12-12) | 58630e6 (2026-12-22) |
-| `ewm` | 6843b67 (2026-12-11) | 712d021 (2026-12-22) |
-| `flake-parts_5` | 250481a (2026-01-05) | 63bf28d (2026-12-01) |
-| `flake-parts_7` | 250481a (2026-01-05) | 63bf28d (2026-12-01) |
-| `helium` | 8d7d83c (2026-12-10) | 9db24f8 (2026-12-18) |
-| `home-manager` | 0b24159 (2026-12-12) | 4614124 (2026-12-24) |
-| `home-manager_10` | 84b10ba (2026-11-30) | e2161c5 (2026-12-15) |
-| `home-manager_6` | 84b10ba (2026-11-30) | e2161c5 (2026-12-15) |
-| `llm-agents` | 58a16a3 (2026-12-12) | c65f6be (2026-12-24) |
-| `mcp-nixarchy` | v3.2.1 (a3059f3, 2026-10-25) | v3.3.0 (6ef0233, 2026-12-23) |
-| `mcp-nixarchy_2` | v3.2.1 (a3059f3, 2026-10-25) | v3.3.0 (6ef0233, 2026-12-23) |
-| `mcp-servers-nix` | ef44673 (2026-12-09) | 93a3ddd (2026-12-18) |
-| `mcp-servers-nix_2` | ef44673 (2026-12-09) | 93a3ddd (2026-12-18) |
-| `microvm` | b3d2fae (2026-12-01) | 030f225 (2026-12-18) |
-| `microvm_2` | b3d2fae (2026-12-01) | 030f225 (2026-12-18) |
-| `nix` | a518f70 (2026-12-03) | fcefd04 (2026-12-14) |
-| `nix-doom-emacs-unstraightened` | 99888a9 (2026-12-12) | 8fafc60 (2026-12-22) |
-| `nix-skills` | 0ef9aeb (2026-09-23) | f5c8e8b (2026-09-24) |
-| `nix-skills_2` | 0ef9aeb (2026-09-23) | f5c8e8b (2026-09-24) |
-| `nixarchy` | 8db8117 (2026-12-12) | b62228a (2026-12-24) |
-| `nixarchy-devenv` | e1c7180 (2026-10-20) | 0d56f9c (2026-11-19) |
-| `nixarchy-devenv_2` | e1c7180 (2026-10-20) | 0d56f9c (2026-11-19) |
-| `nixarchy-distrobox` | cfa684f (2026-10-20) | 431b3b2 (2026-11-19) |
-| `nixarchy-distrobox_2` | cfa684f (2026-10-20) | 431b3b2 (2026-11-19) |
-| `nixarchy-flatsnap` | e9532c3 (2026-10-20) | d266d7f (2026-11-20) |
-| `nixarchy-flatsnap_2` | e9532c3 (2026-10-20) | d266d7f (2026-11-20) |
-| `nixarchy-folio` | 8db8117 (2026-12-12) | b62228a (2026-12-24) |
-| `nixarchy-ghtui` | cdc49ac (2026-11-23) | 21cdd23 (2026-11-23) |
-| `nixarchy-ghtui_2` | cdc49ac (2026-11-23) | 21cdd23 (2026-11-23) |
-| `nixarchy-hyprsettngs` | 367ca99 (2026-10-20) | e5d86e9 (2026-11-19) |
-| `nixarchy-hyprsettngs_2` | 367ca99 (2026-10-20) | e5d86e9 (2026-11-19) |
-| `nixarchy-menu` | cfb4fc1 (2026-10-20) | ed3e22c (2026-12-23) |
-| `nixarchy-menu_2` | cfb4fc1 (2026-10-20) | ed3e22c (2026-12-23) |
-| `nixarchy-pkg` | 08be59b (2026-11-17) | 4093994 (2026-12-02) |
-| `nixarchy-pkg_2` | 08be59b (2026-11-17) | 4093994 (2026-12-02) |
-| `nixarchy-podman` | e1aaf12 (2026-10-20) | 20cbdf7 (2026-11-20) |
-| `nixarchy-podman_2` | e1aaf12 (2026-10-20) | 20cbdf7 (2026-11-20) |
-| `nixi` | 39af9e3 (2026-10-23) | cd510c8 (2026-12-24) |
-| `nixi-companion` | 9aff36f (2026-11-06) | b035363 (2026-12-24) |
-| `nixi-companion_2` | 9aff36f (2026-11-06) | b035363 (2026-12-24) |
-| `nixi_2` | 39af9e3 (2026-10-23) | cd510c8 (2026-12-24) |
-| `nixpkgs-lib_2` | 2075416 (2025-12-14) | 052e13f (2026-11-29) |
-| `nixpkgs-lib_4` | 2075416 (2025-12-14) | 052e13f (2026-11-29) |
-| `nixpkgs-python315` | aa99475 (2026-12-10) | 1e69be9 (2026-12-17) |
-| `nixpkgs_2` | 81aaf40 (2026-12-05) | 1e69be9 (2026-12-17) |
-| `nixpkgs_6` | a349d4b (2026-12-09) | 23bf328 (2026-12-16) |
-| `nixpkgs_8` | aa99475 (2026-12-10) | 1e69be9 (2026-12-17) |
-| `omarchy` | v4.6.1 (9cf54d3, 2026-12-09) | v4.6.2 (ce72105, 2026-12-22) |
-| `omarchy_2` | v4.6.1 (9cf54d3, 2026-12-09) | v4.6.2 (ce72105, 2026-12-22) |
-| `rust-overlay_3` | 50e7fb5 (2026-12-11) | 1d4d0e1 (2026-12-24) |
-| `sops-nix` | c60841d (2026-12-05) | 031cadb (2026-12-08) |
-| `sops-nix_2` | c60841d (2026-12-05) | 031cadb (2026-12-08) |
-| `zen-browser` | 07fce4a (2026-12-08) | 4e50f85 (2026-12-16) |
-| `zen-browser_2` | 07fce4a (2026-12-08) | 4e50f85 (2026-12-16) |
+| `darwin` | 193967a (2026-12-24) | 01dde22 (2026-12-24) |
+| `decapod` | v0.201.1 (ad40b8f, 2026-12-24) | v0.203.0 (8d00fa3, 2026-12-25) |
+| `devenv` | 16e9fae (2026-12-20) | 2653c61 (2026-12-25) |
+| `llm-agents` | c65f6be (2026-12-24) | 5e4913b (2026-12-25) |
+| `mcp-nixarchy` | v3.3.0 (6ef0233, 2026-12-23) | v4.0.1 (c0accd8, 2026-12-24) |
+| `mcp-nixarchy_2` | v3.3.0 (6ef0233, 2026-12-23) | v4.0.1 (c0accd8, 2026-12-24) |
+| `nixarchy` | b62228a (2026-12-24) | c9aee8c (2026-12-24) |
+| `nixarchy-folio` | b62228a (2026-12-24) | c9aee8c (2026-12-24) |
+| `nixpkgs-python315` | 1e69be9 (2026-12-17) | c6886d4 (2026-12-24) |
+| `nixpkgs_8` | 1e69be9 (2026-12-17) | c6886d4 (2026-12-24) |
+| `rust-overlay_3` | 1d4d0e1 (2026-12-24) | d4c1605 (2026-12-24) |
 
 ## Limited NAS Recovery Evidence
 
@@ -2599,7 +2546,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203`
+- Repository signal fingerprint: `4a53e8cfb3c425df62a564484c4c76ed13dd6c27e57f5d68013fa87a6a1d8d3e`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -2338,21 +2338,26 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-25 it changed 11 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-26 it changed 16 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `darwin` | 193967a (2026-12-24) | 01dde22 (2026-12-24) |
-| `decapod` | v0.201.1 (ad40b8f, 2026-12-24) | v0.203.0 (8d00fa3, 2026-12-25) |
-| `devenv` | 16e9fae (2026-12-20) | 2653c61 (2026-12-25) |
-| `llm-agents` | c65f6be (2026-12-24) | 5e4913b (2026-12-25) |
-| `mcp-nixarchy` | v3.3.0 (6ef0233, 2026-12-23) | v4.0.1 (c0accd8, 2026-12-24) |
-| `mcp-nixarchy_2` | v3.3.0 (6ef0233, 2026-12-23) | v4.0.1 (c0accd8, 2026-12-24) |
-| `nixarchy` | b62228a (2026-12-24) | c9aee8c (2026-12-24) |
-| `nixarchy-folio` | b62228a (2026-12-24) | c9aee8c (2026-12-24) |
-| `nixpkgs-python315` | 1e69be9 (2026-12-17) | c6886d4 (2026-12-24) |
-| `nixpkgs_8` | 1e69be9 (2026-12-17) | c6886d4 (2026-12-24) |
-| `rust-overlay_3` | 1d4d0e1 (2026-12-24) | d4c1605 (2026-12-24) |
+| `decapod` | v0.203.0 (8d00fa3, 2026-12-25) | v0.203.5 (2760252, 2026-12-26) |
+| `home-manager` | 4614124 (2026-12-24) | b6cc56a (2026-12-26) |
+| `llm-agents` | 5e4913b (2026-12-25) | 4c635b0 (2026-12-26) |
+| `mcp-nixarchy` | v4.0.1 (c0accd8, 2026-12-24) | v5.0.0 (1ec5ad7, 2026-12-25) |
+| `mcp-nixarchy_2` | v4.0.1 (c0accd8, 2026-12-24) | v5.0.0 (1ec5ad7, 2026-12-25) |
+| `neomacs` | v0.0.22 (7bde082, 2026-12-06) | v0.0.23 (709b45f, 2026-12-25) |
+| `nixarchy` | c9aee8c (2026-12-24) | c3d8ac4 (2026-12-25) |
+| `nixarchy-folio` | c9aee8c (2026-12-24) | c3d8ac4 (2026-12-25) |
+| `nixi` | cd510c8 (2026-12-24) | 041ab7d (2026-12-24) |
+| `nixi-companion` | b035363 (2026-12-24) | cce4c63 (2026-12-24) |
+| `nixi-companion_2` | b035363 (2026-12-24) | cce4c63 (2026-12-24) |
+| `nixi_2` | cd510c8 (2026-12-24) | 041ab7d (2026-12-24) |
+| `omarchy` | v4.6.2 (ce72105, 2026-12-22) | v4.6.3 (470ba00, 2026-12-24) |
+| `omarchy_2` | v4.6.2 (ce72105, 2026-12-22) | v4.6.3 (470ba00, 2026-12-24) |
+| `rust-overlay_2` | a1d497a (2026-09-17) | 4740c1e (2026-12-14) |
+| `rust-overlay_3` | d4c1605 (2026-12-24) | cd348bd (2026-12-25) |
 
 ## Limited NAS Recovery Evidence
 
@@ -2546,7 +2551,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `4a53e8cfb3c425df62a564484c4c76ed13dd6c27e57f5d68013fa87a6a1d8d3e`
+- Repository signal fingerprint: `2df48ec8440f965fbb3d48c968f67d660d86f36d803967845bc05ad886045627`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -159,6 +159,47 @@ than quietly substituting #f into a container's environment."
               (("^Exec=.*$")
                (string-append "Exec=" wrapper " %U\n")))))))))
 
+;; pinentry must pick its binary from the CLIENT's argv and export the display
+;; itself: gpg-agent is started by the Guix Home shepherd at session start, so
+;; its environ has neither DISPLAY nor WAYLAND_DISPLAY (verified 2026-12-08).
+(define pinentry-wrapper
+  (computed-file "pinentry"
+    (with-imported-modules '((guix build utils))
+      #~(begin
+        (use-modules (guix build utils))
+        (let* ((out (string-append #$output "/bin/pinentry"))
+               (script
+                (string-append
+                 "#!" #$(file-append bash-minimal "/bin/sh") "\n"
+                 "set -eu\n"
+                 "qt=" #$(file-append pinentry-qt "/bin/pinentry-qt") "\n"
+                 "tty=" #$(file-append pinentry-tty "/bin/pinentry-tty") "\n"
+                 "display=''; ttyname=''; prev=''\n"
+                 "for a in \"$@\"; do\n"
+                 "  case $a in --display=*) display=${a#*=} ;; --ttyname=*) ttyname=${a#*=} ;; esac\n"
+                 "  case $prev in --display) display=$a ;; --ttyname) ttyname=$a ;; esac\n"
+                 "  prev=$a\n"
+                 "done\n"
+                 "runtime=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}\n"
+                 "wl=''\n"
+                 "for s in \"$runtime\"/wayland-[0-9]*; do [ -S \"$s\" ] && wl=${s##*/}; done\n"
+                 "if [ -n \"$display\" ]; then\n"
+                 "  DISPLAY=$display QT_QPA_PLATFORM=xcb exec \"$qt\" \"$@\"\n"
+                 "fi\n"
+                 "if [ -n \"$wl\" ]; then\n"
+                 "  XDG_RUNTIME_DIR=$runtime WAYLAND_DISPLAY=$wl QT_QPA_PLATFORM=wayland exec \"$qt\" \"$@\"\n"
+                 "fi\n"
+                 "if [ -S /tmp/.X11-unix/X0 ]; then\n"
+                 "  DISPLAY=:0 QT_QPA_PLATFORM=xcb exec \"$qt\" \"$@\"\n"
+                 "fi\n"
+                 "if [ -n \"$ttyname\" ] && [ -c \"$ttyname\" ]; then\n"
+                 "  exec \"$tty\" \"$@\"\n"
+                 "fi\n"
+                 "exec \"$qt\" \"$@\"\n")))
+          (mkdir-p (dirname out))
+          (call-with-output-file out (lambda (p) (display script p)))
+          (chmod out #o555))))))
+
 (home-environment
  (packages (append
             (specifications->packages
@@ -192,7 +233,7 @@ than quietly substituting #f into a container's environment."
                    "font-nerd-symbols" ;; icon glyphs for Doom Emacs nerd-icons
                   ;; podman provided by Guix System rootless-podman-service
                   ;; kind and helm consolidated to Nix HM workstation aspect
-                  "pinentry-gnome3"
+                  "pinentry-tty"
                   "rsync"
                   ;; tools for EXWM
                   "gtk+:bin" ;; provides gtk-launch required for counsel-linux-app
@@ -311,10 +352,13 @@ mv \"$tmp\" \"$target\""))
               (max-cache-ttl-ssh 60480000)
               ;; Lets ~/.local/bin/gpg-preset-signing push the passphrase into the
               ;; agent at session start (read from gopass), so a signed git commit
-              ;; never raises a pinentry dialog during unattended work.
-              (extra-content "allow-preset-passphrase\n")
-              (pinentry-program
-               (file-append pinentry-gnome3 "/bin/pinentry-gnome3"))))
+              ;; never raises a pinentry dialog during unattended work.  The short
+              ;; pinentry timeout stops a stuck dialog from blocking forever.
+              (extra-content "allow-preset-passphrase\npinentry-timeout 300\n")
+              ;; pinentry-program is a file-like, so a bare computed-file
+              ;; interpolates the STORE DIRECTORY and gpg fails with
+              ;; "signing failed: No pinentry". Point at the script itself.
+              (pinentry-program (file-append pinentry-wrapper "/bin/pinentry"))))
 
     (simple-service 'custom-profile
                     home-shell-profile-service-type
@@ -355,6 +399,21 @@ mv \"$tmp\" \"$target\""))
                     (list `("wireplumber/wireplumber.conf.d/50-bluetooth-no-headset-autoswitch.conf"
                             ,(plain-file "50-bluetooth-no-headset-autoswitch.conf"
                                          "wireplumber.settings = {\n  bluetooth.autoswitch-to-headset-profile = false\n}\n"))))
+
+    ;; WirePlumber 0.5.19's camera monitor hooks can hang in activate() on a
+    ;; flaky USB camera and wedge the event dispatcher. This ships patched
+    ;; copies with a 5 s activation watchdog; XDG_DATA_HOME shadows the stock
+    ;; scripts.
+    (simple-service 'wireplumber-camera-activation-watchdog
+                    home-xdg-data-files-service-type
+                    `(("wireplumber/scripts/monitors/v4l2/create-device.lua"
+                       ,(local-file "wireplumber-scripts/monitors/v4l2/create-device.lua"))
+                      ("wireplumber/scripts/monitors/v4l2/create-node.lua"
+                       ,(local-file "wireplumber-scripts/monitors/v4l2/create-node.lua"))
+                      ("wireplumber/scripts/monitors/libcamera/create-device.lua"
+                       ,(local-file "wireplumber-scripts/monitors/libcamera/create-device.lua"))
+                      ("wireplumber/scripts/monitors/libcamera/create-node.lua"
+                       ,(local-file "wireplumber-scripts/monitors/libcamera/create-node.lua"))))
 
     ;; Rootless Podman containers (podman from the system profile)
     (service home-oci-service-type

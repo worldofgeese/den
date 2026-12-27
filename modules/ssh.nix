@@ -29,7 +29,15 @@
           # Without a ControlPath nothing is actually multiplexed: every
           # connection re-authenticates and bursts of them trip the agent.
           ControlPath = "~/.ssh/cm/%r@%h:%p";
-          ControlPersist = "24h";
+          ControlPersist = "4h";
+          # A blackholed path leaves the master socket ESTABLISHED, and
+          # `ssh -O check` reports a running master while every muxed channel
+          # hangs.  These probes bound detection at about 90 s (30 s x 3), so
+          # the master dies instead of wedging gopass's git pull.
+          ServerAliveInterval = "30";
+          ServerAliveCountMax = "3";
+          TCPKeepAlive = "yes";
+          ConnectTimeout = "10";
           # The second file holds the pinned keys. ssh adds a newly seen key
           # to the first file only.
           UserKnownHostsFile = "~/.ssh/known_hosts ~/.ssh/known_hosts.den";

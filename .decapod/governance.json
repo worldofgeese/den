@@ -133,6 +133,11 @@
       "id": "host-specs",
       "summary": "Document host interfaces, watchdog and enforced main checks",
       "input_digest": "sha256:dc33a9eccd0f8ff647593f2f73456fc50f4ad908c5fb070667484c9fc9e3d950"
+    },
+    {
+      "id": "pinned-release",
+      "summary": "Use locked Decapod 0.203.0 for generated files",
+      "input_digest": "sha256:09e16fc26d52a9b4665f4096ee520ae842bfd9030f40a3e1be1c9b390a6ddfc6"
     }
   ],
   "intents": {
@@ -204,8 +209,12 @@
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:c917cd15117ed4fba544eae109d9cb10f3e8217007ad8a95c018266fd3f64c72",
+      "artifact_hash": "sha256:032bf9b2ea54a440d8d0af327e605e89968eb9b7ddc3b6f067daf8b365d7ed64",
       "checks": [
+        {
+          "name": "CI-drift",
+          "status": "failed"
+        },
         {
           "name": "admin-enforcement",
           "status": "passed"
@@ -232,10 +241,17 @@
             "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z": {
@@ -264,6 +280,22 @@
                 "sequence": 4,
                 "tool": "gh api branches/main/protection/enforce_admins POST and GET protection",
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:5",
+                "observations": [
+                  "Run 52247821025 reported generated release 0.201.1 instead of locked 0.203.0; regenerated using CI release"
+                ],
+                "proof_refs": [
+                  "CI-drift"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "tool": "scripts/install-decapod-release.sh 0.203.0; decapod validate --refresh-specs",
+                "validation_findings": []
               }
             ]
           }
@@ -272,7 +304,8 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "GitHub API returned [true,[\"den/dagger-check\",\"validate\"]] after POST; run 52129500433 failed STALE_SPEC_REVIEW before repair"
+        "GitHub API returned [true,[\"den/dagger-check\",\"validate\"]] after POST; run 52129500433 failed STALE_SPEC_REVIEW before repair",
+        "Run 52247821025 reported generated release 0.201.1 instead of locked 0.203.0; regenerated using CI release"
       ],
       "inspected_files": [
         "guix/home-configuration.scm",
@@ -296,7 +329,8 @@
       "shortcut_risk_signals": [],
       "task_id": "cicd_01maxpq7zn8pp643",
       "tool_calls": [
-        "gh api branches/main/protection/enforce_admins POST and GET protection"
+        "gh api branches/main/protection/enforce_admins POST and GET protection",
+        "scripts/install-decapod-release.sh 0.203.0; decapod validate --refresh-specs"
       ],
       "unresolved_assumptions": []
     }

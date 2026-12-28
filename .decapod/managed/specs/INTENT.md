@@ -160,6 +160,8 @@ upgrade during an unattended deploy. A deploy must not stop halfway, with `/etc`
 changed and Home Manager not activated.
 
 ## Pull Requests Merge Only Within Fixed Rules
+Administrators must meet the same required checks as other contributors. Send changes through a pull request so a stale spec review fails before the change reaches `main`. A green scheduled job does not validate a push.
+
 The target is no open pull request without the `hold` label and no open issue
 without the `needs-human` label (plan
 `docs/plans/2026-10-30-001-dagger-ci-autonomous-merge-plan.md`). A pull

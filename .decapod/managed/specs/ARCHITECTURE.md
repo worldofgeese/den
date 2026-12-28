@@ -1,6 +1,8 @@
 # Architecture
 
 ## Direction
+`guix/home-configuration.scm` installs four camera monitor scripts from `guix/wireplumber-scripts/` in the user data directory. WirePlumber loads these in place of the packaged V4L2 and libcamera device and node scripts. Each copy bounds activation with a five-second watchdog. Compare all four overrides with the packaged scripts when upgrading WirePlumber.
+
 Composable repository architecture with explicit boundaries and proof-backed delivery invariants.
 
 ## What This Project Is

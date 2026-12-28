@@ -1,5 +1,11 @@
 # Interfaces
 
+## Host connection and application defaults
+
+`modules/ssh.nix` shares connections through `~/.ssh/cm/%r@%h:%p`. An idle master persists for four hours. Three missed server probes at 30-second intervals detect a dead connection in about 90 seconds. The 10-second connection timeout applies to new connections, not to commands on a live master.
+
+Guix Home points GnuPG at the wrapper executable `/bin/pinentry` inside the wrapper package, not its directory. The wrapper selects Qt for a graphical session and can use `pinentry-tty` on a terminal. `modules/omarchy-apps.json` lists Firefox for Omarchy; this list does not configure the Guix browser.
+
 ## Contract Principles
 - Prefer explicit schemas over implicit behavior.
 - Every mutating interface defines idempotency semantics.

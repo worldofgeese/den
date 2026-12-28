@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "9e118109932daae13de0bd4d7a187ec77d9df21e",
+    "accepted_commit": "9dc36810f0aa2ca79117ecfbbec3fbecf8e7253f",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -109,24 +109,34 @@
     }
   },
   "change": {
-    "id": "change_01MAMRR0D69P6A0H51A666CXCR",
-    "base_commit": "9e118109932daae13de0bd4d7a187ec77d9df21e",
+    "id": "change_01MAXPRPABHCJD34VFT2TGEJAR",
+    "base_commit": "9dc36810f0aa2ca79117ecfbbec3fbecf8e7253f",
     "target_base": "origin/main"
+  },
+  "claims": {
+    "guard": {
+      "statement": "Admins must satisfy main checks",
+      "falsifier": "enforce_admins disabled or required checks absent",
+      "status": "supported",
+      "proof_refs": [
+        "https://api.github.com/repos/worldofgeese/den/branches/main/protection"
+      ]
+    },
+    "host-specs": {
+      "statement": "Host interfaces have current reviewed specs",
+      "falsifier": "Decapod reports stale spec review",
+      "status": "open"
+    }
   },
   "checkpoints": [
     {
-      "id": "topgrade-cursor-agent-1",
-      "summary": "Disable topgrade cursor_agent step",
-      "input_digest": "sha256:412c67cc689ec2dd834ce208e5a895a8adfdb88412b72228166dc1c1ba7a2459"
-    },
-    {
-      "id": "topgrade-cursor-agent-3",
-      "summary": "Reorder ARCHITECTURE notes per review",
-      "input_digest": "sha256:ad9331b9bd96ff0f73dda48fea2245e353c1e3cb05eb4c15a84283ca1a1d090a"
+      "id": "host-specs",
+      "summary": "Document host interfaces, watchdog and enforced main checks",
+      "input_digest": "sha256:dc33a9eccd0f8ff647593f2f73456fc50f4ad908c5fb070667484c9fc9e3d950"
     }
   ],
   "intents": {
-    "intent:change_01MAMRR0D69P6A0H51A666CXCR": {
+    "intent:change_01MAXPRPABHCJD34VFT2TGEJAR": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -136,14 +146,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+      "id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
-      "refined_intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
+      "raw_intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
+      "refined_intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -156,7 +166,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
+      "intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -166,54 +176,38 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Moves the cursor_agent and skill-warning notes",
-          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "4ebd9b3927b11e07d8613df8e6da4441816083773cd743bbe957c88b627e05b4"
+          "reason": "Reviewed ARCHITECTURE against Guix Home monitor overrides and pinentry, SSH defaults and Omarchy app list",
+          "reviewed_code_fingerprint": "4a53e8cfb3c425df62a564484c4c76ed13dd6c27e57f5d68013fa87a6a1d8d3e",
+          "reviewed_diff_fingerprint": "089766dc36c85e730b0d8df73415a5b917c6834eac6b0b12c72240b1fdc9c2ca",
+          "spec_material_hash": "fdad5c2faca0a3451ad151aa237eb19a448c4e9558e2189930d240d1f9ac2e0f"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
-          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "b4a92216f62fcff9974bb979452cfdea7c3b5c5292dd39c283df6ea4094460d4"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
-          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "09763d9b5910e808ff4827e2c4bb294e8fafd23d9f83777f820e0aefc9d72a15"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
-          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
+          "reason": "Reviewed INTERFACES against Guix Home monitor overrides and pinentry, SSH defaults and Omarchy app list",
+          "reviewed_code_fingerprint": "4a53e8cfb3c425df62a564484c4c76ed13dd6c27e57f5d68013fa87a6a1d8d3e",
+          "reviewed_diff_fingerprint": "089766dc36c85e730b0d8df73415a5b917c6834eac6b0b12c72240b1fdc9c2ca",
+          "spec_material_hash": "02f30de71507acd5f41e73834c87143b67ceea5c948accdd213edcda8435336b"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Disable topgrade cursor_agent step (grok is nix-managed)",
+      "title": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
       "todo_ids": [
-        "code_01mamrpgx8xrvj4w"
+        "cicd_01maxpq7zn8pp643"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798145808Z"
+      "updated_at": "1798440834Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:ec0f90d3a8c3174a1b5f62718a492c713d667f7a302cfb3231e92f887646d02b",
+      "artifact_hash": "sha256:c917cd15117ed4fba544eae109d9cb10f3e8217007ad8a95c018266fd3f64c72",
       "checks": [
         {
-          "name": "hm-eval-disable-list",
+          "name": "admin-enforcement",
           "status": "passed"
         }
       ],
@@ -222,20 +216,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAMRR0GFA8K365101PDPEHH1",
+            "detail": "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -244,25 +238,31 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAMRR0GFA8K365101PDPEHH1": {
+          "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z": {
             "evidence_only": true,
-            "id": "branch_01MAMRR0GFA8K365101PDPEHH1",
-            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+            "id": "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "scripts/topgrade-agent-skills.mjs",
-                  "modules/workstation.nix"
+                  "modules/ssh.nix",
+                  "modules/omarchy-apps.json",
+                  "guix/home-configuration.scm",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  "GitHub API returned [true,[\"den/dagger-check\",\"validate\"]] after POST; run 52129500433 failed STALE_SPEC_REVIEW before repair"
                 ],
                 "proof_refs": [
-                  "hm-eval-disable-list"
+                  "admin-enforcement"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
+                "tool": "gh api branches/main/protection/enforce_admins POST and GET protection",
                 "validation_findings": []
               }
             ]
@@ -271,13 +271,19 @@
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [
-        "scripts/topgrade-agent-skills.mjs"
+      "evidence": [
+        "GitHub API returned [true,[\"den/dagger-check\",\"validate\"]] after POST; run 52129500433 failed STALE_SPEC_REVIEW before repair"
       ],
-      "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+      "inspected_files": [
+        "guix/home-configuration.scm",
+        "modules/omarchy-apps.json",
+        "modules/ssh.nix"
+      ],
+      "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
       "modified_files": [
-        "modules/workstation.nix"
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -285,11 +291,13 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAMRR0GFA8K365101PDPEHH1",
+      "run_id": "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01mamrpgx8xrvj4w",
-      "tool_calls": [],
+      "task_id": "cicd_01maxpq7zn8pp643",
+      "tool_calls": [
+        "gh api branches/main/protection/enforce_admins POST and GET protection"
+      ],
       "unresolved_assumptions": []
     }
   },

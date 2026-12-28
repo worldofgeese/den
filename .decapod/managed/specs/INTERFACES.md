@@ -1,5 +1,9 @@
 # Interfaces
 
+## Local Decapod selection
+
+After `direnv allow`, `.envrc` watches `flake.nix` and `flake.lock`. It prepends `.direnv/decapod/bin` to `PATH` only after Nix builds the locked package. A build failure stops the load. Do not use the old shell environment to refresh specs after a failed load. Noninteractive clients can run `direnv exec . decapod validate` from the approved worktree.
+
 ## Contract Principles
 - Prefer explicit schemas over implicit behavior.
 - Every mutating interface defines idempotency semantics.
@@ -648,7 +652,7 @@ ownership that is easy to break:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `4a53e8cfb3c425df62a564484c4c76ed13dd6c27e57f5d68013fa87a6a1d8d3e`
+- Repository signal fingerprint: `51253cf10a6f4ed5e032bc18444c6379b5823099316e56a512cc4e4a5f648f4c`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

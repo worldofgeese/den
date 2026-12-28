@@ -41,6 +41,17 @@ Unified Nix infrastructure for all my machines. Built on [Den](https://github.co
 - [just](https://github.com/casey/just) (optional, for deploy shortcuts)
 - Platform-specific: `darwin-rebuild` (macOS), `nixos-rebuild` (NixOS), `nix-on-droid` (Android), `guix` (Guix System)
 
+## Local Decapod version
+
+CI uses the Decapod release in `flake.lock`. If your shell has the direnv hook,
+review `.envrc` and run `direnv allow` once in each checkout or worktree. Nix can
+take time to fetch or build the package on first use. Check `command -v decapod`:
+it should point into that checkout’s `.direnv/decapod/bin`.
+
+Direnv reloads when the flake or lock changes. If it reports an error, stop
+before you refresh specs. Fix the error and run `direnv reload`. For a process
+without a shell hook, use `direnv exec . decapod validate` after approval.
+
 ## Quick start
 
 ### macOS (M-02877)

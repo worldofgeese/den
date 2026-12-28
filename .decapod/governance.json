@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "9e118109932daae13de0bd4d7a187ec77d9df21e",
+    "accepted_commit": "9dc36810f0aa2ca79117ecfbbec3fbecf8e7253f",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -109,24 +109,29 @@
     }
   },
   "change": {
-    "id": "change_01MAMRR0D69P6A0H51A666CXCR",
-    "base_commit": "9e118109932daae13de0bd4d7a187ec77d9df21e",
+    "id": "change_01MAXYHC32B95A0W1QPG4CY699",
+    "base_commit": "9dc36810f0aa2ca79117ecfbbec3fbecf8e7253f",
     "target_base": "origin/main"
+  },
+  "claims": {
+    "local-pin": {
+      "statement": "Local direnv selects the locked Decapod rather than an older system binary",
+      "falsifier": "A trusted direnv shell reports a release different from scripts/decapod-version.sh",
+      "status": "supported",
+      "proof_refs": [
+        "direnv exec . decapod system migrations --format json: current_binary_version 0.203.0"
+      ]
+    }
   },
   "checkpoints": [
     {
-      "id": "topgrade-cursor-agent-1",
-      "summary": "Disable topgrade cursor_agent step",
-      "input_digest": "sha256:412c67cc689ec2dd834ce208e5a895a8adfdb88412b72228166dc1c1ba7a2459"
-    },
-    {
-      "id": "topgrade-cursor-agent-3",
-      "summary": "Reorder ARCHITECTURE notes per review",
-      "input_digest": "sha256:ad9331b9bd96ff0f73dda48fea2245e353c1e3cb05eb4c15a84283ca1a1d090a"
+      "id": "local-pin",
+      "summary": "Select the locked Decapod input with direnv and document checkout trust",
+      "input_digest": "sha256:e25fc89b7ef56f4b5608fc41785d5e54fda0bdee799636cd7ff41a8e29c7d11f"
     }
   ],
   "intents": {
-    "intent:change_01MAMRR0D69P6A0H51A666CXCR": {
+    "intent:change_01MAXYHC32B95A0W1QPG4CY699": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -136,14 +141,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+      "id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
-      "refined_intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
+      "raw_intent": "Use flake-locked Decapod automatically in local den checkouts",
+      "refined_intent": "Use flake-locked Decapod automatically in local den checkouts",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -156,7 +161,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Disable topgrade cursor_agent step (grok is nix-managed)",
+      "intent": "Use flake-locked Decapod automatically in local den checkouts",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -166,54 +171,46 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Moves the cursor_agent and skill-warning notes",
-          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "4ebd9b3927b11e07d8613df8e6da4441816083773cd743bbe957c88b627e05b4"
+          "reason": "Documented checkout-specific package selection, direnv trust and the shell interface for the locked Decapod release",
+          "reviewed_code_fingerprint": "51253cf10a6f4ed5e032bc18444c6379b5823099316e56a512cc4e4a5f648f4c",
+          "reviewed_diff_fingerprint": "481ab239d970e2c911e79c13ab062332302be3b6433938e59ab0cb89a170730f",
+          "spec_material_hash": "3193a62b1c171f298787d1338c08829763277829074ccc4ece2949bf2507e9a6"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
-          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "b4a92216f62fcff9974bb979452cfdea7c3b5c5292dd39c283df6ea4094460d4"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
-          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "09763d9b5910e808ff4827e2c4bb294e8fafd23d9f83777f820e0aefc9d72a15"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Disabling one Topgrade step changes no interface, operation or security boundary",
-          "reviewed_code_fingerprint": "77ba71f51c5557cbc5302bcc61647fe10fda3ff935afa9ad7237fb892463d203",
-          "reviewed_diff_fingerprint": "66b09c09fa8c27c919a2292f095be918af3039595bc055374ae5e13d6a46af1e",
-          "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
+          "reason": "Documented checkout-specific package selection, direnv trust and the shell interface for the locked Decapod release",
+          "reviewed_code_fingerprint": "51253cf10a6f4ed5e032bc18444c6379b5823099316e56a512cc4e4a5f648f4c",
+          "reviewed_diff_fingerprint": "481ab239d970e2c911e79c13ab062332302be3b6433938e59ab0cb89a170730f",
+          "spec_material_hash": "1cfcebbfb521f24361c10490f79f9118d85b862f599644415716df90532f89cb"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Disable topgrade cursor_agent step (grok is nix-managed)",
+      "title": "Use flake-locked Decapod automatically in local den checkouts",
       "todo_ids": [
-        "code_01mamrpgx8xrvj4w"
+        "code_01maxyftxeyt6y82"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798145808Z"
+      "updated_at": "1798449073Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:ec0f90d3a8c3174a1b5f62718a492c713d667f7a302cfb3231e92f887646d02b",
+      "artifact_hash": "sha256:62da067b196058cef1167c9bd1f9f9733f90cff9f6c43027cb11509edecd94d3",
       "checks": [
         {
-          "name": "hm-eval-disable-list",
+          "name": "direnv",
+          "status": "passed"
+        },
+        {
+          "name": "failed-build",
+          "status": "passed"
+        },
+        {
+          "name": "shellcheck",
           "status": "passed"
         }
       ],
@@ -222,20 +219,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAMRR0GFA8K365101PDPEHH1",
+            "detail": "trajectory:branch_01MAXYHC56QEVBQBMHEHC7V8XW",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -244,25 +241,35 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAMRR0GFA8K365101PDPEHH1": {
+          "branch_01MAXYHC56QEVBQBMHEHC7V8XW": {
             "evidence_only": true,
-            "id": "branch_01MAMRR0GFA8K365101PDPEHH1",
-            "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+            "id": "branch_01MAXYHC56QEVBQBMHEHC7V8XW",
+            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "scripts/topgrade-agent-skills.mjs",
-                  "modules/workstation.nix"
+                  "modules/shared-devtools.nix",
+                  "scripts/decapod-version.sh",
+                  ".envrc",
+                  ".gitignore",
+                  "README.md",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  "Isolated direnv approval selected .direnv/decapod/bin/decapod 0.203.0 from host 0.201.1; scripts/decapod-version.sh matched; mocked Nix failure returned 1 before PATH_add"
                 ],
                 "proof_refs": [
-                  "hm-eval-disable-list"
+                  "direnv",
+                  "failed-build",
+                  "shellcheck"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
+                "tool": "direnv exec .; shellcheck .envrc; mock failing nix in bash",
                 "validation_findings": []
               }
             ]
@@ -271,13 +278,21 @@
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [
-        "scripts/topgrade-agent-skills.mjs"
+      "evidence": [
+        "Isolated direnv approval selected .direnv/decapod/bin/decapod 0.203.0 from host 0.201.1; scripts/decapod-version.sh matched; mocked Nix failure returned 1 before PATH_add"
       ],
-      "intent_id": "intent:change_01MAMRR0D69P6A0H51A666CXCR",
+      "inspected_files": [
+        "modules/shared-devtools.nix",
+        "scripts/decapod-version.sh"
+      ],
+      "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
       "modified_files": [
-        "modules/workstation.nix"
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".envrc",
+        ".gitignore",
+        "README.md"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -285,11 +300,13 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAMRR0GFA8K365101PDPEHH1",
+      "run_id": "branch_01MAXYHC56QEVBQBMHEHC7V8XW",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01mamrpgx8xrvj4w",
-      "tool_calls": [],
+      "task_id": "code_01maxyftxeyt6y82",
+      "tool_calls": [
+        "direnv exec .; shellcheck .envrc; mock failing nix in bash"
+      ],
       "unresolved_assumptions": []
     }
   },

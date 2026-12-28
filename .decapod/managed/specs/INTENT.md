@@ -1,6 +1,7 @@
 # Intent
 
 ## Product Outcome
+- Use the same Decapod release for local spec updates and GitHub validation, even when the host profile predates a lock update.
 - Reproduce and update the host configurations through Nix, Home Manager, nix-darwin, nix-on-droid, and Guix, with explicit deployment and rollback procedures.
 - Keep coding agents on approved model routes. Reduce token cost without losing source fidelity, prompt-cache reuse, authentication, recovery, or private memory boundaries.
 - In Doom Emacs, type `jk` to leave Evil insert state. Toggle `SPC t z` for a centered 80-column writing area, or `SPC t Z` to use the same focused layout while full-screening the Emacs frame.
@@ -246,7 +247,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `4a53e8cfb3c425df62a564484c4c76ed13dd6c27e57f5d68013fa87a6a1d8d3e`
+- Repository signal fingerprint: `51253cf10a6f4ed5e032bc18444c6379b5823099316e56a512cc4e4a5f648f4c`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -349,6 +349,11 @@ deploy evaluates:
 | `den/eval-pixel-fold` | `ubuntu-24.04-arm` | `nixOnDroidConfigurations.pixel-fold.activationPackage` |
 | `den/eval-M-02877` | `macos-15` | `darwinConfigurations.M-02877.system` |
 
+`den/eval-worldofgeese-home` has 180 minutes. On a cache miss, Nix can
+compile WPE WebKit just to evaluate this target. Run 52485067631 reached
+step 8582 of 9447 at the old 90-minute limit. The other five targets retain
+the 90-minute limit. A timeout still fails the check.
+
 Nix builds the import-from-derivation inputs during evaluation, as a deploy
 does. The jobs read the worldofgeese Cachix cache. They get no secret, and
 their token can only read. They are not required checks yet. Make them
@@ -497,7 +502,7 @@ its `-wal` and `-shm` files. The command must name the `.swamp/` rule in
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f`
+- Repository signal fingerprint: `df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

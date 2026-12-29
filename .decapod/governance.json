@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "9dc36810f0aa2ca79117ecfbbec3fbecf8e7253f",
+    "accepted_commit": "e0eee7b7cc81fe1c3e9e8e82c249d0cd23e643d3",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -23,6 +23,11 @@
           "trajectory check guile-read-home-configuration=passed"
         ],
         "statement": "guix/home-configuration.scm declares a tincan-listeners home shepherd service that starts tincan-listen-codex-main at boot with respawn",
+        "status": "open"
+      },
+      "claim:host-specs": {
+        "falsifier": "Decapod reports stale spec review",
+        "statement": "Host interfaces have current reviewed specs",
         "status": "open"
       },
       "claim:paphos-firmware-cycle": {
@@ -109,45 +114,26 @@
     }
   },
   "change": {
-    "id": "change_01MAXPRPABHCJD34VFT2TGEJAR",
-    "base_commit": "9dc36810f0aa2ca79117ecfbbec3fbecf8e7253f",
+    "id": "change_01MB0N4TAG5599X729QK7R644W",
+    "base_commit": "e0eee7b7cc81fe1c3e9e8e82c249d0cd23e643d3",
     "target_base": "origin/main"
   },
   "claims": {
-    "guard": {
-      "statement": "On 2026-12-29 the main branch protection API returned enforce_admins=true and required contexts den/dagger-check and validate",
-      "falsifier": "Captured API response lacks either required context or enforcement",
-      "status": "supported",
-      "proof_refs": [
-        "https://api.github.com/repos/worldofgeese/den/branches/main/protection",
-        "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z:admin-enforcement"
-      ]
-    },
-    "host-specs": {
-      "statement": "Host interfaces have current reviewed specs",
-      "falsifier": "Decapod reports stale spec review",
+    "home-eval": {
+      "statement": "Only the worldofgeese-home evaluation gets 180 minutes, preserving every other target and check",
+      "falsifier": "Another job loses a check or gets a different budget",
       "status": "open"
     }
   },
   "checkpoints": [
     {
-      "id": "host-specs",
-      "summary": "Document host interfaces, watchdog and enforced main checks",
-      "input_digest": "sha256:dc33a9eccd0f8ff647593f2f73456fc50f4ad908c5fb070667484c9fc9e3d950"
-    },
-    {
-      "id": "pinned-release",
-      "summary": "Use locked Decapod 0.203.0 for generated files",
-      "input_digest": "sha256:09e16fc26d52a9b4665f4096ee520ae842bfd9030f40a3e1be1c9b390a6ddfc6"
-    },
-    {
-      "id": "merge-local-pin",
-      "summary": "Reconcile main, preserve local pin and align host and admin contracts",
-      "input_digest": "sha256:f3805fa7750078284619c055fdf9bfc35d37f53060a56cbda0b56257cf0e2b85"
+      "id": "home-eval",
+      "summary": "Allow cold home target WebKit compilation; keep the remaining matrix unchanged",
+      "input_digest": "sha256:f64501b3d2ec0dc59e7632732be85e94b04f50369e46459debdb407e540d99b1"
     }
   ],
   "intents": {
-    "intent:change_01MAXPRPABHCJD34VFT2TGEJAR": {
+    "intent:change_01MB0N4TAG5599X729QK7R644W": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -157,14 +143,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
+      "id": "intent:change_01MB0N4TAG5599X729QK7R644W",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
-      "refined_intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
+      "raw_intent": "Allow home evaluation to finish cold WebKit builds for PR 272",
+      "refined_intent": "Allow home evaluation to finish cold WebKit builds for PR 272",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -177,7 +163,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
+      "intent": "Allow home evaluation to finish cold WebKit builds for PR 272",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -185,61 +171,57 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Placed the four 5000 ms camera overrides under Mahakala Guix Deployment and linked SSH policy to connection defaults; retained direnv from main.",
-          "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
-          "reviewed_diff_fingerprint": "affe3fb19adb01f96f8531f2ac70723b2d5d7bc08d264bb7092466adc18f0b98",
+          "reason": "Only the time budget changes for one existing evaluation. Target names, attributes, runners, Nix inputs, permissions and cache trust stay the same.",
+          "reviewed_code_fingerprint": "df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999",
+          "reviewed_diff_fingerprint": "0d8be4fb37b9512677047a64655055c6aa9d3f44a2958f876104eaf752eb17bb",
           "spec_material_hash": "01e792ad22a1083b1176acf68bffaf560a787a60e6c03a6af20a4d1a4c6f71ef"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Rechecked SSH and pinentry defaults in modules/ssh.nix and guix/home-configuration.scm, retained direnv and corrected the administrator bypass description.",
-          "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
-          "reviewed_diff_fingerprint": "affe3fb19adb01f96f8531f2ac70723b2d5d7bc08d264bb7092466adc18f0b98",
+          "reason": "Only the time budget changes for one existing evaluation. Target names, attributes, runners, Nix inputs, permissions and cache trust stay the same.",
+          "reviewed_code_fingerprint": "df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999",
+          "reviewed_diff_fingerprint": "0d8be4fb37b9512677047a64655055c6aa9d3f44a2958f876104eaf752eb17bb",
           "spec_material_hash": "5e3438478c60edc70f2d1971094f3dfab92a62f584e7ac251e7340b3a2f4511a"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Existing checks and deployment procedures are unchanged. The remote main enforcement setting is recorded separately from the source diff.",
-          "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
-          "reviewed_diff_fingerprint": "affe3fb19adb01f96f8531f2ac70723b2d5d7bc08d264bb7092466adc18f0b98",
-          "spec_material_hash": "546d12940ef7b5aa5dd17b1a921ae9ff3a4ac48e91825fe2c9fbd151ceb998b2"
+          "reason": "Distinguish cold WebKit compilation from runner allocation failures. The timeout changes only for the Linux home target.",
+          "reviewed_code_fingerprint": "df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999",
+          "reviewed_diff_fingerprint": "0d8be4fb37b9512677047a64655055c6aa9d3f44a2958f876104eaf752eb17bb",
+          "spec_material_hash": "88d9ee117b4e6ad31a5a8a9263faba3822617136aafa690ffd1e7ffe30aaf1a4"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "GitHub now applies existing required checks to administrators. INTENT and INTERFACES state this remote boundary; no host access, token scope, signing or secret storage changes.",
-          "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
-          "reviewed_diff_fingerprint": "affe3fb19adb01f96f8531f2ac70723b2d5d7bc08d264bb7092466adc18f0b98",
+          "reason": "Only the time budget changes for one existing evaluation. Target names, attributes, runners, Nix inputs, permissions and cache trust stay the same.",
+          "reviewed_code_fingerprint": "df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999",
+          "reviewed_diff_fingerprint": "0d8be4fb37b9512677047a64655055c6aa9d3f44a2958f876104eaf752eb17bb",
           "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
+      "title": "Allow home evaluation to finish cold WebKit builds for PR 272",
       "todo_ids": [
-        "cicd_01maxpq7zn8pp643"
+        "fend_01mb0n3bvnfjhbrk"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798531599Z"
+      "updated_at": "1798539866Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:47a6da66ee058c9fb8f629616ace43d81e4f97bd87eae41ae31957d1453c236c",
+      "artifact_hash": "sha256:71da3b6e0d610d285aed403b613f5667aecd21c5312d3bf29afd9f8d16cc1aa4",
       "checks": [
         {
-          "name": "CI-drift",
+          "name": "old-budget",
           "status": "failed"
-        },
-        {
-          "name": "admin-enforcement",
-          "status": "passed"
         }
       ],
       "current_phase": "intent",
@@ -247,99 +229,51 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
+            "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
+            "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
+            "detail": "trajectory:branch_01MB0N4TCNA8PW3N0AV21DG1D7",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
+            "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
             "kind": "trajectory_step_recorded",
             "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
-          },
-          {
-            "detail": "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
-            "event_id": "event:6",
-            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
-            "kind": "trajectory_step_recorded",
-            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z": {
+          "branch_01MB0N4TCNA8PW3N0AV21DG1D7": {
             "evidence_only": true,
-            "id": "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
-            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
+            "id": "branch_01MB0N4TCNA8PW3N0AV21DG1D7",
+            "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "modules/ssh.nix",
-                  "modules/omarchy-apps.json",
-                  "guix/home-configuration.scm",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  "GitHub API returned [true,[\"den/dagger-check\",\"validate\"]] after POST; run 52129500433 failed STALE_SPEC_REVIEW before repair"
+                  ".github/workflows/eval-targets.yml",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  "Jobs 161596919066 and 162369019895 stopped at 8234 and 8582 of 9447 after 90 minutes. Existing action pins match eligible releases v7.0.1 and v32.1.1."
                 ],
                 "proof_refs": [
-                  "admin-enforcement"
+                  "old-budget"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "tool": "gh api branches/main/protection/enforce_admins POST and GET protection",
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:5",
-                "observations": [
-                  "Run 52247821025 reported generated release 0.201.1 instead of locked 0.203.0; regenerated using CI release"
-                ],
-                "proof_refs": [
-                  "CI-drift"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
-                "tool": "scripts/install-decapod-release.sh 0.203.0; decapod validate --refresh-specs",
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:6",
-                "observations": [
-                  "2026-12-29 observed [true,[\"den/dagger-check\",\"validate\"]]. Reviewed INTENT admin requirement and retained the local pin from main. Verified Core.timeout_add (5000) in camera scripts."
-                ],
-                "proof_refs": [
-                  "admin-enforcement"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 6,
-                "tool": "decapod govern artifacts reconcile-merge; specs.refresh; gh api branches/main/protection",
+                "tool": "gh api actions/jobs logs; decapod action write reviewed inventory",
                 "validation_findings": []
               }
             ]
@@ -349,20 +283,15 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "2026-12-29 observed [true,[\"den/dagger-check\",\"validate\"]]. Reviewed INTENT admin requirement and retained the local pin from main. Verified Core.timeout_add (5000) in camera scripts.",
-        "GitHub API returned [true,[\"den/dagger-check\",\"validate\"]] after POST; run 52129500433 failed STALE_SPEC_REVIEW before repair",
-        "Run 52247821025 reported generated release 0.201.1 instead of locked 0.203.0; regenerated using CI release"
+        "Jobs 161596919066 and 162369019895 stopped at 8234 and 8582 of 9447 after 90 minutes. Existing action pins match eligible releases v7.0.1 and v32.1.1."
       ],
-      "inspected_files": [
-        "guix/home-configuration.scm",
-        "modules/omarchy-apps.json",
-        "modules/ssh.nix"
-      ],
-      "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
+      "inspected_files": [],
+      "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
       "modified_files": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md"
+        ".decapod/config.toml",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/eval-targets.yml"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -370,14 +299,12 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
+      "run_id": "branch_01MB0N4TCNA8PW3N0AV21DG1D7",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "cicd_01maxpq7zn8pp643",
+      "task_id": "fend_01mb0n3bvnfjhbrk",
       "tool_calls": [
-        "decapod govern artifacts reconcile-merge; specs.refresh; gh api branches/main/protection",
-        "gh api branches/main/protection/enforce_admins POST and GET protection",
-        "scripts/install-decapod-release.sh 0.203.0; decapod validate --refresh-specs"
+        "gh api actions/jobs logs; decapod action write reviewed inventory"
       ],
       "unresolved_assumptions": []
     }

@@ -2343,21 +2343,44 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-25 it changed 11 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-29 it changed 34 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `darwin` | 193967a (2026-12-24) | 01dde22 (2026-12-24) |
-| `decapod` | v0.201.1 (ad40b8f, 2026-12-24) | v0.203.0 (8d00fa3, 2026-12-25) |
-| `devenv` | 16e9fae (2026-12-20) | 2653c61 (2026-12-25) |
-| `llm-agents` | c65f6be (2026-12-24) | 5e4913b (2026-12-25) |
-| `mcp-nixarchy` | v3.3.0 (6ef0233, 2026-12-23) | v4.0.1 (c0accd8, 2026-12-24) |
-| `mcp-nixarchy_2` | v3.3.0 (6ef0233, 2026-12-23) | v4.0.1 (c0accd8, 2026-12-24) |
-| `nixarchy` | b62228a (2026-12-24) | c9aee8c (2026-12-24) |
-| `nixarchy-folio` | b62228a (2026-12-24) | c9aee8c (2026-12-24) |
-| `nixpkgs-python315` | 1e69be9 (2026-12-17) | c6886d4 (2026-12-24) |
-| `nixpkgs_8` | 1e69be9 (2026-12-17) | c6886d4 (2026-12-24) |
-| `rust-overlay_3` | 1d4d0e1 (2026-12-24) | d4c1605 (2026-12-24) |
+| `ai-mirror` | c25879d (2026-12-23) | 086832a (2026-12-28) |
+| `ai-mirror_2` | c25879d (2026-12-23) | 086832a (2026-12-28) |
+| `darwin` | 01dde22 (2026-12-24) | 2f904fc (2026-12-28) |
+| `decapod` | v0.203.0 (8d00fa3, 2026-12-25) | v0.206.2 (2dee30f, 2026-12-28) |
+| `devenv` | 2653c61 (2026-12-25) | ab309ab (2026-12-28) |
+| `emacs-overlay` | 58630e6 (2026-12-22) | b3e3ef0 (2026-12-27) |
+| `ewm` | 712d021 (2026-12-22) | 94ef264 (2026-12-26) |
+| `gliff` | v0.5.1 (fc8cb3b, 2026-12-11) | v0.5.3 (2f5a49a, 2026-12-27) |
+| `gliff_2` | v0.5.1 (fc8cb3b, 2026-12-11) | v0.5.3 (2f5a49a, 2026-12-27) |
+| `home-manager` | 4614124 (2026-12-24) | 0b8ed64 (2026-12-29) |
+| `llm-agents` | 5e4913b (2026-12-25) | 22ff4c1 (2026-12-29) |
+| `mcp-nixarchy` | v4.0.1 (c0accd8, 2026-12-24) | v5.1.0 (3722b78, 2026-12-28) |
+| `mcp-nixarchy_2` | v4.0.1 (c0accd8, 2026-12-24) | v5.1.0 (3722b78, 2026-12-28) |
+| `mcp-servers-nix` | 93a3ddd (2026-12-18) | 3751749 (2026-12-22) |
+| `mcp-servers-nix_2` | 93a3ddd (2026-12-18) | 3751749 (2026-12-22) |
+| `neomacs` | v0.0.22 (7bde082, 2026-12-06) | v0.0.23 (709b45f, 2026-12-25) |
+| `nix` | fcefd04 (2026-12-14) | 5c2e35a (2026-12-26) |
+| `nix-doom-emacs-unstraightened` | 8fafc60 (2026-12-22) | 6c461a9 (2026-12-27) |
+| `nixarchy` | c9aee8c (2026-12-24) | 16885e8 (2026-12-29) |
+| `nixarchy-devenv` | 0d56f9c (2026-11-19) | 644127e (2026-12-28) |
+| `nixarchy-devenv_2` | 0d56f9c (2026-11-19) | 644127e (2026-12-28) |
+| `nixarchy-folio` | c9aee8c (2026-12-24) | 16885e8 (2026-12-29) |
+| `nixi` | cd510c8 (2026-12-24) | 638279c (2026-12-28) |
+| `nixi-companion` | b035363 (2026-12-24) | aa14549 (2026-12-29) |
+| `nixi-companion_2` | b035363 (2026-12-24) | aa14549 (2026-12-29) |
+| `nixi_2` | cd510c8 (2026-12-24) | 638279c (2026-12-28) |
+| `nixpkgs-python315` | c6886d4 (2026-12-24) | dc6ea02 (2026-12-26) |
+| `nixpkgs_8` | c6886d4 (2026-12-24) | dc6ea02 (2026-12-26) |
+| `omarchy` | v4.6.2 (ce72105, 2026-12-22) | v4.6.3 (470ba00, 2026-12-24) |
+| `omarchy_2` | v4.6.2 (ce72105, 2026-12-22) | v4.6.3 (470ba00, 2026-12-24) |
+| `rust-overlay_2` | a1d497a (2026-09-17) | 4740c1e (2026-12-14) |
+| `rust-overlay_3` | d4c1605 (2026-12-24) | 1f26bb4 (2026-12-29) |
+| `zen-browser` | 4e50f85 (2026-12-16) | 72a8b12 (2026-12-26) |
+| `zen-browser_2` | 4e50f85 (2026-12-16) | 72a8b12 (2026-12-26) |
 
 ## Limited NAS Recovery Evidence
 
@@ -2551,7 +2574,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db`
+- Repository signal fingerprint: `a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

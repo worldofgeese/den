@@ -128,6 +128,11 @@
       "id": "local-pin",
       "summary": "Select the locked Decapod input with direnv and document checkout trust",
       "input_digest": "sha256:e25fc89b7ef56f4b5608fc41785d5e54fda0bdee799636cd7ff41a8e29c7d11f"
+    },
+    {
+      "id": "reload",
+      "summary": "Explain trusted flake reloads and report a failed Decapod load",
+      "input_digest": "sha256:94291ed190f850bd3f02b947a444dc666f095d237e84a119d93030b2d3d67aae"
     }
   ],
   "intents": {
@@ -171,18 +176,18 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documented checkout-specific package selection, direnv trust and the shell interface for the locked Decapod release",
-          "reviewed_code_fingerprint": "51253cf10a6f4ed5e032bc18444c6379b5823099316e56a512cc4e4a5f648f4c",
-          "reviewed_diff_fingerprint": "481ab239d970e2c911e79c13ab062332302be3b6433938e59ab0cb89a170730f",
+          "reason": "Reviewed checkout-specific tool selection, flake trust and failure reporting after direnv reload",
+          "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
+          "reviewed_diff_fingerprint": "e162d0d30ab04347931963f0e5835950de55484d9a71859fa34dd311aeb3096e",
           "spec_material_hash": "3193a62b1c171f298787d1338c08829763277829074ccc4ece2949bf2507e9a6"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Documented checkout-specific package selection, direnv trust and the shell interface for the locked Decapod release",
-          "reviewed_code_fingerprint": "51253cf10a6f4ed5e032bc18444c6379b5823099316e56a512cc4e4a5f648f4c",
-          "reviewed_diff_fingerprint": "481ab239d970e2c911e79c13ab062332302be3b6433938e59ab0cb89a170730f",
-          "spec_material_hash": "1cfcebbfb521f24361c10490f79f9118d85b862f599644415716df90532f89cb"
+          "reason": "Reviewed checkout-specific tool selection, flake trust and failure reporting after direnv reload",
+          "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
+          "reviewed_diff_fingerprint": "e162d0d30ab04347931963f0e5835950de55484d9a71859fa34dd311aeb3096e",
+          "spec_material_hash": "6a78b6c305f182fc127e3a6bb10972cc1fe875dcc465e6725142112b99d0bcef"
         }
       ],
       "state": "APPROVED",
@@ -193,13 +198,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798449073Z"
+      "updated_at": "1798529309Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:62da067b196058cef1167c9bd1f9f9733f90cff9f6c43027cb11509edecd94d3",
+      "artifact_hash": "sha256:997403688febe241409c6f779e12b6854ddbc71c89446c16c276b3abe4060ffe",
       "checks": [
         {
           "name": "direnv",
@@ -207,6 +212,10 @@
         },
         {
           "name": "failed-build",
+          "status": "passed"
+        },
+        {
+          "name": "reload",
           "status": "passed"
         },
         {
@@ -235,10 +244,17 @@
             "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01MAXYHC56QEVBQBMHEHC7V8XW",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAXYHC56QEVBQBMHEHC7V8XW": {
@@ -271,6 +287,24 @@
                 "sequence": 4,
                 "tool": "direnv exec .; shellcheck .envrc; mock failing nix in bash",
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:5",
+                "observations": [
+                  ".envrc",
+                  "README.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  "After loading 0.203.0, replacing nix with false then direnv reload and export bash restored the host PATH and printed Decapod load failed"
+                ],
+                "proof_refs": [
+                  "reload"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": []
               }
             ]
           }
@@ -279,6 +313,7 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
+        "After loading 0.203.0, replacing nix with false then direnv reload and export bash restored the host PATH and printed Decapod load failed",
         "Isolated direnv approval selected .direnv/decapod/bin/decapod 0.203.0 from host 0.201.1; scripts/decapod-version.sh matched; mocked Nix failure returned 1 before PATH_add"
       ],
       "inspected_files": [

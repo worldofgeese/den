@@ -44,7 +44,11 @@ Unified Nix infrastructure for all my machines. Built on [Den](https://github.co
 ## Local Decapod version
 
 CI uses the Decapod release in `flake.lock`. If your shell has the direnv hook,
-review `.envrc` and run `direnv allow` once in each checkout or worktree. Nix can
+review `.envrc`, `flake.nix` and `flake.lock` before you run `direnv allow`.
+Approval lets later changes to the flake or lock trigger a Nix build and select
+a new executable without another prompt. Use a separate, unapproved worktree
+for untrusted branches. Approve each trusted worktree, including those under
+`.decapod/workspaces/`, before you refresh specs. Nix can
 take time to fetch or build the package on first use. Check `command -v decapod`:
 it should point into that checkout’s `.direnv/decapod/bin`.
 

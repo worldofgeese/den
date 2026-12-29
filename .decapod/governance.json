@@ -109,34 +109,45 @@
     }
   },
   "change": {
-    "id": "change_01MAXYHC32B95A0W1QPG4CY699",
+    "id": "change_01MAXPRPABHCJD34VFT2TGEJAR",
     "base_commit": "9dc36810f0aa2ca79117ecfbbec3fbecf8e7253f",
     "target_base": "origin/main"
   },
   "claims": {
-    "local-pin": {
-      "statement": "Local direnv selects the locked Decapod rather than an older system binary",
-      "falsifier": "A trusted direnv shell reports a release different from scripts/decapod-version.sh",
+    "guard": {
+      "statement": "On 2026-12-29 the main branch protection API returned enforce_admins=true and required contexts den/dagger-check and validate",
+      "falsifier": "Captured API response lacks either required context or enforcement",
       "status": "supported",
       "proof_refs": [
-        "direnv exec . decapod system migrations --format json: current_binary_version 0.203.0"
+        "https://api.github.com/repos/worldofgeese/den/branches/main/protection",
+        "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z:admin-enforcement"
       ]
+    },
+    "host-specs": {
+      "statement": "Host interfaces have current reviewed specs",
+      "falsifier": "Decapod reports stale spec review",
+      "status": "open"
     }
   },
   "checkpoints": [
     {
-      "id": "local-pin",
-      "summary": "Select the locked Decapod input with direnv and document checkout trust",
-      "input_digest": "sha256:e25fc89b7ef56f4b5608fc41785d5e54fda0bdee799636cd7ff41a8e29c7d11f"
+      "id": "host-specs",
+      "summary": "Document host interfaces, watchdog and enforced main checks",
+      "input_digest": "sha256:dc33a9eccd0f8ff647593f2f73456fc50f4ad908c5fb070667484c9fc9e3d950"
     },
     {
-      "id": "reload",
-      "summary": "Explain trusted flake reloads and report a failed Decapod load",
-      "input_digest": "sha256:94291ed190f850bd3f02b947a444dc666f095d237e84a119d93030b2d3d67aae"
+      "id": "pinned-release",
+      "summary": "Use locked Decapod 0.203.0 for generated files",
+      "input_digest": "sha256:09e16fc26d52a9b4665f4096ee520ae842bfd9030f40a3e1be1c9b390a6ddfc6"
+    },
+    {
+      "id": "merge-local-pin",
+      "summary": "Reconcile main, preserve local pin and align host and admin contracts",
+      "input_digest": "sha256:f3805fa7750078284619c055fdf9bfc35d37f53060a56cbda0b56257cf0e2b85"
     }
   ],
   "intents": {
-    "intent:change_01MAXYHC32B95A0W1QPG4CY699": {
+    "intent:change_01MAXPRPABHCJD34VFT2TGEJAR": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -146,14 +157,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
+      "id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Use flake-locked Decapod automatically in local den checkouts",
-      "refined_intent": "Use flake-locked Decapod automatically in local den checkouts",
+      "raw_intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
+      "refined_intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -166,7 +177,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Use flake-locked Decapod automatically in local den checkouts",
+      "intent": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -176,50 +187,58 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Reviewed checkout-specific tool selection, flake trust and failure reporting after direnv reload",
+          "reason": "Placed the four 5000 ms camera overrides under Mahakala Guix Deployment and linked SSH policy to connection defaults; retained direnv from main.",
           "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
-          "reviewed_diff_fingerprint": "e162d0d30ab04347931963f0e5835950de55484d9a71859fa34dd311aeb3096e",
-          "spec_material_hash": "3193a62b1c171f298787d1338c08829763277829074ccc4ece2949bf2507e9a6"
+          "reviewed_diff_fingerprint": "affe3fb19adb01f96f8531f2ac70723b2d5d7bc08d264bb7092466adc18f0b98",
+          "spec_material_hash": "01e792ad22a1083b1176acf68bffaf560a787a60e6c03a6af20a4d1a4c6f71ef"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Reviewed checkout-specific tool selection, flake trust and failure reporting after direnv reload",
+          "reason": "Rechecked SSH and pinentry defaults in modules/ssh.nix and guix/home-configuration.scm, retained direnv and corrected the administrator bypass description.",
           "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
-          "reviewed_diff_fingerprint": "e162d0d30ab04347931963f0e5835950de55484d9a71859fa34dd311aeb3096e",
-          "spec_material_hash": "6a78b6c305f182fc127e3a6bb10972cc1fe875dcc465e6725142112b99d0bcef"
+          "reviewed_diff_fingerprint": "affe3fb19adb01f96f8531f2ac70723b2d5d7bc08d264bb7092466adc18f0b98",
+          "spec_material_hash": "5e3438478c60edc70f2d1971094f3dfab92a62f584e7ac251e7340b3a2f4511a"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Existing checks and deployment procedures are unchanged. The remote main enforcement setting is recorded separately from the source diff.",
+          "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
+          "reviewed_diff_fingerprint": "affe3fb19adb01f96f8531f2ac70723b2d5d7bc08d264bb7092466adc18f0b98",
+          "spec_material_hash": "546d12940ef7b5aa5dd17b1a921ae9ff3a4ac48e91825fe2c9fbd151ceb998b2"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "GitHub now applies existing required checks to administrators. INTENT and INTERFACES state this remote boundary; no host access, token scope, signing or secret storage changes.",
+          "reviewed_code_fingerprint": "8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f",
+          "reviewed_diff_fingerprint": "affe3fb19adb01f96f8531f2ac70723b2d5d7bc08d264bb7092466adc18f0b98",
+          "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Use flake-locked Decapod automatically in local den checkouts",
+      "title": "Reconcile host specs on main 9dc3681 and enforce required checks for admins",
       "todo_ids": [
-        "code_01maxyftxeyt6y82"
+        "cicd_01maxpq7zn8pp643"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798529309Z"
+      "updated_at": "1798531599Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:997403688febe241409c6f779e12b6854ddbc71c89446c16c276b3abe4060ffe",
+      "artifact_hash": "sha256:47a6da66ee058c9fb8f629616ace43d81e4f97bd87eae41ae31957d1453c236c",
       "checks": [
         {
-          "name": "direnv",
-          "status": "passed"
+          "name": "CI-drift",
+          "status": "failed"
         },
         {
-          "name": "failed-build",
-          "status": "passed"
-        },
-        {
-          "name": "reload",
-          "status": "passed"
-        },
-        {
-          "name": "shellcheck",
+          "name": "admin-enforcement",
           "status": "passed"
         }
       ],
@@ -228,82 +247,99 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAXYHC56QEVBQBMHEHC7V8XW",
+            "detail": "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           },
           {
-            "detail": "trajectory:branch_01MAXYHC56QEVBQBMHEHC7V8XW",
+            "detail": "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
             "event_id": "event:5",
-            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAXYHC56QEVBQBMHEHC7V8XW": {
+          "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z": {
             "evidence_only": true,
-            "id": "branch_01MAXYHC56QEVBQBMHEHC7V8XW",
-            "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
+            "id": "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
+            "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "modules/shared-devtools.nix",
-                  "scripts/decapod-version.sh",
-                  ".envrc",
-                  ".gitignore",
-                  "README.md",
+                  "modules/ssh.nix",
+                  "modules/omarchy-apps.json",
+                  "guix/home-configuration.scm",
                   ".decapod/managed/specs/INTENT.md",
                   ".decapod/managed/specs/ARCHITECTURE.md",
                   ".decapod/managed/specs/INTERFACES.md",
-                  "Isolated direnv approval selected .direnv/decapod/bin/decapod 0.203.0 from host 0.201.1; scripts/decapod-version.sh matched; mocked Nix failure returned 1 before PATH_add"
+                  "GitHub API returned [true,[\"den/dagger-check\",\"validate\"]] after POST; run 52129500433 failed STALE_SPEC_REVIEW before repair"
                 ],
                 "proof_refs": [
-                  "direnv",
-                  "failed-build",
-                  "shellcheck"
+                  "admin-enforcement"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "tool": "direnv exec .; shellcheck .envrc; mock failing nix in bash",
+                "tool": "gh api branches/main/protection/enforce_admins POST and GET protection",
                 "validation_findings": []
               },
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:5",
                 "observations": [
-                  ".envrc",
-                  "README.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  "After loading 0.203.0, replacing nix with false then direnv reload and export bash restored the host PATH and printed Decapod load failed"
+                  "Run 52247821025 reported generated release 0.201.1 instead of locked 0.203.0; regenerated using CI release"
                 ],
                 "proof_refs": [
-                  "reload"
+                  "CI-drift"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 5,
+                "tool": "scripts/install-decapod-release.sh 0.203.0; decapod validate --refresh-specs",
+                "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  "2026-12-29 observed [true,[\"den/dagger-check\",\"validate\"]]. Reviewed INTENT admin requirement and retained the local pin from main. Verified Core.timeout_add (5000) in camera scripts."
+                ],
+                "proof_refs": [
+                  "admin-enforcement"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "tool": "decapod govern artifacts reconcile-merge; specs.refresh; gh api branches/main/protection",
                 "validation_findings": []
               }
             ]
@@ -313,21 +349,20 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "After loading 0.203.0, replacing nix with false then direnv reload and export bash restored the host PATH and printed Decapod load failed",
-        "Isolated direnv approval selected .direnv/decapod/bin/decapod 0.203.0 from host 0.201.1; scripts/decapod-version.sh matched; mocked Nix failure returned 1 before PATH_add"
+        "2026-12-29 observed [true,[\"den/dagger-check\",\"validate\"]]. Reviewed INTENT admin requirement and retained the local pin from main. Verified Core.timeout_add (5000) in camera scripts.",
+        "GitHub API returned [true,[\"den/dagger-check\",\"validate\"]] after POST; run 52129500433 failed STALE_SPEC_REVIEW before repair",
+        "Run 52247821025 reported generated release 0.201.1 instead of locked 0.203.0; regenerated using CI release"
       ],
       "inspected_files": [
-        "modules/shared-devtools.nix",
-        "scripts/decapod-version.sh"
+        "guix/home-configuration.scm",
+        "modules/omarchy-apps.json",
+        "modules/ssh.nix"
       ],
-      "intent_id": "intent:change_01MAXYHC32B95A0W1QPG4CY699",
+      "intent_id": "intent:change_01MAXPRPABHCJD34VFT2TGEJAR",
       "modified_files": [
         ".decapod/managed/specs/ARCHITECTURE.md",
         ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        ".envrc",
-        ".gitignore",
-        "README.md"
+        ".decapod/managed/specs/INTERFACES.md"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -335,12 +370,14 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAXYHC56QEVBQBMHEHC7V8XW",
+      "run_id": "branch_01MAXPRPE4XQRFYG8T7B3RNH3Z",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01maxyftxeyt6y82",
+      "task_id": "cicd_01maxpq7zn8pp643",
       "tool_calls": [
-        "direnv exec .; shellcheck .envrc; mock failing nix in bash"
+        "decapod govern artifacts reconcile-merge; specs.refresh; gh api branches/main/protection",
+        "gh api branches/main/protection/enforce_admins POST and GET protection",
+        "scripts/install-decapod-release.sh 0.203.0; decapod validate --refresh-specs"
       ],
       "unresolved_assumptions": []
     }

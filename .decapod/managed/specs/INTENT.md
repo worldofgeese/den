@@ -168,7 +168,8 @@ request merges without a person only when the merge rules of
 `.dagger/modules/ci/automerge.go` accept its exact head. The rules require an
 allowed author, no stop label, no risky path, a clean review of that head,
 and checks that are all complete and green. Branch protection on `main`
-requires the checks `den/dagger-check` and `validate`, and the rules also
+requires `den/dagger-check` and `validate` for administrators too. A green
+scheduled job does not validate a push. The rules also
 refuse until GitHub reports that branch protection lets the head merge. Each
 refusal names its rule and its reason. A pull request from an author outside the list gets the checks
 only. The shepherd asks the Codex connector to review each new head, so a

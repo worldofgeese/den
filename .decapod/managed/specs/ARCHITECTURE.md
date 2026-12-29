@@ -288,6 +288,9 @@ An adapter that fails its own installation tests remains uninstalled rather than
 - Rollback trigger and blast-radius scope:
 
 ## Mahakala Guix Deployment
+
+`guix/home-configuration.scm` installs four camera monitor scripts from `guix/wireplumber-scripts/` in the user data directory. WirePlumber loads these in place of the packaged V4L2 and libcamera device and node scripts. Each copy bounds activation with a five-second watchdog. Compare all four overrides with the packaged scripts when upgrading WirePlumber.
+
 `just deploy-mahakala` pulls the system and user Guix channels, applies Guix System and Guix Home, updates flake inputs, and switches Home Manager.
 
 The system configuration is `guix/system.scm`. The home configuration is `guix/home-configuration.scm`. System deploy and kernel recipes use `justfile_directory()` so an isolated worktree supplies its own source files.
@@ -646,6 +649,8 @@ no merge function, and evaluation fails with "conflicting definition values".
 `darwinConfigurations.M-02877` until it was deleted on 2026-12-02. A host
 aspect may add host-specific keys, such as `github.com.IdentityFile` on
 M-02877, but must not restate a shared one.
+
+For connection timeouts and master lifetime, see “Host connection and application defaults” in INTERFACES.md.
 
 `Host *` sets `ControlPath ~/.ssh/cm/%r@%h:%p`, and ssh does not create that
 directory. `modules/ssh.nix` therefore owns `home.activation.sshControlDir`,

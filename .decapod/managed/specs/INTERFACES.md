@@ -4,6 +4,12 @@
 
 Approval of `.envrc` extends trust to `flake.nix` and `flake.lock`: changes to either file can trigger a build and select a new executable without another prompt. Review all three before `direnv allow` in each worktree. The load reports the selected store path through direnv. It prepends `.direnv/decapod/bin` to `PATH` only after Nix builds the locked package. A build failure reports an error and stops the load. The shell can fall back to the host binary even if the old store link remains. Do not use the old shell environment to refresh specs after a failed load. Noninteractive clients can run `direnv exec . decapod validate` from the approved worktree.
 
+## Host connection and application defaults
+
+`modules/ssh.nix` shares connections through `~/.ssh/cm/%r@%h:%p`. An idle master persists for four hours. Three missed server probes at 30-second intervals detect a dead connection in about 90 seconds. The 10-second connection timeout applies to new connections, not to commands on a live master.
+
+`guix/home-configuration.scm` points GnuPG at the wrapper executable `/bin/pinentry` inside the wrapper package, not its directory. The wrapper selects Qt for a graphical session and can use `pinentry-tty` on a terminal. `modules/omarchy-apps.json` lists Firefox for Omarchy; this list does not configure the Guix browser.
+
 ## Contract Principles
 - Prefer explicit schemas over implicit behavior.
 - Every mutating interface defines idempotency semantics.
@@ -555,8 +561,8 @@ were reverted, and the module is again the one of 040a18b.
 - **Branch protection.** The live rule `protected` reads GitHub's
   `mergeStateStatus` and accepts only `CLEAN` or `HAS_HOOKS`. GitHub computes
   that value from the branch protection of the base, so a required check that
-  has not started yet also refuses. An admin token can pass branch
-  protection, so the rules do not leave this to GitHub. A replay skips this
+  has not started yet also refuses. The current `main` rules apply to administrators too.
+  The shepherd checks this state independently of its token permissions. A replay skips this
   rule, as it skips `open` and `mergeable`.
 
 The token is a Dagger secret, for example `env://GH_TOKEN`. On M-02877,

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "e0eee7b7cc81fe1c3e9e8e82c249d0cd23e643d3",
+    "accepted_commit": "9062ac9bd6385aa099dbedb1fc7bf713780991f5",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -23,6 +23,11 @@
           "trajectory check guile-read-home-configuration=passed"
         ],
         "statement": "guix/home-configuration.scm declares a tincan-listeners home shepherd service that starts tincan-listen-codex-main at boot with respawn",
+        "status": "open"
+      },
+      "claim:home-eval": {
+        "falsifier": "Another job loses a check or gets a different budget",
+        "statement": "Only the worldofgeese-home evaluation gets 180 minutes, preserving every other target and check",
         "status": "open"
       },
       "claim:host-specs": {
@@ -114,26 +119,26 @@
     }
   },
   "change": {
-    "id": "change_01MB0N4TAG5599X729QK7R644W",
-    "base_commit": "e0eee7b7cc81fe1c3e9e8e82c249d0cd23e643d3",
+    "id": "change_01MB1BS8AZAHBG78RV1XDGQAVW",
+    "base_commit": "9062ac9bd6385aa099dbedb1fc7bf713780991f5",
     "target_base": "origin/main"
   },
   "claims": {
-    "home-eval": {
-      "statement": "Only the worldofgeese-home evaluation gets 180 minutes, preserving every other target and check",
-      "falsifier": "Another job loses a check or gets a different budget",
+    "cold-home": {
+      "statement": "Allow 330 minutes for the Linux home target and 90 for each other target without changing evaluation",
+      "falsifier": "Any other target budget or evaluation changes",
       "status": "open"
     }
   },
   "checkpoints": [
     {
-      "id": "home-eval",
-      "summary": "Allow cold home target WebKit compilation; keep the remaining matrix unchanged",
-      "input_digest": "sha256:f64501b3d2ec0dc59e7632732be85e94b04f50369e46459debdb407e540d99b1"
+      "id": "cold-home",
+      "summary": "Budget for both builds on a cold runner",
+      "input_digest": "sha256:fef1aae337d8d8cd25ed7487f8e59bd12f936aa88c64be0c5238ab08015fd44d"
     }
   ],
   "intents": {
-    "intent:change_01MB0N4TAG5599X729QK7R644W": {
+    "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -143,14 +148,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MB0N4TAG5599X729QK7R644W",
+      "id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Allow home evaluation to finish cold WebKit builds for PR 272",
-      "refined_intent": "Allow home evaluation to finish cold WebKit builds for PR 272",
+      "raw_intent": "Budget for both cold WebKit and Neomacs compilation after two 180 minute timeouts",
+      "refined_intent": "Budget for both cold WebKit and Neomacs compilation after two 180 minute timeouts",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -163,7 +168,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Allow home evaluation to finish cold WebKit builds for PR 272",
+      "intent": "Budget for both cold WebKit and Neomacs compilation after two 180 minute timeouts",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -173,54 +178,54 @@
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Only the time budget changes for one existing evaluation. Target names, attributes, runners, Nix inputs, permissions and cache trust stay the same.",
-          "reviewed_code_fingerprint": "df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999",
-          "reviewed_diff_fingerprint": "0d8be4fb37b9512677047a64655055c6aa9d3f44a2958f876104eaf752eb17bb",
+          "reason": "The home timeout does not alter runner selection, interfaces, cache trust, inputs or permissions.",
+          "reviewed_code_fingerprint": "bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db",
+          "reviewed_diff_fingerprint": "7ca9ea9b759334a2029954bab63f8984ee2c486ca9fb820bee69e15645955a33",
           "spec_material_hash": "01e792ad22a1083b1176acf68bffaf560a787a60e6c03a6af20a4d1a4c6f71ef"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Only the time budget changes for one existing evaluation. Target names, attributes, runners, Nix inputs, permissions and cache trust stay the same.",
-          "reviewed_code_fingerprint": "df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999",
-          "reviewed_diff_fingerprint": "0d8be4fb37b9512677047a64655055c6aa9d3f44a2958f876104eaf752eb17bb",
+          "reason": "The home timeout does not alter runner selection, interfaces, cache trust, inputs or permissions.",
+          "reviewed_code_fingerprint": "bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db",
+          "reviewed_diff_fingerprint": "7ca9ea9b759334a2029954bab63f8984ee2c486ca9fb820bee69e15645955a33",
           "spec_material_hash": "5e3438478c60edc70f2d1971094f3dfab92a62f584e7ac251e7340b3a2f4511a"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Distinguish cold WebKit compilation from runner allocation failures. The timeout changes only for the Linux home target.",
-          "reviewed_code_fingerprint": "df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999",
-          "reviewed_diff_fingerprint": "0d8be4fb37b9512677047a64655055c6aa9d3f44a2958f876104eaf752eb17bb",
-          "spec_material_hash": "88d9ee117b4e6ad31a5a8a9263faba3822617136aafa690ffd1e7ffe30aaf1a4"
+          "reason": "Record cold WebKit and subsequent Neomacs compilation within one 330-minute timeout.",
+          "reviewed_code_fingerprint": "bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db",
+          "reviewed_diff_fingerprint": "7ca9ea9b759334a2029954bab63f8984ee2c486ca9fb820bee69e15645955a33",
+          "spec_material_hash": "ecee085d918bd26a2ddeba6b64765c54056790b12f4f2fbb40c8cd51ae60a252"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Only the time budget changes for one existing evaluation. Target names, attributes, runners, Nix inputs, permissions and cache trust stay the same.",
-          "reviewed_code_fingerprint": "df05a73d77d0aca078eff264f360eb67787bd150cdbdc116942318748cecb999",
-          "reviewed_diff_fingerprint": "0d8be4fb37b9512677047a64655055c6aa9d3f44a2958f876104eaf752eb17bb",
+          "reason": "The home timeout does not alter runner selection, interfaces, cache trust, inputs or permissions.",
+          "reviewed_code_fingerprint": "bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db",
+          "reviewed_diff_fingerprint": "7ca9ea9b759334a2029954bab63f8984ee2c486ca9fb820bee69e15645955a33",
           "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Allow home evaluation to finish cold WebKit builds for PR 272",
+      "title": "Budget for both cold WebKit and Neomacs compilation after two 180 minute timeouts",
       "todo_ids": [
-        "fend_01mb0n3bvnfjhbrk"
+        "fend_01mb1br1etc6nx0e"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798539866Z"
+      "updated_at": "1798563545Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:71da3b6e0d610d285aed403b613f5667aecd21c5312d3bf29afd9f8d16cc1aa4",
+      "artifact_hash": "sha256:ff74221159ff5c09cf10e9af459bbb5090b681a2d2d0fb9529b61207c3aa21a0",
       "checks": [
         {
-          "name": "old-budget",
+          "name": "180-minute-budget",
           "status": "failed"
         }
       ],
@@ -229,20 +234,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
+            "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
+            "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MB0N4TCNA8PW3N0AV21DG1D7",
+            "detail": "trajectory:branch_01MB1BS8DB1WN8JSGX85GFQSMT",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
+            "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -251,10 +256,10 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MB0N4TCNA8PW3N0AV21DG1D7": {
+          "branch_01MB1BS8DB1WN8JSGX85GFQSMT": {
             "evidence_only": true,
-            "id": "branch_01MB0N4TCNA8PW3N0AV21DG1D7",
-            "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
+            "id": "branch_01MB1BS8DB1WN8JSGX85GFQSMT",
+            "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
             "steps": [
               {
                 "action": "trajectory.record",
@@ -264,16 +269,16 @@
                   ".decapod/config.toml",
                   ".decapod/managed/specs/OPERATIONS.md",
                   ".decapod/managed/specs/VALIDATION.md",
-                  "Jobs 161596919066 and 162369019895 stopped at 8234 and 8582 of 9447 after 90 minutes. Existing action pins match eligible releases v7.0.1 and v32.1.1."
+                  "Run 52504826376 reached Neomacs then timed out. Retry reached WebKit 9313/9447. Only the Linux home ceiling changes."
                 ],
                 "proof_refs": [
-                  "old-budget"
+                  "180-minute-budget"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "tool": "gh api actions/jobs logs; decapod action write reviewed inventory",
+                "tool": "gh api actions/jobs; decapod action write",
                 "validation_findings": []
               }
             ]
@@ -283,10 +288,10 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Jobs 161596919066 and 162369019895 stopped at 8234 and 8582 of 9447 after 90 minutes. Existing action pins match eligible releases v7.0.1 and v32.1.1."
+        "Run 52504826376 reached Neomacs then timed out. Retry reached WebKit 9313/9447. Only the Linux home ceiling changes."
       ],
       "inspected_files": [],
-      "intent_id": "intent:change_01MB0N4TAG5599X729QK7R644W",
+      "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
       "modified_files": [
         ".decapod/config.toml",
         ".decapod/managed/specs/OPERATIONS.md",
@@ -299,12 +304,12 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MB0N4TCNA8PW3N0AV21DG1D7",
+      "run_id": "branch_01MB1BS8DB1WN8JSGX85GFQSMT",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01mb0n3bvnfjhbrk",
+      "task_id": "fend_01mb1br1etc6nx0e",
       "tool_calls": [
-        "gh api actions/jobs logs; decapod action write reviewed inventory"
+        "gh api actions/jobs; decapod action write"
       ],
       "unresolved_assumptions": []
     }

@@ -1,6 +1,7 @@
 # Intent
 
 ## Product Outcome
+- Use the same Decapod release for local spec updates and GitHub validation, even when the host profile predates a lock update.
 - Reproduce and update the host configurations through Nix, Home Manager, nix-darwin, nix-on-droid, and Guix, with explicit deployment and rollback procedures.
 - Keep coding agents on approved model routes. Reduce token cost without losing source fidelity, prompt-cache reuse, authentication, recovery, or private memory boundaries.
 - In Doom Emacs, type `jk` to leave Evil insert state. Toggle `SPC t z` for a centered 80-column writing area, or `SPC t Z` to use the same focused layout while full-screening the Emacs frame.
@@ -160,8 +161,6 @@ upgrade during an unattended deploy. A deploy must not stop halfway, with `/etc`
 changed and Home Manager not activated.
 
 ## Pull Requests Merge Only Within Fixed Rules
-Administrators must meet the same required checks as other contributors. Send changes through a pull request so a stale spec review fails before the change reaches `main`. A green scheduled job does not validate a push.
-
 The target is no open pull request without the `hold` label and no open issue
 without the `needs-human` label (plan
 `docs/plans/2026-10-30-001-dagger-ci-autonomous-merge-plan.md`). A pull
@@ -169,7 +168,8 @@ request merges without a person only when the merge rules of
 `.dagger/modules/ci/automerge.go` accept its exact head. The rules require an
 allowed author, no stop label, no risky path, a clean review of that head,
 and checks that are all complete and green. Branch protection on `main`
-requires the checks `den/dagger-check` and `validate`, and the rules also
+requires `den/dagger-check` and `validate` for administrators too. A green
+scheduled job does not validate a push. The rules also
 refuse until GitHub reports that branch protection lets the head merge. Each
 refusal names its rule and its reason. A pull request from an author outside the list gets the checks
 only. The shepherd asks the Codex connector to review each new head, so a
@@ -248,7 +248,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `4a53e8cfb3c425df62a564484c4c76ed13dd6c27e57f5d68013fa87a6a1d8d3e`
+- Repository signal fingerprint: `8ef7ea28c17a3cf3850da382005b0df833a9fce86ef7ceb1987c9b0dd42e219f`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

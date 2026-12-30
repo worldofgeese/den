@@ -163,6 +163,11 @@
       "id": "rex2",
       "summary": "Resolve Rex on all six profiles and retire duplicate terminal setup, Darwin build overrides and default signing target",
       "input_digest": "sha256:3956e4fa3673635c47fe0c6aa030989dd9a693b0930b469326b30bb25a3485d8"
+    },
+    {
+      "id": "rex3",
+      "summary": "Bind Rex spec reviews to the formatted module",
+      "input_digest": "sha256:8c0e7135a0767b02ee82ed82be4e21a247a5465c46b6a1bf08665902f8b55610"
     }
   ],
   "intents": {
@@ -208,7 +213,7 @@
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
           "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
           "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
-          "reviewed_diff_fingerprint": "1114b7f5a37e4d991ee5b5cdb4c5dec84f6588ac2864aa6ed8ae2a80600d4b79",
+          "reviewed_diff_fingerprint": "ba973facd08db727df32c04bc8b1fe3ba133a7f7ffb5edd6600c27f2272112c9",
           "spec_material_hash": "24b0d292e18f02adbbf1dc350a6f3529d81eb155c2fb426c5ad20bbb4bfce0af"
         },
         {
@@ -216,7 +221,7 @@
           "path": ".decapod/managed/specs/INTERFACES.md",
           "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
           "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
-          "reviewed_diff_fingerprint": "1114b7f5a37e4d991ee5b5cdb4c5dec84f6588ac2864aa6ed8ae2a80600d4b79",
+          "reviewed_diff_fingerprint": "ba973facd08db727df32c04bc8b1fe3ba133a7f7ffb5edd6600c27f2272112c9",
           "spec_material_hash": "38ae1220e6ffcec59db7cf00611560e899e9104181d524e697d402a3985718eb"
         },
         {
@@ -224,7 +229,7 @@
           "path": ".decapod/managed/specs/OPERATIONS.md",
           "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
           "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
-          "reviewed_diff_fingerprint": "1114b7f5a37e4d991ee5b5cdb4c5dec84f6588ac2864aa6ed8ae2a80600d4b79",
+          "reviewed_diff_fingerprint": "ba973facd08db727df32c04bc8b1fe3ba133a7f7ffb5edd6600c27f2272112c9",
           "spec_material_hash": "359bbac74863d98c9b462f62f61dc9e17a3a97ed865b69eb9c41f48e93174d0f"
         },
         {
@@ -232,7 +237,7 @@
           "path": ".decapod/managed/specs/SECURITY.md",
           "reason": "No new credentials, ports or signing identity; empty app list skips signing and preserves existing escrow. SSH guard and remote aliases are unchanged.",
           "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
-          "reviewed_diff_fingerprint": "1114b7f5a37e4d991ee5b5cdb4c5dec84f6588ac2864aa6ed8ae2a80600d4b79",
+          "reviewed_diff_fingerprint": "ba973facd08db727df32c04bc8b1fe3ba133a7f7ffb5edd6600c27f2272112c9",
           "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
@@ -244,20 +249,28 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798659178Z"
+      "updated_at": "1798659556Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:105c1b8a2edb6bd4fc6121b3eb09cb5df41cb1cf5ee2322b044e8e41258b4dfd",
+      "artifact_hash": "sha256:49b8fe487e5c767fc55253bbcfe537825f9d651b1e4bd207003d06a5c763a275",
       "checks": [
+        {
+          "name": "commit-hook",
+          "status": "passed"
+        },
         {
           "name": "empty-signing-list",
           "status": "passed"
         },
         {
           "name": "first-format",
+          "status": "failed"
+        },
+        {
+          "name": "initial-validation",
           "status": "failed"
         },
         {
@@ -293,10 +306,17 @@
             "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MB46TATVBYTN6RH2PD1TD6C0": {
@@ -355,6 +375,22 @@
                 ],
                 "sequence": 5,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  "Refreshed publication spec reviews against formatted terminal module following STALE_SPEC_REVIEW."
+                ],
+                "proof_refs": [
+                  "commit-hook",
+                  "initial-validation"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
@@ -367,7 +403,8 @@
       "destination": "pull request",
       "evidence": [
         "Every target has rex-1.0.1; none has WezTerm. Only Omarchy has foot-1.29.0 and tmux-3.8. Empty signing list skips status/sign and refuses heal.",
-        "Hook required collapsed function arguments in terminal.nix. Applied Alejandra output and retrying hook."
+        "Hook required collapsed function arguments in terminal.nix. Applied Alejandra output and retrying hook.",
+        "Refreshed publication spec reviews against formatted terminal module following STALE_SPEC_REVIEW."
       ],
       "inspected_files": [
         "modules/hosts.nix",

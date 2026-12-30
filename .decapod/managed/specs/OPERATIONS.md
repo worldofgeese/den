@@ -139,6 +139,7 @@ the PR branch. The push starts the PR checks again. The script never
 force-pushes and never bypasses validation.
 - Dependabot repair on 2026-12-24: pull request #259 (branch `dependabot/github_actions/cachix/install-nix-action-32.1.1`, dependency head `72c10e003c9e01ede9ecdf0d70be668eea1f8702`) changed `.github/workflows/bump.yml`, `.github/workflows/eval-targets.yml`. The pull request title is "chore(deps): bump cachix/install-nix-action from 31.11.3 to 32.1.1".
 - Dependabot repair on 2026-12-24: pull request #260 (branch `dependabot/go_modules/dot-dagger/modules/ci/dagger-ci-go-47589ca341`, dependency head `f9eafabf1d5ccad7fbea0043ea1ee9ec3e3ec151`) changed `.dagger/modules/ci/go.mod`, `.dagger/modules/ci/go.sum`. The pull request title is "chore(deps): bump the dagger-ci-go group in /.dagger/modules/ci with 4 updates".
+- Dependabot repair on 2026-12-30: pull request #282 (branch `dependabot/opentofu/terraform/fly-tuwunel/fly-tuwunel-providers-06d734d988`) changed `terraform/fly-tuwunel/.terraform.lock.hcl`. The pull request title is "chore(deps): bump ampbase-io/fly from 0.3.8 to 0.3.9 in /terraform/fly-tuwunel in the fly-tuwunel-providers group".
 
 ### Retry of unacquired eval-targets runners
 

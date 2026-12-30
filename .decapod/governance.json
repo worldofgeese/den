@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "37168abb5ef1255827f3d8e520b6cb9993301ec9",
+    "accepted_commit": "c86691fd7a458678692eba1be958260adcdb0b8f",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -65,6 +65,11 @@
         "id": "project-specific-claim",
         "owner": "Project maintainers",
         "question": "Which project capability should replace this template claim first?",
+        "status": "open"
+      },
+      "claim:scope": {
+        "falsifier": "FastMCP retains the old derivation or loses full equality",
+        "statement": "Match the MCP version selected by mcp-nixos and verify the actual deployment derivation",
         "status": "open"
       },
       "claim:topgrade-guix-gc": {
@@ -134,26 +139,34 @@
     }
   },
   "change": {
-    "id": "change_01MB3TPCW48N1TFFA2JCHSXNVP",
-    "base_commit": "37168abb5ef1255827f3d8e520b6cb9993301ec9",
+    "id": "change_01MB46TARR3MNSEM6F7TZXQTHW",
+    "base_commit": "c86691fd7a458678692eba1be958260adcdb0b8f",
     "target_base": "origin/main"
   },
   "claims": {
-    "scope": {
-      "statement": "Match the MCP version selected by mcp-nixos and verify the actual deployment derivation",
-      "falsifier": "FastMCP retains the old derivation or loses full equality",
-      "status": "open"
+    "rex": {
+      "statement": "Six targets select Superlogical Rex. Den drops its WezTerm and local tmux config and patches, retaining platform clients and remote commands.",
+      "falsifier": "Missing Rex package or a remaining direct WezTerm install or Cairo workaround",
+      "status": "supported",
+      "proof_refs": [
+        "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0"
+      ]
     }
   },
   "checkpoints": [
     {
-      "id": "scope",
-      "summary": "Use the MCP selected by mcp-nixos",
-      "input_digest": "sha256:4cbf6d86368df83ff234ed8a7e946b609f2c867468706c8ca115dd63af415012"
+      "id": "rex1",
+      "summary": "Resolve Rex on all six profiles and retire duplicate terminal setup, Darwin build overrides and default signing target",
+      "input_digest": "sha256:50f7e513f41fffcbb4b6bff8d1929aefffde99f5f4a3ffa6f0002eafb3c66291"
+    },
+    {
+      "id": "rex2",
+      "summary": "Resolve Rex on all six profiles and retire duplicate terminal setup, Darwin build overrides and default signing target",
+      "input_digest": "sha256:3956e4fa3673635c47fe0c6aa030989dd9a693b0930b469326b30bb25a3485d8"
     }
   ],
   "intents": {
-    "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP": {
+    "intent:change_01MB46TARR3MNSEM6F7TZXQTHW": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -163,14 +176,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
+      "id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Use final MCP version in Darwin FastMCP snapshot guard for mcp-nixos",
-      "refined_intent": "Use final MCP version in Darwin FastMCP snapshot guard for mcp-nixos",
+      "raw_intent": "Provision Superlogical Rex on all six targets and retire redundant terminal packages and build workarounds",
+      "refined_intent": "Provision Superlogical Rex on all six targets and retire redundant terminal packages and build workarounds",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -183,7 +196,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Use final MCP version in Darwin FastMCP snapshot guard for mcp-nixos",
+      "intent": "Provision Superlogical Rex on all six targets and retire redundant terminal packages and build workarounds",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -193,54 +206,62 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Document effective mcp-nixos package scope and closure verification.",
-          "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "b2f77270c9ef942b7b92871abb18a248a4295e056be1406aa9a245ef0cac3db1",
-          "spec_material_hash": "8db73c4d9876ad205b5fa27e5cf5b543f83cc9f65b992cff19338768529e167e"
+          "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
+          "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
+          "reviewed_diff_fingerprint": "1114b7f5a37e4d991ee5b5cdb4c5dec84f6588ac2864aa6ed8ae2a80600d4b79",
+          "spec_material_hash": "24b0d292e18f02adbbf1dc350a6f3529d81eb155c2fb426c5ad20bbb4bfce0af"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Document effective mcp-nixos package scope and closure verification.",
-          "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "b2f77270c9ef942b7b92871abb18a248a4295e056be1406aa9a245ef0cac3db1",
-          "spec_material_hash": "1661ab0acfe7a06e9f6fb8a2c156d59591b782893f08f031979ac9d23329a4b8"
+          "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
+          "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
+          "reviewed_diff_fingerprint": "1114b7f5a37e4d991ee5b5cdb4c5dec84f6588ac2864aa6ed8ae2a80600d4b79",
+          "spec_material_hash": "38ae1220e6ffcec59db7cf00611560e899e9104181d524e697d402a3985718eb"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Document effective mcp-nixos package scope and closure verification.",
-          "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "b2f77270c9ef942b7b92871abb18a248a4295e056be1406aa9a245ef0cac3db1",
-          "spec_material_hash": "7a3d9c3e2ba45ec8db529c2788d3d06d4a18173eede72520f2baffaa4b7e51fe"
+          "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
+          "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
+          "reviewed_diff_fingerprint": "1114b7f5a37e4d991ee5b5cdb4c5dec84f6588ac2864aa6ed8ae2a80600d4b79",
+          "spec_material_hash": "359bbac74863d98c9b462f62f61dc9e17a3a97ed865b69eb9c41f48e93174d0f"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Only test fixture selection changes, no production OAuth changes.",
-          "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "b2f77270c9ef942b7b92871abb18a248a4295e056be1406aa9a245ef0cac3db1",
+          "reason": "No new credentials, ports or signing identity; empty app list skips signing and preserves existing escrow. SSH guard and remote aliases are unchanged.",
+          "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
+          "reviewed_diff_fingerprint": "1114b7f5a37e4d991ee5b5cdb4c5dec84f6588ac2864aa6ed8ae2a80600d4b79",
           "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Use final MCP version in Darwin FastMCP snapshot guard for mcp-nixos",
+      "title": "Provision Superlogical Rex on all six targets and retire redundant terminal packages and build workarounds",
       "todo_ids": [
-        "code_01mb3tmzsg3ejc66"
+        "fend_01mb45b9yygec2v1"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798646347Z"
+      "updated_at": "1798659178Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:0832f42444746a2475ed190f6edc23cbab5fdcd32d9660a1fcca17f4572ad6b1",
+      "artifact_hash": "sha256:105c1b8a2edb6bd4fc6121b3eb09cb5df41cb1cf5ee2322b044e8e41258b4dfd",
       "checks": [
         {
-          "name": "closure",
+          "name": "empty-signing-list",
+          "status": "passed"
+        },
+        {
+          "name": "first-format",
+          "status": "failed"
+        },
+        {
+          "name": "profile-inspection",
           "status": "passed"
         }
       ],
@@ -249,63 +270,126 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
+            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
+            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MB3TPCY9QKYXM9PGDMRZKWW5",
+            "detail": "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
+            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MB3TPCY9QKYXM9PGDMRZKWW5": {
+          "branch_01MB46TATVBYTN6RH2PD1TD6C0": {
             "evidence_only": true,
-            "id": "branch_01MB3TPCY9QKYXM9PGDMRZKWW5",
-            "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
+            "id": "branch_01MB46TATVBYTN6RH2PD1TD6C0",
+            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
             "steps": [
               {
                 "action": "trajectory.record",
+                "command": "nix eval --impure --json (six resolved package lists, filtered for terminal packages)",
                 "custody_event_id": "event:4",
                 "observations": [
+                  "modules/hosts.nix",
+                  "modules/server.nix",
+                  "modules/shared-devtools.nix",
+                  "modules/deck.nix",
+                  "modules/pixel-fold/system.nix",
+                  "modules/pixel-fold/_home.nix",
+                  "modules/terminal.nix",
+                  "modules/M-02877/dktaohan.nix",
                   "modules/overlays.nix",
-                  "M-02877 FastMCP 6x72qw1l lacked issuer. hbqvqy0k has issuer snapshot and retained upstream timeout change."
+                  "modules/omarchy.nix",
+                  "scripts/hm-app-signing.sh",
+                  "README.md",
+                  "docs/operations/how-to-fix-app-privacy-toggles.md",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "Every target has rex-1.0.1; none has WezTerm. Only Omarchy has foot-1.29.0 and tmux-3.8. Empty signing list skips status/sign and refuses heal."
                 ],
                 "proof_refs": [
-                  "closure"
+                  "profile-inspection",
+                  "empty-signing-list"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "tool": "nix eval system.drvPath; nix-store -qR; nix derivation show",
+                "tool": "read and edit host profiles, terminal overlays, app signing and docs",
+                "validation_findings": [
+                  "Profiles do not prove on-device proot operation or migrate live sessions."
+                ]
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:5",
+                "observations": [
+                  "Hook required collapsed function arguments in terminal.nix. Applied Alejandra output and retrying hook."
+                ],
+                "proof_refs": [
+                  "first-format"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
                 "validation_findings": []
               }
             ]
           }
         }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "bash -eu scripts/hm-app-signing.sh sign --activation, status and heal without targets",
+        "nix eval --impure --json (six resolved package lists, filtered for terminal packages)"
+      ],
       "destination": "pull request",
       "evidence": [
-        "M-02877 FastMCP 6x72qw1l lacked issuer. hbqvqy0k has issuer snapshot and retained upstream timeout change."
+        "Every target has rex-1.0.1; none has WezTerm. Only Omarchy has foot-1.29.0 and tmux-3.8. Empty signing list skips status/sign and refuses heal.",
+        "Hook required collapsed function arguments in terminal.nix. Applied Alejandra output and retrying hook."
       ],
-      "inspected_files": [],
-      "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
+      "inspected_files": [
+        "modules/hosts.nix",
+        "modules/server.nix",
+        "modules/shared-devtools.nix"
+      ],
+      "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
       "modified_files": [
-        "modules/overlays.nix"
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        "README.md",
+        "docs/operations/how-to-fix-app-privacy-toggles.md",
+        "modules/M-02877/dktaohan.nix",
+        "modules/deck.nix",
+        "modules/omarchy.nix",
+        "modules/overlays.nix",
+        "modules/pixel-fold/_home.nix",
+        "modules/pixel-fold/system.nix",
+        "modules/terminal.nix",
+        "scripts/hm-app-signing.sh"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -313,14 +397,16 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MB3TPCY9QKYXM9PGDMRZKWW5",
+      "run_id": "branch_01MB46TATVBYTN6RH2PD1TD6C0",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01mb3tmzsg3ejc66",
+      "task_id": "fend_01mb45b9yygec2v1",
       "tool_calls": [
-        "nix eval system.drvPath; nix-store -qR; nix derivation show"
+        "read and edit host profiles, terminal overlays, app signing and docs"
       ],
-      "unresolved_assumptions": []
+      "unresolved_assumptions": [
+        "Profiles do not prove on-device proot operation or migrate live sessions."
+      ]
     }
   },
   "legacy_digests": {

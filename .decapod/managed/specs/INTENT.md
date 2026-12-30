@@ -1,5 +1,8 @@
 # Intent
 
+Darwin deployments must keep the Anthropic SDK error mapping tests active
+without depending on how a managed Mac handles unopened loopback ports.
+
 ## Product Outcome
 - Use the same Decapod release for local spec updates and GitHub validation, even when the host profile predates a lock update.
 - Reproduce and update the host configurations through Nix, Home Manager, nix-darwin, nix-on-droid, and Guix, with explicit deployment and rollback procedures.

@@ -23,6 +23,14 @@ Architectural principles:
 - Supporting code: Go checks, Python helpers, and TypeScript or JavaScript agent integrations.
 - Product: reproducible host configurations and their operational contracts.
 
+## Darwin Python package tests
+
+`modules/overlays.nix` adds a Python package extension on Darwin only. For
+Anthropic 2.10.0, `modules/_pkgs/anthropic-darwin-refusal.patch` supplies
+ECONNREFUSED at the event loop socket boundary in one upstream test. The
+real aiohttp transport and SDK still classify the error. No installed client
+code changes. Linux and other versions use upstream fixtures.
+
 ## Architecture Map
 This project's architecture consists of the following key layers/directories:
 - `flake.nix` and `modules/`: the host configurations, and the modules that

@@ -1,5 +1,9 @@
 # Interfaces
 
+The Darwin Anthropic 2.10.0 test fixture supplies a refused socket connection
+to aiohttp. The SDK must report a connection error, not a timeout. The
+`mcp-nixos` executable and its configuration do not change.
+
 ## Local Decapod selection
 
 Approval of `.envrc` extends trust to `flake.nix` and `flake.lock`: changes to either file can trigger a build and select a new executable without another prompt. Review all three before `direnv allow` in each worktree. The load reports the selected store path through direnv. It prepends `.direnv/decapod/bin` to `PATH` only after Nix builds the locked package. A build failure reports an error and stops the load. The shell can fall back to the host binary even if the old store link remains. Do not use the old shell environment to refresh specs after a failed load. Noninteractive clients can run `direnv exec . decapod validate` from the approved worktree.

@@ -1,0 +1,19 @@
+--- a/tests/test_client.py
++++ b/tests/test_client.py
+@@ -2988,3 +2988,12 @@
+     async def test_aiohttp_refused_connection_is_not_a_timeout(self, async_client: AsyncAnthropic) -> None:
+-        with socket.socket() as socket_that_never_listens:
++        import asyncio
++        import errno
++        from unittest.mock import AsyncMock, patch
++
++        # Darwin may silently drop the SYN instead of returning ECONNREFUSED.
++        # Keep the transport and SDK exception mapping under test.
++        refused = AsyncMock(side_effect=ConnectionRefusedError(errno.ECONNREFUSED, "Connection refused"))
++        with socket.socket() as socket_that_never_listens, patch.object(
++            asyncio.get_running_loop(), "sock_connect", refused
++        ):
+             socket_that_never_listens.bind(("127.0.0.1", 0))
+@@ -3001 +3010,2 @@
++        refused.assert_awaited()
+         assert not isinstance(exc_info.value, APITimeoutError)

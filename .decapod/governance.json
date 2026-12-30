@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "9062ac9bd6385aa099dbedb1fc7bf713780991f5",
+    "accepted_commit": "b6da6cceb231847a53e9661b32ca6e1c376f1b17",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -12,6 +12,11 @@
       "review_policy": "Reviewers must check that every claim remains falsifiable, evidence status is bounded by observed evidence, proof references resolve, and schema compatibility is preserved."
     },
     "unresolved": {
+      "claim:cold-home": {
+        "falsifier": "Any other target budget or evaluation changes",
+        "statement": "Allow 330 minutes for the Linux home target and 90 for each other target without changing evaluation",
+        "status": "open"
+      },
       "claim:cross-platform-local-proof": {
         "falsifier": "Either required check loses coverage, selects an executable for the wrong platform, or cannot be measured in native readiness.",
         "statement": "The same required Alejandra and ShellCheck checks select explicit native binaries on Linux x86-64 and macOS arm64.",
@@ -119,26 +124,26 @@
     }
   },
   "change": {
-    "id": "change_01MB1BS8AZAHBG78RV1XDGQAVW",
-    "base_commit": "9062ac9bd6385aa099dbedb1fc7bf713780991f5",
+    "id": "change_01MB2C0CW5CNEHFQASMQQ14FMT",
+    "base_commit": "b6da6cceb231847a53e9661b32ca6e1c376f1b17",
     "target_base": "origin/main"
   },
   "claims": {
-    "cold-home": {
-      "statement": "Allow 330 minutes for the Linux home target and 90 for each other target without changing evaluation",
-      "falsifier": "Any other target budget or evaluation changes",
+    "refusal": {
+      "statement": "Darwin Anthropic 2.10.0 tests inject ECONNREFUSED below aiohttp while retaining SDK assertions and runtime code",
+      "falsifier": "Test disabled, production client changed, or other versions patched",
       "status": "open"
     }
   },
   "checkpoints": [
     {
-      "id": "cold-home",
-      "summary": "Budget for both builds on a cold runner",
-      "input_digest": "sha256:fef1aae337d8d8cd25ed7487f8e59bd12f936aa88c64be0c5238ab08015fd44d"
+      "id": "refusal",
+      "summary": "Keep SDK assertions and make socket refusal deterministic on Darwin",
+      "input_digest": "sha256:00baeb0e63f90aefd206d4d63a8f2a7cff04a90aa3915dbcefc2e16ea4544f16"
     }
   ],
   "intents": {
-    "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW": {
+    "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -148,14 +153,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
+      "id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Budget for both cold WebKit and Neomacs compilation after two 180 minute timeouts",
-      "refined_intent": "Budget for both cold WebKit and Neomacs compilation after two 180 minute timeouts",
+      "raw_intent": "Use a deterministic connection refusal fixture for Darwin Anthropic 2.10.0 package tests to unblock M-02877",
+      "refined_intent": "Use a deterministic connection refusal fixture for Darwin Anthropic 2.10.0 package tests to unblock M-02877",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -168,7 +173,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Budget for both cold WebKit and Neomacs compilation after two 180 minute timeouts",
+      "intent": "Use a deterministic connection refusal fixture for Darwin Anthropic 2.10.0 package tests to unblock M-02877",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -176,57 +181,57 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "The home timeout does not alter runner selection, interfaces, cache trust, inputs or permissions.",
-          "reviewed_code_fingerprint": "bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db",
-          "reviewed_diff_fingerprint": "7ca9ea9b759334a2029954bab63f8984ee2c486ca9fb820bee69e15645955a33",
-          "spec_material_hash": "01e792ad22a1083b1176acf68bffaf560a787a60e6c03a6af20a4d1a4c6f71ef"
+          "reason": "Document Darwin-only socket fixture, retained SDK assertions, and unchanged runtime interface.",
+          "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
+          "reviewed_diff_fingerprint": "87c6f76ed93d2b1107e3702d423fac4e2a77d12e7f07153952b07f221615b43b",
+          "spec_material_hash": "fe1639c6615a50647a01e5d2dc74b5f7faa709e59b630cf09b798f17db659645"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "The home timeout does not alter runner selection, interfaces, cache trust, inputs or permissions.",
-          "reviewed_code_fingerprint": "bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db",
-          "reviewed_diff_fingerprint": "7ca9ea9b759334a2029954bab63f8984ee2c486ca9fb820bee69e15645955a33",
-          "spec_material_hash": "5e3438478c60edc70f2d1971094f3dfab92a62f584e7ac251e7340b3a2f4511a"
+          "reason": "Document Darwin-only socket fixture, retained SDK assertions, and unchanged runtime interface.",
+          "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
+          "reviewed_diff_fingerprint": "87c6f76ed93d2b1107e3702d423fac4e2a77d12e7f07153952b07f221615b43b",
+          "spec_material_hash": "79e9c555ebfb4e5ad56be22aa65c3336564bf7c5c50abda6519cac668ab4f207"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Record cold WebKit and subsequent Neomacs compilation within one 330-minute timeout.",
-          "reviewed_code_fingerprint": "bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db",
-          "reviewed_diff_fingerprint": "7ca9ea9b759334a2029954bab63f8984ee2c486ca9fb820bee69e15645955a33",
-          "spec_material_hash": "ecee085d918bd26a2ddeba6b64765c54056790b12f4f2fbb40c8cd51ae60a252"
+          "reason": "Document Darwin-only socket fixture, retained SDK assertions, and unchanged runtime interface.",
+          "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
+          "reviewed_diff_fingerprint": "87c6f76ed93d2b1107e3702d423fac4e2a77d12e7f07153952b07f221615b43b",
+          "spec_material_hash": "033e0b3c030ac0f1a7987edc31398f5b243574709093be2542784e744b946a91"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "The home timeout does not alter runner selection, interfaces, cache trust, inputs or permissions.",
-          "reviewed_code_fingerprint": "bc3f23289bcbafa1c97b976c60f3c851284b74454fbda3fe33030935100ec1db",
-          "reviewed_diff_fingerprint": "7ca9ea9b759334a2029954bab63f8984ee2c486ca9fb820bee69e15645955a33",
+          "reason": "Only one upstream test fixture changes; no permissions, network policy, credentials or client code change.",
+          "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
+          "reviewed_diff_fingerprint": "87c6f76ed93d2b1107e3702d423fac4e2a77d12e7f07153952b07f221615b43b",
           "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Budget for both cold WebKit and Neomacs compilation after two 180 minute timeouts",
+      "title": "Use a deterministic connection refusal fixture for Darwin Anthropic 2.10.0 package tests to unblock M-02877",
       "todo_ids": [
-        "fend_01mb1br1etc6nx0e"
+        "bugs_01mb2byj4z9qzysb"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798563545Z"
+      "updated_at": "1798597438Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:ff74221159ff5c09cf10e9af459bbb5090b681a2d2d0fb9529b61207c3aa21a0",
+      "artifact_hash": "sha256:02d729875675e573d546f226268bb311a81938349110e467bcf31d582a701172",
       "checks": [
         {
-          "name": "180-minute-budget",
-          "status": "failed"
+          "name": "patch",
+          "status": "passed"
         }
       ],
       "current_phase": "intent",
@@ -234,20 +239,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
+            "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
+            "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MB1BS8DB1WN8JSGX85GFQSMT",
+            "detail": "trajectory:branch_01MB2C0CY7CTRGD6QRTWY5JX20",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
+            "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -256,29 +261,27 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MB1BS8DB1WN8JSGX85GFQSMT": {
+          "branch_01MB2C0CY7CTRGD6QRTWY5JX20": {
             "evidence_only": true,
-            "id": "branch_01MB1BS8DB1WN8JSGX85GFQSMT",
-            "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
+            "id": "branch_01MB2C0CY7CTRGD6QRTWY5JX20",
+            "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  ".github/workflows/eval-targets.yml",
-                  ".decapod/config.toml",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
-                  "Run 52504826376 reached Neomacs then timed out. Retry reached WebKit 9313/9447. Only the Linux home ceiling changes."
+                  "modules/overlays.nix",
+                  "modules/_pkgs/anthropic-darwin-refusal.patch",
+                  "Upstream v2.10.0 test_client.py:2988 patch applies cleanly; deployment repeatedly failed test_client.py:3001 with loopback timeout."
                 ],
                 "proof_refs": [
-                  "180-minute-budget"
+                  "patch"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "tool": "gh api actions/jobs; decapod action write",
+                "tool": "gh api pinned tests; patch --dry-run; alejandra --check",
                 "validation_findings": []
               }
             ]
@@ -288,15 +291,13 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Run 52504826376 reached Neomacs then timed out. Retry reached WebKit 9313/9447. Only the Linux home ceiling changes."
+        "Upstream v2.10.0 test_client.py:2988 patch applies cleanly; deployment repeatedly failed test_client.py:3001 with loopback timeout."
       ],
       "inspected_files": [],
-      "intent_id": "intent:change_01MB1BS8AZAHBG78RV1XDGQAVW",
+      "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
       "modified_files": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/VALIDATION.md",
-        ".github/workflows/eval-targets.yml"
+        "modules/_pkgs/anthropic-darwin-refusal.patch",
+        "modules/overlays.nix"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -304,12 +305,12 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MB1BS8DB1WN8JSGX85GFQSMT",
+      "run_id": "branch_01MB2C0CY7CTRGD6QRTWY5JX20",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01mb1br1etc6nx0e",
+      "task_id": "bugs_01mb2byj4z9qzysb",
       "tool_calls": [
-        "gh api actions/jobs; decapod action write"
+        "gh api pinned tests; patch --dry-run; alejandra --check"
       ],
       "unresolved_assumptions": []
     }

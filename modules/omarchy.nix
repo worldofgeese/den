@@ -1229,15 +1229,9 @@ in {
       # Both are named `neovim-0.12.5` and they are DIFFERENT builds, so
       # home.packages holding both is a real buildEnv conflict -- it fails the
       # profile build with "two given paths contain a conflicting subpath"
-      # naming the same version twice. Measured: of the 13 duplicated package
-      # names this aspect introduces, neovim is the only one whose two entries
-      # resolve to different store paths. The other twelve (bat, btop, eza, fzf,
-      # git, jq, lazygit, man-db, starship, tmux, wl-clipboard, zoxide) are the
-      # identical path listed twice and Nix dedupes them, so the programs.*
-      # blocks configuring them are deliberately left alone -- dropping those
-      # would delete real configuration (the dracula tmux theme,
-      # resurrect/continuum, btop's vim_keys, the git identity) to fix a
-      # conflict that does not exist.
+      # naming the same version twice. Other shared tools such as btop and git
+      # resolve to the same store path and Nix deduplicates them. Keep their
+      # program settings. Omarchy still supplies its own tmux runtime dependency.
       #
       # mkForce here rather than editing modules/terminal.nix, because that
       # aspect is also applied to dktaohan@M-02877, which has no Omarchy and

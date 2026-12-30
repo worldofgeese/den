@@ -25,12 +25,9 @@ Architectural principles:
 
 ## Darwin package compatibility
 
-On Darwin, `modules/overlays.nix` adapts the pointer argument at the bundled
-Cairo atomic helper boundary for WezTerm 0-unstable-2026-12-21. The same
-overlay checks `pyFinal.mcp.version` because `mcp-nixos` selects MCP 1.x
+On Darwin, `modules/overlays.nix` checks `pyFinal.mcp.version` because `mcp-nixos` selects MCP 1.x
 in its own Python scope. Checking `pyPrev` sees the default instead and
-misses the FastMCP 3.4.7 snapshot for MCP 1.30.0. Neither
-change disables compiler diagnostics or package tests.
+misses the FastMCP 3.4.7 snapshot for MCP 1.30.0. The package tests stay enabled.
 
 `modules/overlays.nix` adds a Python package extension on Darwin only. For
 Anthropic 2.10.0, `modules/_pkgs/anthropic-darwin-refusal.patch` supplies
@@ -515,8 +512,9 @@ Tailscale enrollment and runtime route choices stay manual because they are
 user credentials and network policy, not reproducible package state.
 
 ### Durable App Signing Identity on M-02877
-macOS privacy grants (App Management, Full Disk Access) for Home Manager's
-WezTerm are pinned to its designated requirement: bundle identifier plus the
+No app is selected by default. Signing skips keychain access unless
+`HM_APP_SIGNING_APPS` selects Home Manager bundles. Do not add the Rex cask.
+For selected builds, macOS privacy grants use the bundle identifier plus the
 leaf certificate `scripts/hm-app-signing.sh` signs with. The identity
 (certificate and key, PKCS#12 encrypted with `HM_APP_SIGNING_KEYCHAIN_PASSWORD`)
 is escrowed as `HM_APP_SIGNING_IDENTITY` in `secretspec.age`, so the
@@ -673,6 +671,15 @@ which runs `mkdir -p -m 700 "$HOME/.ssh/cm"` after `writeBoundary` on every
 Home Manager host. Without it every connection failed with "unix_listener:
 cannot bind to path" (M-02877, 2026-12-11). `mkdir -p` leaves the mode of an
 existing directory unchanged.
+
+### Rex outside the shared workstation profile
+
+`modules/deck.nix` and `modules/pixel-fold/system.nix` take the Rex package
+from the same input as the servers, indexed by host system. Neither imports
+the full workstation profile. The phone runs the ARM Linux build under proot.
+Omarchy still supplies Foot and tmux through its runtime dependencies.
+`modules/terminal.nix` no longer configures tmux or WezTerm. The Darwin
+jemalloc and Cairo overrides for those packages are gone.
 
 ### The Rex SSH Guard Is a Copy
 Rex's ssh guard is a `Match exec` block. It sets `SetEnv TERM=xterm-256color`
@@ -879,7 +886,7 @@ holds a signing key. On a deploy target without the key, each commit fails.
 | mahakala (`homeConfigurations.worldofgeese`) | `modules/worldofgeese.nix` | OpenPGP key `63D28F81460A224A`, held by the gpg-agent of Guix Home. |
 | paphos, oracle | none | No signing. On paphos, kypris does not include `gitcommon`. oracle has no Home Manager user. Neither server makes commits. |
 | pixel-fold | `modules/pixel-fold/_home.nix` (the nix-on-droid Home Manager) | No signing. pixel-fold holds only `~/.ssh/id_ed25519`, and GitHub does not have that key as a signing key. |
-| deck | none | No signing. `modules/deck.nix` sets no git configuration and installs no packages yet. |
+| deck | none | No signing. `modules/deck.nix` installs Rex but sets no git configuration. |
 
 On M-02877 the signing key is the path of the public key file, not the key
 text. With the path, `ssh-keygen -Y sign` uses the SSH agent if the agent holds
@@ -929,7 +936,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a`
+- Repository signal fingerprint: `225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

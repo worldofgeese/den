@@ -22,20 +22,6 @@
     };
   };
 
-  programs.tmux = {
-    enable = true;
-    baseIndex = 1;
-    escapeTime = 0;
-    terminal = "screen-256color";
-    extraConfig = ''
-      set -g mouse on
-      set -g status-style "bg=#1e1e2e,fg=#cdd6f4"
-      set -g status-left "#[fg=#b4befe,bold] #S "
-      set -g status-right "#[fg=#6c7086] %H:%M"
-      set -g pane-active-border-style "fg=#b4befe"
-    '';
-  };
-
   programs.git = {
     enable = true;
     userName = "Tao Hansen";
@@ -52,6 +38,7 @@
       cat = "bat --plain";
       g = "git";
       gs = "git status";
+      # These run on openclaw, not on the phone.
       cc-sessions = "ssh openclaw tmux ls";
       cc-attach = "ssh -t openclaw tmux attach -t";
     };

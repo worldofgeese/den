@@ -6,7 +6,13 @@ Unified Nix infrastructure for all my machines. Built on [Den](https://github.co
 
 ## What you get
 
-**Shell & terminal:** zsh (macOS) / bash (Linux) with autocompletions, syntax highlighting, Starship prompt (Dracula theme), WezTerm, tmux with session persistence
+**Shell & terminal:** zsh (macOS) / bash (Linux) with autocompletions, syntax highlighting, Starship prompt (Dracula theme), Superlogical Rex
+
+All six targets install the Rex CLI and server. M-02877 also installs the
+native Rex app. Linux and Android still need a terminal window or an SSH
+client. Omarchy supplies Foot and keeps tmux as a runtime dependency.
+Before switching, save work in existing WezTerm and local tmux sessions.
+Rex does not import them.
 
 **Modern coreutils:** eza, bat, fd, ripgrep, dust, duf, procs, sd, fzf, zoxide, broot, delta (side-by-side diffs)
 
@@ -20,7 +26,7 @@ Unified Nix infrastructure for all my machines. Built on [Den](https://github.co
 
 **Containers:** Podman, Docker Compose, DevPod, Distrobox, Kind
 
-**macOS extras:** Homebrew management, Touch ID for sudo (survives tmux), system defaults, AeroSpace tiling, Lix as Nix implementation
+**macOS extras:** Homebrew management, Touch ID for sudo, system defaults, AeroSpace tiling, Lix as Nix implementation
 
 **Upgrades:** Run `topgrade --yes` to update everything in one go (Nix, Guix, Homebrew, Doom Emacs, Flatpak — then auto-GC)
 
@@ -32,7 +38,7 @@ Unified Nix infrastructure for all my machines. Built on [Den](https://github.co
 | **M-02877** | aarch64-darwin | Work MacBook — nix-darwin + Home Manager + Homebrew |
 | **paphos** | x86_64-linux | Home server — NixOS, Forgejo, Forgesync, Tailscale, agenix secrets ([docs/paphos/](docs/paphos/)) |
 | **pixel-fold** | aarch64-linux | Android phone — nix-on-droid (proot, not NixOS) |
-| **deck** | x86_64-linux | Steam Deck — standalone Home Manager (baseline only; no packages yet) |
+| **deck** | x86_64-linux | Steam Deck — standalone Home Manager with Rex |
 | **oracle** | aarch64-linux | Oracle Cloud Free Tier A1.Flex — OCI image, OpenTofu, Tailscale peer relay ([docs/oracle/](docs/oracle/), [terraform/oracle/README.md](terraform/oracle/README.md)) |
 
 ## Prerequisites

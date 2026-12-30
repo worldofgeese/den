@@ -147,7 +147,7 @@
         };
       };
 
-      # Terminal programs (delta, fzf, tmux, wezterm, btop, neovim, lf, lazygit,
+      # Terminal programs (delta, fzf, btop, neovim, lf, lazygit,
       # dircolors) come from den.aspects.terminal. Only macOS overrides below.
 
       programs.direnv.silent = true;
@@ -180,43 +180,6 @@
           enter_accept = true;
         };
       };
-
-      # macOS-specific WezTerm: CMD keybindings + background blur
-      programs.wezterm.extraConfig = lib.mkForce ''
-        local wezterm = require 'wezterm'
-        local config = wezterm.config_builder()
-        config.color_scheme = 'Dracula (Official)'
-        config.font = wezterm.font_with_fallback({
-          { family = 'FiraCode Nerd Font', weight = 'Regular' },
-          'Fira Code',
-        })
-        config.font_size = 14.0
-        config.line_height = 1.1
-        config.window_padding = { left = 12, right = 12, top = 12, bottom = 12 }
-        config.window_decorations = 'RESIZE'
-        config.window_background_opacity = 0.95
-        config.macos_window_background_blur = 20
-        config.use_fancy_tab_bar = true
-        config.hide_tab_bar_if_only_one_tab = true
-        config.tab_max_width = 32
-        config.default_cursor_style = 'BlinkingBar'
-        config.cursor_blink_rate = 500
-        config.scrollback_lines = 10000
-        -- WezTerm's built-in agent proxy replaces SSH_AUTH_SOCK with a symlink named
-        -- after the GUI process (~/.local/share/wezterm/agent.<pid>). Long-lived
-        -- programs started from a pane (rex, tmux, agents) keep that path after
-        -- WezTerm restarts, and then every ssh and Dagger call fails with a dead
-        -- agent. Keep the system agent socket instead: it lives for the whole
-        -- login session.
-        config.mux_enable_ssh_agent = false
-        config.keys = {
-          { key = 'd', mods = 'CMD', action = wezterm.action.SplitHorizontal({ domain = 'CurrentPaneDomain' }) },
-          { key = 'd', mods = 'CMD|SHIFT', action = wezterm.action.SplitVertical({ domain = 'CurrentPaneDomain' }) },
-          { key = 'w', mods = 'CMD', action = wezterm.action.CloseCurrentPane({ confirm = true }) },
-          { key = 'k', mods = 'CMD', action = wezterm.action.ClearScrollback('ScrollbackAndViewport') },
-        }
-        return config
-      '';
 
       programs.nushell = {
         enable = true;

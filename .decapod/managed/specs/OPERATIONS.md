@@ -234,11 +234,10 @@ The two fixes from that update, both no-ops once upstream changes:
 
 ### Darwin build failures after evaluation
 
-When WezTerm updates, check whether its bundled Cairo accepts pixman image
-pointer addresses in the atomic helper. When FastMCP or MCP updates, check
-`test_storage_data_structure` against the serialized client. The old versions
-need an explicit pointer conversion and an expected null issuer respectively.
-The version guards in `modules/overlays.nix` retire each workaround on upgrade.
+When FastMCP or MCP updates, check
+`test_storage_data_structure` against the serialized client. FastMCP 3.4.7 with MCP 1.30.0
+needs an expected null issuer. The guard in `modules/overlays.nix` retires
+this workaround on upgrade.
 Check the FastMCP derivation in the M-02877 system closure, not the default
 Python package set. The `mcp-nixos` scope selects a different MCP version.
 
@@ -2563,7 +2562,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a`
+- Repository signal fingerprint: `225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

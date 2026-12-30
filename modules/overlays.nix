@@ -7,21 +7,6 @@
     nixpkgs.overlays = [
       (_: prev:
         prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
-          # Clang rejects pixman_image_t ** at Cairo's void ** atomic helper.
-          # Drop when WezTerm updates its bundled Cairo.
-          wezterm =
-            if prev.wezterm.version == "0-unstable-2026-12-21"
-            then
-              prev.wezterm.overrideAttrs (old: {
-                postPatch =
-                  (old.postPatch or "")
-                  + ''
-                    substituteInPlace deps/cairo/cairo/src/cairo-atomic-private.h \
-                      --replace-fail '_cairo_atomic_ptr_cmpxchg_return_old_impl (x, oldv, newv)' \
-                                     '_cairo_atomic_ptr_cmpxchg_return_old_impl ((void **) (x), oldv, newv)'
-                  '';
-              })
-            else prev.wezterm;
           pythonPackagesExtensions =
             prev.pythonPackagesExtensions
             ++ [

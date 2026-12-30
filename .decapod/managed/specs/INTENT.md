@@ -1,7 +1,8 @@
 # Intent
 
 Darwin must build the configured terminal and MCP server without suppressing
-Cairo diagnostics or weakening the full client storage comparison.
+Cairo diagnostics or weakening the full client storage comparison. Verify
+the package selected for deployment, not just the default Python packages.
 
 Darwin deployments must keep the Anthropic SDK error mapping tests active
 without depending on how a managed Mac handles unopened loopback ports.

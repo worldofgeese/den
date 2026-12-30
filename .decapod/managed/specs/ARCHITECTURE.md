@@ -27,7 +27,9 @@ Architectural principles:
 
 On Darwin, `modules/overlays.nix` adapts the pointer argument at the bundled
 Cairo atomic helper boundary for WezTerm 0-unstable-2026-12-21. The same
-overlay updates one FastMCP 3.4.7 test snapshot for MCP 1.30.0. Neither
+overlay checks `pyFinal.mcp.version` because `mcp-nixos` selects MCP 1.x
+in its own Python scope. Checking `pyPrev` sees the default instead and
+misses the FastMCP 3.4.7 snapshot for MCP 1.30.0. Neither
 change disables compiler diagnostics or package tests.
 
 `modules/overlays.nix` adds a Python package extension on Darwin only. For

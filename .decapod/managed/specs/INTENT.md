@@ -1,7 +1,11 @@
 # Intent
 
-Darwin must build the configured terminal and MCP server without suppressing
-Cairo diagnostics or weakening the full client storage comparison. Verify
+Den supplies Superlogical Rex for sessions on all six targets. Do not install
+another standalone terminal or local multiplexer alongside it. Preserve the
+window or console needed to reach Rex where it has no native app, and keep
+remote tools that depend on tmux working.
+
+Darwin must build the MCP server without weakening its storage test. Verify
 the package selected for deployment, not just the default Python packages.
 
 Darwin deployments must keep the Anthropic SDK error mapping tests active
@@ -255,7 +259,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a`
+- Repository signal fingerprint: `225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

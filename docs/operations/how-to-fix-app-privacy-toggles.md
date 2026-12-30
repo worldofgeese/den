@@ -1,6 +1,10 @@
 # How to fix a macOS privacy toggle that keeps turning itself off
 
-Use this when a Nix-built app (WezTerm) loses **App Management** or **Full Disk
+No apps are selected by default. Set `HM_APP_SIGNING_APPS` to the absolute
+path of a Home Manager app before running these commands. Do not select
+Rex: Homebrew installs the vendor-signed app.
+
+Use this when a Nix-built app loses **App Management** or **Full Disk
 Access**: you switch it on in System Settings and it is off again later, or
 `brew bundle` / Home Manager's `copyApps` fails with `Operation not permitted`
 on another app's bundle.
@@ -46,7 +50,7 @@ denies the request, and recreates the entry as denied. That is the toggle
 makes the requirement independent of the build:
 
 ```text
-designated => identifier "com.github.wez.wezterm" and certificate leaf = H"…"
+designated => identifier "org.example.MyApp" and certificate leaf = H"…"
 ```
 
 A grant made against that survives every later rebuild.
@@ -54,7 +58,8 @@ A grant made against that survives every later rebuild.
 ## How it stays fixed
 
 - `home.activation.signHomeManagerApps` runs `hm-app-signing sign --activation`
-  after `copyApps` on every deploy. `copyApps` rsyncs the ad-hoc build back over
+  after `copyApps` on every deploy. It skips signing unless the activation
+  environment selects an app. `copyApps` rsyncs the ad-hoc build back over
   the app each time; re-signing restores the same requirement.
 - `--activation` turns every failure into a warning. A failing activation step
   aborts the rest of nix-darwin activation, including Home Manager.
@@ -84,6 +89,5 @@ hm-app-signing setup && hm-app-signing sign
 
 ## Add another app
 
-Edit the `APPS` default in `scripts/hm-app-signing.sh` (newline-separated
-bundle paths), so both the activation hook and `heal` pick it up. For a one-off
-run, `HM_APP_SIGNING_APPS` in the environment replaces that list entirely.
+Set `HM_APP_SIGNING_APPS` to newline-separated bundle paths. Set it for
+both activation and repair if you want grants to persist across rebuilds.

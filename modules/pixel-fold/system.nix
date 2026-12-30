@@ -17,7 +17,7 @@
 
         environment.packages = with pkgs; [
           openssh
-          tmux
+          inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex
           git
           htop
           curl

@@ -29,8 +29,8 @@ readonly CODESIGN=/usr/bin/codesign
 readonly TCCUTIL=/usr/bin/tccutil
 readonly OPEN=/usr/bin/open
 readonly PLISTBUDDY=/usr/libexec/PlistBuddy
-# Newline-separated bundle paths; the Nix wrapper sets this.
-readonly APPS="${HM_APP_SIGNING_APPS:-${HOME}/Applications/Home Manager Apps/WezTerm.app}"
+# Only opt-in Nix-built apps. Never re-sign the vendor-signed Rex cask.
+readonly APPS="${HM_APP_SIGNING_APPS:-}"
 # TCC services whose stale grants `heal` clears. App Management is the one that
 # breaks deploys (brew and copyApps both need it); Full Disk Access breaks the
 # same way, so clear it too and let the user re-grant only what they want.
@@ -189,6 +189,7 @@ cmd_setup() {
 }
 
 cmd_sign() {
+  [ -n "$APPS" ] || return 0
   local sha pw app todo=() original=() line
   pw=$(keychain_password || true)
   [ -n "$pw" ] || soft_die "could not read ${SECRET_NAME} from secretspec"
@@ -265,6 +266,10 @@ probe_app_management() {
 }
 
 cmd_status() {
+  if [ -z "$APPS" ]; then
+    say "no apps configured"
+    return 0
+  fi
   local sha app dr
   sha=$(identity_sha1)
   printf 'identity:        %s\n' "${sha:-none -- run: hm-app-signing setup}"
@@ -285,6 +290,7 @@ cmd_status() {
 }
 
 cmd_heal() {
+  [ -n "$APPS" ] || die "set HM_APP_SIGNING_APPS to the Nix-built bundles to repair"
   local app bid svc
   cmd_setup
   cmd_sign

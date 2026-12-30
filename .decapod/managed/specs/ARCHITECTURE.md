@@ -23,7 +23,12 @@ Architectural principles:
 - Supporting code: Go checks, Python helpers, and TypeScript or JavaScript agent integrations.
 - Product: reproducible host configurations and their operational contracts.
 
-## Darwin Python package tests
+## Darwin package compatibility
+
+On Darwin, `modules/overlays.nix` adapts the pointer argument at the bundled
+Cairo atomic helper boundary for WezTerm 0-unstable-2026-12-21. The same
+overlay updates one FastMCP 3.4.7 test snapshot for MCP 1.30.0. Neither
+change disables compiler diagnostics or package tests.
 
 `modules/overlays.nix` adds a Python package extension on Darwin only. For
 Anthropic 2.10.0, `modules/_pkgs/anthropic-darwin-refusal.patch` supplies

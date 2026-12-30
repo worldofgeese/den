@@ -1,5 +1,9 @@
 # Interfaces
 
+MCP 1.30.0 stores an unset issuer as `null`. The Darwin FastMCP 3.4.7 test
+expects that field alongside all existing fields. The overlay does not change
+OAuth storage, validation, or the WezTerm command line.
+
 The Darwin Anthropic 2.10.0 test fixture supplies a refused socket connection
 to aiohttp. The SDK must report a connection error, not a timeout. The
 `mcp-nixos` executable and its configuration do not change.

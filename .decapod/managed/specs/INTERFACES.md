@@ -1,5 +1,6 @@
 # Interfaces
 
+`mcp-nixos` selects `mcp_1` through `overrideScope`. In that scope,
 MCP 1.30.0 stores an unset issuer as `null`. The Darwin FastMCP 3.4.7 test
 expects that field alongside all existing fields. The overlay does not change
 OAuth storage, validation, or the WezTerm command line.

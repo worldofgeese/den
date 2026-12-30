@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "0605e09d17efc5db0354df9e3a668cd90b865198",
+    "accepted_commit": "37168abb5ef1255827f3d8e520b6cb9993301ec9",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -20,6 +20,11 @@
       "claim:cross-platform-local-proof": {
         "falsifier": "Either required check loses coverage, selects an executable for the wrong platform, or cannot be measured in native readiness.",
         "statement": "The same required Alejandra and ShellCheck checks select explicit native binaries on Linux x86-64 and macOS arm64.",
+        "status": "open"
+      },
+      "claim:darwin-build": {
+        "falsifier": "Checks disabled, Linux affected, or runtime OAuth code patched",
+        "statement": "Only pinned Darwin WezTerm Cairo argument and pinned FastMCP snapshot change, retaining all checks",
         "status": "open"
       },
       "claim:guix-tincan-listeners": {
@@ -129,26 +134,26 @@
     }
   },
   "change": {
-    "id": "change_01MB3FMXZFE8STNGGKZ7EMWT9H",
-    "base_commit": "0605e09d17efc5db0354df9e3a668cd90b865198",
+    "id": "change_01MB3TPCW48N1TFFA2JCHSXNVP",
+    "base_commit": "37168abb5ef1255827f3d8e520b6cb9993301ec9",
     "target_base": "origin/main"
   },
   "claims": {
-    "darwin-build": {
-      "statement": "Only pinned Darwin WezTerm Cairo argument and pinned FastMCP snapshot change, retaining all checks",
-      "falsifier": "Checks disabled, Linux affected, or runtime OAuth code patched",
+    "scope": {
+      "statement": "Match the MCP version selected by mcp-nixos and verify the actual deployment derivation",
+      "falsifier": "FastMCP retains the old derivation or loses full equality",
       "status": "open"
     }
   },
   "checkpoints": [
     {
-      "id": "darwin-build",
-      "summary": "Adapt bundled Cairo helper pointer and FastMCP snapshot on Darwin",
-      "input_digest": "sha256:11780ceeb6640596bf50517e5e5eb885db84617c83bd4f11e93f5840ad4d0921"
+      "id": "scope",
+      "summary": "Use the MCP selected by mcp-nixos",
+      "input_digest": "sha256:4cbf6d86368df83ff234ed8a7e946b609f2c867468706c8ca115dd63af415012"
     }
   ],
   "intents": {
-    "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H": {
+    "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -158,14 +163,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
+      "id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Correct Darwin WezTerm Cairo pointer mismatch and FastMCP 3.4.7 MCP 1.30 fixture for deployment",
-      "refined_intent": "Correct Darwin WezTerm Cairo pointer mismatch and FastMCP 3.4.7 MCP 1.30 fixture for deployment",
+      "raw_intent": "Use final MCP version in Darwin FastMCP snapshot guard for mcp-nixos",
+      "refined_intent": "Use final MCP version in Darwin FastMCP snapshot guard for mcp-nixos",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -178,7 +183,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Correct Darwin WezTerm Cairo pointer mismatch and FastMCP 3.4.7 MCP 1.30 fixture for deployment",
+      "intent": "Use final MCP version in Darwin FastMCP snapshot guard for mcp-nixos",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -188,54 +193,54 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Document exact Darwin version gates, strict snapshot, and Cairo helper conversion.",
+          "reason": "Document effective mcp-nixos package scope and closure verification.",
           "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "004ebac33b4d1c899e6ef9013d51a8105815948a1e75c86d56f18160abb1f864",
-          "spec_material_hash": "1984ba082367066a1552cd5ac35c7a7cc13c0598addf88842eece662849b0609"
+          "reviewed_diff_fingerprint": "b2f77270c9ef942b7b92871abb18a248a4295e056be1406aa9a245ef0cac3db1",
+          "spec_material_hash": "8db73c4d9876ad205b5fa27e5cf5b543f83cc9f65b992cff19338768529e167e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Document exact Darwin version gates, strict snapshot, and Cairo helper conversion.",
+          "reason": "Document effective mcp-nixos package scope and closure verification.",
           "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "004ebac33b4d1c899e6ef9013d51a8105815948a1e75c86d56f18160abb1f864",
-          "spec_material_hash": "ad0bd0268a155e270bd6ebbf79b345f7271d0d89d4e3f4a24d40ab6a4c1f0ead"
+          "reviewed_diff_fingerprint": "b2f77270c9ef942b7b92871abb18a248a4295e056be1406aa9a245ef0cac3db1",
+          "spec_material_hash": "1661ab0acfe7a06e9f6fb8a2c156d59591b782893f08f031979ac9d23329a4b8"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Document exact Darwin version gates, strict snapshot, and Cairo helper conversion.",
+          "reason": "Document effective mcp-nixos package scope and closure verification.",
           "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "004ebac33b4d1c899e6ef9013d51a8105815948a1e75c86d56f18160abb1f864",
-          "spec_material_hash": "ca479dfa3da8fd8e1649d1d165d29b391e847609df26029a1c50a2d97e28610e"
+          "reviewed_diff_fingerprint": "b2f77270c9ef942b7b92871abb18a248a4295e056be1406aa9a245ef0cac3db1",
+          "spec_material_hash": "7a3d9c3e2ba45ec8db529c2788d3d06d4a18173eede72520f2baffaa4b7e51fe"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "No auth implementation changes; test still compares all fields, compiler checks remain active.",
+          "reason": "Only test fixture selection changes, no production OAuth changes.",
           "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "004ebac33b4d1c899e6ef9013d51a8105815948a1e75c86d56f18160abb1f864",
+          "reviewed_diff_fingerprint": "b2f77270c9ef942b7b92871abb18a248a4295e056be1406aa9a245ef0cac3db1",
           "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Correct Darwin WezTerm Cairo pointer mismatch and FastMCP 3.4.7 MCP 1.30 fixture for deployment",
+      "title": "Use final MCP version in Darwin FastMCP snapshot guard for mcp-nixos",
       "todo_ids": [
-        "bugs_01mb3fk2g09xdb53"
+        "code_01mb3tmzsg3ejc66"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798634888Z"
+      "updated_at": "1798646347Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:3b4e17c9389c12f9db377499c3d3c3e1c55f82e40e2c3d4be6bb97c23e868f1d",
+      "artifact_hash": "sha256:0832f42444746a2475ed190f6edc23cbab5fdcd32d9660a1fcca17f4572ad6b1",
       "checks": [
         {
-          "name": "alejandra",
+          "name": "closure",
           "status": "passed"
         }
       ],
@@ -244,20 +249,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
+            "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
+            "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MB3FMY20JW2FY89NKP9YHYHS",
+            "detail": "trajectory:branch_01MB3TPCY9QKYXM9PGDMRZKWW5",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
+            "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -266,26 +271,26 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MB3FMY20JW2FY89NKP9YHYHS": {
+          "branch_01MB3TPCY9QKYXM9PGDMRZKWW5": {
             "evidence_only": true,
-            "id": "branch_01MB3FMY20JW2FY89NKP9YHYHS",
-            "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
+            "id": "branch_01MB3TPCY9QKYXM9PGDMRZKWW5",
+            "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
                   "modules/overlays.nix",
-                  "Deploy 0605e09 failed at Cairo macro line 370 and FastMCP test line 187: 22 identical fields plus issuer=None. Verified helper signature and unique snapshot key."
+                  "M-02877 FastMCP 6x72qw1l lacked issuer. hbqvqy0k has issuer snapshot and retained upstream timeout change."
                 ],
                 "proof_refs": [
-                  "alejandra"
+                  "closure"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "tool": "nix log; gh api pinned snapshot; alejandra --check",
+                "tool": "nix eval system.drvPath; nix-store -qR; nix derivation show",
                 "validation_findings": []
               }
             ]
@@ -295,10 +300,10 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Deploy 0605e09 failed at Cairo macro line 370 and FastMCP test line 187: 22 identical fields plus issuer=None. Verified helper signature and unique snapshot key."
+        "M-02877 FastMCP 6x72qw1l lacked issuer. hbqvqy0k has issuer snapshot and retained upstream timeout change."
       ],
       "inspected_files": [],
-      "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
+      "intent_id": "intent:change_01MB3TPCW48N1TFFA2JCHSXNVP",
       "modified_files": [
         "modules/overlays.nix"
       ],
@@ -308,12 +313,12 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MB3FMY20JW2FY89NKP9YHYHS",
+      "run_id": "branch_01MB3TPCY9QKYXM9PGDMRZKWW5",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "bugs_01mb3fk2g09xdb53",
+      "task_id": "code_01mb3tmzsg3ejc66",
       "tool_calls": [
-        "nix log; gh api pinned snapshot; alejandra --check"
+        "nix eval system.drvPath; nix-store -qR; nix derivation show"
       ],
       "unresolved_assumptions": []
     }

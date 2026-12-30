@@ -25,7 +25,7 @@
           pythonPackagesExtensions =
             prev.pythonPackagesExtensions
             ++ [
-              (_: pyPrev: {
+              (pyFinal: pyPrev: {
                 anthropic =
                   if pyPrev.anthropic.version == "2.10.0"
                   then
@@ -35,7 +35,7 @@
                   else pyPrev.anthropic;
                 # MCP 1.30 serializes an unset issuer as null. Keep full equality.
                 fastmcp =
-                  if pyPrev.fastmcp.version == "3.4.7" && pyPrev.mcp.version == "1.30.0"
+                  if pyPrev.fastmcp.version == "3.4.7" && pyFinal.mcp.version == "1.30.0"
                   then
                     pyPrev.fastmcp.overridePythonAttrs (old: {
                       postPatch =

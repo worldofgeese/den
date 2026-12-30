@@ -239,6 +239,8 @@ pointer addresses in the atomic helper. When FastMCP or MCP updates, check
 `test_storage_data_structure` against the serialized client. The old versions
 need an explicit pointer conversion and an expected null issuer respectively.
 The version guards in `modules/overlays.nix` retire each workaround on upgrade.
+Check the FastMCP derivation in the M-02877 system closure, not the default
+Python package set. The `mcp-nixos` scope selects a different MCP version.
 
 ### Anthropic connection refusal test (M-02877)
 

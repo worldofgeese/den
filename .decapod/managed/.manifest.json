@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "template_version": "scaffold-v4",
-  "generated_at": "1798563530Z",
+  "generated_at": "1798597432Z",
   "repo_signal_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
   "declared_capabilities": [
     "infrastructure-management",
@@ -9,7 +9,7 @@
   ],
   "capability_definition_version": "1.0.0",
   "config_input_hash": "96ade657a65b78254cfebc116d78967414effcd9463a1fd35ebdbc6610201cf2",
-  "spec_input_hash": "049d73b01bbf2e32cfd62b7cac5600eda37cf80e3f22a570c5a52cd25f754307",
+  "spec_input_hash": "30b55f02a15f7d70cb1947c5be22c8bacda0c2c59ef488ad8b521d2a69bb8c95",
   "decapod_release": "0.206.2",
   "entrypoints": [
     {
@@ -47,19 +47,19 @@
     {
       "path": ".decapod/managed/specs/INTENT.md",
       "template_hash": "2627369573dd814dcf187b14dba49b37e4f8641f1106fbfde5e89e319141ee6c",
-      "content_hash": "aae0030aaaa61748735e66f838f016447a2bcfe62a445562c6ddbf951e5ca1d8",
+      "content_hash": "c6e66e7776a61690fbb07c66a86cf0f1ce5b330f9a25461f8da92707f6b1f5a1",
       "fingerprint": ""
     },
     {
       "path": ".decapod/managed/specs/ARCHITECTURE.md",
       "template_hash": "d3d1b35e1d66160f552a8d0140475756b33d4f33ec80bb2001f7d8e921a19539",
-      "content_hash": "2ee13511470f9d1b669a88aafbe4e03c2932ab6d7e0e889b4da3866a002dcccb",
+      "content_hash": "7ca7360afdf510ac8371822440e8869f671efac57e4737e55fde94413a45844c",
       "fingerprint": ""
     },
     {
       "path": ".decapod/managed/specs/INTERFACES.md",
       "template_hash": "6dd3c2a4490dc32996dbf9dc1510d8b11aa01ac518f0a0c553100aff7c19a19d",
-      "content_hash": "f7577c388e4b8e48f428959ee9c0fd540b5e4cd0c9aac928fa7a2e6f94168eea",
+      "content_hash": "437073d0fb361a23ae8113b7da30bba8ca49592a3a7dcb3c6a0c090583cfd80f",
       "fingerprint": ""
     },
     {
@@ -77,7 +77,7 @@
     {
       "path": ".decapod/managed/specs/OPERATIONS.md",
       "template_hash": "0636ac7163dd3a9369fbe46b80df87ecfd43f3f6215c0b761876d9e57236956c",
-      "content_hash": "ccf2f4d93da64039aeab9b6c1edd80ff2f084ff27f47a87f64b754f53974a0f7",
+      "content_hash": "7180c26df73fca4f4a184e884f0d61cf1b60e5e7daced15d6a78eb5dca048a92",
       "fingerprint": ""
     },
     {

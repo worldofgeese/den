@@ -5,6 +5,22 @@
 }: {
   den.aspects.devtools.homeManager = {pkgs, ...}: {
     nixpkgs.overlays = [
+      (_: prev:
+        prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+          pythonPackagesExtensions =
+            prev.pythonPackagesExtensions
+            ++ [
+              (_: pyPrev: {
+                anthropic =
+                  if pyPrev.anthropic.version == "2.10.0"
+                  then
+                    pyPrev.anthropic.overridePythonAttrs (old: {
+                      patches = (old.patches or []) ++ [./_pkgs/anthropic-darwin-refusal.patch];
+                    })
+                  else pyPrev.anthropic;
+              })
+            ];
+        })
       (final: prev: {
         devenv = inputs.devenv.packages.${pkgs.stdenv.hostPlatform.system}.devenv;
       })

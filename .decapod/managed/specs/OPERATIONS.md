@@ -232,6 +232,14 @@ The two fixes from that update, both no-ops once upstream changes:
 - atuin 18.23.0: its PTY end-to-end suites time out in the Darwin build
   sandbox. `modules/overlays.nix` skips checks on Darwin only.
 
+### Anthropic connection refusal test (M-02877)
+
+Building mcp-nixos pulls in fastmcp and Anthropic. On M-02877 the 2.10.0
+refusal test repeatedly timed out on a bound, non-listening loopback port.
+The Darwin test fixture injects the refusal and checks that the socket call
+ran. It does not test host packet handling. Recheck the upstream fixture on
+upgrade; the overlay stops applying the patch after 2.10.0.
+
 ### agent-token-dashboard source is private (M-02877)
 
 `modules/overlays.nix` fetches `LEGO/agent-token-dashboard` with

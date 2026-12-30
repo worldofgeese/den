@@ -1,5 +1,8 @@
 # Intent
 
+Darwin must build the configured terminal and MCP server without suppressing
+Cairo diagnostics or weakening the full client storage comparison.
+
 Darwin deployments must keep the Anthropic SDK error mapping tests active
 without depending on how a managed Mac handles unopened loopback ports.
 

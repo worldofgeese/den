@@ -232,6 +232,14 @@ The two fixes from that update, both no-ops once upstream changes:
 - atuin 18.23.0: its PTY end-to-end suites time out in the Darwin build
   sandbox. `modules/overlays.nix` skips checks on Darwin only.
 
+### Darwin build failures after evaluation
+
+When WezTerm updates, check whether its bundled Cairo accepts pixman image
+pointer addresses in the atomic helper. When FastMCP or MCP updates, check
+`test_storage_data_structure` against the serialized client. The old versions
+need an explicit pointer conversion and an expected null issuer respectively.
+The version guards in `modules/overlays.nix` retire each workaround on upgrade.
+
 ### Anthropic connection refusal test (M-02877)
 
 Building mcp-nixos pulls in fastmcp and Anthropic. On M-02877 the 2.10.0

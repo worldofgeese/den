@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "b6da6cceb231847a53e9661b32ca6e1c376f1b17",
+    "accepted_commit": "0605e09d17efc5db0354df9e3a668cd90b865198",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -48,6 +48,11 @@
       "claim:paphos-unattended-unlock": {
         "falsifier": "After enrollment and an upgrade reboot, paphos waits for the passphrase on initrd SSH port 2222.",
         "statement": "After Tang enrollment, paphos reboots in its 05:00-06:30 window and unlocks its LUKS root without a passphrase.",
+        "status": "open"
+      },
+      "claim:refusal": {
+        "falsifier": "Test disabled, production client changed, or other versions patched",
+        "statement": "Darwin Anthropic 2.10.0 tests inject ECONNREFUSED below aiohttp while retaining SDK assertions and runtime code",
         "status": "open"
       },
       "claim:replace-template-claim:question:project-specific-claim": {
@@ -124,26 +129,26 @@
     }
   },
   "change": {
-    "id": "change_01MB2C0CW5CNEHFQASMQQ14FMT",
-    "base_commit": "b6da6cceb231847a53e9661b32ca6e1c376f1b17",
+    "id": "change_01MB3FMXZFE8STNGGKZ7EMWT9H",
+    "base_commit": "0605e09d17efc5db0354df9e3a668cd90b865198",
     "target_base": "origin/main"
   },
   "claims": {
-    "refusal": {
-      "statement": "Darwin Anthropic 2.10.0 tests inject ECONNREFUSED below aiohttp while retaining SDK assertions and runtime code",
-      "falsifier": "Test disabled, production client changed, or other versions patched",
+    "darwin-build": {
+      "statement": "Only pinned Darwin WezTerm Cairo argument and pinned FastMCP snapshot change, retaining all checks",
+      "falsifier": "Checks disabled, Linux affected, or runtime OAuth code patched",
       "status": "open"
     }
   },
   "checkpoints": [
     {
-      "id": "refusal",
-      "summary": "Keep SDK assertions and make socket refusal deterministic on Darwin",
-      "input_digest": "sha256:00baeb0e63f90aefd206d4d63a8f2a7cff04a90aa3915dbcefc2e16ea4544f16"
+      "id": "darwin-build",
+      "summary": "Adapt bundled Cairo helper pointer and FastMCP snapshot on Darwin",
+      "input_digest": "sha256:11780ceeb6640596bf50517e5e5eb885db84617c83bd4f11e93f5840ad4d0921"
     }
   ],
   "intents": {
-    "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT": {
+    "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -153,14 +158,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
+      "id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Use a deterministic connection refusal fixture for Darwin Anthropic 2.10.0 package tests to unblock M-02877",
-      "refined_intent": "Use a deterministic connection refusal fixture for Darwin Anthropic 2.10.0 package tests to unblock M-02877",
+      "raw_intent": "Correct Darwin WezTerm Cairo pointer mismatch and FastMCP 3.4.7 MCP 1.30 fixture for deployment",
+      "refined_intent": "Correct Darwin WezTerm Cairo pointer mismatch and FastMCP 3.4.7 MCP 1.30 fixture for deployment",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -173,7 +178,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Use a deterministic connection refusal fixture for Darwin Anthropic 2.10.0 package tests to unblock M-02877",
+      "intent": "Correct Darwin WezTerm Cairo pointer mismatch and FastMCP 3.4.7 MCP 1.30 fixture for deployment",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -183,54 +188,54 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Document Darwin-only socket fixture, retained SDK assertions, and unchanged runtime interface.",
+          "reason": "Document exact Darwin version gates, strict snapshot, and Cairo helper conversion.",
           "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "87c6f76ed93d2b1107e3702d423fac4e2a77d12e7f07153952b07f221615b43b",
-          "spec_material_hash": "fe1639c6615a50647a01e5d2dc74b5f7faa709e59b630cf09b798f17db659645"
+          "reviewed_diff_fingerprint": "004ebac33b4d1c899e6ef9013d51a8105815948a1e75c86d56f18160abb1f864",
+          "spec_material_hash": "1984ba082367066a1552cd5ac35c7a7cc13c0598addf88842eece662849b0609"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Document Darwin-only socket fixture, retained SDK assertions, and unchanged runtime interface.",
+          "reason": "Document exact Darwin version gates, strict snapshot, and Cairo helper conversion.",
           "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "87c6f76ed93d2b1107e3702d423fac4e2a77d12e7f07153952b07f221615b43b",
-          "spec_material_hash": "79e9c555ebfb4e5ad56be22aa65c3336564bf7c5c50abda6519cac668ab4f207"
+          "reviewed_diff_fingerprint": "004ebac33b4d1c899e6ef9013d51a8105815948a1e75c86d56f18160abb1f864",
+          "spec_material_hash": "ad0bd0268a155e270bd6ebbf79b345f7271d0d89d4e3f4a24d40ab6a4c1f0ead"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Document Darwin-only socket fixture, retained SDK assertions, and unchanged runtime interface.",
+          "reason": "Document exact Darwin version gates, strict snapshot, and Cairo helper conversion.",
           "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "87c6f76ed93d2b1107e3702d423fac4e2a77d12e7f07153952b07f221615b43b",
-          "spec_material_hash": "033e0b3c030ac0f1a7987edc31398f5b243574709093be2542784e744b946a91"
+          "reviewed_diff_fingerprint": "004ebac33b4d1c899e6ef9013d51a8105815948a1e75c86d56f18160abb1f864",
+          "spec_material_hash": "ca479dfa3da8fd8e1649d1d165d29b391e847609df26029a1c50a2d97e28610e"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Only one upstream test fixture changes; no permissions, network policy, credentials or client code change.",
+          "reason": "No auth implementation changes; test still compares all fields, compiler checks remain active.",
           "reviewed_code_fingerprint": "a2446062bce6128fa5b681a0ccb330bf61b0ee06756b3a0eb1c98ee05190317a",
-          "reviewed_diff_fingerprint": "87c6f76ed93d2b1107e3702d423fac4e2a77d12e7f07153952b07f221615b43b",
+          "reviewed_diff_fingerprint": "004ebac33b4d1c899e6ef9013d51a8105815948a1e75c86d56f18160abb1f864",
           "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Use a deterministic connection refusal fixture for Darwin Anthropic 2.10.0 package tests to unblock M-02877",
+      "title": "Correct Darwin WezTerm Cairo pointer mismatch and FastMCP 3.4.7 MCP 1.30 fixture for deployment",
       "todo_ids": [
-        "bugs_01mb2byj4z9qzysb"
+        "bugs_01mb3fk2g09xdb53"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798597438Z"
+      "updated_at": "1798634888Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:02d729875675e573d546f226268bb311a81938349110e467bcf31d582a701172",
+      "artifact_hash": "sha256:3b4e17c9389c12f9db377499c3d3c3e1c55f82e40e2c3d4be6bb97c23e868f1d",
       "checks": [
         {
-          "name": "patch",
+          "name": "alejandra",
           "status": "passed"
         }
       ],
@@ -239,20 +244,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
+            "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
+            "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MB2C0CY7CTRGD6QRTWY5JX20",
+            "detail": "trajectory:branch_01MB3FMY20JW2FY89NKP9YHYHS",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
+            "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -261,27 +266,26 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MB2C0CY7CTRGD6QRTWY5JX20": {
+          "branch_01MB3FMY20JW2FY89NKP9YHYHS": {
             "evidence_only": true,
-            "id": "branch_01MB2C0CY7CTRGD6QRTWY5JX20",
-            "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
+            "id": "branch_01MB3FMY20JW2FY89NKP9YHYHS",
+            "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
                   "modules/overlays.nix",
-                  "modules/_pkgs/anthropic-darwin-refusal.patch",
-                  "Upstream v2.10.0 test_client.py:2988 patch applies cleanly; deployment repeatedly failed test_client.py:3001 with loopback timeout."
+                  "Deploy 0605e09 failed at Cairo macro line 370 and FastMCP test line 187: 22 identical fields plus issuer=None. Verified helper signature and unique snapshot key."
                 ],
                 "proof_refs": [
-                  "patch"
+                  "alejandra"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "tool": "gh api pinned tests; patch --dry-run; alejandra --check",
+                "tool": "nix log; gh api pinned snapshot; alejandra --check",
                 "validation_findings": []
               }
             ]
@@ -291,12 +295,11 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Upstream v2.10.0 test_client.py:2988 patch applies cleanly; deployment repeatedly failed test_client.py:3001 with loopback timeout."
+        "Deploy 0605e09 failed at Cairo macro line 370 and FastMCP test line 187: 22 identical fields plus issuer=None. Verified helper signature and unique snapshot key."
       ],
       "inspected_files": [],
-      "intent_id": "intent:change_01MB2C0CW5CNEHFQASMQQ14FMT",
+      "intent_id": "intent:change_01MB3FMXZFE8STNGGKZ7EMWT9H",
       "modified_files": [
-        "modules/_pkgs/anthropic-darwin-refusal.patch",
         "modules/overlays.nix"
       ],
       "next_transitions": [
@@ -305,12 +308,12 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MB2C0CY7CTRGD6QRTWY5JX20",
+      "run_id": "branch_01MB3FMY20JW2FY89NKP9YHYHS",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "bugs_01mb2byj4z9qzysb",
+      "task_id": "bugs_01mb3fk2g09xdb53",
       "tool_calls": [
-        "gh api pinned tests; patch --dry-run; alejandra --check"
+        "nix log; gh api pinned snapshot; alejandra --check"
       ],
       "unresolved_assumptions": []
     }

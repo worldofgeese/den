@@ -36,6 +36,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        with:
+          extra_nix_config: include ${{ github.workspace }}/nix-caches.conf
       # Start from the release locked in flake.lock; after the bump updates
       # flake.lock, the script installs the new locked release from GitHub
       # Releases. Checks and hosts use the same lock-derived version.

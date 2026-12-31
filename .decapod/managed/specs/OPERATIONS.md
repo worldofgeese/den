@@ -173,6 +173,13 @@ target is evaluated as `homeConfigurations.deck.activationPackage` on
 proves the flake output instantiates on CI; it does not contact or change the
 Steam Deck, and deployment remains a separate explicit step.
 
+Check `nix config show substituters` after a switch. On a multi-user Deck the
+daemon administrator must also install the reviewed fragment and restart the
+daemon. User settings cannot override daemon trust. If a cache misses, compare
+the exact store path with the release cache, not just the package version.
+Look for copying Neomacs from eval-exec and WPE WebKit from eval-exec or
+nix-wpe-webkit before assuming a job compiled either package.
+
 If `den/eval-worldofgeese-home` times out, inspect the last build step. A
 cold runner may build WebKit and then Neomacs within the same 330-minute
 budget. Check both build logs before retrying: a retry starts cold. A
@@ -2563,7 +2570,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8`
+- Repository signal fingerprint: `22cb982519cf7dadce9bef5738279583731f03b035e518174cc1cb4f34011d48`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

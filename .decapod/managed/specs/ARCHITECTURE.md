@@ -351,7 +351,7 @@ mahakala keeps the compositor out of swap with two cgroups. The root Shepherd se
 
 mahakala's Bluetooth headsets stay on A2DP. Guix Home installs `~/.config/wireplumber/wireplumber.conf.d/50-bluetooth-no-headset-autoswitch.conf` (`wireplumber-no-headset-autoswitch` in `guix/home-configuration.scm`), which sets the WirePlumber 0.5 setting `bluetooth.autoswitch-to-headset-profile = false`. The Qualcomm QCA6174 controller logs `HCI Enhanced Setup Synchronous Connection command is advertised, but not supported` and `SCO packet for unknown connection handle`, and on 2026-12-03 a Helium Teams call that opened the HUAWEI FreeBuds Pro 5 microphone switched them to `headset-head-unit` (mSBC) and carried no SCO audio. Without autoswitch WirePlumber creates no Bluetooth headset microphone while a device is on A2DP, so calls use the built-in microphone and A2DP output; HFP can still be chosen by hand per device. WirePlumber 0.5 offers this setting only globally, not per device.
 
-Doom Emacs on mahakala runs on Neomacs (`inputs.neomacs`, pinned to a release tag in `flake.nix` and advanced nightly because eval-exec.cachix.org only publishes release builds). `modules/doom-emacs.nix` wraps the cached package without rebuilding it: it adds `meta.platforms`, which nixpkgs' Emacs wrapper reads, drops `-Q` when `--script` is present (v0.0.20 leaves `-Q` in `command-line-args-left`, and Doom-unstraightened runs `emacs -Q --batch --script` for every package), installs GNU Emacs's setup hook so elisp builds see their dependencies on `EMACSLOADPATH`, and adds `bin/emacs-31.1` because Doom-unstraightened's wrapper removes `bin/emacs-*`. v0.0.20's daemon cannot open GUI client frames, so on mahakala Neomacs runs as a single GUI instance; measured idle with Doom loaded: about 5% of one core, against 43% for the emacs-pgtk daemon stuck in its redisplay loop; `modules/doom.d/config.el` turns off Neomacs's default cursor colour cycle (a 24 fps redraw), which brings idle to 0%, and drops the `LD_LIBRARY_PATH` its wrapper sets so subprocesses (Guix's bash, codex-acp) do not load its libraries. agent-shell's Codex sessions run `codex-acp` from llm-agents.nix with the stored ChatGPT login, and Linux turns off agent-shell's sleep inhibitor because elogind requires interactive authorisation for it. mahakala's personal Signet container does not start automatically (`auto-start? #f` since 2026-12-11, bead `home-manager-4dei`, because Signet 1.0.1 holds about half a core while idle; Signet-AI/signetai#2311); `herd enable signet && herd start signet` starts it. The mahakala Home Manager deploy still runs `herd enable signet`, which only allows a manual start and does not start the service. Linux disables the `reader` package: Neomacs keeps its own nixpkgs pin and so an older glibc, and `render-core.so` links den's mupdf, which needs `GLIBC_2.43`. The M-02877 Systems Manager tunnels share `ssmTunnelEnv`, whose PATH includes `/opt/homebrew/bin` so the LEGO CLI can find `az` when it renews credentials. mahakala's Nix daemon (`guix/system.scm`) and Home Manager deploys (`mahakala-hm-caches` in the Justfile) enable doom-emacs-unstraightened.cachix.org, eval-exec.cachix.org and nix-wpe-webkit.cachix.org; M-02877 enables the Doom cache.
+Doom Emacs on mahakala runs on Neomacs (`inputs.neomacs`, pinned to a release tag in `flake.nix` and advanced nightly because eval-exec.cachix.org only publishes release builds). `modules/doom-emacs.nix` wraps the cached package without rebuilding it: it adds `meta.platforms`, which nixpkgs' Emacs wrapper reads, drops `-Q` when `--script` is present (v0.0.20 leaves `-Q` in `command-line-args-left`, and Doom-unstraightened runs `emacs -Q --batch --script` for every package), installs GNU Emacs's setup hook so elisp builds see their dependencies on `EMACSLOADPATH`, and adds `bin/emacs-31.1` because Doom-unstraightened's wrapper removes `bin/emacs-*`. v0.0.20's daemon cannot open GUI client frames, so on mahakala Neomacs runs as a single GUI instance; measured idle with Doom loaded: about 5% of one core, against 43% for the emacs-pgtk daemon stuck in its redisplay loop; `modules/doom.d/config.el` turns off Neomacs's default cursor colour cycle (a 24 fps redraw), which brings idle to 0%, and drops the `LD_LIBRARY_PATH` its wrapper sets so subprocesses (Guix's bash, codex-acp) do not load its libraries. agent-shell's Codex sessions run `codex-acp` from llm-agents.nix with the stored ChatGPT login, and Linux turns off agent-shell's sleep inhibitor because elogind requires interactive authorisation for it. mahakala's personal Signet container does not start automatically (`auto-start? #f` since 2026-12-11, bead `home-manager-4dei`, because Signet 1.0.1 holds about half a core while idle; Signet-AI/signetai#2311); `herd enable signet && herd start signet` starts it. The mahakala Home Manager deploy still runs `herd enable signet`, which only allows a manual start and does not start the service. Linux disables the `reader` package: Neomacs keeps its own nixpkgs pin and so an older glibc, and `render-core.so` links den's mupdf, which needs `GLIBC_2.43`. The M-02877 Systems Manager tunnels share `ssmTunnelEnv`, whose PATH includes `/opt/homebrew/bin` so the LEGO CLI can find `az` when it renews credentials. mahakala's Nix daemon (`guix/system.scm`) and Home Manager deploys (`nix-caches.conf` in the Justfile) enable doom-emacs-unstraightened.cachix.org, eval-exec.cachix.org and nix-wpe-webkit.cachix.org; M-02877 enables the Doom cache.
 
 The Nix daemon's `extra-trusted-public-keys` in `guix/system.scm` also trusts `nix-community.cachix.org-1:mB9FSh9…`. nix-wpe-webkit.cachix.org serves some paths, such as neomacs sources and `options.json`, that carry only nix-community's signature. Before the key was added, the daemon rejected those substitutes with "not signed by any of the keys in 'trusted-public-keys'" warnings during every Home Manager deploy (2026-11-17).
 
@@ -792,10 +792,11 @@ ghcr-login` with an any-app ACL. The accepted trade-off matches the age store:
 any process running as the user can read these without a dialog.
 
 ### Binary Cache Declarations
-`flake.nix` carries no `nixConfig`: a declined flake config warns on every nix
-command. M-02877 declares its caches in `modules/M-02877/darwin.nix`;
-mahakala's Home Manager switch passes the numtide, nixarchy, Hyprland and
-Decapod caches with their keys through `NIX_CONFIG` in `deploy-mahakala-hm-only`.
+Den keeps cache trust out of `flake.nix`. The Mac, both NixOS servers and
+Pixel Fold append `nix-caches.conf` through `nix.extraOptions`. Guix reads the
+same file relative to `guix/system.scm` for mahakala's Nix daemon. Both Home
+Manager build steps on mahakala pass it via `NIX_CONFIG` without replacing the
+user config. Deck installs it as user configuration, not daemon policy.
 
 `decapod.cachix.org` is upstream Decapod's cache (DecapodLabs/decapod#1600, set
 up by its maintainer on 2026-11-10). Upstream CI publishes `packages.default`
@@ -810,8 +811,8 @@ build still differed in its Mach-O UUID on standard Nix, so on M-02877 the
 cache means trusting upstream's CI and signing key. That trust is host-wide:
 Nix cannot scope a key to one package, so M-02877's daemon accepts any store
 path signed by `decapod.cachix.org-1`, for any build, not only decapod.
-mahakala trusts the same cache and key.
-pixel-fold (aarch64-linux) has no published build and keeps compiling.
+All six configurations request that cache. A missing platform build cannot
+be substituted; consulting a cache does not add a package to a host.
 
 ## Change Propagation Checklist
 - [ ] Component ownership remains singular and explicit.
@@ -936,7 +937,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8`
+- Repository signal fingerprint: `22cb982519cf7dadce9bef5738279583731f03b035e518174cc1cb4f34011d48`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -102,6 +102,7 @@ func (m *Ci) nix() *dagger.Container {
 			dagger.ContainerWithMountedCacheOpts{Source: base.Directory("/nix")}).
 		WithMountedCache("/root/.cache/nix", dag.CacheVolume("ci-nix-fetchers-"+tag)).
 		WithEnvVariable("NIX_CONFIG", nixConfig).
+		WithEnvVariable("NIX_USER_CONF_FILES", "/src/nix-caches.conf").
 		WithDirectory("/src", m.Source).
 		WithWorkdir("/src")
 }

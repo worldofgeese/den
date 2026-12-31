@@ -2368,15 +2368,28 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-30 it changed 5 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-31 it changed 18 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `ewm` | 94ef264 (2026-12-26) | 36087a6 (2026-12-29) |
-| `home-manager` | 0b8ed64 (2026-12-29) | 8f0de8f (2026-12-30) |
-| `llm-agents` | 22ff4c1 (2026-12-29) | d4e4fd6 (2026-12-30) |
-| `nixpkgs-python315` | dc6ea02 (2026-12-26) | 6c59ec3 (2026-12-29) |
-| `nixpkgs_8` | dc6ea02 (2026-12-26) | 6c59ec3 (2026-12-29) |
+| `decapod` | v0.206.2 (2dee30f, 2026-12-28) | v0.207.1 (904361f, 2026-12-31) |
+| `devenv` | ab309ab (2026-12-28) | f1c52ba (2026-12-30) |
+| `emacs-overlay` | b3e3ef0 (2026-12-27) | 7e520d2 (2026-12-29) |
+| `home-manager` | 8f0de8f (2026-12-30) | 92be9b8 (2026-12-30) |
+| `llm-agents` | d4e4fd6 (2026-12-30) | cf1d4ae (2026-12-31) |
+| `nix-doom-emacs-unstraightened` | 6c461a9 (2026-12-27) | 43b722e (2026-12-29) |
+| `nixarchy` | 16885e8 (2026-12-29) | 5cfc597 (2026-12-31) |
+| `nixarchy-devenv` | 644127e (2026-12-28) | 74f75f0 (2026-12-30) |
+| `nixarchy-devenv_2` | 644127e (2026-12-28) | 74f75f0 (2026-12-30) |
+| `nixarchy-folio` | 16885e8 (2026-12-29) | 5cfc597 (2026-12-31) |
+| `nixarchy-microvm` | d6cf20d (2026-12-10) | c38bebf (2026-12-30) |
+| `nixarchy-microvm_2` | d6cf20d (2026-12-10) | c38bebf (2026-12-30) |
+| `nixarchy-pkg` | 4093994 (2026-12-02) | a291ec5 (2026-12-30) |
+| `nixarchy-pkg_2` | 4093994 (2026-12-02) | a291ec5 (2026-12-30) |
+| `nixpkgs-python315` | 6c59ec3 (2026-12-29) | c844c73 (2026-12-30) |
+| `nixpkgs_6` | 23bf328 (2026-12-16) | 0a961f2 (2026-12-29) |
+| `nixpkgs_8` | 6c59ec3 (2026-12-29) | c844c73 (2026-12-30) |
+| `rust-overlay_3` | 1f26bb4 (2026-12-29) | dc0ed2f (2026-12-30) |
 
 ## Limited NAS Recovery Evidence
 
@@ -2570,7 +2583,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13`
+- Repository signal fingerprint: `a09599b1ea84a81d8d6d372db7ccb54179e5154be4ea2b6c01a3c65ab8a09f80`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

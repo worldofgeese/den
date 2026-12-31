@@ -90,10 +90,9 @@ func New(
 	}
 }
 
-// nix is a Nix container with the repository in /src. The Nix store and the
-// fetcher cache are cache volumes, so a second run reuses the flake inputs
-// and the tools. The volume names contain the image tag: a new Nix release
-// starts from its own store.
+// nix loads Den's cache settings from the checkout at /src. Reuse the Nix
+// store and fetcher cache across checks, but give each image version its
+// own volumes so it never reads another version's store.
 func (m *Ci) nix() *dagger.Container {
 	tag := nixImage[strings.LastIndex(nixImage, ":")+1:]
 	base := dag.Container().From(nixImage)

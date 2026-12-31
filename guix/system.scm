@@ -1,5 +1,4 @@
 (use-modules (gnu)
-             ((ice-9 textual-ports) #:select (get-string-all))
              ;; Only for (delete avahi-service-type) below.
              ((gnu services avahi) #:select (avahi-service-type))
              (gnu services shepherd)
@@ -131,12 +130,6 @@
                 #t))))))))
 
 (define username "worldofgeese")
-
-;; Resolve relative to this checkout while the file is being loaded.
-(define den-nix-caches
-  (call-with-input-file
-      (string-append (dirname (current-filename)) "/../nix-caches.conf")
-    get-string-all))
 
 ;; Two-finger scrolling on the Synaptics touchpad (DELL08AF:00 06CB:76AF,
 ;; hid-multitouch over i2c_hid_acpi) stopped after a reported S3 resume.
@@ -990,7 +983,10 @@ root ALL=(ALL) ALL
                                   " refresh --force >/dev/null 2>&1; "
                                   #$(file-append fwupd-nonfree "/bin/fwupdmgr")
                                   " update --assume-yes --no-reboot-check"))))
-        (service nix-service-type
+    ;; Guix resolves local-file relative to this module, including in worktrees.
+    (simple-service 'den-nix-caches etc-service-type
+                    (list `("den-nix-caches.conf" ,(local-file "../nix-caches.conf"))))
+    (service nix-service-type
              (nix-configuration
               (extra-config
                (list "trusted-users = root worldofgeese\n"
@@ -999,7 +995,7 @@ root ALL=(ALL) ALL
                      ;; so setting this solely on the user side left the daemon on the
                      ;; 64MB default -- the source of "download buffer is full".
                      "download-buffer-size = 536870912\n"
-                     den-nix-caches
+                     "include /etc/den-nix-caches.conf\n"
                      "experimental-features = nix-command flakes\n"))))
     (service tailscale-service-type
              (tailscale-configuration

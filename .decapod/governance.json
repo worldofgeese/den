@@ -161,6 +161,11 @@
       "id": "caches1",
       "summary": "Use the same signed caches for all six targets, target CI, bumps and Dagger",
       "input_digest": "sha256:210577a09648f50d0dabac57a292e709273264ed69761f70bd8accc61a256ece"
+    },
+    {
+      "id": "caches2",
+      "summary": "Preserve Deck features, Guix file resolution, Dagger maps and command scope",
+      "input_digest": "sha256:d6da7381ceeeca55b84396a781847ee5ae8389543eba4c46ed71b5290a1b4ae6"
     }
   ],
   "intents": {
@@ -205,32 +210,32 @@
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
           "reason": "Shared additive Nix caches cover all targets and CI; document daemon-wide trust, Deck limits, and release cache misses.",
-          "reviewed_code_fingerprint": "22cb982519cf7dadce9bef5738279583731f03b035e518174cc1cb4f34011d48",
-          "reviewed_diff_fingerprint": "98094e3d363890e7ccd4cb09f3558ec297826962bdab854e6d8f5625e539c975",
-          "spec_material_hash": "887a362a9ed1e284c62fa867045b6e655f7924269e230036288e568fe0b8489d"
+          "reviewed_code_fingerprint": "794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13",
+          "reviewed_diff_fingerprint": "b19cdf8cb4b1f59936bfcabca7028e5bf7fc9b162bf9893ae1d1e5a7834ffdfb",
+          "spec_material_hash": "2d279b532dc238a01115e06bd6226dc2071743072e30e1e99f272e3f90946b3a"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
           "reason": "Shared additive Nix caches cover all targets and CI; document daemon-wide trust, Deck limits, and release cache misses.",
-          "reviewed_code_fingerprint": "22cb982519cf7dadce9bef5738279583731f03b035e518174cc1cb4f34011d48",
-          "reviewed_diff_fingerprint": "98094e3d363890e7ccd4cb09f3558ec297826962bdab854e6d8f5625e539c975",
+          "reviewed_code_fingerprint": "794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13",
+          "reviewed_diff_fingerprint": "b19cdf8cb4b1f59936bfcabca7028e5bf7fc9b162bf9893ae1d1e5a7834ffdfb",
           "spec_material_hash": "9a64a5108211d3a40d08dc20d7c7d4c3417499fae2133875ba9601acbcd7e9d5"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
           "reason": "Shared additive Nix caches cover all targets and CI; document daemon-wide trust, Deck limits, and release cache misses.",
-          "reviewed_code_fingerprint": "22cb982519cf7dadce9bef5738279583731f03b035e518174cc1cb4f34011d48",
-          "reviewed_diff_fingerprint": "98094e3d363890e7ccd4cb09f3558ec297826962bdab854e6d8f5625e539c975",
+          "reviewed_code_fingerprint": "794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13",
+          "reviewed_diff_fingerprint": "b19cdf8cb4b1f59936bfcabca7028e5bf7fc9b162bf9893ae1d1e5a7834ffdfb",
           "spec_material_hash": "a577621952775a5142e94a031851c6250604bd5b2384e011c1a42175950b36b3"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
           "reason": "Shared additive Nix caches cover all targets and CI; document daemon-wide trust, Deck limits, and release cache misses.",
-          "reviewed_code_fingerprint": "22cb982519cf7dadce9bef5738279583731f03b035e518174cc1cb4f34011d48",
-          "reviewed_diff_fingerprint": "98094e3d363890e7ccd4cb09f3558ec297826962bdab854e6d8f5625e539c975",
+          "reviewed_code_fingerprint": "794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13",
+          "reviewed_diff_fingerprint": "b19cdf8cb4b1f59936bfcabca7028e5bf7fc9b162bf9893ae1d1e5a7834ffdfb",
           "spec_material_hash": "3c548848e8e36197a31dbe36323889f00bb19291f0818243b3c9a44587b2283f"
         }
       ],
@@ -242,13 +247,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798681391Z"
+      "updated_at": "1798682283Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:49963be961cf8a5b4a4bfb21c7cb8818746ab2e85763a4744ec8348c38fd7475",
+      "artifact_hash": "sha256:fb20e492aa54816dd95af864cec978bf13a5700283d9a17b692bde95cd6e5704",
       "checks": [
         {
           "name": "just-recipe-syntax",
@@ -295,10 +300,17 @@
             "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01MB4JBH5H85X2HP93GE76J13A",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MB4JBH5H85X2HP93GE76J13A": {
@@ -355,6 +367,37 @@
                 ],
                 "sequence": 5,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  ".github/workflows/eval-targets.yml",
+                  ".github/workflows/bump.yml",
+                  ".dagger/modules/ci/main.go",
+                  "modules/M-02877/darwin.nix",
+                  "modules/server.nix",
+                  "modules/pixel-fold/system.nix",
+                  "modules/deck.nix",
+                  "guix/system.scm",
+                  "Justfile",
+                  "flake.nix",
+                  "modules/doom-emacs.nix",
+                  "nix-caches.conf",
+                  "README.md",
+                  ".decapod/config.toml",
+                  "Review: Guix uses local-file and etc-service-type instead of current-filename. Deck enables flakes and nix-command in Home Manager. Scoped env for both recipes passes bash -n. Reconciled reviewed Justfile source. Dagger 52881780817 showed stale generated line references; verified all five public method lines against source maps. Mahakala offline; Guix runtime not verified."
+                ],
+                "proof_refs": [
+                  "lix-config",
+                  "just-recipe-syntax",
+                  "publisher-keys"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
@@ -364,6 +407,7 @@
       "destination": "pull request",
       "evidence": [
         "Den run 52784565325 and upstream 51804263517 match Neomacs prwpmm13 and WebKit 1iwjxpyi. Signed narinfo HTTP 200 upstream and 404 worldofgeese. All 12 active cache endpoints reachable; cache.floxdev.com failed DNS and is not a Den input.",
+        "Review: Guix uses local-file and etc-service-type instead of current-filename. Deck enables flakes and nix-command in Home Manager. Scoped env for both recipes passes bash -n. Reconciled reviewed Justfile source. Dagger 52881780817 showed stale generated line references; verified all five public method lines against source maps. Mahakala offline; Guix runtime not verified.",
         "Verified Cachix public metadata and Numtide docs. Corrected stale Hyprland key against Cachix and Hyprland wiki. NIX_USER_CONF_FILES plus nix config show retained cache.nixos.org and 12 extras. Checked both Justfile recipes via dry-run and bash -n. Preserved user token settings. Reviewed inventory change for Justfile, bump and eval-targets; proof commands unchanged. Fast-forwarded accepted base after #282."
       ],
       "inspected_files": [

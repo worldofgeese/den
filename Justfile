@@ -56,8 +56,7 @@ deploy-mahakala-hm-only:
     old_drivers=$(readlink /run/opengl-driver || true)
     gen=$(just _mahakala-gpu-link)
     cache_config=$(<"{{ repo-dir }}/nix-caches.conf")
-    export NIX_CONFIG=$'warn-dirty = false\nfallback = true\n'"$cache_config"
-    if ! home-manager switch --flake "{{ repo-dir }}#worldofgeese"; then
+    if ! NIX_CONFIG=$'warn-dirty = false\nfallback = true\n'"$cache_config" home-manager switch --flake "{{ repo-dir }}#worldofgeese"; then
       # Activation is not transactional: once it has installed the new
       # packages, they need the new drivers. Otherwise the old ones come back.
       if grep -qsF "$(readlink -f "$gen/home-path")" "$(readlink -f ~/.nix-profile)"/manifest.*; then
@@ -92,8 +91,8 @@ _mahakala-gpu-link:
     #!/usr/bin/env bash
     set -euo pipefail
     cache_config=$(<"{{ repo-dir }}/nix-caches.conf")
-    export NIX_CONFIG=$'warn-dirty = false\nfallback = true\n'"$cache_config"
-    gen=$(nix build --no-link --print-out-paths "{{ repo-dir }}#homeConfigurations.worldofgeese.activationPackage")
+    gen=$(NIX_CONFIG=$'warn-dirty = false\nfallback = true\n'"$cache_config" \
+      nix build --no-link --print-out-paths "{{ repo-dir }}#homeConfigurations.worldofgeese.activationPackage")
     # The new= line is Home Manager's internal; if it changes, keep the deploy.
     drivers=$(grep -m1 -oP '(?<=^new=)\S+' "$gen/activate" || true)
     if [ ! -d "$drivers" ]; then

@@ -56,8 +56,9 @@ Run `nix config show substituters` after switching to check the active URLs.
 
 Review each new key before deploying. A signer can supply **any** store path,
 not only its own packages. On Steam Deck, Home Manager manages the user's
-`~/.config/nix/nix.conf`. Back up an existing file before switching. If the
-Deck runs a multi-user Nix daemon, its administrator must also install the
+`~/.config/nix/nix.conf` and enables flakes and the Nix CLI. Back up an
+existing file and migrate custom settings before switching. If the Deck
+runs a multi-user Nix daemon, its administrator must also install the
 reviewed settings in `/etc/nix/nix.conf` and restart the daemon. A user file
 cannot grant that trust.
 

@@ -793,10 +793,11 @@ any process running as the user can read these without a dialog.
 
 ### Binary Cache Declarations
 Den keeps cache trust out of `flake.nix`. The Mac, both NixOS servers and
-Pixel Fold append `nix-caches.conf` through `nix.extraOptions`. Guix reads the
-same file relative to `guix/system.scm` for mahakala's Nix daemon. Both Home
-Manager build steps on mahakala pass it via `NIX_CONFIG` without replacing the
-user config. Deck installs it as user configuration, not daemon policy.
+Pixel Fold append `nix-caches.conf` through `nix.extraOptions`. Guix installs
+that file as `/etc/den-nix-caches.conf` for mahakala's Nix daemon to include.
+The GPU lookup and Home Manager switch each set `NIX_CONFIG` only for their
+own command. Deck's Home Manager module enables flakes and nix-command and
+adds the fragment to user configuration, not daemon policy.
 
 `decapod.cachix.org` is upstream Decapod's cache (DecapodLabs/decapod#1600, set
 up by its maintainer on 2026-11-10). Upstream CI publishes `packages.default`
@@ -937,7 +938,7 @@ Swamp authentication uses a private API-key file outside the repository. The ins
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `22cb982519cf7dadce9bef5738279583731f03b035e518174cc1cb4f34011d48`
+- Repository signal fingerprint: `794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

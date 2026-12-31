@@ -12,6 +12,7 @@ Darwin deployments must keep the Anthropic SDK error mapping tests active
 without depending on how a managed Mac handles unopened loopback ports.
 
 ## Product Outcome
+- Keep Neomacs and reduce repeated compilation on all six targets and in CI. Prefer signed substitutes for the exact pinned outputs, with ordinary source builds on cache misses.
 - Use the same Decapod release for local spec updates and GitHub validation, even when the host profile predates a lock update.
 - Reproduce and update the host configurations through Nix, Home Manager, nix-darwin, nix-on-droid, and Guix, with explicit deployment and rollback procedures.
 - Keep coding agents on approved model routes. Reduce token cost without losing source fidelity, prompt-cache reuse, authentication, recovery, or private memory boundaries.
@@ -259,7 +260,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8`
+- Repository signal fingerprint: `794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

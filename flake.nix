@@ -3,9 +3,7 @@
 
   # No nixConfig: a flake's substituters apply only after a per-value trust
   # prompt, and a host that declines prints two warnings on every nix command.
-  # Each host declares its own caches instead: M-02877 in
-  # modules/M-02877/darwin.nix, mahakala's Home Manager switch in the
-  # deploy-mahakala-hm-only recipe (nixarchy and Hyprland are Linux-only).
+  # Hosts and CI load nix-caches.conf explicitly, without trusting input settings.
 
   inputs = {
     den.url = "github:denful/den";

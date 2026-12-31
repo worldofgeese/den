@@ -10,9 +10,8 @@
 # configuration fails here before any deploy.
 #
 # Standard runners are free for a public repository. The jobs get no secret,
-# and the token can only read. They read the worldofgeese Cachix cache, which
-# `just cachix-push` fills from M-02877, and the nix-on-droid cache, which has
-# the static proot binary that the pixel-fold activation package needs. They build only what evaluation needs.
+# and the token can only read. Use the same signed substitutes as deployments.
+# Missing paths (including evicted Neomacs releases) can still build locally.
 name: eval-targets
 
 on:
@@ -69,9 +68,7 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
         with:
-          extra_nix_config: |
-            extra-substituters = https://worldofgeese.cachix.org https://nix-on-droid.cachix.org
-            extra-trusted-public-keys = worldofgeese.cachix.org-1:Xs/BcZWj1l+kWJlD1PwsnYR+fTZC49uey77NABJZmEs= nix-on-droid.cachix.org-1:56snoMJTXmDRC1Ei24CmKoUqvHJ9XCp+nidK7qkMQrU=
+          extra_nix_config: include ${{ github.workspace }}/nix-caches.conf
       - name: Evaluate ${{ matrix.attr }}
         env:
           ATTR: ${{ matrix.attr }}

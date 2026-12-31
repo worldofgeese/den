@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "c86691fd7a458678692eba1be958260adcdb0b8f",
+    "accepted_commit": "54294613f0add639b07d1fed945564703a54240f",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -130,6 +130,7 @@
       "trajectory:a11ddf38831feaab": "Live behaviour (delayed transition test on the deployed extension) is verified by PureViper after deploy",
       "trajectory:af872a91299f1590": "PureViper's overlay fix home-manager-b0k keeps the package name decapod-<version>; the script matches parseDrvName name == decapod",
       "trajectory:bb7f2b410288c6ec": "Extension-sent user messages are identified by arrival order, best effort and fail safe",
+      "trajectory:bc44ccf24e557565": "Profiles do not prove on-device proot operation or migrate live sessions.",
       "trajectory:cde1e885e16526bf": "Failure reporting recognizes the current upstream failure marker; an unmarked error may escape detection.",
       "trajectory:dbf928a616b74bec": "publication under the owner's #1474 exception; den's gate (shepherd) merges, not this agent",
       "trajectory:dcfc33e0fcef506b": "The current user confirmed touchpad scrolling after sleep; the original cause and the exact hook action remain unproven.",
@@ -139,44 +140,36 @@
     }
   },
   "change": {
-    "id": "change_01MB46TARR3MNSEM6F7TZXQTHW",
-    "base_commit": "c86691fd7a458678692eba1be958260adcdb0b8f",
+    "id": "change_01MB4JBH3FE2GRFQTY1RS0B4V5",
+    "base_commit": "54294613f0add639b07d1fed945564703a54240f",
     "target_base": "origin/main"
   },
   "claims": {
-    "rex": {
-      "statement": "Six targets select Superlogical Rex. Den drops its WezTerm and local tmux config and patches, retaining platform clients and remote commands.",
-      "falsifier": "Missing Rex package or a remaining direct WezTerm install or Cairo workaround",
+    "caches": {
+      "statement": "All six target declarations and three Nix CI entrypoints reference nix-caches.conf. Lix parses twelve cache pairs in addition to the official defaults.",
+      "falsifier": "Any target lacks the cache policy, a signing key is missing or official defaults are replaced.",
       "status": "supported",
       "proof_refs": [
-        "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0"
+        ".dagger/modules/ci/main.go",
+        ".github/workflows/eval-targets.yml",
+        "nix-caches.conf"
       ]
     }
   },
   "checkpoints": [
     {
-      "id": "rex1",
-      "summary": "Resolve Rex on all six profiles and retire duplicate terminal setup, Darwin build overrides and default signing target",
-      "input_digest": "sha256:50f7e513f41fffcbb4b6bff8d1929aefffde99f5f4a3ffa6f0002eafb3c66291"
+      "id": "caches1",
+      "summary": "Use the same signed caches for all six targets, target CI, bumps and Dagger",
+      "input_digest": "sha256:210577a09648f50d0dabac57a292e709273264ed69761f70bd8accc61a256ece"
     },
     {
-      "id": "rex2",
-      "summary": "Resolve Rex on all six profiles and retire duplicate terminal setup, Darwin build overrides and default signing target",
-      "input_digest": "sha256:3956e4fa3673635c47fe0c6aa030989dd9a693b0930b469326b30bb25a3485d8"
-    },
-    {
-      "id": "rex3",
-      "summary": "Bind Rex spec reviews to the formatted module",
-      "input_digest": "sha256:8c0e7135a0767b02ee82ed82be4e21a247a5465c46b6a1bf08665902f8b55610"
-    },
-    {
-      "id": "rex4",
-      "summary": "Bind source inventory to reviewed signing script",
-      "input_digest": "sha256:904ea153810b1ad519f12fb0941a792db450be06d841176d7b733fee56158d71"
+      "id": "caches2",
+      "summary": "Preserve Deck features, Guix file resolution, Dagger maps and command scope",
+      "input_digest": "sha256:d6da7381ceeeca55b84396a781847ee5ae8389543eba4c46ed71b5290a1b4ae6"
     }
   ],
   "intents": {
-    "intent:change_01MB46TARR3MNSEM6F7TZXQTHW": {
+    "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -186,14 +179,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+      "id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Provision Superlogical Rex on all six targets and retire redundant terminal packages and build workarounds",
-      "refined_intent": "Provision Superlogical Rex on all six targets and retire redundant terminal packages and build workarounds",
+      "raw_intent": "Share signed Nix caches across GitHub Actions, Dagger and all six Den targets\n\nOwner broadened scope to all Den machines and CI. Keep Neomacs. Reuse available reviewed package caches and official defaults without credentials or automatic flake trust. Verify exact paths in Linux job.",
+      "refined_intent": "Share signed Nix caches across GitHub Actions, Dagger and all six Den targets\n\nOwner broadened scope to all Den machines and CI. Keep Neomacs. Reuse available reviewed package caches and official defaults without credentials or automatic flake trust. Verify exact paths in Linux job.",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -206,88 +199,76 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Provision Superlogical Rex on all six targets and retire redundant terminal packages and build workarounds",
+      "intent": "Share signed Nix caches across GitHub Actions, Dagger and all six Den targets\n\nOwner broadened scope to all Den machines and CI. Keep Neomacs. Reuse available reviewed package caches and official defaults without credentials or automatic flake trust. Verify exact paths in Linux job.",
       "phases": [],
       "proof_hooks": [
-        "decapod validate"
+        "Compare all pinned URL and key pairs with existing host and CI policy, test effective Nix settings and check Actions logs for exact release paths"
       ],
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
-          "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
-          "reviewed_diff_fingerprint": "ac589a06e4516fc832bd77e077e02fd9eb21fff58b68bf5da5953b160696bd5c",
-          "spec_material_hash": "24b0d292e18f02adbbf1dc350a6f3529d81eb155c2fb426c5ad20bbb4bfce0af"
+          "reason": "Shared additive Nix caches cover all targets and CI; document daemon-wide trust, Deck limits, and release cache misses.",
+          "reviewed_code_fingerprint": "794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13",
+          "reviewed_diff_fingerprint": "b19cdf8cb4b1f59936bfcabca7028e5bf7fc9b162bf9893ae1d1e5a7834ffdfb",
+          "spec_material_hash": "2d279b532dc238a01115e06bd6226dc2071743072e30e1e99f272e3f90946b3a"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
-          "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
-          "reviewed_diff_fingerprint": "ac589a06e4516fc832bd77e077e02fd9eb21fff58b68bf5da5953b160696bd5c",
-          "spec_material_hash": "38ae1220e6ffcec59db7cf00611560e899e9104181d524e697d402a3985718eb"
+          "reason": "Shared additive Nix caches cover all targets and CI; document daemon-wide trust, Deck limits, and release cache misses.",
+          "reviewed_code_fingerprint": "794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13",
+          "reviewed_diff_fingerprint": "b19cdf8cb4b1f59936bfcabca7028e5bf7fc9b162bf9893ae1d1e5a7834ffdfb",
+          "spec_material_hash": "9a64a5108211d3a40d08dc20d7c7d4c3417499fae2133875ba9601acbcd7e9d5"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Rex on six targets; retain Linux console access and remote tools. Retire stale terminal, Cairo and signing defaults.",
-          "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
-          "reviewed_diff_fingerprint": "ac589a06e4516fc832bd77e077e02fd9eb21fff58b68bf5da5953b160696bd5c",
-          "spec_material_hash": "359bbac74863d98c9b462f62f61dc9e17a3a97ed865b69eb9c41f48e93174d0f"
+          "reason": "Shared additive Nix caches cover all targets and CI; document daemon-wide trust, Deck limits, and release cache misses.",
+          "reviewed_code_fingerprint": "794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13",
+          "reviewed_diff_fingerprint": "b19cdf8cb4b1f59936bfcabca7028e5bf7fc9b162bf9893ae1d1e5a7834ffdfb",
+          "spec_material_hash": "a577621952775a5142e94a031851c6250604bd5b2384e011c1a42175950b36b3"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "No new credentials, ports or signing identity; empty app list skips signing and preserves existing escrow. SSH guard and remote aliases are unchanged.",
-          "reviewed_code_fingerprint": "225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8",
-          "reviewed_diff_fingerprint": "ac589a06e4516fc832bd77e077e02fd9eb21fff58b68bf5da5953b160696bd5c",
-          "spec_material_hash": "4de348eb98342cc12fde35eba03ed25719b5fad2dc0bdeade3a609d1217d4ce7"
+          "reason": "Shared additive Nix caches cover all targets and CI; document daemon-wide trust, Deck limits, and release cache misses.",
+          "reviewed_code_fingerprint": "794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13",
+          "reviewed_diff_fingerprint": "b19cdf8cb4b1f59936bfcabca7028e5bf7fc9b162bf9893ae1d1e5a7834ffdfb",
+          "spec_material_hash": "3c548848e8e36197a31dbe36323889f00bb19291f0818243b3c9a44587b2283f"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Provision Superlogical Rex on all six targets and retire redundant terminal packages and build workarounds",
+      "title": "Share signed Nix caches across GitHub Actions, Dagger and all six Den targets",
       "todo_ids": [
-        "fend_01mb45b9yygec2v1"
+        "cicd_01mb48rtkj0hrh8t"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798659869Z"
+      "updated_at": "1798682283Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:8f1d6a0761b0a209fc3a2eb28dd65da47353057e30cfdb963455ceb99f3fdf60",
+      "artifact_hash": "sha256:fb20e492aa54816dd95af864cec978bf13a5700283d9a17b692bde95cd6e5704",
       "checks": [
         {
-          "name": "commit-hook",
+          "name": "just-recipe-syntax",
           "status": "passed"
         },
         {
-          "name": "empty-signing-list",
+          "name": "lix-config",
           "status": "passed"
         },
         {
-          "name": "first-format",
-          "status": "failed"
-        },
-        {
-          "name": "initial-validation",
-          "status": "failed"
-        },
-        {
-          "name": "inventory-review",
+          "name": "publisher-keys",
           "status": "passed"
         },
         {
-          "name": "profile-inspection",
-          "status": "passed"
-        },
-        {
-          "name": "shellcheck-signing",
+          "name": "upstream-narinfo",
           "status": "passed"
         }
       ],
@@ -296,99 +277,90 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+            "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+            "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0",
+            "detail": "trajectory:branch_01MB4JBH5H85X2HP93GE76J13A",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+            "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           },
           {
-            "detail": "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0",
+            "detail": "trajectory:branch_01MB4JBH5H85X2HP93GE76J13A",
             "event_id": "event:5",
-            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+            "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
             "kind": "trajectory_step_recorded",
             "sequence": 5
           },
           {
-            "detail": "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0",
+            "detail": "trajectory:branch_01MB4JBH5H85X2HP93GE76J13A",
             "event_id": "event:6",
-            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+            "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
             "kind": "trajectory_step_recorded",
             "sequence": 6
-          },
-          {
-            "detail": "trajectory:branch_01MB46TATVBYTN6RH2PD1TD6C0",
-            "event_id": "event:7",
-            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
-            "kind": "trajectory_step_recorded",
-            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 7,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MB46TATVBYTN6RH2PD1TD6C0": {
+          "branch_01MB4JBH5H85X2HP93GE76J13A": {
             "evidence_only": true,
-            "id": "branch_01MB46TATVBYTN6RH2PD1TD6C0",
-            "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+            "id": "branch_01MB4JBH5H85X2HP93GE76J13A",
+            "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
             "steps": [
               {
                 "action": "trajectory.record",
-                "command": "nix eval --impure --json (six resolved package lists, filtered for terminal packages)",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "modules/hosts.nix",
-                  "modules/server.nix",
-                  "modules/shared-devtools.nix",
-                  "modules/deck.nix",
-                  "modules/pixel-fold/system.nix",
-                  "modules/pixel-fold/_home.nix",
-                  "modules/terminal.nix",
-                  "modules/M-02877/dktaohan.nix",
-                  "modules/overlays.nix",
-                  "modules/omarchy.nix",
-                  "scripts/hm-app-signing.sh",
-                  "README.md",
-                  "docs/operations/how-to-fix-app-privacy-toggles.md",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  "Every target has rex-1.0.1; none has WezTerm. Only Omarchy has foot-1.29.0 and tmux-3.8. Empty signing list skips status/sign and refuses heal."
+                  "Justfile",
+                  "guix/system.scm",
+                  ".github/workflows/eval-targets.yml",
+                  ".dagger/modules/ci/main.go",
+                  "Den run 52784565325 and upstream 51804263517 match Neomacs prwpmm13 and WebKit 1iwjxpyi. Signed narinfo HTTP 200 upstream and 404 worldofgeese. All 12 active cache endpoints reachable; cache.floxdev.com failed DNS and is not a Den input."
                 ],
                 "proof_refs": [
-                  "profile-inspection",
-                  "empty-signing-list"
+                  "upstream-narinfo"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "tool": "read and edit host profiles, terminal overlays, app signing and docs",
-                "validation_findings": [
-                  "Profiles do not prove on-device proot operation or migrate live sessions."
-                ]
+                "validation_findings": []
               },
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:5",
                 "observations": [
-                  "Hook required collapsed function arguments in terminal.nix. Applied Alejandra output and retrying hook."
+                  ".github/workflows/eval-targets.yml",
+                  ".github/workflows/bump.yml",
+                  ".dagger/modules/ci/main.go",
+                  "modules/M-02877/darwin.nix",
+                  "modules/server.nix",
+                  "modules/pixel-fold/system.nix",
+                  "modules/deck.nix",
+                  "guix/system.scm",
+                  "Justfile",
+                  "flake.nix",
+                  "modules/doom-emacs.nix",
+                  "nix-caches.conf",
+                  "README.md",
+                  ".decapod/config.toml",
+                  "Verified Cachix public metadata and Numtide docs. Corrected stale Hyprland key against Cachix and Hyprland wiki. NIX_USER_CONF_FILES plus nix config show retained cache.nixos.org and 12 extras. Checked both Justfile recipes via dry-run and bash -n. Preserved user token settings. Reviewed inventory change for Justfile, bump and eval-targets; proof commands unchanged. Fast-forwarded accepted base after #282."
                 ],
                 "proof_refs": [
-                  "first-format"
+                  "lix-config",
+                  "just-recipe-syntax",
+                  "publisher-keys"
                 ],
                 "scope": [
                   "root"
@@ -400,72 +372,66 @@
                 "action": "trajectory.record",
                 "custody_event_id": "event:6",
                 "observations": [
-                  "Refreshed publication spec reviews against formatted terminal module following STALE_SPEC_REVIEW."
+                  ".github/workflows/eval-targets.yml",
+                  ".github/workflows/bump.yml",
+                  ".dagger/modules/ci/main.go",
+                  "modules/M-02877/darwin.nix",
+                  "modules/server.nix",
+                  "modules/pixel-fold/system.nix",
+                  "modules/deck.nix",
+                  "guix/system.scm",
+                  "Justfile",
+                  "flake.nix",
+                  "modules/doom-emacs.nix",
+                  "nix-caches.conf",
+                  "README.md",
+                  ".decapod/config.toml",
+                  "Review: Guix uses local-file and etc-service-type instead of current-filename. Deck enables flakes and nix-command in Home Manager. Scoped env for both recipes passes bash -n. Reconciled reviewed Justfile source. Dagger 52881780817 showed stale generated line references; verified all five public method lines against source maps. Mahakala offline; Guix runtime not verified."
                 ],
                 "proof_refs": [
-                  "commit-hook",
-                  "initial-validation"
+                  "lix-config",
+                  "just-recipe-syntax",
+                  "publisher-keys"
                 ],
                 "scope": [
                   "root"
                 ],
                 "sequence": 6,
                 "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:7",
-                "observations": [
-                  ".decapod/config.toml",
-                  "PROOF_PROFILE_RECONCILIATION_REQUIRED: reviewed the sole changed script hm-app-signing.sh; reconciled the source digest via action write. Required commands, execution adapters and source coverage unchanged."
-                ],
-                "proof_refs": [
-                  "inventory-review",
-                  "shellcheck-signing"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 7,
-                "validation_findings": []
               }
             ]
           }
         }
       },
-      "declared_commands": [
-        "bash -eu scripts/hm-app-signing.sh sign --activation, status and heal without targets",
-        "nix eval --impure --json (six resolved package lists, filtered for terminal packages)"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Every target has rex-1.0.1; none has WezTerm. Only Omarchy has foot-1.29.0 and tmux-3.8. Empty signing list skips status/sign and refuses heal.",
-        "Hook required collapsed function arguments in terminal.nix. Applied Alejandra output and retrying hook.",
-        "PROOF_PROFILE_RECONCILIATION_REQUIRED: reviewed the sole changed script hm-app-signing.sh; reconciled the source digest via action write. Required commands, execution adapters and source coverage unchanged.",
-        "Refreshed publication spec reviews against formatted terminal module following STALE_SPEC_REVIEW."
+        "Den run 52784565325 and upstream 51804263517 match Neomacs prwpmm13 and WebKit 1iwjxpyi. Signed narinfo HTTP 200 upstream and 404 worldofgeese. All 12 active cache endpoints reachable; cache.floxdev.com failed DNS and is not a Den input.",
+        "Review: Guix uses local-file and etc-service-type instead of current-filename. Deck enables flakes and nix-command in Home Manager. Scoped env for both recipes passes bash -n. Reconciled reviewed Justfile source. Dagger 52881780817 showed stale generated line references; verified all five public method lines against source maps. Mahakala offline; Guix runtime not verified.",
+        "Verified Cachix public metadata and Numtide docs. Corrected stale Hyprland key against Cachix and Hyprland wiki. NIX_USER_CONF_FILES plus nix config show retained cache.nixos.org and 12 extras. Checked both Justfile recipes via dry-run and bash -n. Preserved user token settings. Reviewed inventory change for Justfile, bump and eval-targets; proof commands unchanged. Fast-forwarded accepted base after #282."
       ],
       "inspected_files": [
-        "modules/hosts.nix",
-        "modules/server.nix",
-        "modules/shared-devtools.nix"
+        ".dagger/modules/ci/main.go",
+        ".github/workflows/eval-targets.yml",
+        "Justfile",
+        "guix/system.scm"
       ],
-      "intent_id": "intent:change_01MB46TARR3MNSEM6F7TZXQTHW",
+      "intent_id": "intent:change_01MB4JBH3FE2GRFQTY1RS0B4V5",
       "modified_files": [
+        ".dagger/modules/ci/main.go",
         ".decapod/config.toml",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/OPERATIONS.md",
+        ".github/workflows/bump.yml",
+        ".github/workflows/eval-targets.yml",
+        "Justfile",
         "README.md",
-        "docs/operations/how-to-fix-app-privacy-toggles.md",
-        "modules/M-02877/dktaohan.nix",
+        "flake.nix",
+        "guix/system.scm",
+        "modules/M-02877/darwin.nix",
         "modules/deck.nix",
-        "modules/omarchy.nix",
-        "modules/overlays.nix",
-        "modules/pixel-fold/_home.nix",
+        "modules/doom-emacs.nix",
         "modules/pixel-fold/system.nix",
-        "modules/terminal.nix",
-        "scripts/hm-app-signing.sh"
+        "modules/server.nix",
+        "nix-caches.conf"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -473,16 +439,12 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MB46TATVBYTN6RH2PD1TD6C0",
+      "run_id": "branch_01MB4JBH5H85X2HP93GE76J13A",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01mb45b9yygec2v1",
-      "tool_calls": [
-        "read and edit host profiles, terminal overlays, app signing and docs"
-      ],
-      "unresolved_assumptions": [
-        "Profiles do not prove on-device proot operation or migrate live sessions."
-      ]
+      "task_id": "cicd_01mb48rtkj0hrh8t",
+      "tool_calls": [],
+      "unresolved_assumptions": []
     }
   },
   "legacy_digests": {

@@ -5,6 +5,7 @@
 }: {
   den.aspects.server.nixos = {pkgs, ...}: {
     nix.settings.experimental-features = ["nix-command" "flakes"];
+    nix.extraOptions = builtins.readFile ../nix-caches.conf;
     nix.gc.automatic = true;
     nix.gc.options = "--delete-older-than 8d";
     nixpkgs.config.allowUnfree = true;

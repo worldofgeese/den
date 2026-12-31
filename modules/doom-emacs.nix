@@ -27,8 +27,8 @@
         sonnet = "eu.anthropic.claude-sonnet-5-5";
         haiku = "eu.anthropic.claude-haiku-4-5-20251001-v1:0";
       };
-      # Neomacs (reports emacs-version 31.1) on Linux. Pinned to v0.0.21, the
-      # newest build in eval-exec.cachix.org (it publishes release tags only).
+      # Neomacs (reports emacs-version 31.1) on Linux. Keep the release pin in
+      # flake.nix and upstream's own inputs to match eval-exec.cachix.org.
       # Two v0.0.20 gaps are papered over here without touching the cached
       # derivation: it ships no meta.platforms, which nixpkgs' Emacs wrapper
       # reads, and under --script it leaves -Q in command-line-args-left and

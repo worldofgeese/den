@@ -78,6 +78,7 @@ owning a fork does not make its content personal.
 - Retention + deletion policy:
 
 ## Supply Chain Security
+- Review every URL and key change in `nix-caches.conf` as a fleet-wide trust change. Any listed signer can supply any store path. Verify the public key against the publisher, not a failing build log. Never disable signature checks or automatically accept flake settings. The cache list contains no credentials and grants no upload access.
 - Recommended scanners: `npm audit`, `osv-scanner`, `snyk`
 - Dependency update cadence:
 - Signed artifact/provenance strategy: each deploy target that holds a signing
@@ -237,7 +238,7 @@ Describe the security primitives and security controls implemented in this repos
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `225073a5b186229ceddb670415c2276f6d8fcd6ce0c50c77ee6d57426a8f4aa8`
+- Repository signal fingerprint: `794fb004832a2005dfc100551d20c68a849a54c16345bb5d644ce3768fab8f13`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

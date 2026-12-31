@@ -47,6 +47,21 @@ Rex does not import them.
 - [just](https://github.com/casey/just) (optional, for deploy shortcuts)
 - Platform-specific: `darwin-rebuild` (macOS), `nixos-rebuild` (NixOS), `nix-on-droid` (Android), `guix` (Guix System)
 
+## Nix binary caches
+
+Den uses the official Nix cache plus the signed caches in `nix-caches.conf`.
+GitHub Actions, Dagger and the six targets read the same list. A cache hit
+needs an exact store path, so keep the upstream pins for Neomacs and Decapod.
+Run `nix config show substituters` after switching to check the active URLs.
+
+Review each new key before deploying. A signer can supply **any** store path,
+not only its own packages. On Steam Deck, Home Manager manages the user's
+`~/.config/nix/nix.conf` and enables flakes and the Nix CLI. Back up an
+existing file and migrate custom settings before switching. If the Deck
+runs a multi-user Nix daemon, its administrator must also install the
+reviewed settings in `/etc/nix/nix.conf` and restart the daemon. A user file
+cannot grant that trust.
+
 ## Local Decapod version
 
 CI uses the Decapod release in `flake.lock`. If your shell has the direnv hook,

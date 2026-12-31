@@ -11,6 +11,7 @@
 
         nix.extraOptions = ''
           experimental-features = nix-command flakes
+          ${builtins.readFile ../../nix-caches.conf}
         '';
 
         time.timeZone = "Europe/Copenhagen";

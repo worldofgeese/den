@@ -48,24 +48,15 @@ deploy-mahakala-hm:
 # and note the push needs CACHIX_AUTH_TOKEN in mahakala's own secretspec
 # provider -- until it is set there, this warns on every deploy and uploads
 # nothing.
-# The Omarchy session needs the nixarchy and Hyprland caches (and numtide for
-# llm-agents). Measured 2026-09-19 against the omarchy package alone: with them,
-# 3 derivations built and 19 MiB fetched; without, 16 derivations (ttfx compiled
-# from source) and 346 MiB. They used to come from flake.nix's nixConfig via
-# accept-flake-config; they are declared here instead, pinned to their keys, so
-# no other host sees them and no future input can add a substituter. worldofgeese
-# is a trusted user in guix/system.scm, so the daemon honours them.
-# decapod.cachix.org is upstream Decapod's cache (DecapodLabs/decapod#1600); it
-# serves the decapod package of shared-devtools, because flake.nix takes that
-# input without `follows`. Its Linux build is reproducible (decapod#1176).
-mahakala-hm-caches := "https://cache.numtide.com https://nixarchy.cachix.org https://hyprland.cachix.org https://decapod.cachix.org https://doom-emacs-unstraightened.cachix.org https://eval-exec.cachix.org https://nix-wpe-webkit.cachix.org"
-mahakala-hm-keys := "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= nixarchy.cachix.org-1:05JOuIlsQOWY2/5DQMq7JEA1hwlhgvmMWowMfka8mMM= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIITemDosxrE9/Kb+PfYvE= decapod.cachix.org-1:AF1GjlAzLHQln1avulS5PZZMj0H9ftSFpTNz6mHg/ng= doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4= eval-exec.cachix.org-1:xvopUI7X7+Vt1gaSsWJ0PQFPP66vs8v5iIaz6boxf64= nix-wpe-webkit.cachix.org-1:ItCjHkz1Y5QcwqI9cTGNWHzcox4EqcXqKvOygxpwYHE="
+# Use the checkout's cache list even before the next Guix reconfigure.
+# Both the GPU driver lookup and the switch must see the same settings.
 deploy-mahakala-hm-only:
     #!/usr/bin/env bash
     set -euo pipefail
     old_drivers=$(readlink /run/opengl-driver || true)
     gen=$(just _mahakala-gpu-link)
-    if ! NIX_CONFIG="$(printf 'warn-dirty = false\nfallback = true\nextra-substituters = %s\nextra-trusted-public-keys = %s' '{{ mahakala-hm-caches }}' '{{ mahakala-hm-keys }}')" home-manager switch --flake "{{ repo-dir }}#worldofgeese"; then
+    cache_config=$(<"{{ repo-dir }}/nix-caches.conf")
+    if ! NIX_CONFIG=$'warn-dirty = false\nfallback = true\n'"$cache_config" home-manager switch --flake "{{ repo-dir }}#worldofgeese"; then
       # Activation is not transactional: once it has installed the new
       # packages, they need the new drivers. Otherwise the old ones come back.
       if grep -qsF "$(readlink -f "$gen/home-path")" "$(readlink -f ~/.nix-profile)"/manifest.*; then
@@ -99,7 +90,8 @@ deploy-mahakala-hm-only:
 _mahakala-gpu-link:
     #!/usr/bin/env bash
     set -euo pipefail
-    gen=$(NIX_CONFIG="$(printf 'warn-dirty = false\nfallback = true\nextra-substituters = %s\nextra-trusted-public-keys = %s' '{{ mahakala-hm-caches }}' '{{ mahakala-hm-keys }}')" \
+    cache_config=$(<"{{ repo-dir }}/nix-caches.conf")
+    gen=$(NIX_CONFIG=$'warn-dirty = false\nfallback = true\n'"$cache_config" \
       nix build --no-link --print-out-paths "{{ repo-dir }}#homeConfigurations.worldofgeese.activationPackage")
     # The new= line is Home Manager's internal; if it changes, keep the deploy.
     drivers=$(grep -m1 -oP '(?<=^new=)\S+' "$gen/activate" || true)

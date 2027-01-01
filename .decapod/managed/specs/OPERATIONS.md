@@ -2368,28 +2368,39 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2026-12-31 it changed 18 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2027-01-01 it changed 29 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `decapod` | v0.206.2 (2dee30f, 2026-12-28) | v0.207.1 (904361f, 2026-12-31) |
-| `devenv` | ab309ab (2026-12-28) | f1c52ba (2026-12-30) |
-| `emacs-overlay` | b3e3ef0 (2026-12-27) | 7e520d2 (2026-12-29) |
-| `home-manager` | 8f0de8f (2026-12-30) | 92be9b8 (2026-12-30) |
-| `llm-agents` | d4e4fd6 (2026-12-30) | cf1d4ae (2026-12-31) |
-| `nix-doom-emacs-unstraightened` | 6c461a9 (2026-12-27) | 43b722e (2026-12-29) |
-| `nixarchy` | 16885e8 (2026-12-29) | 5cfc597 (2026-12-31) |
-| `nixarchy-devenv` | 644127e (2026-12-28) | 74f75f0 (2026-12-30) |
-| `nixarchy-devenv_2` | 644127e (2026-12-28) | 74f75f0 (2026-12-30) |
-| `nixarchy-folio` | 16885e8 (2026-12-29) | 5cfc597 (2026-12-31) |
-| `nixarchy-microvm` | d6cf20d (2026-12-10) | c38bebf (2026-12-30) |
-| `nixarchy-microvm_2` | d6cf20d (2026-12-10) | c38bebf (2026-12-30) |
-| `nixarchy-pkg` | 4093994 (2026-12-02) | a291ec5 (2026-12-30) |
-| `nixarchy-pkg_2` | 4093994 (2026-12-02) | a291ec5 (2026-12-30) |
-| `nixpkgs-python315` | 6c59ec3 (2026-12-29) | c844c73 (2026-12-30) |
-| `nixpkgs_6` | 23bf328 (2026-12-16) | 0a961f2 (2026-12-29) |
-| `nixpkgs_8` | 6c59ec3 (2026-12-29) | c844c73 (2026-12-30) |
-| `rust-overlay_3` | 1f26bb4 (2026-12-29) | dc0ed2f (2026-12-30) |
+| `ai-mirror` | 086832a (2026-12-28) | abee79c (2026-12-31) |
+| `ai-mirror_2` | 086832a (2026-12-28) | abee79c (2026-12-31) |
+| `decapod` | v0.207.1 (904361f, 2026-12-31) | v0.208.0 (37922d9, 2026-12-31) |
+| `doomemacs` | 49213b4 (2026-12-12) | e785230 (2026-12-29) |
+| `emacs-overlay` | 7e520d2 (2026-12-29) | 5c33cd3 (2026-12-30) |
+| `ewm` | 36087a6 (2026-12-29) | cdc46d5 (2026-12-31) |
+| `home-manager` | 92be9b8 (2026-12-30) | 74d075d (2026-12-31) |
+| `llm-agents` | cf1d4ae (2026-12-31) | 0ba35a7 (2027-01-01) |
+| `neomacs` | v0.0.23 (709b45f, 2026-12-25) | v0.0.24 (c915cd8, 2027-01-01) |
+| `nix-doom-emacs-unstraightened` | 43b722e (2026-12-29) | 94c37b6 (2026-12-30) |
+| `nixarchy` | 5cfc597 (2026-12-31) | 42819dc (2027-01-01) |
+| `nixarchy-devenv` | 74f75f0 (2026-12-30) | cbac7f5 (2026-12-31) |
+| `nixarchy-devenv_2` | 74f75f0 (2026-12-30) | cbac7f5 (2026-12-31) |
+| `nixarchy-distrobox` | 431b3b2 (2026-11-19) | a331e2b (2026-12-31) |
+| `nixarchy-distrobox_2` | 431b3b2 (2026-11-19) | a331e2b (2026-12-31) |
+| `nixarchy-folio` | 5cfc597 (2026-12-31) | 42819dc (2027-01-01) |
+| `nixarchy-herdr` | b2a7109 (2026-12-10) | ed5331c (2026-12-31) |
+| `nixarchy-herdr_2` | b2a7109 (2026-12-10) | ed5331c (2026-12-31) |
+| `nixarchy-pkg` | a291ec5 (2026-12-30) | d3e7ef1 (2026-12-31) |
+| `nixarchy-pkg_2` | a291ec5 (2026-12-30) | d3e7ef1 (2026-12-31) |
+| `nixarchy-podman` | 20cbdf7 (2026-11-20) | 3d4f1ab (2026-12-31) |
+| `nixarchy-podman_2` | 20cbdf7 (2026-11-20) | 3d4f1ab (2026-12-31) |
+| `nixi` | 638279c (2026-12-28) | 9934792 (2026-12-31) |
+| `nixi-companion` | aa14549 (2026-12-29) | 3ad6bd7 (2026-12-31) |
+| `nixi-companion_2` | aa14549 (2026-12-29) | 3ad6bd7 (2026-12-31) |
+| `nixi_2` | 638279c (2026-12-28) | 9934792 (2026-12-31) |
+| `nixpkgs-python315` | c844c73 (2026-12-30) | 2996381 (2026-12-31) |
+| `nixpkgs_8` | c844c73 (2026-12-30) | 2996381 (2026-12-31) |
+| `rust-overlay_3` | dc0ed2f (2026-12-30) | a1f0647 (2026-12-31) |
 
 ## Limited NAS Recovery Evidence
 
@@ -2583,7 +2594,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `a09599b1ea84a81d8d6d372db7ccb54179e5154be4ea2b6c01a3c65ab8a09f80`
+- Repository signal fingerprint: `b0281512ad7f1739d1d190c7e686a1b91356f9b738286c9030d30b0ddd5fe8dd`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -2368,39 +2368,29 @@ Use structured logging (pino/winston) with request_id, actor, latency_ms, and er
 
 ## Flake Input Updates
 
-The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2027-01-01 it changed 29 nodes of `flake.lock`.
+The nightly bump (`scripts/bump-flake-inputs.sh`) rewrites this section. On 2027-01-02 it changed 19 nodes of `flake.lock`.
 
 | Node | Before | After |
 |---|---|---|
-| `ai-mirror` | 086832a (2026-12-28) | abee79c (2026-12-31) |
-| `ai-mirror_2` | 086832a (2026-12-28) | abee79c (2026-12-31) |
-| `decapod` | v0.207.1 (904361f, 2026-12-31) | v0.208.0 (37922d9, 2026-12-31) |
-| `doomemacs` | 49213b4 (2026-12-12) | e785230 (2026-12-29) |
-| `emacs-overlay` | 7e520d2 (2026-12-29) | 5c33cd3 (2026-12-30) |
-| `ewm` | 36087a6 (2026-12-29) | cdc46d5 (2026-12-31) |
-| `home-manager` | 92be9b8 (2026-12-30) | 74d075d (2026-12-31) |
-| `llm-agents` | cf1d4ae (2026-12-31) | 0ba35a7 (2027-01-01) |
-| `neomacs` | v0.0.23 (709b45f, 2026-12-25) | v0.0.24 (c915cd8, 2027-01-01) |
-| `nix-doom-emacs-unstraightened` | 43b722e (2026-12-29) | 94c37b6 (2026-12-30) |
-| `nixarchy` | 5cfc597 (2026-12-31) | 42819dc (2027-01-01) |
-| `nixarchy-devenv` | 74f75f0 (2026-12-30) | cbac7f5 (2026-12-31) |
-| `nixarchy-devenv_2` | 74f75f0 (2026-12-30) | cbac7f5 (2026-12-31) |
-| `nixarchy-distrobox` | 431b3b2 (2026-11-19) | a331e2b (2026-12-31) |
-| `nixarchy-distrobox_2` | 431b3b2 (2026-11-19) | a331e2b (2026-12-31) |
-| `nixarchy-folio` | 5cfc597 (2026-12-31) | 42819dc (2027-01-01) |
-| `nixarchy-herdr` | b2a7109 (2026-12-10) | ed5331c (2026-12-31) |
-| `nixarchy-herdr_2` | b2a7109 (2026-12-10) | ed5331c (2026-12-31) |
-| `nixarchy-pkg` | a291ec5 (2026-12-30) | d3e7ef1 (2026-12-31) |
-| `nixarchy-pkg_2` | a291ec5 (2026-12-30) | d3e7ef1 (2026-12-31) |
-| `nixarchy-podman` | 20cbdf7 (2026-11-20) | 3d4f1ab (2026-12-31) |
-| `nixarchy-podman_2` | 20cbdf7 (2026-11-20) | 3d4f1ab (2026-12-31) |
-| `nixi` | 638279c (2026-12-28) | 9934792 (2026-12-31) |
-| `nixi-companion` | aa14549 (2026-12-29) | 3ad6bd7 (2026-12-31) |
-| `nixi-companion_2` | aa14549 (2026-12-29) | 3ad6bd7 (2026-12-31) |
-| `nixi_2` | 638279c (2026-12-28) | 9934792 (2026-12-31) |
-| `nixpkgs-python315` | c844c73 (2026-12-30) | 2996381 (2026-12-31) |
-| `nixpkgs_8` | c844c73 (2026-12-30) | 2996381 (2026-12-31) |
-| `rust-overlay_3` | dc0ed2f (2026-12-30) | a1f0647 (2026-12-31) |
+| `decapod` | v0.208.0 (37922d9, 2026-12-31) | v0.209.2 (c6dcf36, 2027-01-02) |
+| `den` | 614dec5 (2026-12-24) | 9b46620 (2027-01-02) |
+| `doomemacs` | e785230 (2026-12-29) | 41d27ec (2027-01-01) |
+| `emacs-overlay` | 5c33cd3 (2026-12-30) | beb3a5a (2027-01-01) |
+| `home-manager` | 74d075d (2026-12-31) | ac63180 (2027-01-02) |
+| `llm-agents` | 0ba35a7 (2027-01-01) | 04dafa6 (2027-01-02) |
+| `mcp-nixarchy` | v5.1.0 (3722b78, 2026-12-28) | v5.1.1 (4807dab, 2027-01-01) |
+| `mcp-nixarchy_2` | v5.1.0 (3722b78, 2026-12-28) | v5.1.1 (4807dab, 2027-01-01) |
+| `microvm` | 030f225 (2026-12-18) | 2439516 (2026-12-24) |
+| `microvm_2` | 030f225 (2026-12-18) | 2439516 (2026-12-24) |
+| `nix-doom-emacs-unstraightened` | 94c37b6 (2026-12-30) | 963f6f1 (2027-01-01) |
+| `nixarchy` | 42819dc (2027-01-01) | 9913989 (2027-01-02) |
+| `nixarchy-devenv` | cbac7f5 (2026-12-31) | ed21f45 (2027-01-01) |
+| `nixarchy-devenv_2` | cbac7f5 (2026-12-31) | ed21f45 (2027-01-01) |
+| `nixarchy-folio` | 42819dc (2027-01-01) | 9913989 (2027-01-02) |
+| `nixarchy-microvm` | c38bebf (2026-12-30) | bac853f (2027-01-01) |
+| `nixarchy-microvm_2` | c38bebf (2026-12-30) | bac853f (2027-01-01) |
+| `nixpkgs_6` | 0a961f2 (2026-12-29) | 11059ad (2026-12-31) |
+| `rust-overlay_3` | a1f0647 (2026-12-31) | 102d365 (2027-01-01) |
 
 ## Limited NAS Recovery Evidence
 
@@ -2594,7 +2584,7 @@ To verify after a system deploy or USB replug:
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `b0281512ad7f1739d1d190c7e686a1b91356f9b738286c9030d30b0ddd5fe8dd`
+- Repository signal fingerprint: `8c13e7ddd0304c96fb8bef871992eacecaeb30f7f0784df5c5612bef2cb1b937`
 - Significant implementation surfaces: `.beads/` (1 files), `.dagger/` (12 files), `.github/` (8 files), `README.md/` (1 files), `docs/` (2 files), `modules/` (2 files), `scripts/` (22 files), `terraform/` (2 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
